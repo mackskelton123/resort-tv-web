@@ -1,0 +1,3076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disney Resort TV Channel</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #F5C542;
+      --gold-focus: #ffd700;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #061026;
+      color: #ffffff;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Bright Gold Google TV Remote (D-Pad) Focus Ring */
+    .tv-focusable:focus-visible,
+    .tv-focusable:focus,
+    .tv-focused {
+      outline: none !important;
+      box-shadow: 0 0 0 3.5px var(--gold-focus), 0 0 22px rgba(255, 215, 0, 0.8) !important;
+      transform: scale(1.04);
+      z-index: 45;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .night-sky-bg {
+      background: radial-gradient(circle at 50% 15%, #162e6b 0%, #091533 55%, #040a1a 100%);
+    }
+
+    /* Smooth Park Cross-Fade Layers */
+    .park-scene-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.85s ease-in-out;
+      pointer-events: none;
+    }
+    .park-scene-layer.active {
+      opacity: 1;
+    }
+
+    .park-text-anim {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .park-text-anim.fading {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* ====================================================================== */
+    /* CONTINUOUS TRANSPORTATION & SCENIC CSS ANIMATIONS (1920x1080 SVG)      */
+    /* ====================================================================== */
+    @keyframes monorailLTR {
+      0% { transform: translateX(-480px); }
+      100% { transform: translateX(2120px); }
+    }
+    @keyframes monorailRTL {
+      0% { transform: translateX(2120px); }
+      100% { transform: translateX(-480px); }
+    }
+    @keyframes boatLTR {
+      0% { transform: translateX(-320px) translateY(0px); }
+      25% { transform: translateX(290px) translateY(-4px); }
+      50% { transform: translateX(900px) translateY(2px); }
+      75% { transform: translateX(1510px) translateY(-3px); }
+      100% { transform: translateX(2120px) translateY(0px); }
+    }
+    @keyframes boatRTL {
+      0% { transform: translateX(2120px) translateY(0px); }
+      50% { transform: translateX(900px) translateY(-4px); }
+      100% { transform: translateX(-320px) translateY(0px); }
+    }
+    @keyframes skylinerGlide {
+      0% { transform: translate(-120px, 0px); }
+      100% { transform: translate(2080px, -170px); }
+    }
+    @keyframes birdsSoar {
+      0% { transform: translate(-180px, 0px); }
+      50% { transform: translate(960px, -32px); }
+      100% { transform: translate(2100px, -8px); }
+    }
+    @keyframes safariTruckRTL {
+      0% { transform: translateX(2060px); }
+      100% { transform: translateX(-260px); }
+    }
+    @keyframes trolleyLTR {
+      0% { transform: translateX(-240px); }
+      100% { transform: translateX(2080px); }
+    }
+    @keyframes ferrisRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes searchlightL {
+      0%, 100% { transform: rotate(-20deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes searchlightR {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes neonPulse {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px #ff4d4d); }
+      50% { opacity: 0.72; filter: drop-shadow(0 0 3px #ff4d4d); }
+    }
+    @keyframes mossSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .anim-monorail-ltr { animation: monorailLTR 20s linear infinite; }
+    .anim-monorail-rtl { animation: monorailRTL 22s linear infinite; }
+    .anim-boat-ltr { animation: boatLTR 36s linear infinite; }
+    .anim-boat-rtl { animation: boatRTL 38s linear infinite; }
+    .anim-skyliner-1 { animation: skylinerGlide 24s linear infinite; }
+    .anim-skyliner-2 { animation: skylinerGlide 24s linear infinite; animation-delay: -8s; }
+    .anim-skyliner-3 { animation: skylinerGlide 24s linear infinite; animation-delay: -16s; }
+    .anim-birds { animation: birdsSoar 22s linear infinite; }
+    .anim-safari { animation: safariTruckRTL 26s linear infinite; }
+    .anim-trolley { animation: trolleyLTR 23s linear infinite; }
+    .anim-ferris {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ferrisRotate 36s linear infinite;
+    }
+    .anim-search-l {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: searchlightL 9s ease-in-out infinite;
+    }
+    .anim-search-r {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: searchlightR 11s ease-in-out infinite;
+    }
+    .anim-neon { animation: neonPulse 2.4s ease-in-out infinite; }
+    .anim-moss {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: mossSway 5.5s ease-in-out infinite;
+    }
+
+    /* Bottom Nav Button Active States */
+    .nav-pill { transition: all 0.2s ease; }
+    .nav-pill-active {
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+      background: rgba(56, 189, 248, 0.30) !important;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), inset 0 0 10px rgba(56, 189, 248, 0.35);
+    }
+    .nav-pill-riverside-active {
+      border-color: #fbbf24 !important;
+      color: #fef3c7 !important;
+      background: rgba(245, 158, 11, 0.30) !important;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.65), inset 0 0 10px rgba(251, 191, 36, 0.25);
+    }
+    .nav-pill-vip {
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
+      border-color: rgba(255, 255, 255, 0.9) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
+    }
+    .nav-pill-vip-active {
+      box-shadow: 0 0 24px rgba(245, 197, 66, 0.95), 0 0 14px rgba(236, 72, 153, 0.95) !important;
+      transform: scale(1.04);
+    }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(8, 22, 51, 0.45); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(245, 197, 66, 0.45); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(245, 197, 66, 0.75); }
+
+    /* Range Slider Styling for VIP Mixer */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #F5C542;
+      border: 2px solid #081633;
+      cursor: pointer;
+    }
+
+    .tv-text-shadow {
+      text-shadow: 0 2px 14px rgba(4, 12, 32, 0.85), 0 1px 4px rgba(4, 12, 32, 0.95);
+    }
+
+    /* Hide horizontal scrollbar on nav pill strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- ====================================================================== -->
+  <!-- 1. PERSISTENT TOP HEADER BAR (VISIBLE ON EVERY SCREEN)                 -->
+  <!-- ====================================================================== -->
+  <header class="relative z-40 bg-[#07142e]/95 border-b border-white/15 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4 shrink-0 shadow-xl">
+    <!-- Left: Personalized Welcome -->
+    <div class="min-w-0 shrink">
+      <div class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-200/75 leading-tight">
+        WELCOME
+      </div>
+      <div id="headerFamilyName" class="text-sm sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight leading-tight truncate">
+        Kenzie &amp; Nik
+      </div>
+    </div>
+
+    <!-- Center: Live Weather Pill (Hidden on very narrow screens to avoid crowding) -->
+    <div class="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/8 border border-white/15 shrink-0">
+      <span id="hdrWeatherIcon" class="text-lg leading-none">⛅</span>
+      <span id="hdrWeatherTemp" class="text-sm font-extrabold text-white tabular-nums">74°F</span>
+      <span id="hdrWeatherCond" class="text-xs text-blue-100/85 hidden lg:inline">Partly Cloudy</span>
+      <span id="hdrWeatherLoc" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/25 text-blue-200">ORL</span>
+    </div>
+
+    <!-- Right: Global Mute/Unmute Button + Customize + Live Clock & Date -->
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <!-- Global Mute / Unmute Button (Always Visible, Shortcut: 'M' / Play-Pause) -->
+      <button
+        id="globalMuteBtn"
+        type="button"
+        class="tv-focusable flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 transition-all cursor-pointer"
+        title="Mute or Unmute Resort Music (Press M)"
+        aria-label="Toggle Resort Audio Mute"
+      >
+        <span id="globalMuteIcon" class="text-sm sm:text-lg leading-none">🔊</span>
+        <div class="text-left leading-tight">
+          <div id="globalMuteStatus" class="text-[9px] sm:text-xs font-extrabold uppercase tracking-wider">SOUND ON</div>
+          <div id="globalTrackLabel" class="hidden sm:block text-[10px] text-white/80 max-w-[135px] truncate">Trolley Down the Avenue</div>
+        </div>
+      </button>
+
+      <!-- Top Bar Customize Button (Zone 0) -->
+      <button
+        id="headerCustomizeBtn"
+        type="button"
+        class="tv-focusable hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs tracking-wider uppercase cursor-pointer"
+        title="Customize Resort TV"
+        aria-label="Customize Resort TV"
+      >
+        <span>⚙️</span>
+        <span class="hidden lg:inline">Customize</span>
+      </button>
+
+      <!-- Live 12-Hour Clock & Date -->
+      <div class="text-right shrink-0">
+        <div id="headerClock" class="text-sm sm:text-xl lg:text-2xl font-extrabold text-white tabular-nums leading-tight tracking-tight">
+          12:00 PM
+        </div>
+        <div id="headerDate" class="text-[9px] sm:text-xs font-medium text-blue-200/80 leading-tight">
+          Loading...
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle Autoplay Unlock Pill (Shown ONLY if AudioContext is suspended & unmuted) -->
+  <div id="audioUnlockBanner" class="hidden fixed top-14 sm:top-[68px] left-1/2 -translate-x-1/2 z-50 pointer-events-auto">
+    <button
+      id="audioUnlockBtn"
+      type="button"
+      class="tv-focusable flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5C542] text-[#07142e] font-extrabold text-xs sm:text-sm shadow-[0_4px_24px_rgba(245,197,66,0.65)] animate-pulse cursor-pointer whitespace-nowrap"
+    >
+      <span>🎵</span>
+      <span>Press OK or Tap for Resort Audio</span>
+    </button>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 2. MAIN VIEWPORT CONTAINER                                             -->
+  <!-- ====================================================================== -->
+  <div class="relative flex-1 min-h-0 w-full overflow-hidden">
+
+    <!-- ==================================================================== -->
+    <!-- VIEW 1: RESORT (FULL-BLEED SCENIC RESORT TV HOME SCREEN)             -->
+    <!-- ==================================================================== -->
+    <section id="view-resort" class="view-panel absolute inset-0 flex flex-col justify-between overflow-hidden bg-[#0a2359]">
+      <!-- LAYER 1: Full-Viewport Sky, Clouds, Stars, Tinkerbell Pixie Dust & Fireworks Canvas -->
+      <canvas id="resortFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+      <!-- LAYER 2: Full-Viewport Cross-Fading Scenic Park Backdrops (1920x1080 SVG w/ Icons & Moving Transport) -->
+      <div id="parkScenesStage" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden">
+        <!-- All 6 park SVG scenes are mounted here at init and cross-faded via .active -->
+      </div>
+
+      <!-- LAYER 3: Translucent UI Overlay -->
+      <div id="resortOverlayScroll" class="relative z-20 flex flex-col justify-between h-full px-4 sm:px-10 lg:px-14 pt-3 sm:pt-5 pb-3 sm:pb-4 overflow-y-auto custom-scroll pointer-events-auto">
+        <!-- Top Row: Park Headline & Cycle Controls -->
+        <div class="flex flex-wrap items-start justify-between gap-2 sm:gap-4 pointer-events-auto">
+          <div id="resortHeadlineWrap" class="park-text-anim min-w-0">
+            <div class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[#F5C542] font-bold mb-0.5 tv-text-shadow">
+              Walt Disney World &amp; Disneyland Resort
+            </div>
+            <h1 id="resortParkHeadline" class="text-xl sm:text-4xl lg:text-5xl font-light text-white tracking-wide tv-text-shadow leading-tight">
+              Magic Kingdom Park Hours
+            </h1>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="resortPrevParkBtn" type="button" class="tv-focusable w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/25 flex items-center justify-center text-white cursor-pointer" title="Previous Park" aria-label="Previous Park">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <button id="resortCycleToggleBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-full bg-black/40 hover:bg-black/60 border border-white/25 text-[11px] sm:text-xs font-semibold tracking-wider text-white flex items-center gap-1.5 cursor-pointer" title="Pause / Resume Auto-Flip">
+              <span id="resortCycleDot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+              <span id="resortCycleLabel">AUTO • 12s</span>
+            </button>
+            <button id="resortNextParkBtn" type="button" class="tv-focusable w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/25 flex items-center justify-center text-white cursor-pointer" title="Next Park" aria-label="Next Park">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Middle Row: Translucent Park Hours & Live Weather Card -->
+        <div class="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-3 sm:gap-6 my-auto py-2 sm:py-4 pb-3 sm:pb-6 lg:pb-10">
+          <!-- Park Hours Glass Panel -->
+          <div id="resortHoursBlock" class="park-text-anim w-full max-w-md lg:max-w-lg bg-[#061538]/50 backdrop-blur-md border border-white/15 rounded-2xl px-4 sm:px-7 py-3.5 sm:py-5 space-y-2 sm:space-y-3 shadow-2xl">
+            <div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-blue-200/90 font-semibold">Today's Hours</div>
+              <div id="resortTodayHours" class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tv-text-shadow">8:00 AM - 10:00 PM</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-1.5 pt-2 border-t border-white/10">
+              <div>
+                <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-blue-200/80 font-semibold">Early Entry</div>
+                <div id="resortEarlyEntry" class="text-sm sm:text-lg font-bold text-white">7:30 AM - 8:00 AM</div>
+              </div>
+              <div>
+                <div id="resortThirdLabel" class="text-[10px] sm:text-[11px] uppercase tracking-wider text-blue-200/80 font-semibold">Featured Wait</div>
+                <div id="resortThirdValue" class="text-sm sm:text-lg font-bold text-[#F5C542]">Seven Dwarfs Mine Train • 75 min</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frosted-Glass Live Park Weather Card -->
+          <div id="resortWeatherCard" class="park-text-anim w-full max-w-md lg:max-w-[330px] bg-[#061538]/55 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 sm:p-4 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span id="rwLocation" class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#F5C542] font-bold truncate">Lake Buena Vista, FL</span>
+                  <span id="rwSourceBadge" class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-white/10 text-blue-200 shrink-0">Sample</span>
+                </div>
+                <div id="rwCondition" class="text-sm sm:text-lg font-bold text-white mt-0.5">Partly Cloudy</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="rwIcon" class="text-2xl sm:text-3xl leading-none">⛅</span>
+                <span id="rwTemp" class="text-2xl sm:text-3xl font-black text-white tabular-nums">74°</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-2.5 text-center">
+              <div class="bg-white/5 rounded-xl py-1.5 px-1">
+                <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200/75 font-semibold">High / Low</div>
+                <div id="rwHiLo" class="text-xs sm:text-sm font-extrabold text-white mt-0.5">79° / 61°</div>
+              </div>
+              <div class="bg-white/5 rounded-xl py-1.5 px-1">
+                <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200/75 font-semibold">Humidity</div>
+                <div id="rwHumidity" class="text-xs sm:text-sm font-extrabold text-white mt-0.5">62%</div>
+              </div>
+              <div class="bg-white/5 rounded-xl py-1.5 px-1">
+                <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200/75 font-semibold">Rain</div>
+                <div id="rwRain" class="text-xs sm:text-sm font-extrabold text-sky-300 mt-0.5">15%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Park Icon Strip / Quick Jump Selector -->
+        <div id="resortParkIconStrip" class="pointer-events-auto flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap">
+          <!-- Populated dynamically with all 6 park icon pills -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- VIEW 2: RIVERSIDE (PORT ORLEANS – RIVERSIDE DEDICATED PAGE)          -->
+    <!-- ==================================================================== -->
+    <section id="view-riverside" class="view-panel hidden absolute inset-0 flex flex-col justify-between overflow-hidden bg-[#191432]">
+      <!-- Animated Bayou Twilight Sky & Drifting Golden Fireflies Canvas -->
+      <canvas id="riversideFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+      <!-- Full-Viewport Port Orleans – Riverside Scenic SVG (1920x1080) -->
+      <div class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+          <defs>
+            <linearGradient id="bayouWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2b1e3d" stop-opacity="0.88" />
+              <stop offset="50%" stop-color="#181534" stop-opacity="0.96" />
+              <stop offset="100%" stop-color="#0a0c1e" stop-opacity="1" />
+            </linearGradient>
+            <linearGradient id="mansionWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7eedb" />
+              <stop offset="100%" stop-color="#c4b299" />
+            </linearGradient>
+            <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Distant Bayou Cypress Bank -->
+          <path d="M0,840 Q440,785 920,825 T1920,805 L1920,1080 L0,1080 Z" fill="#132428" />
+
+          <!-- Magnolia Bend Antebellum Mansion (Center-Right) -->
+          <g transform="translate(1060, 560)">
+            <rect x="30" y="95" width="380" height="165" fill="url(#mansionWall)" />
+            <polygon points="8,98 220,24 432,98" fill="#2c3e50" />
+            <rect x="185" y="-2" width="70" height="34" fill="#ece0c8" />
+            <polygon points="175,-2 220,-28 265,-2" fill="#1e293b" />
+            <g fill="#fbbf24" opacity="0.92">
+              <rect x="62" y="122" width="24" height="38" rx="3" />
+              <rect x="122" y="122" width="24" height="38" rx="3" />
+              <rect x="182" y="122" width="24" height="38" rx="3" />
+              <rect x="242" y="122" width="24" height="38" rx="3" />
+              <rect x="302" y="122" width="24" height="38" rx="3" />
+              <rect x="360" y="122" width="24" height="38" rx="3" />
+              <rect x="62" y="185" width="24" height="42" rx="3" />
+              <rect x="122" y="185" width="24" height="42" rx="3" />
+              <rect x="302" y="185" width="24" height="42" rx="3" />
+              <rect x="360" y="185" width="24" height="42" rx="3" />
+            </g>
+            <path d="M196,260 L196,192 Q220,172 244,192 L244,260 Z" fill="#f59e0b" />
+            <g fill="#ffffff" opacity="0.95">
+              <rect x="42" y="98" width="12" height="162" />
+              <rect x="102" y="98" width="12" height="162" />
+              <rect x="162" y="98" width="12" height="162" />
+              <rect x="272" y="98" width="12" height="162" />
+              <rect x="332" y="98" width="12" height="162" />
+              <rect x="392" y="98" width="12" height="162" />
+            </g>
+          </g>
+
+          <!-- Alligator Bayou Rustic Cypress Lodge & Lantern Boardwalk (Left) -->
+          <g transform="translate(210, 680)">
+            <rect x="0" y="55" width="290" height="85" fill="#3d271d" />
+            <polygon points="-24,58 145,6 314,58" fill="#1f1917" />
+            <rect x="42" y="76" width="34" height="34" fill="#fbbf24" opacity="0.9" />
+            <rect x="128" y="76" width="34" height="34" fill="#fbbf24" opacity="0.9" />
+            <rect x="214" y="76" width="34" height="34" fill="#fbbf24" opacity="0.9" />
+            <rect x="-50" y="136" width="400" height="12" fill="#4a3124" />
+            <circle cx="-20" cy="112" r="24" fill="url(#lanternGlow)" />
+            <circle cx="-20" cy="112" r="5" fill="#fef08a" />
+            <circle cx="320" cy="112" r="24" fill="url(#lanternGlow)" />
+            <circle cx="320" cy="112" r="5" fill="#fef08a" />
+          </g>
+
+          <!-- Live Oak & Cypress Trees Draped in Swaying Spanish Moss -->
+          <g fill="#0c1d1c">
+            <path d="M55,880 L78,720 L108,720 L128,880 Z" />
+            <ellipse cx="95" cy="685" rx="125" ry="62" />
+            <g class="anim-moss" stroke="#315249" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M18,705 Q24,755 16,785" />
+              <path d="M52,712 Q58,770 50,805" />
+              <path d="M138,708 Q144,762 136,792" />
+              <path d="M174,700 Q180,748 172,775" />
+            </g>
+            <path d="M1685,880 L1708,705 L1734,705 L1758,880 Z" />
+            <ellipse cx="1722" cy="675" rx="115" ry="56" />
+            <g class="anim-moss" stroke="#315249" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M1645,695 Q1651,748 1643,780" />
+              <path d="M1692,700 Q1698,760 1690,795" />
+              <path d="M1778,696 Q1784,750 1776,782" />
+            </g>
+          </g>
+
+          <!-- Sassagoula River Water Band -->
+          <rect x="0" y="835" width="1920" height="245" fill="url(#bayouWater)" />
+          <g fill="#fbbf24" opacity="0.22">
+            <rect x="1120" y="855" width="240" height="5" rx="2.5" />
+            <rect x="1155" y="874" width="170" height="4" rx="2" />
+            <rect x="1185" y="892" width="110" height="3" rx="1.5" />
+            <rect x="250" y="860" width="180" height="4" rx="2" />
+            <rect x="280" y="878" width="120" height="3" rx="1.5" />
+          </g>
+
+          <!-- Animated Sassagoula River Cruise Boat -->
+          <g class="anim-boat-ltr">
+            <g transform="translate(0, 865)">
+              <line x1="-55" y1="48" x2="210" y2="48" stroke="#93c5fd" stroke-width="3" opacity="0.45" />
+              <path d="M14,48 L192,48 L216,26 L0,26 Z" fill="#1e3a5f" />
+              <rect x="18" y="20" width="176" height="8" fill="#f8fafc" />
+              <rect x="34" y="0" width="136" height="20" rx="3" fill="#fef3c7" opacity="0.94" />
+              <rect x="26" y="-6" width="152" height="8" rx="3" fill="#15803d" />
+              <circle cx="204" cy="24" r="4.5" fill="#fde047" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Top Overlay Content: Title + 3 Frosted-Glass Cards -->
+      <div class="relative z-20 flex-1 overflow-y-auto custom-scroll px-4 sm:px-9 pt-4 sm:pt-6 pb-4 flex flex-col gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-[0.25em] text-amber-300 font-bold tv-text-shadow">
+              Disney's Port Orleans Resort
+            </div>
+            <h2 class="font-serif-display text-2xl sm:text-4xl lg:text-5xl font-black text-amber-50 tracking-tight tv-text-shadow">
+              Port Orleans – Riverside
+            </h2>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 text-xs font-bold tracking-wider">
+            🎺 Sassagoula River &amp; Magnolia Bend
+          </div>
+        </div>
+
+        <!-- 3 Frosted-Glass Resort Info Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 max-w-6xl">
+          <!-- Card 1: Live Weather -->
+          <div class="bg-[#120e26]/65 backdrop-blur-md border border-amber-300/25 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-amber-200/15">
+              <div>
+                <div class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold">Live Resort Weather</div>
+                <div id="porWeatherCond" class="text-lg font-bold text-white mt-0.5">Partly Cloudy</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="porWeatherIcon" class="text-3xl">⛅</span>
+                <span id="porWeatherTemp" class="text-3xl font-black text-white tabular-nums">74°F</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-3 text-xs">
+              <div class="bg-white/5 rounded-xl p-2"><span class="text-amber-200/70 block">High / Low</span><strong id="porWeatherHiLo" class="text-white text-sm">79° / 61°</strong></div>
+              <div class="bg-white/5 rounded-xl p-2"><span class="text-amber-200/70 block">Humidity</span><strong id="porWeatherHum" class="text-white text-sm">62%</strong></div>
+              <div class="bg-white/5 rounded-xl p-2 col-span-2"><span class="text-amber-200/70 block">Rain Chance &amp; Wind</span><strong id="porWeatherWindRain" class="text-sky-300 text-sm">15% • 8 mph</strong></div>
+            </div>
+          </div>
+
+          <!-- Card 2: Resort Highlights -->
+          <div class="bg-[#120e26]/65 backdrop-blur-md border border-amber-300/25 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-2.5">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold pb-2 border-b border-amber-200/15">
+              Resort Highlights &amp; Hours
+            </div>
+            <div class="text-xs sm:text-sm space-y-2 text-amber-50/95">
+              <div class="flex justify-between gap-2"><span class="font-bold">🚢 Sassagoula River Cruise</span><span class="text-amber-200 shrink-0">10:00 AM – 11:00 PM</span></div>
+              <div class="flex justify-between gap-2"><span class="font-bold">🏊 Ol' Man Island Pool</span><span class="text-amber-200 shrink-0">10:00 AM – 10:00 PM</span></div>
+              <div class="flex justify-between gap-2"><span class="font-bold">🍽️ Riverside Mill Food Court</span><span class="text-amber-200 shrink-0">7:00 AM – 11:00 PM</span></div>
+              <div class="flex justify-between gap-2"><span class="font-bold">🎹 Yehaa Bob @ River Roost</span><span class="text-amber-200 shrink-0">Wed–Sat • 8:30 PM</span></div>
+            </div>
+          </div>
+
+          <!-- Card 3: Riverside Audio (Auto-Load port-orleans.mp3 + IndexedDB + Bayou Jazz Fallback) -->
+          <div id="riversideDropZone" class="bg-[#120e26]/70 backdrop-blur-md border border-amber-300/35 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-200/15">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold">Riverside Soundtrack</span>
+                <span id="porAudioModeBadge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40">
+                  Bayou Synth
+                </span>
+              </div>
+              <div id="porAudioTrackName" class="text-sm sm:text-base font-extrabold text-white mt-2 leading-snug">
+                Bayou Synth — drop port-orleans.mp3 in folder to auto-play
+              </div>
+              <div class="text-xs text-amber-100/75 mt-1">
+                Priority: 1) <code class="text-amber-200">./port-orleans.mp3</code> · 2) Saved MP3 · 3) Bayou Jazz Synth.
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <label tabindex="0" class="tv-focusable flex-1 text-center px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#120e26] font-extrabold text-xs sm:text-sm cursor-pointer transition-all">
+                <span>🎵 Load Riverside MP3</span>
+                <input id="porMp3Input" type="file" accept="audio/mpeg,audio/mp3,audio/*" class="hidden" />
+              </label>
+              <button id="porClearMp3Btn" type="button" class="hidden tv-focusable px-3 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/45 text-rose-200 font-bold text-xs cursor-pointer">
+                Clear
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- VIEW 3: TERRACE (VIRTUAL TERRACE / LIVE FIREWORKS STREAM)            -->
+    <!-- ==================================================================== -->
+    <section id="view-terrace" class="view-panel hidden absolute inset-0 night-sky-bg flex flex-col p-4 sm:p-6 gap-4 overflow-y-auto custom-scroll">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#081633]/85 border border-white/15 rounded-2xl px-4 sm:px-5 py-3.5 shrink-0">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-white flex items-center gap-2">
+            <span>🎆</span> Virtual Terrace — Orlando Skyline &amp; Fireworks
+          </h2>
+          <p class="text-xs sm:text-sm text-blue-200/80">
+            Watch nightly fireworks over Cinderella Castle or paste any YouTube Live park stream URL.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="terraceAmbientBtn" type="button" class="tv-focusable px-4 py-2 rounded-xl bg-[#F5C542] text-[#081633] font-bold text-xs sm:text-sm cursor-pointer">
+            Ambient Skyline
+          </button>
+          <button id="terraceClockToggleBtn" type="button" class="tv-focusable px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs sm:text-sm cursor-pointer">
+            Split Clock: ON
+          </button>
+        </div>
+      </div>
+
+      <form id="terraceUrlForm" class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+        <input id="terraceUrlInput" type="text" class="tv-focusable flex-1 px-4 py-2.5 rounded-xl bg-[#081633]/90 border border-white/20 text-white text-sm sm:text-base placeholder-blue-200/50" placeholder="Paste a YouTube Live URL or Video ID (e.g. https://www.youtube.com/watch?v=...)" />
+        <button type="submit" class="tv-focusable px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm sm:text-base cursor-pointer shrink-0">
+          Load Stream
+        </button>
+      </form>
+
+      <div class="flex-1 min-h-[260px] flex flex-col lg:flex-row gap-4">
+        <div class="relative flex-1 rounded-2xl overflow-hidden border border-white/15 bg-[#040a1a] shadow-2xl min-h-[260px]">
+          <div id="terraceAmbientStage" class="absolute inset-0 flex flex-col justify-end">
+            <!-- Active Fireworks + Water Reflection Canvas -->
+            <canvas id="terraceCanvas" class="absolute inset-0 w-full h-full"></canvas>
+            <!-- Cinderella Castle Silhouette Over Seven Seas Lagoon -->
+            <svg viewBox="0 0 800 180" preserveAspectRatio="xMidYMax slice" class="relative z-10 w-full h-36 sm:h-48 pointer-events-none opacity-95">
+              <path d="M0,180 L0,145 Q200,136 400,145 T800,142 L800,180 Z" fill="#040b1c" opacity="0.88" />
+              <g fill="#081636" transform="translate(320, 12)">
+                <rect x="25" y="88" width="110" height="50" />
+                <rect x="45" y="62" width="70" height="30" />
+                <polygon points="80,2 70,62 90,62" />
+                <polygon points="52,30 44,62 60,62" />
+                <polygon points="108,30 100,62 116,62" />
+                <rect x="76" y="74" width="8" height="14" fill="#fbbf24" opacity="0.85" />
+                <rect x="60" y="96" width="7" height="12" fill="#fde047" opacity="0.7" />
+                <rect x="93" y="96" width="7" height="12" fill="#fde047" opacity="0.7" />
+              </g>
+            </svg>
+            <div class="relative z-10 px-5 pb-4 -mt-12 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
+              <div class="text-xs uppercase tracking-[0.2em] text-[#F5C542] font-bold">Virtual Terrace View</div>
+              <div class="text-lg sm:text-2xl font-bold text-white">Seven Seas Lagoon — Nightly Fireworks</div>
+            </div>
+          </div>
+          <iframe id="terraceIframe" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+
+        <div id="terraceSplitSidebar" class="w-full lg:w-72 bg-[#081633]/85 border border-white/15 rounded-2xl p-5 flex flex-col justify-between gap-4 shrink-0">
+          <div>
+            <div class="text-xs uppercase tracking-[0.2em] text-[#F5C542] font-bold">Orlando Time (EST/EDT)</div>
+            <div id="terraceSideClock" class="text-3xl font-black text-white tabular-nums mt-1">12:00 PM</div>
+            <div class="mt-4 pt-4 border-t border-white/10 space-y-3 text-sm">
+              <div><div class="text-blue-200/70 text-xs uppercase font-bold">Magic Kingdom</div><div class="text-white font-semibold">Happily Ever After • Nightly</div></div>
+              <div><div class="text-blue-200/70 text-xs uppercase font-bold">EPCOT</div><div class="text-white font-semibold">Luminous • World Showcase</div></div>
+              <div><div class="text-blue-200/70 text-xs uppercase font-bold">Hollywood Studios</div><div class="text-white font-semibold">Fantasmic! • Sunset Blvd</div></div>
+            </div>
+          </div>
+          <div class="text-xs text-blue-200/65">
+            Tip: Paste any YouTube 4K Disney fireworks or live park webcam link above to watch on your TV.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- VIEW 4: PARKS (LIVE WAIT TIMES + PARK WEATHER BANNER)                -->
+    <!-- ==================================================================== -->
+    <section id="view-parks" class="view-panel hidden absolute inset-0 night-sky-bg flex flex-col p-4 sm:p-6 gap-3 overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div id="parksTabBar" class="flex flex-wrap items-center gap-2"></div>
+        <div class="flex items-center gap-2 ml-auto">
+          <input id="parksSearchInput" type="text" placeholder="Filter rides..." class="tv-focusable w-32 sm:w-44 px-3 py-1.5 rounded-xl bg-[#081633]/90 border border-white/20 text-white text-xs sm:text-sm placeholder-blue-200/50" />
+          <select id="parksSortSelect" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#081633]/90 border border-white/20 text-white text-xs sm:text-sm cursor-pointer">
+            <option value="wait-desc">Longest Wait</option>
+            <option value="wait-asc">Shortest Wait</option>
+            <option value="name">A–Z</option>
+          </select>
+          <button id="parksRefreshBtn" type="button" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-[#F5C542]/15 hover:bg-[#F5C542]/25 border border-[#F5C542]/45 text-[#F5C542] font-bold text-xs sm:text-sm cursor-pointer">
+            ↻ Refresh
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-[#081633]/85 border border-white/15 rounded-2xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 id="parksActiveTitle" class="text-xl sm:text-2xl font-extrabold text-white">Magic Kingdom</h2>
+            <span id="parksDataBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">Sample Data (Live on Netlify)</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm mt-0.5">
+            <span id="parksActiveHours" class="font-semibold text-[#F5C542]">Today: 8:00 AM - 10:00 PM</span>
+            <span id="parksRideCount" class="text-blue-200/80">9 of 9 Open</span>
+          </div>
+        </div>
+
+        <div id="parksWeatherBanner" class="flex items-center gap-3 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm">
+          <span id="pwIcon" class="text-2xl leading-none">⛅</span>
+          <div>
+            <div class="font-extrabold text-white"><span id="pwTemp">74°F</span> • <span id="pwCond">Partly Cloudy</span></div>
+            <div class="text-[11px] text-blue-200/80">H/L <span id="pwHiLo">79°/61°</span> • Humidity <span id="pwHum">62%</span> • Rain <span id="pwRain">15%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="parksGridScroll" class="flex-1 overflow-y-auto custom-scroll pr-1">
+        <div id="parksWaitGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 pb-3"></div>
+      </div>
+
+      <div class="text-right text-[11px] text-blue-200/60 shrink-0">
+        Powered by <a href="https://themeparks.wiki" target="_blank" rel="noopener noreferrer" class="text-[#F5C542] hover:underline">ThemeParks.wiki</a> • Weather by Open-Meteo
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- VIEW 5: VACATION (COUNTDOWN FIREWORKS SHOW + PHOTO SLIDESHOW)        -->
+    <!-- ==================================================================== -->
+    <section id="view-vacation" class="view-panel hidden absolute inset-0 night-sky-bg flex flex-col items-center justify-center p-5 sm:p-8 overflow-hidden">
+      <canvas id="vacationFireworksCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <div id="vacationPhotoBg" class="hidden absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-700 opacity-35"></div>
+
+      <div class="relative z-10 max-w-4xl w-full text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5C542]/15 border border-[#F5C542]/45 text-[#F5C542] text-xs sm:text-sm font-bold uppercase tracking-[0.2em]">
+          ✨ Vacation Countdown ✨
+        </div>
+        <h2 id="vacTitle" class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight tv-text-shadow">
+          Next Magic Kingdom Trip
+        </h2>
+
+        <div id="vacCountdownGrid" class="grid grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto">
+          <div class="bg-[#081633]/80 backdrop-blur-md border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
+            <div id="vacDays" class="text-3xl sm:text-6xl lg:text-7xl font-black text-white tabular-nums leading-none">45</div>
+            <div class="text-[10px] sm:text-sm font-bold uppercase tracking-widest text-[#F5C542] mt-2">Days</div>
+          </div>
+          <div class="bg-[#081633]/80 backdrop-blur-md border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
+            <div id="vacHours" class="text-3xl sm:text-6xl lg:text-7xl font-black text-white tabular-nums leading-none">00</div>
+            <div class="text-[10px] sm:text-sm font-bold uppercase tracking-widest text-[#F5C542] mt-2">Hours</div>
+          </div>
+          <div class="bg-[#081633]/80 backdrop-blur-md border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
+            <div id="vacMins" class="text-3xl sm:text-6xl lg:text-7xl font-black text-white tabular-nums leading-none">00</div>
+            <div class="text-[10px] sm:text-sm font-bold uppercase tracking-widest text-[#F5C542] mt-2">Minutes</div>
+          </div>
+          <div class="bg-[#081633]/80 backdrop-blur-md border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
+            <div id="vacSecs" class="text-3xl sm:text-6xl lg:text-7xl font-black text-[#F5C542] tabular-nums leading-none">00</div>
+            <div class="text-[10px] sm:text-sm font-bold uppercase tracking-widest text-blue-200 mt-2">Seconds</div>
+          </div>
+        </div>
+
+        <div id="vacCompleteBanner" class="hidden text-3xl sm:text-5xl font-black text-[#F5C542] py-4 tv-text-shadow">
+          🎉 It's Vacation Time! Have a Magical Trip! 🎉
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <label tabindex="0" class="tv-focusable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm cursor-pointer transition-all">
+            <span>📸 Add Vacation Photos</span>
+            <input id="vacationPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+          <button id="vacationClearPhotosBtn" type="button" class="hidden tv-focusable px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 font-semibold text-sm cursor-pointer">
+            Clear Photos
+          </button>
+          <span id="vacationPhotoCount" class="text-xs sm:text-sm text-blue-200/80 font-medium"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- VIEW 6: VIP (MAIN STREET BANDSTAND MIXER + 2-SCREEN MULTIVIEW)       -->
+    <!-- ==================================================================== -->
+    <section id="view-vip" class="view-panel hidden absolute inset-0 night-sky-bg flex flex-col p-4 sm:p-6 gap-4 overflow-y-auto custom-scroll">
+      <div class="bg-[#081633]/90 border border-amber-300/30 rounded-2xl p-4 sm:p-5 shrink-0 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#F5C542]">VIP Resort Lounge</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Main Street, U.S.A. Bandstand Mixer</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="vipTrackSelect" class="tv-focusable px-3.5 py-2 rounded-xl bg-[#0c1d42] border border-white/20 text-white font-semibold text-xs sm:text-sm cursor-pointer">
+              <option value="0">01 • Trolley Down the Avenue (Ragtime)</option>
+              <option value="1">02 • Gaslamp Carousel Waltz (Waltz)</option>
+              <option value="2">03 • Town Square Promenade (March)</option>
+            </select>
+            <button id="vipAutoRotateBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold text-xs sm:text-sm cursor-pointer">
+              Auto-Rotate: ON
+            </button>
+            <select id="vipCycleSelect" class="tv-focusable px-3.5 py-2 rounded-xl bg-[#0c1d42] border border-white/20 text-white font-semibold text-xs sm:text-sm cursor-pointer">
+              <option value="8">Park Cycle: 8s</option>
+              <option value="12">Park Cycle: 12s</option>
+              <option value="20">Park Cycle: 20s</option>
+              <option value="30">Park Cycle: 30s</option>
+              <option value="0">Park Cycle: Manual</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-2"><span>🔊 Master</span><span id="mixMasterVal" class="text-[#F5C542]">75%</span></div>
+            <input id="mixMaster" type="range" min="0" max="1" step="0.01" value="0.75" class="w-full" />
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-2"><span>🎹 Tack Piano</span><span id="mixPianoVal" class="text-blue-200">85%</span></div>
+            <input id="mixPiano" type="range" min="0" max="1" step="0.01" value="0.85" class="w-full" />
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-2"><span>🎺 Oom-Pah Bass</span><span id="mixBassVal" class="text-blue-200">85%</span></div>
+            <input id="mixBass" type="range" min="0" max="1" step="0.01" value="0.85" class="w-full" />
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-2"><span>🎠 Calliope</span><span id="mixCalliopeVal" class="text-blue-200">65%</span></div>
+            <input id="mixCalliope" type="range" min="0" max="1" step="0.01" value="0.65" class="w-full" />
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-2"><span>🥁 Brushes</span><span id="mixPercVal" class="text-blue-200">55%</span></div>
+            <input id="mixPerc" type="range" min="0" max="1" step="0.01" value="0.55" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[240px]">
+        <div class="bg-[#081633]/85 border border-white/15 rounded-2xl p-5 flex flex-col">
+          <h3 class="text-lg font-extrabold text-[#F5C542] mb-3 flex items-center gap-2"><span>🕒</span> Today's Resort Park Hours</h3>
+          <div id="vipHoursList" class="space-y-2 flex-1"></div>
+        </div>
+        <div class="bg-[#081633]/85 border border-white/15 rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg font-extrabold text-emerald-300 flex items-center gap-2"><span>🎢</span> Top Live Wait Times</h3>
+            <span id="vipTopParkName" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-blue-100">Magic Kingdom</span>
+          </div>
+          <div id="vipTopWaitsList" class="space-y-2 flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 3. BOTTOM RESORT TV NAVIGATION BAR                                     -->
+  <!-- ====================================================================== -->
+  <nav
+    id="bottomNavBar"
+    aria-label="Resort TV Navigation"
+    class="relative z-40 bg-gradient-to-b from-[#1559ce] to-[#0d43a3] border-t-2 border-blue-300/35 px-2.5 sm:px-6 lg:px-10 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 shrink-0 shadow-[0_-6px_25px_rgba(4,16,41,0.6)]"
+  >
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button id="navSettingsBtn" type="button" class="tv-focusable w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/10 hover:bg-white/25 border border-white/30 flex items-center justify-center text-white cursor-pointer" aria-label="Settings" title="Settings">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+      </button>
+      <button id="navHomeBtn" type="button" class="tv-focusable w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/10 hover:bg-white/25 border border-white/30 flex items-center justify-center text-white cursor-pointer" aria-label="Home" title="Resort Home">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-start sm:justify-end gap-1.5 sm:gap-2.5 lg:gap-3.5 flex-1 overflow-x-auto no-scrollbar py-0.5">
+      <button data-view="resort" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-white/80 bg-white/10 text-white font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">RESORT</button>
+      <button data-view="terrace" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-white/80 bg-white/10 text-white font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">TERRACE</button>
+      <button data-view="parks" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-white/80 bg-white/10 text-white font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">PARKS</button>
+      <button data-view="riverside" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-amber-200/80 bg-amber-500/15 text-amber-100 font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">RIVERSIDE</button>
+      <button data-view="vacation" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-white/80 bg-white/10 text-white font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">VACATION</button>
+      <button data-view="vip" type="button" class="nav-pill nav-pill-vip tv-focusable px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 font-black text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">VIP</button>
+    </div>
+  </nav>
+
+  <!-- Subtle Google TV Remote Hint Strip -->
+  <div class="fixed bottom-[64px] right-3 z-30 pointer-events-none hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-[#061026]/75 backdrop-blur-sm border border-white/15 text-[11px] font-medium text-blue-100/80 tracking-wide">
+    <span>◀▶▲▼ Navigate</span>
+    <span class="text-[#F5C542]">·</span>
+    <span>OK Select</span>
+    <span class="text-[#F5C542]">·</span>
+    <span>BACK Home</span>
+    <span class="text-[#F5C542]">·</span>
+    <span>M Mute</span>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 4. CUSTOMIZE SETTINGS MODAL                                            -->
+  <!-- ====================================================================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#091838] border border-[#F5C542]/45 rounded-2xl w-full max-w-lg p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-white/15">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+          <span class="text-[#F5C542]">✨</span> Resort TV Settings
+        </h3>
+        <button id="closeSettingsX" type="button" class="tv-focusable p-2 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <form id="settingsForm" class="mt-5 space-y-4">
+        <div>
+          <label for="setFamilyName" class="block text-sm font-semibold text-blue-100 mb-1">Welcome Name</label>
+          <input id="setFamilyName" type="text" maxlength="45" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium" placeholder="Kenzie & Nik" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="setVacTitle" class="block text-sm font-semibold text-blue-100 mb-1">Vacation Title</label>
+            <input id="setVacTitle" type="text" maxlength="40" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium" placeholder="Next Magic Kingdom Trip" />
+          </div>
+          <div>
+            <label for="setVacDate" class="block text-sm font-semibold text-blue-100 mb-1">Target Date</label>
+            <input id="setVacDate" type="date" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium [color-scheme:dark]" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="setCycleSpeed" class="block text-sm font-semibold text-blue-100 mb-1">Auto-Cycle Speed</label>
+            <select id="setCycleSpeed" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+              <option value="8">Every 8 seconds</option>
+              <option value="12">Every 12 seconds</option>
+              <option value="20">Every 20 seconds</option>
+              <option value="30">Every 30 seconds</option>
+              <option value="0">Off (Manual)</option>
+            </select>
+          </div>
+          <div>
+            <label for="setFxIntensity" class="block text-sm font-semibold text-blue-100 mb-1">Pixie Dust &amp; Fireworks</label>
+            <select id="setFxIntensity" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+              <option value="high">High (Extra Sparkle)</option>
+              <option value="normal">Normal (Classic)</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-white/15 flex items-center justify-end gap-3">
+          <button id="cancelSettingsBtn" type="button" class="tv-focusable px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="tv-focusable px-6 py-2.5 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#081633] font-extrabold cursor-pointer">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden HTML5 Audio Element for Port Orleans – Riverside MP3 Playback -->
+  <audio id="riversideAudioEl" loop preload="auto"></audio>
+
+  <script>
+    /**
+     * ============================================================================
+     * 0. NULL-SAFE DOM HELPERS (PREVENTS ANY STARTUP OR RENDER CRASH)
+     * ============================================================================
+     */
+    const getEl = (id) => document.getElementById(id);
+    const setText = (id, text) => {
+      const el = getEl(id);
+      if (el) el.textContent = text;
+    };
+
+    /**
+     * ============================================================================
+     * 1. PARK CONFIGURATION & REALISTIC FALLBACK DATA (8-10 RIDES PER PARK)
+     * ============================================================================
+     */
+    const PARKS = [
+      { id: '75ea578a-adc8-4116-a54d-dccb60765ef9', key: 'mk', icon: '🏰', short: 'Magic Kingdom', region: 'orl', name: 'Magic Kingdom', headline: 'Magic Kingdom Park Hours', defaultHours: '8:00 AM - 10:00 PM', earlyEntry: '7:30 AM - 8:00 AM', specialEvent: 'Happily Ever After • 9:00 PM' },
+      { id: '47f90d2c-e191-4239-a466-5892ef59a88b', key: 'epcot', icon: '🌐', short: 'EPCOT', region: 'orl', name: 'EPCOT', headline: 'EPCOT Park Hours', defaultHours: '9:00 AM - 9:00 PM', earlyEntry: '8:30 AM - 9:00 AM', specialEvent: 'Luminous Fireworks • 9:00 PM' },
+      { id: '288747d1-8b4f-4a64-867e-ea7c9b27bad8', key: 'hs', icon: '🎬', short: 'Hollywood Studios', region: 'orl', name: "Disney's Hollywood Studios", headline: "Disney's Hollywood Studios Park Hours", defaultHours: '9:00 AM - 9:00 PM', earlyEntry: '8:30 AM - 9:00 AM', specialEvent: 'Fantasmic! • 8:30 PM' },
+      { id: '1c84a229-8862-4648-9c71-378ddd2c7693', key: 'ak', icon: '🌳', short: 'Animal Kingdom', region: 'orl', name: "Disney's Animal Kingdom", headline: "Disney's Animal Kingdom Park Hours", defaultHours: '8:00 AM - 7:00 PM', earlyEntry: '7:30 AM - 8:00 AM', specialEvent: 'Tree of Life Awakenings • Dusk' },
+      { id: '7340550b-c14d-4def-80bb-acdb51d49a66', key: 'dl', icon: '✨', short: 'Disneyland', region: 'ana', name: 'Disneyland Park', headline: 'Disneyland Park Hours', defaultHours: '8:00 AM - 12:00 AM', earlyEntry: '7:30 AM - 8:00 AM', specialEvent: 'Fireworks Spectacular • 9:30 PM' },
+      { id: '832fcd51-ea19-4e77-85c7-75d5843b127c', key: 'dca', icon: '🎡', short: 'CA Adventure', region: 'ana', name: 'Disney California Adventure', headline: 'Disney California Adventure Park Hours', defaultHours: '8:00 AM - 10:00 PM', earlyEntry: '7:30 AM - 8:00 AM', specialEvent: 'World of Color • 9:00 PM' }
+    ];
+
+    const SAMPLE_RIDES = {
+      '75ea578a-adc8-4116-a54d-dccb60765ef9': [
+        { name: 'Seven Dwarfs Mine Train', status: 'OPERATING', wait: 75 },
+        { name: 'TRON Lightcycle / Run', status: 'OPERATING', wait: 65 },
+        { name: "Tiana's Bayou Adventure", status: 'OPERATING', wait: 60 },
+        { name: 'Space Mountain', status: 'OPERATING', wait: 50 },
+        { name: "Peter Pan's Flight", status: 'OPERATING', wait: 55 },
+        { name: 'Jungle Cruise', status: 'OPERATING', wait: 40 },
+        { name: 'Haunted Mansion', status: 'OPERATING', wait: 35 },
+        { name: 'Pirates of the Caribbean', status: 'OPERATING', wait: 30 },
+        { name: 'Big Thunder Mountain Railroad', status: 'OPERATING', wait: 35 },
+        { name: 'Tomorrowland Transit Authority PeopleMover', status: 'OPERATING', wait: 15 }
+      ],
+      '47f90d2c-e191-4239-a466-5892ef59a88b': [
+        { name: 'Guardians of the Galaxy: Cosmic Rewind', status: 'OPERATING', wait: 70 },
+        { name: "Remy's Ratatouille Adventure", status: 'OPERATING', wait: 65 },
+        { name: 'Frozen Ever After', status: 'OPERATING', wait: 60 },
+        { name: 'Test Track', status: 'OPERATING', wait: 50 },
+        { name: "Soarin' Around the World", status: 'OPERATING', wait: 35 },
+        { name: 'Mission: SPACE', status: 'OPERATING', wait: 25 },
+        { name: 'Spaceship Earth', status: 'OPERATING', wait: 20 },
+        { name: 'Living with the Land', status: 'OPERATING', wait: 15 },
+        { name: 'The Seas with Nemo & Friends', status: 'OPERATING', wait: 10 }
+      ],
+      '288747d1-8b4f-4a64-867e-ea7c9b27bad8': [
+        { name: 'Star Wars: Rise of the Resistance', status: 'OPERATING', wait: 85 },
+        { name: 'Slinky Dog Dash', status: 'OPERATING', wait: 75 },
+        { name: 'The Twilight Zone Tower of Terror', status: 'OPERATING', wait: 60 },
+        { name: "Rock 'n' Roller Coaster", status: 'OPERATING', wait: 55 },
+        { name: "Mickey & Minnie's Runaway Railway", status: 'OPERATING', wait: 45 },
+        { name: 'Millennium Falcon: Smugglers Run', status: 'OPERATING', wait: 40 },
+        { name: 'Toy Story Mania!', status: 'OPERATING', wait: 35 },
+        { name: 'Alien Swirling Saucers', status: 'OPERATING', wait: 25 },
+        { name: 'Star Tours – The Adventures Continue', status: 'OPERATING', wait: 15 }
+      ],
+      '1c84a229-8862-4648-9c71-378ddd2c7693': [
+        { name: 'Avatar Flight of Passage', status: 'OPERATING', wait: 80 },
+        { name: "Na'vi River Journey", status: 'OPERATING', wait: 55 },
+        { name: 'Kilimanjaro Safaris', status: 'OPERATING', wait: 45 },
+        { name: 'Expedition Everest', status: 'OPERATING', wait: 35 },
+        { name: 'Kali River Rapids', status: 'OPERATING', wait: 30 },
+        { name: 'DINOSAUR', status: 'OPERATING', wait: 20 },
+        { name: 'Festival of the Lion King', status: 'OPERATING', wait: 15 },
+        { name: 'Wildlife Express Train', status: 'OPERATING', wait: 10 }
+      ],
+      '7340550b-c14d-4def-80bb-acdb51d49a66': [
+        { name: 'Star Wars: Rise of the Resistance', status: 'OPERATING', wait: 70 },
+        { name: 'Indiana Jones Adventure', status: 'OPERATING', wait: 60 },
+        { name: 'Space Mountain', status: 'OPERATING', wait: 50 },
+        { name: 'Matterhorn Bobsleds', status: 'OPERATING', wait: 40 },
+        { name: "Mickey & Minnie's Runaway Railway", status: 'OPERATING', wait: 35 },
+        { name: 'Haunted Mansion', status: 'OPERATING', wait: 30 },
+        { name: 'Pirates of the Caribbean', status: 'OPERATING', wait: 25 },
+        { name: 'Big Thunder Mountain Railroad', status: 'OPERATING', wait: 30 },
+        { name: "it's a small world", status: 'OPERATING', wait: 20 }
+      ],
+      '832fcd51-ea19-4e77-85c7-75d5843b127c': [
+        { name: 'Radiator Springs Racers', status: 'OPERATING', wait: 85 },
+        { name: 'Guardians of the Galaxy – Mission: BREAKOUT!', status: 'OPERATING', wait: 65 },
+        { name: 'Toy Story Midway Mania!', status: 'OPERATING', wait: 45 },
+        { name: 'Incredicoaster', status: 'OPERATING', wait: 40 },
+        { name: 'WEB SLINGERS: A Spider-Man Adventure', status: 'OPERATING', wait: 35 },
+        { name: "Soarin' Around the World", status: 'OPERATING', wait: 35 },
+        { name: 'Grizzly River Run', status: 'OPERATING', wait: 25 },
+        { name: 'Pixar Pal-A-Round', status: 'OPERATING', wait: 20 },
+        { name: "The Little Mermaid ~ Ariel's Undersea Adventure", status: 'OPERATING', wait: 10 }
+      ]
+    };
+
+    /**
+     * ============================================================================
+     * 2. FULL-BLEED 1920x1080 SCENIC PARK BACKDROPS & ANIMATED TRANSPORT
+     * ============================================================================
+     */
+    function buildParkSceneSVG(key) {
+      const sharedDefs = `
+        <defs>
+          <linearGradient id="lagoon-${key}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b2c66" stop-opacity="0.90" />
+            <stop offset="55%" stop-color="#071b42" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#040f26" stop-opacity="1" />
+          </linearGradient>
+          <linearGradient id="stone-${key}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e2e8f0" />
+            <stop offset="55%" stop-color="#94a3b8" />
+            <stop offset="100%" stop-color="#334155" />
+          </linearGradient>
+          <linearGradient id="spire-${key}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6" />
+            <stop offset="100%" stop-color="#1d4ed8" />
+          </linearGradient>
+        </defs>
+      `;
+
+      const monorailUnit = (stripe = '#ef4444', yTrack = 845, rtl = false) => `
+        <g>
+          <rect x="0" y="${yTrack}" width="1920" height="14" fill="#334155" />
+          <rect x="0" y="${yTrack}" width="1920" height="3" fill="#94a3b8" opacity="0.7" />
+          <g fill="#1e293b">
+            ${Array.from({ length: 13 }, (_, i) => `<rect x="${90 + i * 150}" y="${yTrack + 14}" width="18" height="140" />`).join('')}
+          </g>
+          <g class="${rtl ? 'anim-monorail-rtl' : 'anim-monorail-ltr'}">
+            <g transform="translate(0, ${yTrack - 36})">
+              <path d="M20,36 L440,36 C462,36 472,22 454,10 L422,2 L44,2 L14,12 C0,20 4,36 20,36 Z" fill="#f8fafc" />
+              <rect x="24" y="21" width="424" height="6" fill="${stripe}" />
+              <g fill="#fde047" opacity="0.92">
+                <rect x="78" y="8" width="42" height="9" rx="2" />
+                <rect x="132" y="8" width="42" height="9" rx="2" />
+                <rect x="186" y="8" width="42" height="9" rx="2" />
+                <rect x="240" y="8" width="42" height="9" rx="2" />
+                <rect x="294" y="8" width="42" height="9" rx="2" />
+                <rect x="348" y="8" width="42" height="9" rx="2" />
+              </g>
+              <path d="M32,8 L66,8 L60,17 L24,17 Z" fill="#0b1f47" />
+              <path d="M402,8 L434,8 L444,17 L402,17 Z" fill="#0b1f47" />
+            </g>
+          </g>
+        </g>
+      `;
+
+      const skylinerUnit = `
+        <g>
+          <g stroke="#1e293b" stroke-width="6" fill="none" opacity="0.85">
+            <path d="M290,890 L310,645 L330,890 M292,650 L328,650" />
+            <path d="M1570,890 L1590,545 L1610,890 M1572,550 L1608,550" />
+          </g>
+          <line x1="-80" y1="680" x2="2000" y2="510" stroke="#0f172a" stroke-width="3.5" opacity="0.85" />
+          <g class="anim-skyliner-1" transform="translate(-80, 680)">
+            <line x1="0" y1="0" x2="0" y2="26" stroke="#0f172a" stroke-width="3" />
+            <rect x="-24" y="26" width="48" height="32" rx="8" fill="#F5C542" stroke="#0f172a" stroke-width="2.5" />
+            <rect x="-17" y="32" width="34" height="12" rx="2" fill="#fef08a" />
+          </g>
+          <g class="anim-skyliner-2" transform="translate(-80, 680)">
+            <line x1="0" y1="0" x2="0" y2="26" stroke="#0f172a" stroke-width="3" />
+            <rect x="-24" y="26" width="48" height="32" rx="8" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5" />
+            <rect x="-17" y="32" width="34" height="12" rx="2" fill="#e0f2fe" />
+          </g>
+          <g class="anim-skyliner-3" transform="translate(-80, 680)">
+            <line x1="0" y1="0" x2="0" y2="26" stroke="#0f172a" stroke-width="3" />
+            <rect x="-24" y="26" width="48" height="32" rx="8" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5" />
+            <rect x="-17" y="32" width="34" height="12" rx="2" fill="#ffe4e6" />
+          </g>
+        </g>
+      `;
+
+      const ferryUnit = (yWater = 905, rtl = false) => `
+        <g class="${rtl ? 'anim-boat-rtl' : 'anim-boat-ltr'}">
+          <g transform="translate(0, ${yWater})">
+            <line x1="-60" y1="54" x2="230" y2="54" stroke="#93c5fd" stroke-width="3.5" opacity="0.55" />
+            <line x1="-35" y1="62" x2="180" y2="62" stroke="#93c5fd" stroke-width="2" opacity="0.35" />
+            <path d="M12,52 L208,52 L232,28 L0,28 Z" fill="#e2e8f0" />
+            <rect x="26" y="8" width="164" height="20" rx="2" fill="#ffffff" />
+            <rect x="52" y="-10" width="110" height="18" rx="2" fill="#cbd5e1" />
+            <rect x="92" y="-20" width="28" height="10" rx="2" fill="#94a3b8" />
+            <g fill="#fde047" opacity="0.95">
+              <rect x="38" y="13" width="18" height="9" rx="1" />
+              <rect x="66" y="13" width="18" height="9" rx="1" />
+              <rect x="94" y="13" width="18" height="9" rx="1" />
+              <rect x="122" y="13" width="18" height="9" rx="1" />
+              <rect x="150" y="13" width="18" height="9" rx="1" />
+              <rect x="66" y="-5" width="16" height="8" rx="1" />
+              <rect x="94" y="-5" width="16" height="8" rx="1" />
+              <rect x="122" y="-5" width="16" height="8" rx="1" />
+            </g>
+          </g>
+        </g>
+      `;
+
+      if (key === 'mk') {
+        return `
+          <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+            ${sharedDefs}
+            <path d="M0,890 Q320,835 660,865 T1920,860 L1920,1080 L0,1080 Z" fill="#0d2247" />
+            <path d="M80,885 L165,710 L215,755 L280,670 L345,760 L400,720 L480,885 Z" fill="#1e293b" opacity="0.88" />
+            <path d="M1480,885 Q1630,660 1780,885 Z" fill="#334155" opacity="0.85" />
+            <line x1="1630" y1="680" x2="1630" y2="885" stroke="#94a3b8" stroke-width="4" opacity="0.45" />
+            <g transform="translate(755, 345)">
+              <rect x="45" y="370" width="320" height="170" fill="url(#stone-mk)" />
+              <rect x="100" y="280" width="210" height="100" fill="url(#stone-mk)" />
+              <rect x="180" y="135" width="50" height="150" fill="url(#stone-mk)" />
+              <polygon points="205,15 174,140 236,140" fill="url(#spire-mk)" />
+              <line x1="205" y1="15" x2="205" y2="-10" stroke="#F5C542" stroke-width="4" />
+              <polygon points="205,-10 226,-2 205,6" fill="#F5C542" />
+              <rect x="112" y="190" width="32" height="100" fill="url(#stone-mk)" />
+              <polygon points="128,108 106,192 150,192" fill="url(#spire-mk)" />
+              <circle cx="128" cy="106" r="4" fill="#F5C542" />
+              <rect x="266" y="190" width="32" height="100" fill="url(#stone-mk)" />
+              <polygon points="282,108 260,192 304,192" fill="url(#spire-mk)" />
+              <circle cx="282" cy="106" r="4" fill="#F5C542" />
+              <rect x="56" y="255" width="30" height="125" fill="url(#stone-mk)" />
+              <polygon points="71,185 50,258 92,258" fill="url(#spire-mk)" />
+              <rect x="324" y="255" width="30" height="125" fill="url(#stone-mk)" />
+              <polygon points="339,185 318,258 360,258" fill="url(#spire-mk)" />
+              <path d="M180,540 L180,455 Q205,425 230,455 L230,540 Z" fill="#fbbf24" opacity="0.92" />
+              <rect x="136" y="310" width="16" height="32" rx="8" fill="#fde047" opacity="0.95" />
+              <rect x="197" y="302" width="16" height="38" rx="8" fill="#fde047" opacity="0.95" />
+              <rect x="258" y="310" width="16" height="32" rx="8" fill="#fde047" opacity="0.95" />
+            </g>
+            <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-mk)" />
+            <g fill="#fbbf24" opacity="0.24">
+              <rect x="895" y="905" width="130" height="5" rx="2.5" />
+              <rect x="920" y="925" width="82" height="4" rx="2" />
+              <rect x="940" y="944" width="44" height="3" rx="1.5" />
+            </g>
+            ${monorailUnit('#ef4444', 845, false)}
+            ${ferryUnit(920, false)}
+          </svg>
+        `;
+      }
+
+      if (key === 'epcot') {
+        return `
+          <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+            ${sharedDefs}
+            <defs>
+              <radialGradient id="sseGlow" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f0abfc" />
+                <stop offset="48%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#1e1b4b" />
+              </radialGradient>
+            </defs>
+            <path d="M0,885 Q480,850 960,875 T1920,865 L1920,1080 L0,1080 Z" fill="#0d2247" />
+            <polygon points="180,885 280,745 380,885" fill="#1e293b" />
+            <g fill="#1e293b">
+              <rect x="470" y="750" width="44" height="135" />
+              <polygon points="440,762 492,732 544,762" />
+              <polygon points="448,798 492,772 536,798" />
+              <polygon points="454,832 492,810 530,832" />
+            </g>
+            <path d="M1530,885 L1568,700 L1586,700 L1624,885 L1600,885 L1577,790 L1554,885 Z" fill="#1e293b" />
+            <g>
+              <line x1="890" y1="775" x2="855" y2="890" stroke="#0f172a" stroke-width="22" />
+              <line x1="1030" y1="775" x2="1065" y2="890" stroke="#0f172a" stroke-width="22" />
+              <circle cx="960" cy="645" r="165" fill="url(#sseGlow)" />
+              <g stroke="#ffffff" stroke-width="1.5" opacity="0.34">
+                <line x1="805" y1="595" x2="1115" y2="595" />
+                <line x1="795" y1="645" x2="1125" y2="645" />
+                <line x1="805" y1="695" x2="1115" y2="695" />
+                <line x1="880" y1="495" x2="880" y2="795" />
+                <line x1="960" y1="480" x2="960" y2="810" />
+                <line x1="1040" y1="495" x2="1040" y2="795" />
+                <line x1="835" y1="535" x2="1085" y2="755" />
+                <line x1="1085" y1="535" x2="835" y2="755" />
+              </g>
+              <circle cx="915" cy="585" r="4.5" fill="#fde047" />
+              <circle cx="1010" cy="620" r="4.5" fill="#ffffff" />
+              <circle cx="950" cy="705" r="4" fill="#f472b6" />
+            </g>
+            <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-epcot)" />
+            <rect x="855" y="908" width="210" height="5" rx="2.5" fill="#38bdf8" opacity="0.35" />
+            <rect x="895" y="928" width="130" height="4" rx="2" fill="#f0abfc" opacity="0.28" />
+            ${skylinerUnit}
+            ${monorailUnit('#38bdf8', 845, true)}
+          </svg>
+        `;
+      }
+
+      if (key === 'hs') {
+        return `
+          <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+            ${sharedDefs}
+            <defs>
+              <linearGradient id="totStucco" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a88878" />
+                <stop offset="100%" stop-color="#3d2c28" />
+              </linearGradient>
+            </defs>
+            <g opacity="0.18">
+              <polygon class="anim-search-l" points="1020,890 880,200 1010,200" fill="#fde047" />
+              <polygon class="anim-search-r" points="1340,890 1380,200 1510,200" fill="#fde047" />
+            </g>
+            <path d="M120,885 L195,700 L250,755 L320,650 L390,770 L445,720 L515,885 Z" fill="#1e293b" />
+            <g fill="#334155">
+              <rect x="650" y="755" width="250" height="130" />
+              <path d="M618,760 Q775,695 932,760 Z" fill="#0f766e" />
+              <path d="M675,722 Q775,668 875,722 Z" fill="#115e59" />
+              <rect x="745" y="805" width="60" height="80" fill="#fbbf24" opacity="0.78" />
+            </g>
+            <g transform="translate(1070, 445)">
+              <rect x="40" y="120" width="165" height="320" fill="url(#totStucco)" />
+              <rect x="68" y="68" width="110" height="56" fill="url(#totStucco)" />
+              <polygon points="58,72 123,20 188,72" fill="#0f766e" />
+              <rect x="205" y="200" width="76" height="240" fill="#2c1f1d" />
+              <rect x="-25" y="235" width="65" height="205" fill="#2c1f1d" />
+              <rect x="102" y="160" width="42" height="54" fill="#fde047" opacity="0.65" />
+              <rect class="anim-neon" x="56" y="242" width="134" height="16" rx="4" fill="#ef4444" />
+            </g>
+            <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-hs)" />
+            ${skylinerUnit}
+            ${ferryUnit(915, true)}
+          </svg>
+        `;
+      }
+
+      if (key === 'ak') {
+        return `
+          <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+            ${sharedDefs}
+            <g fill="#1e3a5f" opacity="0.88">
+              <path d="M160,615 Q235,550 310,615 L262,715 L208,715 Z" />
+              <path d="M340,655 Q395,605 450,655 L412,735 L378,735 Z" />
+            </g>
+            <path d="M1320,885 L1460,605 L1535,705 L1635,555 L1750,720 L1855,885 Z" fill="#1e293b" />
+            <path d="M1635,555 L1595,640 L1635,618 L1675,642 Z" fill="#f8fafc" opacity="0.72" />
+            <g>
+              <path d="M875,885 Q915,785 908,695 L1012,695 Q1005,785 1045,885 Z" fill="#5c4033" />
+              <path d="M940,885 L952,720 M980,885 L970,730" stroke="#3e2723" stroke-width="6" opacity="0.6" />
+              <ellipse cx="960" cy="670" rx="220" ry="88" fill="#064e3b" />
+              <ellipse cx="835" cy="692" rx="130" ry="58" fill="#065f46" />
+              <ellipse cx="1085" cy="688" rx="134" ry="60" fill="#047857" />
+              <ellipse cx="960" cy="615" rx="158" ry="58" fill="#10b981" opacity="0.82" />
+            </g>
+            <g class="anim-birds" stroke="#f1f5f9" stroke-width="3.5" fill="none" opacity="0.9">
+              <path d="M20,560 Q36,542 52,560 Q68,542 84,560" />
+              <path d="M105,532 Q117,518 129,532 Q141,518 153,532" />
+              <path d="M68,595 Q80,582 92,595 Q104,582 116,595" />
+            </g>
+            <path d="M0,885 Q480,842 980,875 T1920,865 L1920,910 L0,910 Z" fill="#14532d" />
+            <g class="anim-safari">
+              <g transform="translate(0, 825)">
+                <rect x="0" y="16" width="136" height="32" rx="6" fill="#d97706" />
+                <rect x="12" y="2" width="110" height="15" rx="4" fill="#fef3c7" />
+                <rect x="20" y="18" width="22" height="12" fill="#0f172a" opacity="0.5" />
+                <rect x="52" y="18" width="22" height="12" fill="#0f172a" opacity="0.5" />
+                <rect x="84" y="18" width="22" height="12" fill="#0f172a" opacity="0.5" />
+                <circle cx="28" cy="48" r="12" fill="#0f172a" />
+                <circle cx="108" cy="48" r="12" fill="#0f172a" />
+              </g>
+            </g>
+            <rect x="0" y="895" width="1920" height="185" fill="url(#lagoon-ak)" />
+            ${ferryUnit(922, false)}
+          </svg>
+        `;
+      }
+
+      if (key === 'dl') {
+        return `
+          <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+            ${sharedDefs}
+            <path d="M160,885 Q295,690 430,885 Z" fill="#334155" />
+            <path d="M1340,885 L1510,550 L1680,885 Z" fill="#334155" />
+            <path d="M1510,550 L1462,652 L1510,628 L1558,656 Z" fill="#f8fafc" opacity="0.8" />
+            <g transform="translate(760, 495)">
+              <rect x="30" y="255" width="340" height="135" fill="#e2e8f0" />
+              <rect x="112" y="178" width="176" height="86" fill="#fbcfe8" />
+              <polygon points="200,52 162,182 238,182" fill="#2563eb" />
+              <circle cx="200" cy="48" r="5" fill="#F5C542" />
+              <polygon points="104,122 78,255 130,255" fill="#2563eb" />
+              <polygon points="296,122 270,255 322,255" fill="#2563eb" />
+              <path d="M174,390 L174,316 Q200,290 226,316 L226,390 Z" fill="#fbbf24" opacity="0.92" />
+            </g>
+            <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-dl)" />
+            ${monorailUnit('#22c55e', 845, false)}
+            ${ferryUnit(915, true)}
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+          ${sharedDefs}
+          <path d="M1260,885 L1390,655 L1465,605 L1535,660 L1635,710 L1745,885 Z" fill="#334155" />
+          <g stroke="#e2e8f0" stroke-width="7" fill="none" opacity="0.88">
+            <path d="M720,885 Q875,675 1030,885" />
+            <circle cx="875" cy="755" r="68" stroke="#ef4444" stroke-width="8" />
+          </g>
+          <g>
+            <line x1="540" y1="740" x2="455" y2="890" stroke="#1e293b" stroke-width="14" />
+            <line x1="540" y1="740" x2="625" y2="890" stroke="#1e293b" stroke-width="14" />
+            <g class="anim-ferris">
+              <circle cx="540" cy="740" r="126" stroke="#f8fafc" stroke-width="9" fill="none" />
+              <circle cx="540" cy="740" r="126" stroke="#38bdf8" stroke-width="4" stroke-dasharray="12 18" fill="none" />
+              <circle cx="540" cy="740" r="76" stroke="#fbbf24" stroke-width="5" fill="none" />
+              <circle cx="540" cy="740" r="34" fill="#F5C542" />
+              <line x1="540" y1="614" x2="540" y2="866" stroke="#cbd5e1" stroke-width="4" />
+              <line x1="414" y1="740" x2="666" y2="740" stroke="#cbd5e1" stroke-width="4" />
+              <line x1="451" y1="651" x2="629" y2="829" stroke="#cbd5e1" stroke-width="4" />
+              <line x1="629" y1="651" x2="451" y2="829" stroke="#cbd5e1" stroke-width="4" />
+            </g>
+          </g>
+          <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-dca)" />
+          <rect x="0" y="882" width="1920" height="6" fill="#475569" />
+          <g class="anim-trolley">
+            <g transform="translate(0, 836)">
+              <rect x="0" y="10" width="150" height="38" rx="6" fill="#dc2626" />
+              <rect x="8" y="2" width="134" height="9" rx="4" fill="#f8fafc" />
+              <g fill="#fef08a">
+                <rect x="18" y="18" width="20" height="14" rx="2" />
+                <rect x="48" y="18" width="20" height="14" rx="2" />
+                <rect x="78" y="18" width="20" height="14" rx="2" />
+                <rect x="108" y="18" width="20" height="14" rx="2" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 3. MAIN STREET, U.S.A. WEB AUDIO ENGINE (4-INSTRUMENT LOOKAHEAD SCHEDULER)
+     * ============================================================================
+     */
+    class MainStreetAudioEngine {
+      constructor(options = {}) {
+        this.audioCtx = null;
+        this.masterGain = null;
+        this.compressor = null;
+        this.noiseBuffer = null;
+        this.channels = {
+          piano: { gainNode: null, volume: 0.85 },
+          bass: { gainNode: null, volume: 0.85 },
+          calliope: { gainNode: null, volume: 0.65 },
+          percussion: { gainNode: null, volume: 0.55 }
+        };
+        this.masterVolume = typeof options.masterVolume === 'number' ? options.masterVolume : 0.75;
+        this.autoRotate = options.autoRotate !== undefined ? options.autoRotate : true;
+        this.onTrackChange = typeof options.onTrackChange === 'function' ? options.onTrackChange : null;
+
+        this.isPlaying = false;
+        this.currentTrackIndex = 0;
+        this.currentStep = 0;
+        this.loopsCompleted = 0;
+        this.nextNoteTime = 0;
+        this.schedulerTimerId = null;
+        this.lookaheadMs = 25;
+        this.scheduleAheadSec = 0.12;
+        this.tracks = MainStreetAudioEngine.buildTracks();
+      }
+
+      static noteToFreq(note) {
+        if (!note || note === '-') return null;
+        const map = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+        const m = /^([A-G])([#b]?)(-?\d)$/.exec(note);
+        if (!m) return null;
+        const semi = map[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
+        const midi = (parseInt(m[3], 10) + 1) * 12 + semi;
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      static buildTracks() {
+        const t1Chords = [
+          { root: 'C2', fifth: 'G2', pah: ['E3', 'G3', 'C4'] }, { root: 'C2', fifth: 'G2', pah: ['E3', 'G3', 'C4'] },
+          { root: 'G2', fifth: 'D2', pah: ['F3', 'G3', 'B3'] }, { root: 'C2', fifth: 'G2', pah: ['E3', 'G3', 'C4'] },
+          { root: 'F2', fifth: 'C2', pah: ['F3', 'A3', 'C4'] }, { root: 'C2', fifth: 'G2', pah: ['E3', 'G3', 'C4'] },
+          { root: 'D2', fifth: 'A2', pah: ['F#3', 'A3', 'C4'] }, { root: 'G2', fifth: 'D2', pah: ['F3', 'G3', 'B3'] },
+          { root: 'C2', fifth: 'G2', pah: ['E3', 'G3', 'C4'] }, { root: 'C2', fifth: 'G2', pah: ['E3', 'Bb3', 'C4'] },
+          { root: 'F2', fifth: 'C2', pah: ['F3', 'A3', 'C4'] }, { root: 'F2', fifth: 'C2', pah: ['F3', 'Ab3', 'C4'] },
+          { root: 'C2', fifth: 'G2', pah: ['E3', 'G3', 'C4'] }, { root: 'A2', fifth: 'E2', pah: ['G3', 'C#4', 'E4'] },
+          { root: 'D2', fifth: 'G2', pah: ['F3', 'A3', 'B3'] }, { root: 'C2', fifth: 'G2', pah: ['E3', 'G3', 'C4'] }
+        ];
+        const t1Mel = [
+          ['E4', null, 'G4', 'A4', null, 'G4', 'E4', null], ['C4', null, 'D4', 'E4', null, 'G4', 'E4', null],
+          ['D4', null, 'F4', 'A4', null, 'G4', 'F4', null], ['E4', null, 'G4', 'C5', null, 'G4', 'E4', null],
+          ['A4', null, 'C5', 'A4', null, 'F4', 'A4', null], ['G4', null, 'E4', 'C4', null, 'E4', 'G4', null],
+          ['F#4', null, 'A4', 'C5', null, 'A4', 'F#4', null], ['G4', null, 'B4', 'D5', null, 'B4', 'G4', null],
+          ['E5', null, 'D5', 'C5', null, 'A4', 'G4', null], ['E5', null, 'D5', 'C5', null, 'Bb4', 'G4', null],
+          ['A4', null, 'C5', 'F5', null, 'E5', 'D5', null], ['C5', null, 'Ab4', 'F4', null, 'Ab4', 'C5', null],
+          ['G4', null, 'C5', 'E5', null, 'G5', 'E5', null], ['E5', null, 'C#5', 'A4', null, 'B4', 'C#5', null],
+          ['D5', null, 'C5', 'B4', null, 'A4', 'B4', null], ['C5', null, 'G4', 'E4', 'C5', null, null, null]
+        ];
+        const t1Cal = [
+          [null, null, null, null, null, null, null, null], [null, null, null, null, 'E5', null, null, null],
+          [null, null, null, null, null, null, null, null], ['C5', null, 'E5', 'G5', null, null, null, null],
+          ['F5', null, null, null, 'C5', null, null, null], ['E5', null, null, null, 'C5', null, null, null],
+          ['D5', null, null, null, 'C5', null, null, null], ['B4', null, 'D5', null, 'G5', null, null, null],
+          ['E5', null, 'G5', null, 'E5', null, 'C5', null], ['E5', null, 'G5', null, 'Bb4', null, null, null],
+          ['F5', null, 'A5', null, 'F5', null, 'C5', null], ['F5', null, 'Ab5', null, 'F5', null, null, null],
+          ['E5', null, 'G5', null, 'C6', null, null, null], ['E5', null, null, null, 'C#5', null, null, null],
+          ['D5', null, 'F5', null, 'G5', null, null, null], ['C6', null, null, null, 'C5', null, null, null]
+        ];
+
+        const t2Chords = [
+          { root: 'F2', pah: ['A3', 'C4', 'F4'] }, { root: 'F2', pah: ['A3', 'C4', 'F4'] },
+          { root: 'C2', pah: ['G3', 'Bb3', 'E4'] }, { root: 'F2', pah: ['A3', 'C4', 'F4'] },
+          { root: 'Bb2', pah: ['F3', 'Bb3', 'D4'] }, { root: 'F2', pah: ['A3', 'C4', 'F4'] },
+          { root: 'G2', pah: ['G3', 'B3', 'D4'] }, { root: 'C2', pah: ['G3', 'Bb3', 'E4'] },
+          { root: 'F2', pah: ['A3', 'C4', 'F4'] }, { root: 'A2', pah: ['A3', 'C#4', 'E4'] },
+          { root: 'D2', pah: ['A3', 'D4', 'F4'] }, { root: 'Bb2', pah: ['F3', 'Bb3', 'D4'] },
+          { root: 'F2', pah: ['A3', 'C4', 'F4'] }, { root: 'C2', pah: ['G3', 'Bb3', 'E4'] },
+          { root: 'F2', pah: ['A3', 'C4', 'F4'] }, { root: 'F2', pah: ['A3', 'C4', 'F4'] }
+        ];
+        const t2Mel = [
+          ['C5', null, 'A4', null, 'F4', null], ['A4', null, 'C5', null, 'F5', null],
+          ['E5', null, 'D5', null, 'C5', 'Bb4'], ['A4', null, null, null, 'C5', null],
+          ['D5', null, 'C5', null, 'Bb4', null], ['C5', null, 'A4', null, 'F4', null],
+          ['G4', null, 'A4', null, 'B4', null], ['C5', null, null, null, null, null],
+          ['F5', null, 'E5', null, 'D5', null], ['E5', null, 'C#5', null, 'A4', null],
+          ['D5', null, 'E5', null, 'F5', null], ['D5', null, 'Bb4', null, 'D5', null],
+          ['C5', null, 'A4', null, 'C5', null], ['E5', null, 'D5', null, 'C5', null],
+          ['F5', null, null, null, 'C5', null], ['F5', null, null, null, null, null]
+        ];
+        const t2Cal = [
+          ['F5', null, 'C5', null, 'A4', null], ['C5', null, 'F5', null, 'A5', null],
+          ['G5', null, 'E5', null, 'C5', null], ['F5', null, null, null, null, null],
+          ['F5', null, 'D5', null, 'Bb4', null], ['F5', null, 'C5', null, 'A4', null],
+          ['D5', null, 'G5', null, 'F5', null], ['E5', null, null, null, 'C5', null],
+          ['A5', null, 'G5', null, 'F5', null], ['G5', null, 'E5', null, 'C#5', null],
+          ['F5', null, 'A5', null, 'D5', null], ['F5', null, 'D5', null, 'Bb4', null],
+          ['F5', null, 'C5', null, 'A4', null], ['G5', null, 'E5', null, 'C5', null],
+          ['A5', null, null, null, 'F5', null], ['F5', null, null, null, null, null]
+        ];
+
+        const t3Chords = [
+          { root: 'G2', fifth: 'D2', pah: ['G3', 'B3', 'D4'] }, { root: 'G2', fifth: 'D2', pah: ['G3', 'B3', 'D4'] },
+          { root: 'D2', fifth: 'A2', pah: ['F#3', 'A3', 'C4'] }, { root: 'G2', fifth: 'D2', pah: ['G3', 'B3', 'D4'] },
+          { root: 'C2', fifth: 'G2', pah: ['G3', 'C4', 'E4'] }, { root: 'G2', fifth: 'D2', pah: ['G3', 'B3', 'D4'] },
+          { root: 'A2', fifth: 'E2', pah: ['G3', 'A3', 'C#4'] }, { root: 'D2', fifth: 'A2', pah: ['F#3', 'A3', 'C4'] },
+          { root: 'G2', fifth: 'D2', pah: ['G3', 'B3', 'D4'] }, { root: 'E2', fifth: 'B2', pah: ['G3', 'B3', 'E4'] },
+          { root: 'C2', fifth: 'G2', pah: ['G3', 'C4', 'E4'] }, { root: 'D2', fifth: 'A2', pah: ['F#3', 'A3', 'C4'] },
+          { root: 'G2', fifth: 'D2', pah: ['G3', 'B3', 'D4'] }, { root: 'C2', fifth: 'G2', pah: ['G3', 'C4', 'E4'] },
+          { root: 'D2', fifth: 'A2', pah: ['F#3', 'A3', 'C4'] }, { root: 'G2', fifth: 'D2', pah: ['G3', 'B3', 'D4'] }
+        ];
+        const t3Mel = [
+          ['D4', null, 'G4', null, 'B4', null, 'D5', null], ['B4', null, 'G4', 'A4', 'B4', null, 'G4', null],
+          ['A4', null, 'F#4', 'G4', 'A4', null, 'C5', null], ['B4', null, 'G4', null, 'D4', null, null, null],
+          ['E5', null, 'C5', null, 'G4', null, 'C5', null], ['D5', null, 'B4', null, 'G4', null, 'B4', null],
+          ['A4', null, 'C#5', null, 'E5', null, 'C#5', null], ['D5', null, 'A4', 'B4', 'C5', null, 'A4', null],
+          ['G5', null, 'F#5', 'E5', 'D5', null, 'B4', null], ['E5', null, 'D5', 'C5', 'B4', null, 'G4', null],
+          ['C5', null, 'E5', null, 'G5', null, 'E5', null], ['D5', null, 'C5', 'B4', 'A4', null, 'D5', null],
+          ['G5', null, 'D5', null, 'B4', null, 'G4', null], ['E5', null, 'C5', null, 'E5', null, 'G5', null],
+          ['F#5', null, 'D5', null, 'A4', null, 'D5', null], ['G5', null, 'D5', 'B4', 'G5', null, null, null]
+        ];
+        const t3Cal = [
+          ['G5', null, null, null, 'D5', null, null, null], ['G5', null, null, null, 'B4', null, null, null],
+          ['F#5', null, null, null, 'A5', null, null, null], ['G5', null, 'D5', null, null, null, null, null],
+          ['G5', null, 'E5', null, 'C5', null, null, null], ['G5', null, 'D5', null, 'B4', null, null, null],
+          ['E5', null, null, null, 'A5', null, null, null], ['F#5', null, null, null, 'D5', null, null, null],
+          ['B5', null, null, null, 'G5', null, null, null], ['G5', null, null, null, 'E5', null, null, null],
+          ['E5', null, 'G5', null, 'C6', null, null, null], ['A5', null, null, null, 'F#5', null, null, null],
+          ['B5', null, 'G5', null, 'D5', null, null, null], ['C6', null, 'G5', null, 'E5', null, null, null],
+          ['A5', null, 'F#5', null, 'D5', null, null, null], ['G5', null, null, null, 'G5', null, null, null]
+        ];
+
+        return [
+          { title: 'Trolley Down the Avenue', bpm: 108, timeSig: '2/4', stepsPerBar: 8, stepDurBeats: 0.25, bars: 16, chords: t1Chords, mel: t1Mel, cal: t1Cal },
+          { title: 'Gaslamp Carousel Waltz', bpm: 128, timeSig: '3/4', stepsPerBar: 6, stepDurBeats: 0.5, bars: 16, chords: t2Chords, mel: t2Mel, cal: t2Cal },
+          { title: 'Town Square Promenade', bpm: 114, timeSig: '2/4', stepsPerBar: 8, stepDurBeats: 0.25, bars: 16, chords: t3Chords, mel: t3Mel, cal: t3Cal }
+        ];
+      }
+
+      initAudio() {
+        if (this.audioCtx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.audioCtx = new AC();
+        this.masterGain = this.audioCtx.createGain();
+        this.masterGain.gain.value = this.masterVolume;
+
+        this.compressor = this.audioCtx.createDynamicsCompressor();
+        this.compressor.threshold.value = -14;
+        this.compressor.ratio.value = 3.5;
+
+        this.masterGain.connect(this.compressor);
+        this.compressor.connect(this.audioCtx.destination);
+
+        Object.keys(this.channels).forEach((k) => {
+          const g = this.audioCtx.createGain();
+          g.gain.value = this.channels[k].volume;
+          g.connect(this.masterGain);
+          this.channels[k].gainNode = g;
+        });
+
+        const bufSize = this.audioCtx.sampleRate;
+        this.noiseBuffer = this.audioCtx.createBuffer(1, bufSize, this.audioCtx.sampleRate);
+        const data = this.noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+      }
+
+      playTackPiano(freq, time, dur = 0.28, vel = 0.28) {
+        if (!freq || !this.audioCtx) return;
+        const ctx = this.audioCtx, out = this.channels.piano.gainNode;
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+        o1.type = 'triangle'; o2.type = 'sawtooth';
+        o1.frequency.setValueAtTime(freq, time);
+        o2.frequency.setValueAtTime(freq * 1.004, time);
+        const o2g = ctx.createGain(); o2g.gain.setValueAtTime(0.25, time);
+        const flt = ctx.createBiquadFilter(); flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(3200, time);
+        flt.frequency.exponentialRampToValueAtTime(1100, time + dur);
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(vel, time + 0.008);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + dur + 0.08);
+        o1.connect(flt); o2.connect(o2g); o2g.connect(flt); flt.connect(env); env.connect(out);
+        o1.start(time); o2.start(time); o1.stop(time + dur + 0.1); o2.stop(time + dur + 0.1);
+      }
+
+      playTuba(freq, time, dur = 0.24, vel = 0.42) {
+        if (!freq || !this.audioCtx) return;
+        const ctx = this.audioCtx, out = this.channels.bass.gainNode;
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+        o1.type = 'triangle'; o2.type = 'sawtooth';
+        o1.frequency.setValueAtTime(freq, time); o2.frequency.setValueAtTime(freq, time);
+        const sg = ctx.createGain(); sg.gain.setValueAtTime(0.32, time);
+        const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.setValueAtTime(410, time);
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(vel, time + 0.02);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+        o1.connect(flt); o2.connect(sg); sg.connect(flt); flt.connect(env); env.connect(out);
+        o1.start(time); o2.start(time); o1.stop(time + dur + 0.04); o2.stop(time + dur + 0.04);
+      }
+
+      playPahChord(notes, time, dur = 0.14, vel = 0.13) {
+        if (!notes || !this.audioCtx) return;
+        const ctx = this.audioCtx, out = this.channels.bass.gainNode;
+        notes.forEach((n) => {
+          const f = MainStreetAudioEngine.noteToFreq(n);
+          if (!f) return;
+          const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, time);
+          const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.setValueAtTime(1500, time);
+          const env = ctx.createGain();
+          env.gain.setValueAtTime(0.0001, time);
+          env.gain.linearRampToValueAtTime(vel, time + 0.008);
+          env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          o.connect(flt); flt.connect(env); env.connect(out);
+          o.start(time); o.stop(time + dur + 0.03);
+        });
+      }
+
+      playCalliope(freq, time, dur = 0.32, vel = 0.16) {
+        if (!freq || !this.audioCtx) return;
+        const ctx = this.audioCtx, out = this.channels.calliope.gainNode;
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lfo = ctx.createOscillator();
+        o1.type = 'sine'; o2.type = 'triangle';
+        o1.frequency.setValueAtTime(freq, time); o2.frequency.setValueAtTime(freq * 2, time);
+        lfo.frequency.setValueAtTime(5.6, time);
+        const lg = ctx.createGain(); lg.gain.setValueAtTime(freq * 0.006, time);
+        lfo.connect(lg); lg.connect(o1.frequency);
+        const hg = ctx.createGain(); hg.gain.setValueAtTime(0.2, time);
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(vel, time + 0.035);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + dur + 0.08);
+        o1.connect(env); o2.connect(hg); hg.connect(env); env.connect(out);
+        lfo.start(time); o1.start(time); o2.start(time);
+        lfo.stop(time + dur + 0.1); o1.stop(time + dur + 0.1); o2.stop(time + dur + 0.1);
+      }
+
+      playBrush(time, vel = 0.12) {
+        if (!this.audioCtx || !this.noiseBuffer) return;
+        const ctx = this.audioCtx, out = this.channels.percussion.gainNode;
+        const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer;
+        const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(4200, time);
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(vel, time + 0.006);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.075);
+        src.connect(flt); flt.connect(env); env.connect(out);
+        src.start(time); src.stop(time + 0.09);
+      }
+
+      scheduleStep(stepIdx, time) {
+        const track = this.tracks[this.currentTrackIndex];
+        const barIdx = Math.floor(stepIdx / track.stepsPerBar);
+        const stepInBar = stepIdx % track.stepsPerBar;
+        const chord = track.chords[barIdx];
+        const spb = 60 / track.bpm;
+
+        const mNote = track.mel[barIdx][stepInBar];
+        if (mNote) this.playTackPiano(MainStreetAudioEngine.noteToFreq(mNote), time, track.timeSig === '3/4' ? spb * 0.85 : spb * 0.48, 0.28);
+
+        if (track.timeSig === '2/4') {
+          if (stepInBar === 0) this.playTuba(MainStreetAudioEngine.noteToFreq(chord.root), time, spb * 0.45, 0.42);
+          else if (stepInBar === 2) { this.playPahChord(chord.pah, time, spb * 0.28, 0.13); this.playBrush(time, 0.12); }
+          else if (stepInBar === 4) this.playTuba(MainStreetAudioEngine.noteToFreq(chord.fifth || chord.root), time, spb * 0.45, 0.38);
+          else if (stepInBar === 6) { this.playPahChord(chord.pah, time, spb * 0.28, 0.13); this.playBrush(time, 0.12); }
+        } else {
+          if (stepInBar === 0) this.playTuba(MainStreetAudioEngine.noteToFreq(chord.root), time, spb * 0.72, 0.40);
+          else if (stepInBar === 2) { this.playPahChord(chord.pah, time, spb * 0.4, 0.12); this.playBrush(time, 0.1); }
+          else if (stepInBar === 4) { this.playPahChord(chord.pah, time, spb * 0.4, 0.10); this.playBrush(time, 0.08); }
+        }
+
+        const cNote = track.cal[barIdx][stepInBar];
+        if (cNote) this.playCalliope(MainStreetAudioEngine.noteToFreq(cNote), time, spb * 0.55, 0.15);
+      }
+
+      advanceStep() {
+        const track = this.tracks[this.currentTrackIndex];
+        this.nextNoteTime += (60 / track.bpm) * track.stepDurBeats;
+        this.currentStep++;
+        if (this.currentStep >= track.bars * track.stepsPerBar) {
+          this.currentStep = 0;
+          this.loopsCompleted++;
+          if (this.autoRotate && this.loopsCompleted >= 2) {
+            this.loopsCompleted = 0;
+            this.currentTrackIndex = (this.currentTrackIndex + 1) % this.tracks.length;
+            if (this.onTrackChange) this.onTrackChange(this.tracks[this.currentTrackIndex].title, this.currentTrackIndex);
+          }
+        }
+      }
+
+      tick() {
+        if (!this.isPlaying || !this.audioCtx) return;
+        while (this.nextNoteTime < this.audioCtx.currentTime + this.scheduleAheadSec) {
+          this.scheduleStep(this.currentStep, this.nextNoteTime);
+          this.advanceStep();
+        }
+      }
+
+      async start() {
+        this.initAudio();
+        if (!this.audioCtx) return false;
+        if (this.audioCtx.state === 'suspended') {
+          try { await this.audioCtx.resume(); } catch {}
+        }
+        if (this.audioCtx.state !== 'running') return false;
+        if (this.isPlaying) return true;
+        this.isPlaying = true;
+        this.nextNoteTime = this.audioCtx.currentTime + 0.05;
+        this.schedulerTimerId = setInterval(() => this.tick(), this.lookaheadMs);
+        if (this.onTrackChange) this.onTrackChange(this.tracks[this.currentTrackIndex].title, this.currentTrackIndex);
+        return true;
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.schedulerTimerId) { clearInterval(this.schedulerTimerId); this.schedulerTimerId = null; }
+      }
+
+      setTrack(idx) {
+        this.currentTrackIndex = idx % this.tracks.length;
+        this.currentStep = 0;
+        this.loopsCompleted = 0;
+        if (this.onTrackChange) this.onTrackChange(this.tracks[this.currentTrackIndex].title, this.currentTrackIndex);
+      }
+
+      setMasterVolume(v) {
+        this.masterVolume = v;
+        if (this.masterGain && this.audioCtx) this.masterGain.gain.setTargetAtTime(v, this.audioCtx.currentTime, 0.02);
+      }
+
+      setChannelVolume(k, v) {
+        if (!this.channels[k]) return;
+        this.channels[k].volume = v;
+        if (this.channels[k].gainNode && this.audioCtx) this.channels[k].gainNode.gain.setTargetAtTime(v, this.audioCtx.currentTime, 0.02);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 4. BAYOU DIXIELAND JAZZ ENGINE (PORT ORLEANS – RIVERSIDE FALLBACK SYNTH)
+     * ============================================================================
+     */
+    class BayouJazzAudioEngine {
+      constructor() {
+        this.audioCtx = null;
+        this.masterGain = null;
+        this.noiseBuffer = null;
+        this.isPlaying = false;
+        this.step = 0;
+        this.nextTime = 0;
+        this.timerId = null;
+        this.bassWalk = [
+          'Bb1','D2','F2','G2', 'Bb1','D2','F2','G2', 'Eb2','G2','Bb2','G2', 'Bb1','D2','F2','F#2',
+          'G2','Bb2','D2','F2', 'C2','E2','G2','Bb2', 'F2','A2','C2','Eb2', 'Bb1','F2','Bb1','F2'
+        ];
+        this.banjoChords = [
+          ['D3','F3','Bb3'], ['D3','F3','Bb3'], ['Eb3','G3','Bb3'], ['D3','F3','Bb3'],
+          ['D3','G3','Bb3'], ['E3','G3','C4'], ['Eb3','A3','C4'], ['D3','F3','Bb3']
+        ];
+        this.clarinetBars = [
+          ['F4', null, 'G4', 'Bb4', null, 'C5', 'D5', null], ['C5', null, 'Bb4', 'G4', 'F4', null, null, null],
+          ['G4', null, 'Bb4', 'Eb5', null, 'D5', 'C5', null], ['Bb4', null, 'G4', 'F4', 'D4', null, null, null],
+          ['D5', null, 'C5', 'Bb4', null, 'G4', 'Bb4', null], ['C5', null, 'G4', 'E4', 'G4', null, 'C5', null],
+          ['A4', null, 'C5', 'Eb5', null, 'D5', 'C5', null], ['Bb4', null, 'F4', 'D4', 'Bb4', null, null, null]
+        ];
+      }
+
+      init() {
+        if (this.audioCtx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.audioCtx = new AC();
+        this.masterGain = this.audioCtx.createGain();
+        this.masterGain.gain.value = 0.65;
+        this.masterGain.connect(this.audioCtx.destination);
+        const bs = this.audioCtx.sampleRate;
+        this.noiseBuffer = this.audioCtx.createBuffer(1, bs, bs);
+        const d = this.noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bs; i++) d[i] = Math.random() * 2 - 1;
+      }
+
+      playUprightBass(freq, time) {
+        if (!freq || !this.audioCtx) return;
+        const ctx = this.audioCtx;
+        const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(freq, time);
+        const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.setValueAtTime(340, time);
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.45, time + 0.015);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.38);
+        o.connect(flt); flt.connect(env); env.connect(this.masterGain);
+        o.start(time); o.stop(time + 0.42);
+      }
+
+      playBanjoStrum(notes, time) {
+        if (!this.audioCtx) return;
+        notes.forEach((n, idx) => {
+          const f = MainStreetAudioEngine.noteToFreq(n);
+          if (!f) return;
+          const ctx = this.audioCtx, t = time + idx * 0.012;
+          const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t);
+          const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(1600, t); flt.Q.value = 1.4;
+          const env = ctx.createGain();
+          env.gain.setValueAtTime(0.0001, t);
+          env.gain.linearRampToValueAtTime(0.11, t + 0.004);
+          env.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+          o.connect(flt); flt.connect(env); env.connect(this.masterGain);
+          o.start(t); o.stop(t + 0.16);
+        });
+      }
+
+      playClarinet(freq, time) {
+        if (!freq || !this.audioCtx) return;
+        const ctx = this.audioCtx;
+        const o = ctx.createOscillator(); o.type = 'square'; o.frequency.setValueAtTime(freq, time);
+        const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.setValueAtTime(1450, time);
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.14, time + 0.03);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.42);
+        o.connect(flt); flt.connect(env); env.connect(this.masterGain);
+        o.start(time); o.stop(time + 0.46);
+      }
+
+      playBrush(time) {
+        if (!this.audioCtx || !this.noiseBuffer) return;
+        const ctx = this.audioCtx;
+        const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer;
+        const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(3600, time);
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.09, time + 0.01);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+        src.connect(flt); flt.connect(env); env.connect(this.masterGain);
+        src.start(time); src.stop(time + 0.13);
+      }
+
+      schedule(stepIdx, time) {
+        const bar = Math.floor(stepIdx / 8) % 8;
+        const sub = stepIdx % 8;
+        if (sub % 2 === 0) this.playUprightBass(MainStreetAudioEngine.noteToFreq(this.bassWalk[bar * 4 + (sub / 2)]), time);
+        if (sub === 2 || sub === 6) { this.playBanjoStrum(this.banjoChords[bar], time); this.playBrush(time); }
+        const cNote = this.clarinetBars[bar][sub];
+        if (cNote) this.playClarinet(MainStreetAudioEngine.noteToFreq(cNote), time);
+      }
+
+      async start() {
+        this.init();
+        if (!this.audioCtx) return false;
+        if (this.audioCtx.state === 'suspended') { try { await this.audioCtx.resume(); } catch {} }
+        if (this.audioCtx.state !== 'running') return false;
+        if (this.isPlaying) return true;
+        this.isPlaying = true;
+        this.nextTime = this.audioCtx.currentTime + 0.05;
+        this.timerId = setInterval(() => {
+          while (this.nextTime < this.audioCtx.currentTime + 0.12) {
+            this.schedule(this.step, this.nextTime);
+            this.nextTime += (60 / 98) * (this.step % 2 === 0 ? 0.58 : 0.42);
+            this.step = (this.step + 1) % 64;
+          }
+        }, 25);
+        return true;
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timerId) { clearInterval(this.timerId); this.timerId = null; }
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. INDEXEDDB PERSISTENCE FOR PORT ORLEANS MP3
+     * ============================================================================
+     */
+    const POR_DB = 'ResortTVAudioDB', POR_STORE = 'audioFiles', POR_KEY = 'port_orleans_riverside_mp3';
+
+    function openPorDB() {
+      return new Promise((res, rej) => {
+        if (!window.indexedDB) return rej(new Error('No IndexedDB'));
+        const r = indexedDB.open(POR_DB, 1);
+        r.onupgradeneeded = () => r.result.createObjectStore(POR_STORE);
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+    }
+    async function savePorMp3ToDB(blob, fileName) {
+      try {
+        const db = await openPorDB();
+        return await new Promise((res, rej) => {
+          const tx = db.transaction(POR_STORE, 'readwrite');
+          tx.objectStore(POR_STORE).put({ blob, fileName }, POR_KEY);
+          tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+        });
+      } catch {}
+    }
+    async function loadPorMp3FromDB() {
+      try {
+        const db = await openPorDB();
+        return await new Promise((res) => {
+          const r = db.transaction(POR_STORE, 'readonly').objectStore(POR_STORE).get(POR_KEY);
+          r.onsuccess = () => res(r.result || null); r.onerror = () => res(null);
+        });
+      } catch { return null; }
+    }
+    async function clearPorMp3FromDB() {
+      try {
+        const db = await openPorDB();
+        const tx = db.transaction(POR_STORE, 'readwrite');
+        tx.objectStore(POR_STORE).delete(POR_KEY);
+      } catch {}
+    }
+
+    /**
+     * ============================================================================
+     * 6. LIVE OPEN-METEO WEATHER SERVICE (ORLANDO & ANAHEIM + FALLBACK)
+     * ============================================================================
+     */
+    const weatherCache = {
+      orl: { temp: 74, hi: 79, lo: 61, hum: 62, wind: 8, rain: 15, icon: '⛅', cond: 'Partly Cloudy', loc: 'Lake Buena Vista, FL', shortLoc: 'ORL', isLive: false },
+      ana: { temp: 68, hi: 72, lo: 55, hum: 48, wind: 6, rain: 5, icon: '☀️', cond: 'Sunny', loc: 'Anaheim, CA', shortLoc: 'ANA', isLive: false }
+    };
+
+    function mapWmoCode(code, isDay = 1) {
+      if (code === 0) return { icon: isDay ? '☀️' : '🌙', cond: isDay ? 'Clear & Sunny' : 'Clear Sky' };
+      if (code <= 2) return { icon: isDay ? '⛅' : '☁️', cond: 'Partly Cloudy' };
+      if (code === 3) return { icon: '☁️', cond: 'Overcast' };
+      if (code <= 48) return { icon: '🌫️', cond: 'Misty / Fog' };
+      if (code <= 57) return { icon: '🌦️', cond: 'Light Drizzle' };
+      if (code <= 67) return { icon: '🌧️', cond: 'Rain Showers' };
+      if (code <= 82) return { icon: '🌦️', cond: 'Scattered Showers' };
+      if (code >= 95) return { icon: '⛈️', cond: 'Thunderstorms' };
+      return { icon: '⛅', cond: 'Fair Skies' };
+    }
+
+    async function fetchAllWeather() {
+      const eps = [
+        { key: 'orl', loc: 'Lake Buena Vista, FL', shortLoc: 'ORL', url: 'https://api.open-meteo.com/v1/forecast?latitude=28.3852&longitude=-81.5639&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto' },
+        { key: 'ana', loc: 'Anaheim, CA', shortLoc: 'ANA', url: 'https://api.open-meteo.com/v1/forecast?latitude=33.8121&longitude=-117.9190&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto' }
+      ];
+      await Promise.all(eps.map(async (ep) => {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5500);
+          const res = await fetch(ep.url, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) return;
+          const j = await res.json();
+          const c = j.current || {}, d = j.daily || {};
+          const m = mapWmoCode(c.weather_code ?? 1, c.is_day ?? 1);
+          weatherCache[ep.key] = {
+            temp: Math.round(c.temperature_2m ?? 74),
+            hi: Math.round(d.temperature_2m_max?.[0] ?? 79),
+            lo: Math.round(d.temperature_2m_min?.[0] ?? 61),
+            hum: Math.round(c.relative_humidity_2m ?? 60),
+            wind: Math.round(c.wind_speed_10m ?? 7),
+            rain: Math.round(d.precipitation_probability_max?.[0] ?? 15),
+            icon: m.icon, cond: m.cond, loc: ep.loc, shortLoc: ep.shortLoc, isLive: true
+          };
+        } catch {}
+      }));
+      updateWeatherDisplays();
+    }
+
+    function updateWeatherDisplays() {
+      let reg = 'orl';
+      if (currentView === 'resort') reg = PARKS[resortParkIdx].region;
+      else if (currentView === 'parks') reg = PARKS[parksTabIdx].region;
+
+      const hw = weatherCache[reg] || weatherCache.orl;
+      setText('hdrWeatherIcon', hw.icon);
+      setText('hdrWeatherTemp', `${hw.temp}°F`);
+      setText('hdrWeatherCond', hw.cond);
+      setText('hdrWeatherLoc', hw.shortLoc);
+
+      const rw = weatherCache[PARKS[resortParkIdx].region] || weatherCache.orl;
+      setText('rwLocation', rw.loc);
+      setText('rwSourceBadge', rw.isLive ? 'Live' : 'Sample');
+      setText('rwCondition', rw.cond);
+      setText('rwIcon', rw.icon);
+      setText('rwTemp', `${rw.temp}°`);
+      setText('rwHiLo', `${rw.hi}° / ${rw.lo}°`);
+      setText('rwHumidity', `${rw.hum}%`);
+      setText('rwRain', `${rw.rain}%`);
+
+      const pw = weatherCache[PARKS[parksTabIdx].region] || weatherCache.orl;
+      setText('pwIcon', pw.icon);
+      setText('pwTemp', `${pw.temp}°F`);
+      setText('pwCond', pw.cond);
+      setText('pwHiLo', `${pw.hi}°/${pw.lo}°`);
+      setText('pwHum', `${pw.hum}%`);
+      setText('pwRain', `${pw.rain}%`);
+
+      const por = weatherCache.orl;
+      setText('porWeatherIcon', por.icon);
+      setText('porWeatherTemp', `${por.temp}°F`);
+      setText('porWeatherCond', por.cond);
+      setText('porWeatherHiLo', `${por.hi}° / ${por.lo}°`);
+      setText('porWeatherHum', `${por.hum}%`);
+      setText('porWeatherWindRain', `${por.rain}% • ${por.wind} mph`);
+    }
+
+    /**
+     * ============================================================================
+     * 7. APP STATE, AUDIO ORCHESTRATION & GLOBAL MUTE
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'disney_resort_tv_pro_v5';
+    function getDefaultDateStr() {
+      const d = new Date(); d.setDate(d.getDate() + 45);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    const DEFAULT_SETTINGS = {
+      familyName: 'Kenzie & Nik',
+      vacTitle: 'Next Magic Kingdom Trip',
+      vacDate: getDefaultDateStr(),
+      cycleSpeed: 12,
+      fxIntensity: 'normal',
+      isMuted: false
+    };
+    let settings = (() => {
+      try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
+      catch { return { ...DEFAULT_SETTINGS }; }
+    })();
+    function saveSettings(next) {
+      settings = { ...settings, ...next };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch {}
+    }
+
+    let currentView = 'resort';
+    let resortParkIdx = 0;
+    let parksTabIdx = 0;
+    let isAutoCycleOn = settings.cycleSpeed > 0;
+    let resortCycleTimer = null;
+    let isModalOpen = false;
+    const parkDataCache = {};
+
+    const mainStreetEngine = new MainStreetAudioEngine({
+      masterVolume: 0.75,
+      autoRotate: true,
+      onTrackChange: (title, idx) => {
+        const sel = getEl('vipTrackSelect');
+        if (sel) sel.value = String(idx);
+        if (currentView !== 'riverside') updateGlobalAudioUI(title);
+      }
+    });
+    const bayouEngine = new BayouJazzAudioEngine();
+    const riversideAudioEl = getEl('riversideAudioEl');
+    const POR_LOCAL_MP3_URL = './port-orleans.mp3';
+    let porLocalMp3Available = false;
+    let porMp3ObjectUrl = null, porMp3FileName = null, porAudioMode = 'bayou';
+
+    async function checkLocalPortOrleansMp3() {
+      try {
+        const res = await fetch(POR_LOCAL_MP3_URL, { method: 'HEAD' });
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res.ok && !ct.includes('text/html')) {
+          porLocalMp3Available = true;
+          return true;
+        }
+      } catch {}
+      porLocalMp3Available = false;
+      return false;
+    }
+
+    function updateGlobalAudioUI(trackTitle) {
+      const btn = getEl('globalMuteBtn');
+      if (trackTitle) setText('globalTrackLabel', trackTitle);
+      if (settings.isMuted) {
+        if (btn) btn.className = 'tv-focusable flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-rose-200 transition-all cursor-pointer';
+        setText('globalMuteIcon', '🔇');
+        setText('globalMuteStatus', 'MUTED');
+      } else {
+        if (btn) btn.className = 'tv-focusable flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 transition-all cursor-pointer';
+        setText('globalMuteIcon', '🔊');
+        setText('globalMuteStatus', 'SOUND ON');
+      }
+    }
+
+    function updateRiversidePlayerUI() {
+      const clearBtn = getEl('porClearMp3Btn');
+      if (porAudioMode === 'local') {
+        setText('porAudioModeBadge', 'Folder MP3');
+        setText('porAudioTrackName', 'Playing: port-orleans.mp3');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      } else if (porAudioMode === 'idb' && porMp3FileName) {
+        setText('porAudioModeBadge', 'Saved MP3');
+        setText('porAudioTrackName', `Playing: ${porMp3FileName}`);
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      } else {
+        setText('porAudioModeBadge', 'Bayou Synth');
+        setText('porAudioTrackName', 'Bayou Synth — drop port-orleans.mp3 in folder to auto-play');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      }
+    }
+
+    async function syncActiveAudio() {
+      const banner = getEl('audioUnlockBanner');
+      if (settings.isMuted) {
+        mainStreetEngine.stop(); bayouEngine.stop();
+        if (riversideAudioEl) riversideAudioEl.pause();
+        if (banner) banner.classList.add('hidden');
+        updateGlobalAudioUI();
+        return;
+      }
+      if (currentView === 'riverside') {
+        mainStreetEngine.stop();
+        let ok = false;
+        if (porLocalMp3Available && riversideAudioEl) {
+          porAudioMode = 'local';
+          bayouEngine.stop();
+          if (!riversideAudioEl.src.endsWith('port-orleans.mp3')) riversideAudioEl.src = POR_LOCAL_MP3_URL;
+          try { await riversideAudioEl.play(); ok = true; } catch {}
+        } else if (porMp3ObjectUrl && riversideAudioEl) {
+          porAudioMode = 'idb';
+          bayouEngine.stop();
+          if (riversideAudioEl.src !== porMp3ObjectUrl) riversideAudioEl.src = porMp3ObjectUrl;
+          try { await riversideAudioEl.play(); ok = true; } catch {}
+        } else {
+          porAudioMode = 'bayou';
+          if (riversideAudioEl) riversideAudioEl.pause();
+          ok = await bayouEngine.start();
+        }
+        updateRiversidePlayerUI();
+        const hdrName = porAudioMode === 'local' ? 'port-orleans.mp3' : porAudioMode === 'idb' ? porMp3FileName : 'Sassagoula Bayou Jazz';
+        updateGlobalAudioUI(hdrName);
+        if (banner) banner.classList.toggle('hidden', ok);
+      } else {
+        bayouEngine.stop();
+        if (riversideAudioEl) riversideAudioEl.pause();
+        const ok = await mainStreetEngine.start();
+        updateGlobalAudioUI(mainStreetEngine.tracks[mainStreetEngine.currentTrackIndex].title);
+        if (banner) banner.classList.toggle('hidden', ok);
+      }
+    }
+
+    function toggleGlobalMute() {
+      saveSettings({ isMuted: !settings.isMuted });
+      syncActiveAudio();
+    }
+
+    getEl('globalMuteBtn')?.addEventListener('click', toggleGlobalMute);
+    getEl('audioUnlockBtn')?.addEventListener('click', () => syncActiveAudio());
+
+    function unlockOnGesture() {
+      if (!settings.isMuted) syncActiveAudio();
+      window.removeEventListener('click', unlockOnGesture);
+      window.removeEventListener('keydown', unlockOnGesture);
+      window.removeEventListener('touchstart', unlockOnGesture);
+    }
+    window.addEventListener('click', unlockOnGesture);
+    window.addEventListener('keydown', unlockOnGesture);
+    window.addEventListener('touchstart', unlockOnGesture);
+
+    async function handlePorMp3File(file) {
+      if (!file) return;
+      await savePorMp3ToDB(file, file.name);
+      if (porMp3ObjectUrl) URL.revokeObjectURL(porMp3ObjectUrl);
+      porMp3ObjectUrl = URL.createObjectURL(file);
+      porMp3FileName = file.name;
+      porAudioMode = 'idb';
+      bayouEngine.stop();
+      updateRiversidePlayerUI();
+      if (currentView === 'riverside' && !settings.isMuted) syncActiveAudio();
+    }
+
+    getEl('porMp3Input')?.addEventListener('change', (e) => {
+      if (e.target.files?.[0]) handlePorMp3File(e.target.files[0]);
+    });
+    const dropZone = getEl('riversideDropZone');
+    if (dropZone) {
+      dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('ring-2', 'ring-amber-300'); });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('ring-2', 'ring-amber-300'));
+      dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('ring-2', 'ring-amber-300'); if (e.dataTransfer.files?.[0]) handlePorMp3File(e.dataTransfer.files[0]); });
+    }
+    getEl('porClearMp3Btn')?.addEventListener('click', async () => {
+      await clearPorMp3FromDB();
+      if (porMp3ObjectUrl) URL.revokeObjectURL(porMp3ObjectUrl);
+      porMp3ObjectUrl = null; porMp3FileName = null; porAudioMode = 'bayou';
+      if (riversideAudioEl) { riversideAudioEl.pause(); riversideAudioEl.removeAttribute('src'); }
+      updateRiversidePlayerUI();
+      if (currentView === 'riverside' && !settings.isMuted) syncActiveAudio();
+    });
+
+    /**
+     * ============================================================================
+     * 8. LIVE CLOCKS (LOCAL + ORLANDO EASTERN TIME) & COUNTDOWN
+     * ============================================================================
+     */
+    function updateClocks() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+      const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      let orlTimeStr = timeStr;
+      try {
+        orlTimeStr = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true });
+      } catch {}
+
+      setText('headerClock', timeStr);
+      setText('headerDate', dateStr);
+      setText('terraceSideClock', orlTimeStr);
+
+      const p = (settings.vacDate || getDefaultDateStr()).split('-');
+      const target = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 0, 0, 0);
+      const diff = target.getTime() - now.getTime();
+      const grid = getEl('vacCountdownGrid');
+      const done = getEl('vacCompleteBanner');
+      if (isNaN(diff) || diff <= 0) {
+        if (grid) grid.classList.add('hidden');
+        if (done) done.classList.remove('hidden');
+      } else {
+        if (grid) grid.classList.remove('hidden');
+        if (done) done.classList.add('hidden');
+        const sec = Math.floor(diff / 1000);
+        setText('vacDays', String(Math.floor(sec / 86400)));
+        setText('vacHours', String(Math.floor((sec % 86400) / 3600)).padStart(2, '0'));
+        setText('vacMins', String(Math.floor((sec % 3600) / 60)).padStart(2, '0'));
+        setText('vacSecs', String(sec % 60).padStart(2, '0'));
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 9. THEMEPARKS.WIKI API V1 WITH AUTOMATIC FALLBACK
+     * ============================================================================
+     */
+    async function fetchJsonTimeout(url, ms = 5500) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) throw new Error(res.status);
+        return await res.json();
+      } catch (e) {
+        clearTimeout(t);
+        throw e;
+      }
+    }
+
+    async function getParkLiveInfo(park, force = false) {
+      const cached = parkDataCache[park.id];
+      if (!force && cached && Date.now() - cached.ts < 240000) return cached;
+      try {
+        const [liveRes, schedRes] = await Promise.all([
+          fetchJsonTimeout(`https://api.themeparks.wiki/v1/entity/${park.id}/live`),
+          fetchJsonTimeout(`https://api.themeparks.wiki/v1/entity/${park.id}/schedule`).catch(() => null)
+        ]);
+        const rides = (liveRes?.liveData || [])
+          .filter((i) => i && i.entityType === 'ATTRACTION')
+          .map((i) => ({
+            name: i.name || 'Attraction',
+            status: (i.status || 'CLOSED').toUpperCase(),
+            wait: typeof i?.queue?.STANDBY?.waitTime === 'number' ? i.queue.STANDBY.waitTime : null
+          }));
+        let hours = park.defaultHours;
+        if (schedRes && Array.isArray(schedRes.schedule)) {
+          const n = new Date();
+          const today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+          const op = schedRes.schedule.find((s) => s.date === today && s.type === 'OPERATING');
+          if (op?.openingTime && op?.closingTime) {
+            const fmt = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+            hours = `${fmt(op.openingTime)} - ${fmt(op.closingTime)}`;
+          }
+        }
+        return (parkDataCache[park.id] = { hours, rides: rides.length ? rides : (SAMPLE_RIDES[park.id] || []), isFallback: !rides.length, ts: Date.now() });
+      } catch {
+        return (parkDataCache[park.id] = { hours: park.defaultHours, rides: SAMPLE_RIDES[park.id] || [], isFallback: true, ts: Date.now() });
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 10. MOUNT ALL 6 SCENIC PARK LAYERS & RESORT PARK SWITCHING
+     * ============================================================================
+     */
+    function mountAllParkScenes() {
+      const stage = getEl('parkScenesStage');
+      if (!stage) return;
+      stage.innerHTML = '';
+      PARKS.forEach((park, idx) => {
+        const div = document.createElement('div');
+        div.id = `park-scene-${park.key}`;
+        div.className = `park-scene-layer ${idx === 0 ? 'active' : ''}`;
+        div.innerHTML = buildParkSceneSVG(park.key);
+        stage.appendChild(div);
+      });
+    }
+
+    function renderParkIconStrip() {
+      const strip = getEl('resortParkIconStrip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      PARKS.forEach((p, i) => {
+        const active = i === resortParkIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tv-focusable flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+          active
+            ? 'bg-[#F5C542] text-[#07142e] border-[#F5C542] shadow-[0_0_16px_rgba(245,197,66,0.65)] scale-105'
+            : 'bg-[#07142e]/70 text-blue-100 border-white/25 hover:bg-[#07142e]/90'
+        }`;
+        btn.innerHTML = `<span>${p.icon}</span><span class="hidden sm:inline">${p.short}</span>`;
+        btn.addEventListener('click', () => showResortPark(i, true));
+        strip.appendChild(btn);
+      });
+    }
+
+    function applyResortParkText(park, data) {
+      setText('resortParkHeadline', park.headline);
+      setText('resortTodayHours', (data && data.hours) || park.defaultHours);
+      setText('resortEarlyEntry', park.earlyEntry);
+      const rides = (data && data.rides) || SAMPLE_RIDES[park.id] || [];
+      const top = rides.filter((r) => r.status === 'OPERATING' && typeof r.wait === 'number').sort((a, b) => b.wait - a.wait)[0];
+      if (top) {
+        setText('resortThirdLabel', 'Featured Wait');
+        setText('resortThirdValue', `${top.name} • ${top.wait} min`);
+      } else {
+        setText('resortThirdLabel', 'Special Event');
+        setText('resortThirdValue', park.specialEvent);
+      }
+    }
+
+    async function showResortPark(idx, animate = true) {
+      resortParkIdx = (idx + PARKS.length) % PARKS.length;
+      const park = PARKS[resortParkIdx];
+
+      // 1. Cross-fade the full-viewport scenic SVG layer immediately
+      PARKS.forEach((p, i) => {
+        const el = getEl(`park-scene-${p.key}`);
+        if (el) el.classList.toggle('active', i === resortParkIdx);
+      });
+      renderParkIconStrip();
+      updateWeatherDisplays();
+
+      const textEls = [getEl('resortHeadlineWrap'), getEl('resortHoursBlock'), getEl('resortWeatherCard')].filter(Boolean);
+      if (animate) textEls.forEach((el) => el.classList.add('fading'));
+
+      // 2. Immediately populate cached/fallback text so UI NEVER stalls
+      const initialData = parkDataCache[park.id] || { hours: park.defaultHours, rides: SAMPLE_RIDES[park.id] || [] };
+      const reveal = (d) => {
+        applyResortParkText(park, d);
+        requestAnimationFrame(() => textEls.forEach((el) => el.classList.remove('fading')));
+      };
+      if (animate) setTimeout(() => reveal(initialData), 140);
+      else reveal(initialData);
+
+      // 3. Refresh with live API data in background if not freshly cached
+      const liveData = await getParkLiveInfo(park);
+      if (PARKS[resortParkIdx].id === park.id) {
+        applyResortParkText(park, liveData);
+      }
+    }
+
+    function restartResortCycleTimer() {
+      if (resortCycleTimer) clearInterval(resortCycleTimer);
+      const dot = getEl('resortCycleDot');
+      if (isAutoCycleOn && settings.cycleSpeed > 0) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+        setText('resortCycleLabel', `AUTO • ${settings.cycleSpeed}s`);
+        resortCycleTimer = setInterval(() => {
+          if (currentView === 'resort' && !isModalOpen && isAutoCycleOn) showResortPark(resortParkIdx + 1, true);
+        }, settings.cycleSpeed * 1000);
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        setText('resortCycleLabel', 'PAUSED');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 11. PARKS WAIT TIMES DASHBOARD, TERRACE, VACATION & VIP VIEWS
+     * ============================================================================
+     */
+    function renderParksTabBar() {
+      const bar = getEl('parksTabBar');
+      if (!bar) return;
+      bar.innerHTML = '';
+      PARKS.forEach((p, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `tv-focusable px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+          i === parksTabIdx ? 'bg-[#F5C542] text-[#081633] border-[#F5C542]' : 'bg-[#081633]/80 text-blue-100 border-white/15 hover:bg-white/15'
+        }`;
+        b.textContent = `${p.icon} ${p.short}`;
+        b.addEventListener('click', () => { parksTabIdx = i; renderParksTabBar(); loadParksDashboard(false); });
+        bar.appendChild(b);
+      });
+    }
+
+    async function loadParksDashboard(force = false) {
+      const park = PARKS[parksTabIdx];
+      setText('parksActiveTitle', park.name);
+      updateWeatherDisplays();
+      const grid = getEl('parksWaitGrid');
+      if (!grid) return;
+
+      const data = await getParkLiveInfo(park, force);
+      setText('parksActiveHours', `Today: ${data.hours}`);
+      const badge = getEl('parksDataBadge');
+      if (badge) {
+        badge.textContent = data.isFallback ? 'Sample Data (Live on Netlify)' : 'Live API';
+        badge.className = data.isFallback
+          ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40'
+          : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35';
+      }
+
+      const q = (getEl('parksSearchInput')?.value || '').trim().toLowerCase();
+      const sortMode = getEl('parksSortSelect')?.value || 'wait-desc';
+      const list = data.rides.filter((r) => !q || r.name.toLowerCase().includes(q));
+      list.sort((a, b) => {
+        const aw = a.status === 'OPERATING' && typeof a.wait === 'number' ? a.wait : -1;
+        const bw = b.status === 'OPERATING' && typeof b.wait === 'number' ? b.wait : -1;
+        if (sortMode === 'name') return a.name.localeCompare(b.name);
+        if (sortMode === 'wait-asc') return (aw < 0 ? 9999 : aw) - (bw < 0 ? 9999 : bw);
+        return bw - aw;
+      });
+      setText('parksRideCount', `${data.rides.filter((r) => r.status === 'OPERATING').length} of ${data.rides.length} Open`);
+
+      grid.innerHTML = '';
+      list.forEach((ride) => {
+        let st = 'bg-slate-700/70 text-slate-300 border-slate-500/40', lbl = 'Closed', sub = '';
+        if (ride.status === 'OPERATING') {
+          if (typeof ride.wait === 'number') {
+            lbl = `${ride.wait}`; sub = 'MIN';
+            st = ride.wait <= 25 ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400/50'
+              : ride.wait <= 55 ? 'bg-amber-500/25 text-amber-300 border-amber-400/50'
+              : 'bg-rose-500/25 text-rose-300 border-rose-400/50';
+          } else { lbl = 'Open'; st = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'; }
+        }
+        const card = document.createElement('div');
+        card.className = 'rounded-xl p-3.5 bg-[#0c1d42]/90 border border-white/12 flex items-center justify-between gap-3';
+        card.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="text-sm sm:text-base font-bold text-white truncate">${ride.name}</div>
+            <div class="text-xs text-blue-200/70 mt-0.5">${ride.status === 'OPERATING' ? 'Operating' : ride.status}</div>
+          </div>
+          <div class="shrink-0 min-w-[66px] h-[52px] px-2 rounded-xl border flex flex-col items-center justify-center ${st}">
+            <span class="${sub ? 'text-2xl font-black leading-none tabular-nums' : 'text-xs font-extrabold uppercase'}">${lbl}</span>
+            ${sub ? `<span class="text-[10px] font-bold tracking-widest opacity-85">${sub}</span>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    getEl('parksSearchInput')?.addEventListener('input', () => loadParksDashboard(false));
+    getEl('parksSortSelect')?.addEventListener('change', () => loadParksDashboard(false));
+    getEl('parksRefreshBtn')?.addEventListener('click', () => loadParksDashboard(true));
+
+    // Terrace YouTube Embed
+    getEl('terraceUrlForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = (getEl('terraceUrlInput')?.value || '').trim();
+      const m = /^[a-zA-Z0-9_-]{11}$/.test(val) ? [null, val] : val.match(/(?:v=|\/embed\/|youtu\.be\/|\/live\/)([a-zA-Z0-9_-]{11})/);
+      if (!m) return;
+      const iframe = getEl('terraceIframe');
+      if (iframe) {
+        iframe.src = `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0`;
+        iframe.classList.remove('hidden');
+      }
+      getEl('terraceAmbientStage')?.classList.add('hidden');
+    });
+    getEl('terraceAmbientBtn')?.addEventListener('click', () => {
+      const iframe = getEl('terraceIframe');
+      if (iframe) { iframe.src = ''; iframe.classList.add('hidden'); }
+      getEl('terraceAmbientStage')?.classList.remove('hidden');
+    });
+    getEl('terraceClockToggleBtn')?.addEventListener('click', (e) => {
+      const sb = getEl('terraceSplitSidebar');
+      if (!sb) return;
+      const h = sb.classList.toggle('hidden');
+      e.currentTarget.textContent = h ? 'Split Clock: OFF' : 'Split Clock: ON';
+    });
+
+    // Vacation Photo Slideshow
+    let vacPhotos = [], vacPhotoIdx = 0, vacPhotoTimer = null;
+    function updateVacSlideshow() {
+      const bg = getEl('vacationPhotoBg');
+      const clearBtn = getEl('vacationClearPhotosBtn');
+      if (!vacPhotos.length) {
+        if (bg) bg.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+        setText('vacationPhotoCount', '');
+        if (vacPhotoTimer) clearInterval(vacPhotoTimer);
+        return;
+      }
+      if (clearBtn) clearBtn.classList.remove('hidden');
+      setText('vacationPhotoCount', `${vacPhotos.length} photo${vacPhotos.length > 1 ? 's' : ''} active`);
+      if (bg) { bg.style.backgroundImage = `url('${vacPhotos[vacPhotoIdx]}')`; bg.classList.remove('hidden'); }
+      if (vacPhotoTimer) clearInterval(vacPhotoTimer);
+      if (vacPhotos.length > 1 && bg) {
+        vacPhotoTimer = setInterval(() => {
+          vacPhotoIdx = (vacPhotoIdx + 1) % vacPhotos.length;
+          bg.style.backgroundImage = `url('${vacPhotos[vacPhotoIdx]}')`;
+        }, 6000);
+      }
+    }
+    getEl('vacationPhotoInput')?.addEventListener('change', (e) => {
+      Array.from(e.target.files || []).forEach((f) => vacPhotos.push(URL.createObjectURL(f)));
+      vacPhotoIdx = 0; updateVacSlideshow();
+    });
+    getEl('vacationClearPhotosBtn')?.addEventListener('click', () => {
+      vacPhotos.forEach((u) => URL.revokeObjectURL(u)); vacPhotos = []; updateVacSlideshow();
+    });
+
+    // VIP Mixer & Multiview
+    getEl('vipTrackSelect')?.addEventListener('change', (e) => mainStreetEngine.setTrack(Number(e.target.value)));
+    getEl('vipAutoRotateBtn')?.addEventListener('click', (e) => {
+      mainStreetEngine.autoRotate = !mainStreetEngine.autoRotate;
+      e.currentTarget.textContent = `Auto-Rotate: ${mainStreetEngine.autoRotate ? 'ON' : 'OFF'}`;
+    });
+    getEl('vipCycleSelect')?.addEventListener('change', (e) => {
+      const s = Number(e.target.value); saveSettings({ cycleSpeed: s }); isAutoCycleOn = s > 0; restartResortCycleTimer();
+    });
+    const bindMixer = (id, valId, fn) => {
+      getEl(id)?.addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        setText(valId, `${Math.round(v * 100)}%`);
+        fn(v);
+      });
+    };
+    bindMixer('mixMaster', 'mixMasterVal', (v) => mainStreetEngine.setMasterVolume(v));
+    bindMixer('mixPiano', 'mixPianoVal', (v) => mainStreetEngine.setChannelVolume('piano', v));
+    bindMixer('mixBass', 'mixBassVal', (v) => mainStreetEngine.setChannelVolume('bass', v));
+    bindMixer('mixCalliope', 'mixCalliopeVal', (v) => mainStreetEngine.setChannelVolume('calliope', v));
+    bindMixer('mixPerc', 'mixPercVal', (v) => mainStreetEngine.setChannelVolume('percussion', v));
+
+    async function renderVipMultiview() {
+      const cyc = getEl('vipCycleSelect');
+      if (cyc) cyc.value = String(settings.cycleSpeed);
+      const hrs = getEl('vipHoursList');
+      if (hrs) {
+        hrs.innerHTML = PARKS.map((p) => `
+          <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+            <span class="font-bold text-white">${p.icon} ${p.name}</span>
+            <span class="font-semibold text-[#F5C542]">${parkDataCache[p.id]?.hours || p.defaultHours}</span>
+          </div>
+        `).join('');
+      }
+      const ap = PARKS[resortParkIdx];
+      setText('vipTopParkName', ap.name);
+      const d = await getParkLiveInfo(ap);
+      const top = d.rides.filter((r) => r.status === 'OPERATING' && typeof r.wait === 'number').sort((a, b) => b.wait - a.wait).slice(0, 6);
+      const listEl = getEl('vipTopWaitsList');
+      if (listEl) {
+        listEl.innerHTML = top.map((r) => `
+          <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+            <span class="font-semibold text-white truncate pr-2">${r.name}</span>
+            <span class="font-black text-emerald-300 shrink-0">${r.wait} min</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 12. ANIMATED ATMOSPHERIC CANVASES (TINKERBELL PIXIE DUST, FIREFLIES, FIREWORKS)
+     * ============================================================================
+     */
+    function draw4PointStar(ctx, x, y, r, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x + r * 0.18, y - r * 0.18, x + r, y);
+      ctx.quadraticCurveTo(x + r * 0.18, y + r * 0.18, x, y + r);
+      ctx.quadraticCurveTo(x - r * 0.18, y + r * 0.18, x - r, y);
+      ctx.quadraticCurveTo(x - r * 0.18, y - r * 0.18, x, y - r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function startResortFxCanvas() {
+      const canvas = getEl('resortFxCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, t = 0;
+      const stars = Array.from({ length: 65 }, () => ({ x: Math.random(), y: Math.random() * 0.55, r: 0.8 + Math.random() * 1.5, ph: Math.random() * 6.28 }));
+      const clouds = Array.from({ length: 5 }, (_, i) => ({ x: i * 0.25, y: 0.12 + (i % 3) * 0.10, s: 140 + i * 35, sp: 0.00018 + i * 0.00004 }));
+      const dust = [], rockets = [], shells = [];
+      let nextRocket = 45;
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth || window.innerWidth;
+        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function frame() {
+        requestAnimationFrame(frame);
+        if (currentView !== 'resort') return;
+        if (canvas.width !== (canvas.offsetWidth || window.innerWidth) || canvas.height !== (canvas.offsetHeight || window.innerHeight)) resize();
+        t += 0.012;
+
+        // Royal-blue Resort TV Sky
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#071b4a');
+        sky.addColorStop(0.42, '#0f3c91');
+        sky.addColorStop(0.78, '#1e69d2');
+        sky.addColorStop(1, '#123e85');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Twinkling Stars
+        stars.forEach((s) => {
+          const a = 0.25 + 0.55 * Math.sin(t * 2.2 + s.ph);
+          ctx.fillStyle = `rgba(255, 250, 230, ${a.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Soft Drifting Clouds
+        clouds.forEach((c) => {
+          c.x = (c.x + c.sp) % 1.3;
+          const cx = (c.x - 0.15) * w, cy = c.y * h;
+          const g = ctx.createRadialGradient(cx, cy, c.s * 0.15, cx, cy, c.s);
+          g.addColorStop(0, 'rgba(255, 255, 255, 0.15)');
+          g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.ellipse(cx, cy, c.s * 1.4, c.s * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+        });
+
+        if (settings.fxIntensity === 'off') return;
+
+        // Tinkerbell Golden Pixie Dust Trail curving & looping across the sky
+        const tx = w * 0.5 + Math.sin(t * 0.85) * (w * 0.37) + Math.cos(t * 1.65) * (w * 0.06);
+        const ty = h * 0.26 + Math.sin(t * 1.7) * (h * 0.15);
+        const emit = settings.fxIntensity === 'high' ? 6 : 4;
+        for (let i = 0; i < emit; i++) {
+          dust.push({
+            x: tx + (Math.random() - 0.5) * 10,
+            y: ty + (Math.random() - 0.5) * 10,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: 0.25 + Math.random() * 0.75,
+            a: 1,
+            r: 1.4 + Math.random() * 2.6,
+            star: Math.random() < 0.32
+          });
+        }
+        for (let i = dust.length - 1; i >= 0; i--) {
+          const p = dust[i];
+          p.x += p.vx; p.y += p.vy; p.a -= 0.012;
+          if (p.a <= 0) { dust.splice(i, 1); continue; }
+          if (p.star) {
+            draw4PointStar(ctx, p.x, p.y, p.r * 2.2, '#fff7cc', p.a);
+          } else {
+            ctx.fillStyle = `rgba(255, 232, 130, ${p.a.toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        // Bright Tinkerbell Core Orb + 4-Point Sparkle
+        const orb = ctx.createRadialGradient(tx, ty, 1, tx, ty, 28);
+        orb.addColorStop(0, 'rgba(255,255,255,1)');
+        orb.addColorStop(0.35, 'rgba(255,232,140,0.9)');
+        orb.addColorStop(1, 'rgba(255,215,90,0)');
+        ctx.fillStyle = orb;
+        ctx.beginPath(); ctx.arc(tx, ty, 28, 0, Math.PI * 2); ctx.fill();
+        draw4PointStar(ctx, tx, ty, 14 + Math.sin(t * 8) * 3, '#ffffff', 0.95);
+
+        // Periodic Nightly Fireworks Rockets & Bursting Shells
+        if (--nextRocket <= 0) {
+          rockets.push({
+            x: w * (0.15 + Math.random() * 0.7),
+            y: h * 0.85,
+            targetY: h * (0.14 + Math.random() * 0.26),
+            vy: -(6 + Math.random() * 2.5),
+            col: ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'][Math.floor(Math.random() * 6)]
+          });
+          nextRocket = settings.fxIntensity === 'high' ? 65 + Math.random() * 55 : 95 + Math.random() * 75;
+        }
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y += r.vy;
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2); ctx.fill();
+          if (r.y <= r.targetY) {
+            for (let k = 0; k < 34; k++) {
+              const ang = (Math.PI * 2 * k) / 34, spd = 1.0 + Math.random() * 2.8;
+              shells.push({ x: r.x, y: r.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, col: r.col });
+            }
+            rockets.splice(i, 1);
+          }
+        }
+        for (let i = shells.length - 1; i >= 0; i--) {
+          const s = shells[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.028; s.a -= 0.015;
+          if (s.a <= 0) { shells.splice(i, 1); continue; }
+          ctx.globalAlpha = s.a;
+          ctx.fillStyle = s.col;
+          ctx.beginPath(); ctx.arc(s.x, s.y, 2.1, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      frame();
+    }
+
+    function startRiversideFxCanvas() {
+      const canvas = getEl('riversideFxCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, t = 0;
+      const fireflies = Array.from({ length: 38 }, () => ({
+        x: Math.random(), y: 0.42 + Math.random() * 0.48,
+        vx: (Math.random() - 0.5) * 0.0005, vy: (Math.random() - 0.5) * 0.0003,
+        ph: Math.random() * 6.28, r: 2.2 + Math.random() * 2.5
+      }));
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth || window.innerWidth;
+        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function frame() {
+        requestAnimationFrame(frame);
+        if (currentView !== 'riverside') return;
+        if (canvas.width !== (canvas.offsetWidth || window.innerWidth) || canvas.height !== (canvas.offsetHeight || window.innerHeight)) resize();
+        t += 0.022;
+
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#14102b');
+        sky.addColorStop(0.38, '#2d1e4a');
+        sky.addColorStop(0.68, '#7c3a50');
+        sky.addColorStop(0.84, '#d97745');
+        sky.addColorStop(1, '#1a152e');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        fireflies.forEach((f) => {
+          f.x = (f.x + f.vx + 1) % 1;
+          f.y = Math.max(0.38, Math.min(0.92, f.y + f.vy + Math.sin(t + f.ph) * 0.0002));
+          const glow = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.8 + f.ph));
+          const fx = f.x * w, fy = f.y * h;
+          const g = ctx.createRadialGradient(fx, fy, 0.5, fx, fy, f.r * 4);
+          g.addColorStop(0, `rgba(254, 240, 138, ${glow.toFixed(2)})`);
+          g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(fx, fy, f.r * 4, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      frame();
+    }
+
+    function initFireworksCanvas(canvasId, viewName, withWaterReflections = false) {
+      const canvas = getEl(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, timer = 15;
+      const rockets = [], sparks = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth || window.innerWidth;
+        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function loop() {
+        requestAnimationFrame(loop);
+        if (currentView !== viewName) return;
+        const cw = canvas.offsetWidth || window.innerWidth;
+        const ch = canvas.offsetHeight || window.innerHeight;
+        if (cw > 0 && ch > 0 && (canvas.width !== cw || canvas.height !== ch)) {
+          w = canvas.width = cw;
+          h = canvas.height = ch;
+        }
+        if (w <= 0 || h <= 0) return;
+
+        ctx.fillStyle = 'rgba(4, 10, 26, 0.22)';
+        ctx.fillRect(0, 0, w, h);
+
+        if (--timer <= 0) {
+          rockets.push({
+            x: w * (0.14 + Math.random() * 0.72),
+            y: h * 0.85,
+            targetY: h * (0.12 + Math.random() * 0.32),
+            vy: -(6.5 + Math.random() * 2.5),
+            col: ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'][Math.floor(Math.random() * 6)]
+          });
+          timer = 26 + Math.random() * 34;
+        }
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y += r.vy;
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath(); ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2); ctx.fill();
+          if (r.y <= r.targetY) {
+            for (let k = 0; k < 44; k++) {
+              const a = (Math.PI * 2 * k) / 44, s = 1.2 + Math.random() * 3.4;
+              sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, alpha: 1, col: r.col });
+            }
+            rockets.splice(i, 1);
+          }
+        }
+
+        const waterLine = h * 0.82;
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.036; s.alpha -= 0.015;
+          if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = s.col;
+          ctx.beginPath(); ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2); ctx.fill();
+          // Shimmering Seven Seas Lagoon water reflection on Virtual Terrace
+          if (withWaterReflections && s.y < waterLine) {
+            const reflY = waterLine + (waterLine - s.y) * 0.22;
+            ctx.globalAlpha = s.alpha * 0.28;
+            ctx.fillRect(s.x - 4, reflY, 8, 2);
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+      loop();
+    }
+
+    /**
+     * ============================================================================
+     * 13. NAVIGATION, SETTINGS MODAL & 3-ZONE GOOGLE TV D-PAD REMOTE CONTROLS
+     * ============================================================================
+     */
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.view-panel').forEach((el) => el.classList.add('hidden'));
+      getEl(`view-${viewName}`)?.classList.remove('hidden');
+
+      document.querySelectorAll('#bottomNavBar .nav-pill').forEach((btn) => {
+        const t = btn.dataset.view;
+        btn.classList.remove('nav-pill-active', 'nav-pill-riverside-active', 'nav-pill-vip-active');
+        if (t === viewName) {
+          if (t === 'riverside') btn.classList.add('nav-pill-riverside-active');
+          else if (t === 'vip') btn.classList.add('nav-pill-vip-active');
+          else btn.classList.add('nav-pill-active');
+        }
+      });
+
+      updateWeatherDisplays();
+      syncActiveAudio();
+
+      if (viewName === 'parks') { renderParksTabBar(); loadParksDashboard(false); }
+      else if (viewName === 'vip') { renderVipMultiview(); }
+    }
+
+    document.querySelectorAll('#bottomNavBar .nav-pill').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
+    getEl('navHomeBtn')?.addEventListener('click', () => switchView('resort'));
+    getEl('resortPrevParkBtn')?.addEventListener('click', () => showResortPark(resortParkIdx - 1, true));
+    getEl('resortNextParkBtn')?.addEventListener('click', () => showResortPark(resortParkIdx + 1, true));
+    getEl('resortCycleToggleBtn')?.addEventListener('click', () => { isAutoCycleOn = !isAutoCycleOn; restartResortCycleTimer(); });
+
+    function applySettingsUI() {
+      setText('headerFamilyName', settings.familyName);
+      setText('vacTitle', settings.vacTitle);
+      isAutoCycleOn = settings.cycleSpeed > 0;
+      restartResortCycleTimer();
+      updateClocks();
+      updateGlobalAudioUI();
+    }
+
+    function openSettings() {
+      isModalOpen = true;
+      const fn = getEl('setFamilyName'); if (fn) fn.value = settings.familyName;
+      const vt = getEl('setVacTitle'); if (vt) vt.value = settings.vacTitle;
+      const vd = getEl('setVacDate'); if (vd) vd.value = settings.vacDate;
+      const cs = getEl('setCycleSpeed'); if (cs) cs.value = String(settings.cycleSpeed);
+      const fx = getEl('setFxIntensity'); if (fx) fx.value = settings.fxIntensity;
+      const m = getEl('settingsModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+      setTimeout(() => fn?.focus(), 40);
+    }
+
+    function closeSettings() {
+      isModalOpen = false;
+      const m = getEl('settingsModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    getEl('navSettingsBtn')?.addEventListener('click', openSettings);
+    getEl('headerCustomizeBtn')?.addEventListener('click', openSettings);
+    getEl('closeSettingsX')?.addEventListener('click', closeSettings);
+    getEl('cancelSettingsBtn')?.addEventListener('click', closeSettings);
+    getEl('settingsModal')?.addEventListener('click', (e) => { if (e.target.id === 'settingsModal') closeSettings(); });
+    getEl('settingsForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveSettings({
+        familyName: (getEl('setFamilyName')?.value || '').trim() || DEFAULT_SETTINGS.familyName,
+        vacTitle: (getEl('setVacTitle')?.value || '').trim() || DEFAULT_SETTINGS.vacTitle,
+        vacDate: getEl('setVacDate')?.value || DEFAULT_SETTINGS.vacDate,
+        cycleSpeed: Number(getEl('setCycleSpeed')?.value ?? 12),
+        fxIntensity: getEl('setFxIntensity')?.value || 'normal'
+      });
+      applySettingsUI();
+      closeSettings();
+    });
+
+    // 3-Zone Google TV Remote (D-Pad) Spatial Navigation
+    const tvNavState = { zone: 2, index: 2, activeEl: null };
+
+    function isElementVisible(el) {
+      if (!el || el.disabled) return false;
+      const style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden') return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    }
+
+    function getZoneElements(zone) {
+      let container = null;
+      if (zone === 0) container = document.querySelector('header');
+      else if (zone === 1) container = getEl(`view-${currentView}`);
+      else if (zone === 2) container = getEl('bottomNavBar');
+      if (!container) return [];
+      return Array.from(container.querySelectorAll('.tv-focusable')).filter(isElementVisible);
+    }
+
+    function setTvFocus(zone, index) {
+      const els = getZoneElements(zone);
+      if (!els.length) return false;
+      const safeIdx = ((index % els.length) + els.length) % els.length;
+      const target = els[safeIdx];
+
+      if (tvNavState.activeEl && tvNavState.activeEl !== target) {
+        tvNavState.activeEl.classList.remove('tv-focused');
+      }
+      tvNavState.zone = zone;
+      tvNavState.index = safeIdx;
+      tvNavState.activeEl = target;
+
+      target.classList.add('tv-focused');
+      target.focus({ preventScroll: false });
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+      return true;
+    }
+
+    function initTvRemoteNavigation() {
+      document.addEventListener('focusin', (e) => {
+        if (!e.target?.classList?.contains('tv-focusable')) return;
+        for (const z of [0, 1, 2]) {
+          const els = getZoneElements(z);
+          const idx = els.indexOf(e.target);
+          if (idx !== -1) {
+            if (tvNavState.activeEl && tvNavState.activeEl !== e.target) {
+              tvNavState.activeEl.classList.remove('tv-focused');
+            }
+            tvNavState.zone = z;
+            tvNavState.index = idx;
+            tvNavState.activeEl = e.target;
+            e.target.classList.add('tv-focused');
+            break;
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'MediaPlayPause' || e.key === 'MediaPlayPause') {
+          e.preventDefault(); toggleGlobalMute(); return;
+        }
+        if (isModalOpen) {
+          if (e.key === 'Escape' || e.key === 'Backspace') {
+            const tag = document.activeElement?.tagName;
+            if (e.key === 'Backspace' && (tag === 'INPUT' || tag === 'TEXTAREA')) return;
+            e.preventDefault(); closeSettings();
+          }
+          return;
+        }
+
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+          if (e.key === 'Escape') { e.preventDefault(); document.activeElement.blur(); setTvFocus(2, 2); }
+          return;
+        }
+
+        if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleGlobalMute(); return; }
+
+        if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'BrowserBack') {
+          e.preventDefault(); switchView('resort'); setTvFocus(2, 2); return;
+        }
+
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!settings.isMuted) syncActiveAudio();
+          if (tvNavState.activeEl && isElementVisible(tvNavState.activeEl)) {
+            tvNavState.activeEl.click();
+          } else {
+            setTvFocus(2, 2);
+          }
+          return;
+        }
+
+        if (e.key === 'ArrowRight') {
+          e.preventDefault(); setTvFocus(tvNavState.zone, tvNavState.index + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault(); setTvFocus(tvNavState.zone, tvNavState.index - 1);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const getActiveScroller = () => {
+            if (currentView === 'parks') return getEl('parksGridScroll');
+            if (currentView === 'riverside') return document.querySelector('#view-riverside > .overflow-y-auto');
+            if (currentView === 'terrace') return getEl('view-terrace');
+            if (currentView === 'vip') return getEl('view-vip');
+            if (currentView === 'resort') return getEl('resortOverlayScroll');
+            return null;
+          };
+          if (tvNavState.zone === 1) {
+            const scroller = getActiveScroller();
+            if (scroller && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 10) {
+              scroller.scrollBy({ top: 220, behavior: 'smooth' });
+              return;
+            }
+          }
+          if (tvNavState.zone < 2) {
+            if (!setTvFocus(tvNavState.zone + 1, 0) && tvNavState.zone === 0) setTvFocus(2, 0);
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const getActiveScroller = () => {
+            if (currentView === 'parks') return getEl('parksGridScroll');
+            if (currentView === 'riverside') return document.querySelector('#view-riverside > .overflow-y-auto');
+            if (currentView === 'terrace') return getEl('view-terrace');
+            if (currentView === 'vip') return getEl('view-vip');
+            if (currentView === 'resort') return getEl('resortOverlayScroll');
+            return null;
+          };
+          if (tvNavState.zone === 1) {
+            const scroller = getActiveScroller();
+            if (scroller && scroller.scrollTop > 10) {
+              scroller.scrollBy({ top: -220, behavior: 'smooth' });
+              return;
+            }
+          }
+          if (tvNavState.zone > 0) {
+            if (!setTvFocus(tvNavState.zone - 1, 0) && tvNavState.zone === 2) setTvFocus(0, 0);
+          }
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 14. ROCK-SOLID INDEPENDENT STARTUP (ZERO CASCADING CRASHES)
+     * ============================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Live Clocks (Immediate + 1000ms interval)
+      try {
+        updateClocks();
+        setInterval(updateClocks, 1000);
+      } catch (e) { console.warn('Clock init error:', e); }
+
+      // 2. Mount Scenic Park Backdrops & Park Switcher
+      try {
+        mountAllParkScenes();
+        applySettingsUI();
+        switchView('resort');
+        showResortPark(0, false);
+      } catch (e) { console.warn('Park switcher init error:', e); }
+
+      // 3. Home Screen Canvas (Tinkerbell Pixie Dust + Fireworks + Clouds)
+      try { startResortFxCanvas(); } catch (e) { console.warn('Resort FX error:', e); }
+
+      // 4. Virtual Terrace Fireworks Canvas (with Seven Seas Lagoon water reflections)
+      try { initFireworksCanvas('terraceCanvas', 'terrace', true); } catch (e) { console.warn('Terrace FX error:', e); }
+
+      // 5. Port Orleans - Riverside Fireflies Canvas
+      try { startRiversideFxCanvas(); } catch (e) { console.warn('Riverside FX error:', e); }
+
+      // 6. Vacation Countdown Fireworks Canvas
+      try { initFireworksCanvas('vacationFireworksCanvas', 'vacation', false); } catch (e) { console.warn('Vacation FX error:', e); }
+
+      // 7. Google TV 3-Zone D-Pad Navigation
+      try {
+        initTvRemoteNavigation();
+        setTvFocus(2, 2);
+      } catch (e) { console.warn('TV Nav init error:', e); }
+
+      // 8. Live Open-Meteo Weather (with immediate realistic fallback)
+      try {
+        updateWeatherDisplays();
+        fetchAllWeather();
+        setInterval(fetchAllWeather, 900000);
+      } catch (e) { console.warn('Weather init error:', e); }
+
+      // 9. Port Orleans MP3 Priority Check (./port-orleans.mp3 -> IndexedDB -> Bayou Synth)
+      (async () => {
+        try {
+          await checkLocalPortOrleansMp3();
+          const savedPor = await loadPorMp3FromDB();
+          if (savedPor?.blob) {
+            porMp3ObjectUrl = URL.createObjectURL(savedPor.blob);
+            porMp3FileName = savedPor.fileName || 'Port Orleans Riverside.mp3';
+          }
+          if (porLocalMp3Available) porAudioMode = 'local';
+          else if (porMp3ObjectUrl) porAudioMode = 'idb';
+          else porAudioMode = 'bayou';
+          updateRiversidePlayerUI();
+        } catch (e) { console.warn('Riverside audio init error:', e); }
+      })();
+    });
+
+  </script>
+</body>
+</html>
