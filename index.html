@@ -855,18 +855,54 @@
           <iframe id="terraceIframe" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
 
-        <div id="terraceSplitSidebar" class="w-full lg:w-72 bg-[#081633]/85 border border-white/15 rounded-2xl p-5 flex flex-col justify-between gap-4 shrink-0">
+        <div id="terraceSplitSidebar" class="w-full lg:w-80 bg-[#081633]/85 border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shrink-0">
           <div>
-            <div class="text-xs uppercase tracking-[0.2em] text-[#F5C542] font-bold">Orlando Time (EST/EDT)</div>
-            <div id="terraceSideClock" class="text-3xl font-black text-white tabular-nums mt-1">12:00 PM</div>
-            <div class="mt-4 pt-4 border-t border-white/10 space-y-3 text-sm">
-              <div><div class="text-blue-200/70 text-xs uppercase font-bold">Magic Kingdom</div><div class="text-white font-semibold">Happily Ever After • Nightly</div></div>
-              <div><div class="text-blue-200/70 text-xs uppercase font-bold">EPCOT</div><div class="text-white font-semibold">Luminous • World Showcase</div></div>
-              <div><div class="text-blue-200/70 text-xs uppercase font-bold">Hollywood Studios</div><div class="text-white font-semibold">Fantasmic! • Sunset Blvd</div></div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] uppercase tracking-[0.2em] text-[#F5C542] font-bold">Orlando Time</div>
+              <div id="terraceSideClock" class="text-xl sm:text-2xl font-black text-white tabular-nums">12:00 PM</div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-white/10">
+              <div class="text-[10px] uppercase tracking-[0.2em] text-blue-200/75 font-bold mb-2">
+                ✨ Tonight's Nighttime Spectaculars
+              </div>
+              <div id="terraceShowList" class="space-y-2">
+                <button type="button" data-yt="ypp4iuJUW2I" data-show="Happily Ever After" class="terrace-show-btn tv-focusable w-full text-left px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 transition-all cursor-pointer flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] text-[#F5C542] uppercase font-bold tracking-wider">🏰 Magic Kingdom</div>
+                    <div class="text-sm font-bold text-white truncate">Happily Ever After</div>
+                    <div class="text-[11px] text-blue-200/70">Nightly Fireworks • Watch</div>
+                  </div>
+                  <span class="show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-blue-100">▶</span>
+                </button>
+                <button type="button" data-yt="fgDsi9dUQp8" data-show="Disney Starlight Parade" class="terrace-show-btn tv-focusable w-full text-left px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 transition-all cursor-pointer flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] text-sky-300 uppercase font-bold tracking-wider">✨ Magic Kingdom</div>
+                    <div class="text-sm font-bold text-white truncate">Disney Starlight Parade</div>
+                    <div class="text-[11px] text-blue-200/70">Nighttime Parade • Watch</div>
+                  </div>
+                  <span class="show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-blue-100">▶</span>
+                </button>
+                <button type="button" data-yt="Fb7uwyGj4OE" data-show="Luminous: The Symphony of Us" class="terrace-show-btn tv-focusable w-full text-left px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 transition-all cursor-pointer flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] text-fuchsia-300 uppercase font-bold tracking-wider">🌐 EPCOT</div>
+                    <div class="text-sm font-bold text-white truncate">Luminous: The Symphony of Us</div>
+                    <div class="text-[11px] text-blue-200/70">World Showcase Lagoon • Watch</div>
+                  </div>
+                  <span class="show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-blue-100">▶</span>
+                </button>
+                <button type="button" data-yt="0V34o4m_2T0" data-show="Fantasmic!" class="terrace-show-btn tv-focusable w-full text-left px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 transition-all cursor-pointer flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] text-amber-300 uppercase font-bold tracking-wider">🎬 Hollywood Studios</div>
+                    <div class="text-sm font-bold text-white truncate">Fantasmic!</div>
+                    <div class="text-[11px] text-blue-200/70">Sunset Blvd Amphitheater • Watch</div>
+                  </div>
+                  <span class="show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-blue-100">▶</span>
+                </button>
+              </div>
             </div>
           </div>
-          <div class="text-xs text-blue-200/65">
-            Tip: Paste any YouTube 4K Disney fireworks or live park webcam link above to watch on your TV.
+          <div class="text-[11px] text-blue-200/65">
+            Select any show above to stream on your terrace, or paste another link up top.
           </div>
         </div>
       </div>
@@ -2848,24 +2884,63 @@
     getEl('parksSortSelect')?.addEventListener('change', () => loadParksDashboard(false));
     getEl('parksRefreshBtn')?.addEventListener('click', () => loadParksDashboard(true));
 
-    // Terrace YouTube Embed
+    // Terrace YouTube Embed & Nighttime Spectaculars Selector
+    let terraceVideoActive = false;
+
+    function updateTerraceShowButtons(activeVideoId) {
+      document.querySelectorAll('.terrace-show-btn').forEach((btn) => {
+        const isActive = activeVideoId && btn.dataset.yt === activeVideoId;
+        btn.classList.toggle('border-[#F5C542]', isActive);
+        btn.classList.toggle('bg-[#F5C542]/20', isActive);
+        btn.classList.toggle('border-white/15', !isActive);
+        btn.classList.toggle('bg-white/5', !isActive);
+        const badge = btn.querySelector('.show-badge');
+        if (badge) {
+          badge.textContent = isActive ? 'LIVE' : '▶';
+          badge.className = isActive
+            ? 'show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#F5C542] text-[#081633]'
+            : 'show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-blue-100';
+        }
+      });
+    }
+
+    function playTerraceVideo(videoId) {
+      if (!videoId) return;
+      terraceVideoActive = true;
+      // Pause background synth so YouTube show audio plays cleanly without overlap
+      mainStreetEngine.stop();
+      bayouEngine.stop();
+      if (riversideAudioEl) riversideAudioEl.pause();
+      const iframe = getEl('terraceIframe');
+      if (iframe) {
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+        iframe.classList.remove('hidden');
+      }
+      getEl('terraceAmbientStage')?.classList.add('hidden');
+      updateTerraceShowButtons(videoId);
+    }
+
+    function stopTerraceVideo(resumeAudio = true) {
+      terraceVideoActive = false;
+      const iframe = getEl('terraceIframe');
+      if (iframe) { iframe.src = ''; iframe.classList.add('hidden'); }
+      getEl('terraceAmbientStage')?.classList.remove('hidden');
+      updateTerraceShowButtons(null);
+      if (resumeAudio) syncActiveAudio();
+    }
+
+    document.querySelectorAll('.terrace-show-btn').forEach((btn) => {
+      btn.addEventListener('click', () => playTerraceVideo(btn.dataset.yt));
+    });
+
     getEl('terraceUrlForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = (getEl('terraceUrlInput')?.value || '').trim();
       const m = /^[a-zA-Z0-9_-]{11}$/.test(val) ? [null, val] : val.match(/(?:v=|\/embed\/|youtu\.be\/|\/live\/)([a-zA-Z0-9_-]{11})/);
       if (!m) return;
-      const iframe = getEl('terraceIframe');
-      if (iframe) {
-        iframe.src = `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0`;
-        iframe.classList.remove('hidden');
-      }
-      getEl('terraceAmbientStage')?.classList.add('hidden');
+      playTerraceVideo(m[1]);
     });
-    getEl('terraceAmbientBtn')?.addEventListener('click', () => {
-      const iframe = getEl('terraceIframe');
-      if (iframe) { iframe.src = ''; iframe.classList.add('hidden'); }
-      getEl('terraceAmbientStage')?.classList.remove('hidden');
-    });
+    getEl('terraceAmbientBtn')?.addEventListener('click', () => stopTerraceVideo(true));
     getEl('terraceClockToggleBtn')?.addEventListener('click', (e) => {
       const sb = getEl('terraceSplitSidebar');
       if (!sb) return;
@@ -2958,158 +3033,166 @@
      * 12. ANIMATED ATMOSPHERIC CANVASES (TINKERBELL PIXIE DUST, FIREFLIES, FIREWORKS)
      * ============================================================================
      */
+    const canvasResizers = [];
+    function resizeAllCanvases() {
+      canvasResizers.forEach((fn) => { try { fn(); } catch {} });
+    }
+    window.addEventListener('resize', resizeAllCanvases);
+
     function spawnMickeySparks(arr, x, y, col, scale, useAlphaKey) {
       const add = (vx, vy) => {
         if (useAlphaKey) arr.push({ x, y, vx, vy, alpha: 1, col, isMickey: true });
         else arr.push({ x, y, vx, vy, a: 1, col, isMickey: true });
       };
-      // Main Mickey head ring (20 sparks)
-      const headR = 2.0 * scale;
-      for (let k = 0; k < 20; k++) {
-        const a = (Math.PI * 2 * k) / 20;
+      // Main Mickey head ring (16 sparks)
+      const headR = 1.95 * scale;
+      for (let k = 0; k < 16; k++) {
+        const a = (Math.PI * 2 * k) / 16;
         add(Math.cos(a) * headR, Math.sin(a) * headR);
       }
-      // Left & Right Mickey ears (11 sparks each)
-      const earR = 1.12 * scale;
-      const earOffX = 1.62 * scale;
-      const earOffY = -1.68 * scale;
-      for (let k = 0; k < 11; k++) {
-        const a = (Math.PI * 2 * k) / 11;
+      // Left & Right Mickey ears (9 sparks each)
+      const earR = 1.08 * scale;
+      const earOffX = 1.58 * scale;
+      const earOffY = -1.64 * scale;
+      for (let k = 0; k < 9; k++) {
+        const a = (Math.PI * 2 * k) / 9;
         add(-earOffX + Math.cos(a) * earR, earOffY + Math.sin(a) * earR);
         add(earOffX + Math.cos(a) * earR, earOffY + Math.sin(a) * earR);
       }
     }
 
-    function draw4PointStar(ctx, x, y, r, color, alpha) {
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+    // Ultra-lightweight 4-point cross sparkle (zero save/restore, zero Bezier paths)
+    function drawFastSparkle(ctx, x, y, r, color, alpha) {
+      ctx.globalAlpha = alpha < 0 ? 0 : alpha > 1 ? 1 : alpha;
       ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(x, y - r);
-      ctx.quadraticCurveTo(x + r * 0.18, y - r * 0.18, x + r, y);
-      ctx.quadraticCurveTo(x + r * 0.18, y + r * 0.18, x, y + r);
-      ctx.quadraticCurveTo(x - r * 0.18, y + r * 0.18, x - r, y);
-      ctx.quadraticCurveTo(x - r * 0.18, y - r * 0.18, x, y - r);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+      const thin = Math.max(1, r * 0.28);
+      ctx.fillRect(x - r, y - thin * 0.5, r * 2, thin);
+      ctx.fillRect(x - thin * 0.5, y - r, thin, r * 2);
     }
 
     function startResortFxCanvas() {
       const canvas = getEl('resortFxCanvas');
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const SCALE = 0.5;
-      let w = 0, h = 0, t = 0, lastFrame = 0;
-      const stars = Array.from({ length: 50 }, () => ({ x: Math.random(), y: Math.random() * 0.55, r: 0.6 + Math.random() * 1.1, ph: Math.random() * 6.28 }));
-      const clouds = Array.from({ length: 4 }, (_, i) => ({ x: i * 0.28, y: 0.12 + (i % 3) * 0.10, s: 75 + i * 20, sp: 0.00035 + i * 0.00008 }));
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const SCALE = 0.45;
+      let w = 0, h = 0, t = 0, lastFrame = 0, skyGrad = null;
+      const stars = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random() * 0.52, r: 1 + Math.random() * 1.4, ph: Math.random() * 6.28 }));
+      const clouds = Array.from({ length: 4 }, (_, i) => ({ x: i * 0.28, y: 0.12 + (i % 3) * 0.09, rx: 75 + i * 18, ry: 18 + (i % 2) * 6, sp: 0.00032 + i * 0.00007 }));
       const dust = [], rockets = [], shells = [];
-      let nextRocket = 25;
+      let nextRocket = 30;
 
       function resize() {
-        w = canvas.width = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
-        h = canvas.height = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
+        const cw = canvas.clientWidth || window.innerWidth;
+        const ch = canvas.clientHeight || window.innerHeight;
+        if (!cw || !ch) return;
+        w = canvas.width = Math.max(320, Math.floor(cw * SCALE));
+        h = canvas.height = Math.max(180, Math.floor(ch * SCALE));
+        skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, '#071b4a');
+        skyGrad.addColorStop(0.42, '#0f3c91');
+        skyGrad.addColorStop(0.78, '#1e69d2');
+        skyGrad.addColorStop(1, '#123e85');
       }
       resize();
-      window.addEventListener('resize', resize);
+      canvasResizers.push(resize);
 
       function frame(now) {
         requestAnimationFrame(frame);
-        if (currentView !== 'resort') return;
-        if (now - lastFrame < 33) return;
+        if (currentView !== 'resort' || !w || !h) return;
+        if (now - lastFrame < 36) return;
         lastFrame = now;
-        const tw = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
-        const th = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
-        if (canvas.width !== tw || canvas.height !== th) resize();
-        t += 0.024;
+        t += 0.026;
 
-        // Royal-blue Resort TV Sky
-        const sky = ctx.createLinearGradient(0, 0, 0, h);
-        sky.addColorStop(0, '#071b4a');
-        sky.addColorStop(0.42, '#0f3c91');
-        sky.addColorStop(0.78, '#1e69d2');
-        sky.addColorStop(1, '#123e85');
-        ctx.fillStyle = sky;
+        // Cached Royal-blue Resort TV Sky (zero gradient allocation)
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = skyGrad || '#0f3c91';
         ctx.fillRect(0, 0, w, h);
 
-        // Twinkling Stars
-        stars.forEach((s) => {
-          const a = 0.25 + 0.55 * Math.sin(t * 2.2 + s.ph);
-          ctx.fillStyle = `rgba(255, 250, 230, ${a.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); ctx.fill();
-        });
+        // Twinkling Stars (fast fillRect)
+        ctx.fillStyle = '#fffae6';
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          ctx.globalAlpha = 0.25 + 0.55 * Math.sin(t * 2.2 + s.ph);
+          ctx.fillRect(s.x * w, s.y * h, s.r, s.r);
+        }
 
-        // Soft Drifting Clouds
-        clouds.forEach((c) => {
+        // Soft Drifting Clouds (flat layered ovals, zero radialGradient)
+        ctx.fillStyle = '#ffffff';
+        for (let i = 0; i < clouds.length; i++) {
+          const c = clouds[i];
           c.x = (c.x + c.sp) % 1.3;
           const cx = (c.x - 0.15) * w, cy = c.y * h;
-          const g = ctx.createRadialGradient(cx, cy, c.s * 0.15, cx, cy, c.s);
-          g.addColorStop(0, 'rgba(255, 255, 255, 0.15)');
-          g.addColorStop(1, 'rgba(255, 255, 255, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.ellipse(cx, cy, c.s * 1.4, c.s * 0.42, 0, 0, Math.PI * 2); ctx.fill();
-        });
+          ctx.globalAlpha = 0.07;
+          ctx.beginPath(); ctx.ellipse(cx, cy, c.rx, c.ry, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 0.06;
+          ctx.beginPath(); ctx.ellipse(cx + c.rx * 0.18, cy - c.ry * 0.2, c.rx * 0.6, c.ry * 0.7, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
 
         if (settings.fxIntensity === 'off') return;
 
-        // Tinkerbell Golden Pixie Dust Trail curving & looping across the sky
+        // Tinkerbell Golden Pixie Dust Trail (bounded array, zero gradients)
         const tx = w * 0.5 + Math.sin(t * 0.85) * (w * 0.37) + Math.cos(t * 1.65) * (w * 0.06);
-        const ty = h * 0.26 + Math.sin(t * 1.7) * (h * 0.15);
-        const emit = settings.fxIntensity === 'high' ? 4 : 3;
-        for (let i = 0; i < emit; i++) {
+        const ty = h * 0.25 + Math.sin(t * 1.7) * (h * 0.14);
+        const emit = settings.fxIntensity === 'high' ? 3 : 2;
+        for (let i = 0; i < emit && dust.length < 44; i++) {
           dust.push({
             x: tx + (Math.random() - 0.5) * 6,
             y: ty + (Math.random() - 0.5) * 6,
-            vx: (Math.random() - 0.5) * 0.7,
-            vy: 0.25 + Math.random() * 0.7,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: 0.25 + Math.random() * 0.65,
             a: 1,
-            r: 0.9 + Math.random() * 1.5,
-            star: Math.random() < 0.32
+            r: 1.4 + Math.random() * 1.6,
+            star: Math.random() < 0.28
           });
         }
         for (let i = dust.length - 1; i >= 0; i--) {
           const p = dust[i];
-          p.x += p.vx; p.y += p.vy; p.a -= 0.024;
+          p.x += p.vx; p.y += p.vy; p.a -= 0.028;
           if (p.a <= 0) { dust.splice(i, 1); continue; }
           if (p.star) {
-            draw4PointStar(ctx, p.x, p.y, p.r * 2.2, '#fff7cc', p.a);
+            drawFastSparkle(ctx, p.x, p.y, p.r * 1.8, '#fff7cc', p.a);
           } else {
-            ctx.fillStyle = `rgba(255, 232, 130, ${p.a.toFixed(2)})`;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = p.a;
+            ctx.fillStyle = '#ffe882';
+            ctx.fillRect(p.x, p.y, p.r, p.r);
           }
         }
-        // Bright Tinkerbell Core Orb + 4-Point Sparkle
-        const orb = ctx.createRadialGradient(tx, ty, 0.5, tx, ty, 15);
-        orb.addColorStop(0, 'rgba(255,255,255,1)');
-        orb.addColorStop(0.35, 'rgba(255,232,140,0.9)');
-        orb.addColorStop(1, 'rgba(255,215,90,0)');
-        ctx.fillStyle = orb;
-        ctx.beginPath(); ctx.arc(tx, ty, 15, 0, Math.PI * 2); ctx.fill();
-        draw4PointStar(ctx, tx, ty, 8 + Math.sin(t * 8) * 1.8, '#ffffff', 0.95);
+        // Lightweight Tinkerbell Glow Halo + Sparkle Cross
+        ctx.globalAlpha = 0.28;
+        ctx.fillStyle = '#ffd75a';
+        ctx.beginPath(); ctx.arc(tx, ty, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 0.65;
+        ctx.fillStyle = '#fff5b8';
+        ctx.beginPath(); ctx.arc(tx, ty, 4.5, 0, Math.PI * 2); ctx.fill();
+        drawFastSparkle(ctx, tx, ty, 7.5 + Math.sin(t * 8) * 1.5, '#ffffff', 0.95);
 
-        // Periodic Nightly Fireworks Rockets & Bursting Shells
-        if (--nextRocket <= 0) {
+        // Periodic Nightly Fireworks Rockets & Bursting Shells (with random Mickey!)
+        if (--nextRocket <= 0 && rockets.length < 2) {
           rockets.push({
             x: w * (0.15 + Math.random() * 0.7),
             y: h * 0.85,
             targetY: h * (0.14 + Math.random() * 0.26),
-            vy: -(5.5 + Math.random() * 2.0),
+            vy: -(5.2 + Math.random() * 1.8),
             col: ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'][Math.floor(Math.random() * 6)]
           });
-          nextRocket = settings.fxIntensity === 'high' ? 35 + Math.random() * 30 : 50 + Math.random() * 40;
+          nextRocket = settings.fxIntensity === 'high' ? 38 + Math.random() * 30 : 58 + Math.random() * 42;
         }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#fef08a';
         for (let i = rockets.length - 1; i >= 0; i--) {
           const r = rockets[i];
           r.y += r.vy;
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath(); ctx.arc(r.x, r.y, 1.4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(r.x - 1, r.y - 2, 2.2, 4);
           if (r.y <= r.targetY) {
-            if (Math.random() < 0.35) {
-              spawnMickeySparks(shells, r.x, r.y, r.col, 0.95, false);
-            } else {
-              for (let k = 0; k < 28; k++) {
-                const ang = (Math.PI * 2 * k) / 28, spd = 0.9 + Math.random() * 2.4;
-                shells.push({ x: r.x, y: r.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, col: r.col });
+            if (shells.length < 50) {
+              if (Math.random() < 0.38) {
+                spawnMickeySparks(shells, r.x, r.y, r.col, 0.9, false);
+              } else {
+                for (let k = 0; k < 22; k++) {
+                  const ang = (Math.PI * 2 * k) / 22, spd = 0.9 + Math.random() * 2.2;
+                  shells.push({ x: r.x, y: r.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, col: r.col });
+                }
               }
             }
             rockets.splice(i, 1);
@@ -3117,11 +3200,13 @@
         }
         for (let i = shells.length - 1; i >= 0; i--) {
           const s = shells[i];
-          s.x += s.vx; s.y += s.vy; if (s.isMickey) { s.vx *= 0.97; s.vy = s.vy * 0.97 + 0.022; s.a -= 0.024; } else { s.vy += 0.052; s.a -= 0.028; }
+          s.x += s.vx; s.y += s.vy;
+          if (s.isMickey) { s.vx *= 0.97; s.vy = s.vy * 0.97 + 0.02; s.a -= 0.024; }
+          else { s.vy += 0.05; s.a -= 0.03; }
           if (s.a <= 0) { shells.splice(i, 1); continue; }
           ctx.globalAlpha = s.a;
           ctx.fillStyle = s.col;
-          ctx.beginPath(); ctx.arc(s.x, s.y, 1.4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(s.x, s.y, 2.2, 2.2);
         }
         ctx.globalAlpha = 1;
       }
@@ -3131,52 +3216,56 @@
     function startRiversideFxCanvas() {
       const canvas = getEl('riversideFxCanvas');
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const SCALE = 0.5;
-      let w = 0, h = 0, t = 0, lastFrame = 0;
-      const fireflies = Array.from({ length: 28 }, () => ({
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const SCALE = 0.45;
+      let w = 0, h = 0, t = 0, lastFrame = 0, skyGrad = null;
+      const fireflies = Array.from({ length: 24 }, () => ({
         x: Math.random(), y: 0.42 + Math.random() * 0.48,
         vx: (Math.random() - 0.5) * 0.0009, vy: (Math.random() - 0.5) * 0.0005,
-        ph: Math.random() * 6.28, r: 1.4 + Math.random() * 1.5
+        ph: Math.random() * 6.28, r: 1.6 + Math.random() * 1.4
       }));
 
       function resize() {
-        w = canvas.width = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
-        h = canvas.height = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
+        const cw = canvas.clientWidth || window.innerWidth;
+        const ch = canvas.clientHeight || window.innerHeight;
+        if (!cw || !ch) return;
+        w = canvas.width = Math.max(320, Math.floor(cw * SCALE));
+        h = canvas.height = Math.max(180, Math.floor(ch * SCALE));
+        skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, '#14102b');
+        skyGrad.addColorStop(0.38, '#2d1e4a');
+        skyGrad.addColorStop(0.68, '#7c3a50');
+        skyGrad.addColorStop(0.84, '#d97745');
+        skyGrad.addColorStop(1, '#1a152e');
       }
       resize();
-      window.addEventListener('resize', resize);
+      canvasResizers.push(resize);
 
       function frame(now) {
         requestAnimationFrame(frame);
-        if (currentView !== 'riverside') return;
-        if (now - lastFrame < 33) return;
+        if (currentView !== 'riverside' || !w || !h) return;
+        if (now - lastFrame < 36) return;
         lastFrame = now;
-        const tw = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
-        const th = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
-        if (canvas.width !== tw || canvas.height !== th) resize();
         t += 0.044;
 
-        const sky = ctx.createLinearGradient(0, 0, 0, h);
-        sky.addColorStop(0, '#14102b');
-        sky.addColorStop(0.38, '#2d1e4a');
-        sky.addColorStop(0.68, '#7c3a50');
-        sky.addColorStop(0.84, '#d97745');
-        sky.addColorStop(1, '#1a152e');
-        ctx.fillStyle = sky;
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = skyGrad || '#2d1e4a';
         ctx.fillRect(0, 0, w, h);
 
-        fireflies.forEach((f) => {
+        for (let i = 0; i < fireflies.length; i++) {
+          const f = fireflies[i];
           f.x = (f.x + f.vx + 1) % 1;
           f.y = Math.max(0.38, Math.min(0.92, f.y + f.vy + Math.sin(t + f.ph) * 0.0004));
           const glow = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.8 + f.ph));
           const fx = f.x * w, fy = f.y * h;
-          const g = ctx.createRadialGradient(fx, fy, 0.4, fx, fy, f.r * 4);
-          g.addColorStop(0, `rgba(254, 240, 138, ${glow.toFixed(2)})`);
-          g.addColorStop(1, 'rgba(251, 191, 36, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(fx, fy, f.r * 4, 0, Math.PI * 2); ctx.fill();
-        });
+          ctx.globalAlpha = glow * 0.26;
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.arc(fx, fy, f.r * 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = glow;
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(fx - 1, fy - 1, f.r, f.r);
+        }
+        ctx.globalAlpha = 1;
       }
       requestAnimationFrame(frame);
     }
@@ -3185,56 +3274,57 @@
       const canvas = getEl(canvasId);
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const SCALE = 0.5;
-      let w = 0, h = 0, timer = 10, lastFrame = 0;
+      const SCALE = 0.45;
+      let w = 0, h = 0, timer = 12, lastFrame = 0;
       const rockets = [], sparks = [];
 
       function resize() {
-        w = canvas.width = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
-        h = canvas.height = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
+        const cw = canvas.clientWidth || window.innerWidth;
+        const ch = canvas.clientHeight || window.innerHeight;
+        if (!cw || !ch) return;
+        w = canvas.width = Math.max(320, Math.floor(cw * SCALE));
+        h = canvas.height = Math.max(180, Math.floor(ch * SCALE));
       }
       resize();
-      window.addEventListener('resize', resize);
+      canvasResizers.push(resize);
 
       function loop(now) {
         requestAnimationFrame(loop);
-        if (currentView !== viewName) return;
-        if (now - lastFrame < 33) return;
+        if (currentView !== viewName || !w || !h) return;
+        if (viewName === 'terrace' && terraceVideoActive) return;
+        if (settings.fxIntensity === 'off') return;
+        if (now - lastFrame < 36) return;
         lastFrame = now;
-        const cw = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
-        const ch = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
-        if (cw > 0 && ch > 0 && (canvas.width !== cw || canvas.height !== ch)) {
-          w = canvas.width = cw;
-          h = canvas.height = ch;
-        }
-        if (w <= 0 || h <= 0) return;
 
+        ctx.globalAlpha = 1;
         ctx.fillStyle = 'rgba(4, 10, 26, 0.28)';
         ctx.fillRect(0, 0, w, h);
 
-        if (--timer <= 0) {
+        if (--timer <= 0 && rockets.length < 2) {
           rockets.push({
             x: w * (0.14 + Math.random() * 0.72),
             y: h * 0.85,
             targetY: h * (0.12 + Math.random() * 0.32),
-            vy: -(6.0 + Math.random() * 2.2),
+            vy: -(5.6 + Math.random() * 2.0),
             col: ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'][Math.floor(Math.random() * 6)]
           });
-          timer = 15 + Math.random() * 20;
+          timer = 18 + Math.random() * 22;
         }
 
+        ctx.fillStyle = '#fef08a';
         for (let i = rockets.length - 1; i >= 0; i--) {
           const r = rockets[i];
           r.y += r.vy;
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath(); ctx.arc(r.x, r.y, 1.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(r.x - 1, r.y - 2, 2.2, 4);
           if (r.y <= r.targetY) {
-            if (Math.random() < 0.35) {
-              spawnMickeySparks(sparks, r.x, r.y, r.col, 1.0, true);
-            } else {
-              for (let k = 0; k < 34; k++) {
-                const a = (Math.PI * 2 * k) / 34, s = 1.0 + Math.random() * 2.8;
-                sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, alpha: 1, col: r.col });
+            if (sparks.length < 60) {
+              if (Math.random() < 0.38) {
+                spawnMickeySparks(sparks, r.x, r.y, r.col, 0.95, true);
+              } else {
+                for (let k = 0; k < 26; k++) {
+                  const a = (Math.PI * 2 * k) / 26, s = 0.95 + Math.random() * 2.5;
+                  sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, alpha: 1, col: r.col });
+                }
               }
             }
             rockets.splice(i, 1);
@@ -3244,16 +3334,17 @@
         const waterLine = h * 0.82;
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
-          s.x += s.vx; s.y += s.vy; if (s.isMickey) { s.vx *= 0.97; s.vy = s.vy * 0.97 + 0.024; s.alpha -= 0.024; } else { s.vy += 0.064; s.alpha -= 0.028; }
+          s.x += s.vx; s.y += s.vy;
+          if (s.isMickey) { s.vx *= 0.97; s.vy = s.vy * 0.97 + 0.022; s.alpha -= 0.024; }
+          else { s.vy += 0.06; s.alpha -= 0.03; }
           if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
           ctx.globalAlpha = s.alpha;
           ctx.fillStyle = s.col;
-          ctx.beginPath(); ctx.arc(s.x, s.y, 1.5, 0, Math.PI * 2); ctx.fill();
-          // Shimmering Seven Seas Lagoon water reflection on Virtual Terrace
+          ctx.fillRect(s.x, s.y, 2.2, 2.2);
           if (withWaterReflections && s.y < waterLine) {
             const reflY = waterLine + (waterLine - s.y) * 0.22;
-            ctx.globalAlpha = s.alpha * 0.28;
-            ctx.fillRect(s.x - 2.5, reflY, 5, 1.5);
+            ctx.globalAlpha = s.alpha * 0.26;
+            ctx.fillRect(s.x - 2, reflY, 4.5, 1.5);
           }
         }
         ctx.globalAlpha = 1;
@@ -3267,9 +3358,13 @@
      * ============================================================================
      */
     function switchView(viewName) {
+      if (currentView === 'terrace' && viewName !== 'terrace' && terraceVideoActive) {
+        stopTerraceVideo(false);
+      }
       currentView = viewName;
       document.querySelectorAll('.view-panel').forEach((el) => el.classList.add('hidden'));
       getEl(`view-${viewName}`)?.classList.remove('hidden');
+      requestAnimationFrame(resizeAllCanvases);
 
       document.querySelectorAll('#bottomNavBar .nav-pill').forEach((btn) => {
         const t = btn.dataset.view;
