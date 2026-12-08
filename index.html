@@ -96,8 +96,8 @@
       100% { transform: translateX(-320px) translateY(0px); }
     }
     @keyframes skylinerGlide {
-      0% { transform: translate(-120px, 0px); }
-      100% { transform: translate(2080px, -170px); }
+      0% { transform: translate(-80px, 680px); }
+      100% { transform: translate(2000px, 510px); }
     }
     @keyframes birdsSoar {
       0% { transform: translate(-180px, 0px); }
@@ -164,6 +164,15 @@
       transform-origin: top center;
       animation: mossSway 5.5s ease-in-out infinite;
     }
+    @keyframes waterWheelSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .anim-waterwheel {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: waterWheelSpin 18s linear infinite;
+    }
 
     /* Bottom Nav Button Active States */
     .nav-pill { transition: all 0.2s ease; }
@@ -223,9 +232,144 @@
     /* Hide horizontal scrollbar on nav pill strip */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ====================================================================== */
+    /* MONORAIL DOORS STARTUP SPLASH (GPU-ACCELERATED, AUTO-REMOVED ON OPEN)  */
+    /* ====================================================================== */
+    #monorailSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent;
+      cursor: pointer;
+    }
+    .monorail-door {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(180deg, #f8fafc 0%, #e8eef5 52%, #cbd5e1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+      box-shadow: inset 0 0 40px rgba(15, 23, 42, 0.12);
+    }
+    .monorail-door-left {
+      border-right: 6px solid #0f172a;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45), inset -10px 0 18px rgba(15, 23, 42, 0.14);
+    }
+    .monorail-door-right {
+      border-left: 6px solid #0f172a;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.45), inset 10px 0 18px rgba(15, 23, 42, 0.14);
+    }
+    #monorailSplash.doors-open .monorail-door-left {
+      transform: translateX(-104%);
+    }
+    #monorailSplash.doors-open .monorail-door-right {
+      transform: translateX(104%);
+    }
+    /* Classic Monorail Red & Gold Stripe */
+    .monorail-stripe {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 63%;
+      height: 13%;
+      background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+      border-top: 4px solid #F5C542;
+      border-bottom: 4px solid #F5C542;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+    /* Authentic Mark VI Rounded Door Window */
+    .monorail-window {
+      position: relative;
+      z-index: 2;
+      width: 66%;
+      max-width: 360px;
+      height: 38%;
+      margin-bottom: 14vh;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #0b1b3d 0%, #153166 48%, #071126 100%);
+      border: 7px solid #64748b;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+    .monorail-window::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 40%);
+      pointer-events: none;
+    }
+    /* Center Safety Plaque & Status Light */
+    .monorail-center-badge {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 105;
+      text-align: center;
+      background: #07142e;
+      border: 2.5px solid #F5C542;
+      border-radius: 18px;
+      padding: 14px 26px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+      max-width: 88vw;
+    }
+    #monorailSplash.doors-open .monorail-center-badge {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+    .monorail-status-light {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #f59e0b;
+      box-shadow: 0 0 12px #f59e0b;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #monorailSplash.doors-ready .monorail-status-light {
+      background: #34d399;
+      box-shadow: 0 0 16px #34d399;
+    }
   </style>
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- ====================================================================== -->
+  <!-- 0. MONORAIL DOORS STARTUP SPLASH (SLIDES OPEN TO HOME SCREEN)          -->
+  <!-- ====================================================================== -->
+  <div id="monorailSplash" role="presentation" aria-label="Opening Monorail Doors">
+    <div class="monorail-door monorail-door-left">
+      <div class="monorail-window"></div>
+      <div class="monorail-stripe"></div>
+    </div>
+    <div class="monorail-door monorail-door-right">
+      <div class="monorail-window"></div>
+      <div class="monorail-stripe"></div>
+    </div>
+    <div class="monorail-center-badge">
+      <div class="flex items-center justify-center gap-2 mb-1.5">
+        <span class="monorail-status-light"></span>
+        <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.25em] text-[#F5C542]">Monorail Resort Line</span>
+      </div>
+      <div class="text-sm sm:text-lg font-extrabold text-white tracking-wide">
+        Please stand clear of the doors.
+      </div>
+      <div class="text-[11px] sm:text-xs font-medium text-blue-200/85 italic mt-0.5">
+        Por favor manténganse alejado de las puertas.
+      </div>
+    </div>
+  </div>
 
   <!-- ====================================================================== -->
   <!-- 1. PERSISTENT TOP HEADER BAR (VISIBLE ON EVERY SCREEN)                 -->
@@ -320,7 +464,7 @@
       </div>
 
       <!-- LAYER 3: Translucent UI Overlay -->
-      <div id="resortOverlayScroll" class="relative z-20 flex flex-col justify-between h-full px-4 sm:px-10 lg:px-14 pt-3 sm:pt-5 pb-3 sm:pb-4 overflow-y-auto custom-scroll pointer-events-auto">
+      <div id="resortOverlayScroll" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-20 flex flex-col justify-between h-full px-4 sm:px-10 lg:px-14 pt-3 sm:pt-5 pb-3 sm:pb-4 overflow-y-auto custom-scroll pointer-events-auto">
         <!-- Top Row: Park Headline & Cycle Controls -->
         <div class="flex flex-wrap items-start justify-between gap-2 sm:gap-4 pointer-events-auto">
           <div id="resortHeadlineWrap" class="park-text-anim min-w-0">
@@ -349,7 +493,7 @@
         <!-- Middle Row: Translucent Park Hours & Live Weather Card -->
         <div class="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-3 sm:gap-6 my-auto py-2 sm:py-4 pb-3 sm:pb-6 lg:pb-10">
           <!-- Park Hours Glass Panel -->
-          <div id="resortHoursBlock" class="park-text-anim w-full max-w-md lg:max-w-lg bg-[#061538]/50 backdrop-blur-md border border-white/15 rounded-2xl px-4 sm:px-7 py-3.5 sm:py-5 space-y-2 sm:space-y-3 shadow-2xl">
+          <div id="resortHoursBlock" class="park-text-anim w-full max-w-md lg:max-w-lg bg-[#061538]/85 border border-white/15 rounded-2xl px-4 sm:px-7 py-3.5 sm:py-5 space-y-2 sm:space-y-3 shadow-2xl">
             <div>
               <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-blue-200/90 font-semibold">Today's Hours</div>
               <div id="resortTodayHours" class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tv-text-shadow">8:00 AM - 10:00 PM</div>
@@ -367,7 +511,7 @@
           </div>
 
           <!-- Frosted-Glass Live Park Weather Card -->
-          <div id="resortWeatherCard" class="park-text-anim w-full max-w-md lg:max-w-[330px] bg-[#061538]/55 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 sm:p-4 shadow-2xl">
+          <div id="resortWeatherCard" class="park-text-anim w-full max-w-md lg:max-w-[330px] bg-[#061538]/85 border border-white/20 rounded-2xl p-3.5 sm:p-4 shadow-2xl">
             <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
@@ -464,18 +608,66 @@
             </g>
           </g>
 
-          <!-- Alligator Bayou Rustic Cypress Lodge & Lantern Boardwalk (Left) -->
-          <g transform="translate(210, 680)">
-            <rect x="0" y="55" width="290" height="85" fill="#3d271d" />
-            <polygon points="-24,58 145,6 314,58" fill="#1f1917" />
-            <rect x="42" y="76" width="34" height="34" fill="#fbbf24" opacity="0.9" />
-            <rect x="128" y="76" width="34" height="34" fill="#fbbf24" opacity="0.9" />
-            <rect x="214" y="76" width="34" height="34" fill="#fbbf24" opacity="0.9" />
-            <rect x="-50" y="136" width="400" height="12" fill="#4a3124" />
-            <circle cx="-20" cy="112" r="24" fill="url(#lanternGlow)" />
-            <circle cx="-20" cy="112" r="5" fill="#fef08a" />
-            <circle cx="320" cy="112" r="24" fill="url(#lanternGlow)" />
-            <circle cx="320" cy="112" r="5" fill="#fef08a" />
+          <!-- Riverside Mill (Cotton Mill Building + Rotating Water Wheel on Left) -->
+          <g transform="translate(220, 565)">
+            <!-- Mill Main Timber Building -->
+            <rect x="20" y="108" width="310" height="162" fill="#5c2c22" stroke="#2c140f" stroke-width="3" />
+            <!-- Clerestory Upper Monitor Roof -->
+            <rect x="75" y="54" width="200" height="56" fill="#4a221a" stroke="#2c140f" stroke-width="2.5" />
+            <polygon points="56,58 175,10 294,58" fill="#1f2937" />
+            <!-- Main Pitched Roof -->
+            <polygon points="-8,112 175,46 358,112" fill="#27272a" />
+            <!-- Brick Mill Chimney -->
+            <rect x="255" y="12" width="28" height="72" fill="#7c2d12" />
+            <rect x="250" y="8" width="38" height="8" fill="#431407" />
+            <!-- Warm Glowing Mill Windows -->
+            <g fill="#fbbf24" opacity="0.92">
+              <rect x="98" y="70" width="26" height="24" rx="2" />
+              <rect x="142" y="70" width="26" height="24" rx="2" />
+              <rect x="186" y="70" width="26" height="24" rx="2" />
+              <rect x="230" y="70" width="26" height="24" rx="2" />
+              <rect x="48" y="138" width="34" height="44" rx="3" />
+              <rect x="108" y="138" width="34" height="44" rx="3" />
+              <rect x="168" y="138" width="34" height="44" rx="3" />
+              <rect x="228" y="138" width="34" height="44" rx="3" />
+              <rect x="48" y="202" width="34" height="44" rx="3" />
+              <rect x="108" y="202" width="34" height="44" rx="3" />
+              <rect x="228" y="202" width="34" height="44" rx="3" />
+            </g>
+            <!-- Mill Archway Entrance -->
+            <path d="M164,270 L164,208 Q185,188 206,208 L206,270 Z" fill="#f59e0b" />
+            <!-- Wooden Porch & Lanterns -->
+            <rect x="-18" y="264" width="385" height="12" fill="#3f271c" />
+            <circle cx="4" cy="240" r="24" fill="url(#lanternGlow)" />
+            <circle cx="4" cy="240" r="5" fill="#fef08a" />
+            <circle cx="344" cy="240" r="24" fill="url(#lanternGlow)" />
+            <circle cx="344" cy="240" r="5" fill="#fef08a" />
+            <!-- Millrace Flume / Water Trough -->
+            <rect x="330" y="168" width="84" height="14" fill="#3f271c" />
+            <rect x="330" y="164" width="84" height="5" fill="#7dd3fc" opacity="0.7" />
+            <!-- Rotating Wooden Water Wheel -->
+            <g transform="translate(388, 224)">
+              <g class="anim-waterwheel">
+                <circle cx="0" cy="0" r="66" fill="none" stroke="#78350f" stroke-width="10" />
+                <circle cx="0" cy="0" r="50" fill="none" stroke="#92400e" stroke-width="4" />
+                <g stroke="#78350f" stroke-width="6">
+                  <line x1="-66" y1="0" x2="66" y2="0" />
+                  <line x1="0" y1="-66" x2="0" y2="66" />
+                  <line x1="-47" y1="-47" x2="47" y2="47" />
+                  <line x1="47" y1="-47" x2="-47" y2="47" />
+                </g>
+                <!-- Paddle Blades -->
+                <g fill="#b45309">
+                  <rect x="-8" y="-73" width="16" height="12" rx="2" />
+                  <rect x="-8" y="61" width="16" height="12" rx="2" />
+                  <rect x="-73" y="-8" width="12" height="16" rx="2" />
+                  <rect x="61" y="-8" width="12" height="16" rx="2" />
+                </g>
+                <circle cx="0" cy="0" r="12" fill="#451a03" stroke="#d97706" stroke-width="3" />
+              </g>
+              <!-- Water Wheel Splash Foam -->
+              <ellipse cx="0" cy="64" rx="46" ry="7" fill="#bae6fd" opacity="0.4" />
+            </g>
           </g>
 
           <!-- Live Oak & Cypress Trees Draped in Swaying Spanish Moss -->
@@ -521,26 +713,26 @@
         </svg>
       </div>
 
-      <!-- Top Overlay Content: Title + 3 Frosted-Glass Cards -->
-      <div class="relative z-20 flex-1 overflow-y-auto custom-scroll px-4 sm:px-9 pt-4 sm:pt-6 pb-4 flex flex-col gap-4">
-        <div class="flex flex-wrap items-end justify-between gap-3">
+      <!-- Top Overlay Content: Title + Compact 3-Column Cards (Leaves Lower Vista Open for Mill & Magnolia Bend) -->
+      <div style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-20 flex-1 overflow-y-auto custom-scroll px-4 sm:px-8 pt-3 sm:pt-4 pb-28 sm:pb-44 flex flex-col gap-3">
+        <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <div class="text-xs uppercase tracking-[0.25em] text-amber-300 font-bold tv-text-shadow">
+            <div class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-amber-300 font-bold tv-text-shadow">
               Disney's Port Orleans Resort
             </div>
-            <h2 class="font-serif-display text-2xl sm:text-4xl lg:text-5xl font-black text-amber-50 tracking-tight tv-text-shadow">
+            <h2 class="font-serif-display text-2xl sm:text-3xl lg:text-4xl font-black text-amber-50 tracking-tight tv-text-shadow">
               Port Orleans – Riverside
             </h2>
           </div>
-          <div class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 text-xs font-bold tracking-wider">
-            🎺 Sassagoula River &amp; Magnolia Bend
+          <div class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-300/45 text-amber-100 text-[11px] font-bold tracking-wider">
+            🎺 Riverside Mill &amp; Magnolia Bend
           </div>
         </div>
 
-        <!-- 3 Frosted-Glass Resort Info Cards -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 max-w-6xl">
+        <!-- 3 Compact Semi-Transparent Resort Info Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-6xl">
           <!-- Card 1: Live Weather -->
-          <div class="bg-[#120e26]/65 backdrop-blur-md border border-amber-300/25 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col justify-between">
+          <div class="bg-[#120e26]/72 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 pb-3 border-b border-amber-200/15">
               <div>
                 <div class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold">Live Resort Weather</div>
@@ -559,7 +751,7 @@
           </div>
 
           <!-- Card 2: Resort Highlights -->
-          <div class="bg-[#120e26]/65 backdrop-blur-md border border-amber-300/25 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-2.5">
+          <div class="bg-[#120e26]/72 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl space-y-2">
             <div class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold pb-2 border-b border-amber-200/15">
               Resort Highlights &amp; Hours
             </div>
@@ -572,7 +764,7 @@
           </div>
 
           <!-- Card 3: Riverside Audio (Auto-Load port-orleans.mp3 + IndexedDB + Bayou Jazz Fallback) -->
-          <div id="riversideDropZone" class="bg-[#120e26]/70 backdrop-blur-md border border-amber-300/35 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col justify-between gap-3">
+          <div id="riversideDropZone" class="bg-[#120e26]/72 border border-amber-300/40 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between gap-2.5">
             <div>
               <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-200/15">
                 <span class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold">Riverside Soundtrack</span>
@@ -715,7 +907,7 @@
         </div>
       </div>
 
-      <div id="parksGridScroll" class="flex-1 overflow-y-auto custom-scroll pr-1">
+      <div id="parksGridScroll" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="flex-1 min-h-0 overflow-y-auto custom-scroll pr-1">
         <div id="parksWaitGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 pb-3"></div>
       </div>
 
@@ -740,19 +932,19 @@
         </h2>
 
         <div id="vacCountdownGrid" class="grid grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto">
-          <div class="bg-[#081633]/80 backdrop-blur-md border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
+          <div class="bg-[#081633]/92 border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
             <div id="vacDays" class="text-3xl sm:text-6xl lg:text-7xl font-black text-white tabular-nums leading-none">45</div>
             <div class="text-[10px] sm:text-sm font-bold uppercase tracking-widest text-[#F5C542] mt-2">Days</div>
           </div>
-          <div class="bg-[#081633]/80 backdrop-blur-md border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
+          <div class="bg-[#081633]/92 border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
             <div id="vacHours" class="text-3xl sm:text-6xl lg:text-7xl font-black text-white tabular-nums leading-none">00</div>
             <div class="text-[10px] sm:text-sm font-bold uppercase tracking-widest text-[#F5C542] mt-2">Hours</div>
           </div>
-          <div class="bg-[#081633]/80 backdrop-blur-md border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
+          <div class="bg-[#081633]/92 border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
             <div id="vacMins" class="text-3xl sm:text-6xl lg:text-7xl font-black text-white tabular-nums leading-none">00</div>
             <div class="text-[10px] sm:text-sm font-bold uppercase tracking-widest text-[#F5C542] mt-2">Minutes</div>
           </div>
-          <div class="bg-[#081633]/80 backdrop-blur-md border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
+          <div class="bg-[#081633]/92 border border-[#F5C542]/40 rounded-2xl py-5 sm:py-7 px-2 shadow-2xl">
             <div id="vacSecs" class="text-3xl sm:text-6xl lg:text-7xl font-black text-[#F5C542] tabular-nums leading-none">00</div>
             <div class="text-[10px] sm:text-sm font-bold uppercase tracking-widest text-blue-200 mt-2">Seconds</div>
           </div>
@@ -873,7 +1065,7 @@
   </nav>
 
   <!-- Subtle Google TV Remote Hint Strip -->
-  <div class="fixed bottom-[64px] right-3 z-30 pointer-events-none hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-[#061026]/75 backdrop-blur-sm border border-white/15 text-[11px] font-medium text-blue-100/80 tracking-wide">
+  <div class="fixed bottom-[64px] right-3 z-30 pointer-events-none hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-[#061026]/90 border border-white/15 text-[11px] font-medium text-blue-100/80 tracking-wide">
     <span>◀▶▲▼ Navigate</span>
     <span class="text-[#F5C542]">·</span>
     <span>OK Select</span>
@@ -886,7 +1078,7 @@
   <!-- ====================================================================== -->
   <!-- 4. CUSTOMIZE SETTINGS MODAL                                            -->
   <!-- ====================================================================== -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4" role="dialog" aria-modal="true">
     <div class="bg-[#091838] border border-[#F5C542]/45 rounded-2xl w-full max-w-lg p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-4 border-b border-white/15">
         <h3 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
@@ -1044,18 +1236,28 @@
       const sharedDefs = `
         <defs>
           <linearGradient id="lagoon-${key}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0b2c66" stop-opacity="0.90" />
-            <stop offset="55%" stop-color="#071b42" stop-opacity="0.96" />
+            <stop offset="0%" stop-color="#0b2c66" stop-opacity="0.92" />
+            <stop offset="55%" stop-color="#071b42" stop-opacity="0.97" />
             <stop offset="100%" stop-color="#040f26" stop-opacity="1" />
           </linearGradient>
           <linearGradient id="stone-${key}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e2e8f0" />
-            <stop offset="55%" stop-color="#94a3b8" />
+            <stop offset="0%" stop-color="#f1f5f9" />
+            <stop offset="50%" stop-color="#cbd5e1" />
+            <stop offset="100%" stop-color="#475569" />
+          </linearGradient>
+          <linearGradient id="stoneDark-${key}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#94a3b8" />
             <stop offset="100%" stop-color="#334155" />
           </linearGradient>
           <linearGradient id="spire-${key}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3b82f6" />
-            <stop offset="100%" stop-color="#1d4ed8" />
+            <stop offset="0%" stop-color="#60a5fa" />
+            <stop offset="55%" stop-color="#2563eb" />
+            <stop offset="100%" stop-color="#1e3a8a" />
+          </linearGradient>
+          <linearGradient id="goldTrim-${key}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fde047" />
+            <stop offset="50%" stop-color="#F5C542" />
+            <stop offset="100%" stop-color="#d97706" />
           </linearGradient>
         </defs>
       `;
@@ -1093,17 +1295,17 @@
             <path d="M1570,890 L1590,545 L1610,890 M1572,550 L1608,550" />
           </g>
           <line x1="-80" y1="680" x2="2000" y2="510" stroke="#0f172a" stroke-width="3.5" opacity="0.85" />
-          <g class="anim-skyliner-1" transform="translate(-80, 680)">
+          <g class="anim-skyliner-1">
             <line x1="0" y1="0" x2="0" y2="26" stroke="#0f172a" stroke-width="3" />
             <rect x="-24" y="26" width="48" height="32" rx="8" fill="#F5C542" stroke="#0f172a" stroke-width="2.5" />
             <rect x="-17" y="32" width="34" height="12" rx="2" fill="#fef08a" />
           </g>
-          <g class="anim-skyliner-2" transform="translate(-80, 680)">
+          <g class="anim-skyliner-2">
             <line x1="0" y1="0" x2="0" y2="26" stroke="#0f172a" stroke-width="3" />
             <rect x="-24" y="26" width="48" height="32" rx="8" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5" />
             <rect x="-17" y="32" width="34" height="12" rx="2" fill="#e0f2fe" />
           </g>
-          <g class="anim-skyliner-3" transform="translate(-80, 680)">
+          <g class="anim-skyliner-3">
             <line x1="0" y1="0" x2="0" y2="26" stroke="#0f172a" stroke-width="3" />
             <rect x="-24" y="26" width="48" height="32" rx="8" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5" />
             <rect x="-17" y="32" width="34" height="12" rx="2" fill="#ffe4e6" />
@@ -1138,37 +1340,120 @@
         return `
           <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
             ${sharedDefs}
-            <path d="M0,890 Q320,835 660,865 T1920,860 L1920,1080 L0,1080 Z" fill="#0d2247" />
-            <path d="M80,885 L165,710 L215,755 L280,670 L345,760 L400,720 L480,885 Z" fill="#1e293b" opacity="0.88" />
-            <path d="M1480,885 Q1630,660 1780,885 Z" fill="#334155" opacity="0.85" />
-            <line x1="1630" y1="680" x2="1630" y2="885" stroke="#94a3b8" stroke-width="4" opacity="0.45" />
-            <g transform="translate(755, 345)">
-              <rect x="45" y="370" width="320" height="170" fill="url(#stone-mk)" />
-              <rect x="100" y="280" width="210" height="100" fill="url(#stone-mk)" />
-              <rect x="180" y="135" width="50" height="150" fill="url(#stone-mk)" />
-              <polygon points="205,15 174,140 236,140" fill="url(#spire-mk)" />
-              <line x1="205" y1="15" x2="205" y2="-10" stroke="#F5C542" stroke-width="4" />
-              <polygon points="205,-10 226,-2 205,6" fill="#F5C542" />
-              <rect x="112" y="190" width="32" height="100" fill="url(#stone-mk)" />
-              <polygon points="128,108 106,192 150,192" fill="url(#spire-mk)" />
-              <circle cx="128" cy="106" r="4" fill="#F5C542" />
-              <rect x="266" y="190" width="32" height="100" fill="url(#stone-mk)" />
-              <polygon points="282,108 260,192 304,192" fill="url(#spire-mk)" />
-              <circle cx="282" cy="106" r="4" fill="#F5C542" />
-              <rect x="56" y="255" width="30" height="125" fill="url(#stone-mk)" />
-              <polygon points="71,185 50,258 92,258" fill="url(#spire-mk)" />
-              <rect x="324" y="255" width="30" height="125" fill="url(#stone-mk)" />
-              <polygon points="339,185 318,258 360,258" fill="url(#spire-mk)" />
-              <path d="M180,540 L180,455 Q205,425 230,455 L230,540 Z" fill="#fbbf24" opacity="0.92" />
-              <rect x="136" y="310" width="16" height="32" rx="8" fill="#fde047" opacity="0.95" />
-              <rect x="197" y="302" width="16" height="38" rx="8" fill="#fde047" opacity="0.95" />
-              <rect x="258" y="310" width="16" height="32" rx="8" fill="#fde047" opacity="0.95" />
+            <defs>
+              <linearGradient id="btmrRock" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9a3412" />
+                <stop offset="55%" stop-color="#5c2416" />
+                <stop offset="100%" stop-color="#1e1b2e" />
+              </linearGradient>
+              <linearGradient id="spaceDome" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="65%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+            </defs>
+            <!-- Distant Treeline -->
+            <path d="M0,890 Q240,830 520,860 T1160,855 T1920,850 L1920,1080 L0,1080 Z" fill="#0d2247" />
+            <!-- Big Thunder Mountain Layered Red-Rock Buttes (Left) -->
+            <g>
+              <path d="M50,885 L125,740 L175,770 L235,665 L285,735 L335,685 L395,785 L455,750 L515,885 Z" fill="url(#btmrRock)" opacity="0.92" />
+              <path d="M125,740 L150,885 M235,665 L260,885 M335,685 L360,885" stroke="#3b160e" stroke-width="4" opacity="0.55" />
+              <rect x="218" y="758" width="38" height="24" fill="#1c1917" />
+              <polygon points="212,758 237,738 262,758" fill="#44403c" />
+              <rect x="232" y="766" width="10" height="10" fill="#fde047" opacity="0.85" />
             </g>
+            <!-- Main Street U.S.A. Rooflines Flanking Center -->
+            <g fill="#162850" opacity="0.9">
+              <rect x="520" y="795" width="195" height="90" />
+              <polygon points="520,795 570,758 620,795" />
+              <rect x="640" y="768" width="52" height="27" />
+              <rect x="1205" y="795" width="195" height="90" />
+              <polygon points="1280,795 1335,755 1390,795" />
+              <g fill="#fde047" opacity="0.72">
+                <rect x="542" y="815" width="14" height="22" rx="2" /><rect x="572" y="815" width="14" height="22" rx="2" />
+                <rect x="652" y="815" width="14" height="22" rx="2" /><rect x="682" y="815" width="14" height="22" rx="2" />
+                <rect x="1228" y="815" width="14" height="22" rx="2" /><rect x="1258" y="815" width="14" height="22" rx="2" />
+                <rect x="1320" y="815" width="14" height="22" rx="2" /><rect x="1350" y="815" width="14" height="22" rx="2" />
+              </g>
+            </g>
+            <!-- Space Mountain Ribbed Dome (Right) -->
+            <g>
+              <path d="M1455,885 Q1625,635 1795,885 Z" fill="url(#spaceDome)" opacity="0.92" />
+              <g stroke="#f8fafc" stroke-width="2.5" opacity="0.4" fill="none">
+                <path d="M1625,650 L1625,885" />
+                <path d="M1625,650 Q1555,765 1515,885" />
+                <path d="M1625,650 Q1695,765 1735,885" />
+                <path d="M1625,650 Q1515,755 1475,885" />
+                <path d="M1625,650 Q1735,755 1775,885" />
+              </g>
+              <rect x="1485" y="838" width="280" height="8" rx="4" fill="#38bdf8" opacity="0.45" />
+            </g>
+            <!-- Detailed Cinderella Castle (Center) -->
+            <g transform="translate(755, 330)">
+              <!-- Rear & Outer Battlement Walls -->
+              <rect x="28" y="388" width="354" height="167" fill="url(#stoneDark-mk)" />
+              <rect x="52" y="365" width="306" height="190" fill="url(#stone-mk)" />
+              <!-- Battlement Crenellations -->
+              <g fill="#e2e8f0">
+                <rect x="56" y="355" width="16" height="12" /><rect x="82" y="355" width="16" height="12" />
+                <rect x="312" y="355" width="16" height="12" /><rect x="338" y="355" width="16" height="12" />
+              </g>
+              <!-- Upper Keep -->
+              <rect x="108" y="275" width="194" height="105" fill="url(#stone-mk)" />
+              <!-- Far-Left & Far-Right Corner Turrets -->
+              <rect x="24" y="285" width="30" height="120" fill="url(#stone-mk)" />
+              <polygon points="39,215 18,288 60,288" fill="url(#spire-mk)" />
+              <circle cx="39" cy="212" r="3.5" fill="#F5C542" />
+              <rect x="356" y="285" width="30" height="120" fill="url(#stone-mk)" />
+              <polygon points="371,215 350,288 392,288" fill="url(#spire-mk)" />
+              <circle cx="371" cy="212" r="3.5" fill="#F5C542" />
+              <!-- Mid-Left & Mid-Right Turrets -->
+              <rect x="64" y="242" width="32" height="145" fill="url(#stone-mk)" />
+              <polygon points="80,164 58,245 102,245" fill="url(#spire-mk)" />
+              <line x1="80" y1="164" x2="80" y2="146" stroke="#F5C542" stroke-width="3" />
+              <rect x="314" y="242" width="32" height="145" fill="url(#stone-mk)" />
+              <polygon points="330,164 308,245 352,245" fill="url(#spire-mk)" />
+              <line x1="330" y1="164" x2="330" y2="146" stroke="#F5C542" stroke-width="3" />
+              <!-- Inner Tall Spires -->
+              <rect x="116" y="176" width="34" height="114" fill="url(#stone-mk)" />
+              <polygon points="133,92 110,180 156,180" fill="url(#spire-mk)" />
+              <line x1="133" y1="92" x2="133" y2="70" stroke="#F5C542" stroke-width="3" />
+              <polygon points="133,70 150,76 133,82" fill="#F5C542" />
+              <rect x="260" y="176" width="34" height="114" fill="url(#stone-mk)" />
+              <polygon points="277,92 254,180 300,180" fill="url(#spire-mk)" />
+              <line x1="277" y1="92" x2="277" y2="70" stroke="#F5C542" stroke-width="3" />
+              <polygon points="277,70 294,76 277,82" fill="#F5C542" />
+              <!-- Main Central Spire -->
+              <rect x="178" y="128" width="54" height="156" fill="url(#stone-mk)" />
+              <polygon points="205,6 171,134 239,134" fill="url(#spire-mk)" />
+              <rect x="176" y="130" width="58" height="6" fill="url(#goldTrim-mk)" />
+              <line x1="205" y1="6" x2="205" y2="-22" stroke="#F5C542" stroke-width="4" />
+              <polygon points="205,-22 232,-12 205,-2" fill="#F5C542" />
+              <!-- Castle Clock Face -->
+              <circle cx="205" cy="396" r="20" fill="#1e3a8a" stroke="#F5C542" stroke-width="3.5" />
+              <circle cx="205" cy="396" r="15" fill="#f8fafc" />
+              <line x1="205" y1="396" x2="205" y2="386" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="205" y1="396" x2="213" y2="396" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+              <!-- Grand Archway & Glowing Windows -->
+              <path d="M174,555 L174,462 Q205,428 236,462 L236,555 Z" fill="#0f172a" />
+              <path d="M180,555 L180,468 Q205,438 230,468 L230,555 Z" fill="#fbbf24" opacity="0.9" />
+              <g fill="#fde047" opacity="0.95">
+                <rect x="134" y="305" width="16" height="34" rx="8" />
+                <rect x="197" y="294" width="16" height="40" rx="8" />
+                <rect x="260" y="305" width="16" height="34" rx="8" />
+                <rect x="92" y="420" width="14" height="28" rx="7" />
+                <rect x="128" y="420" width="14" height="28" rx="7" />
+                <rect x="268" y="420" width="14" height="28" rx="7" />
+                <rect x="304" y="420" width="14" height="28" rx="7" />
+              </g>
+            </g>
+            <!-- Seven Seas Lagoon & Shimmering Reflections -->
             <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-mk)" />
-            <g fill="#fbbf24" opacity="0.24">
-              <rect x="895" y="905" width="130" height="5" rx="2.5" />
-              <rect x="920" y="925" width="82" height="4" rx="2" />
-              <rect x="940" y="944" width="44" height="3" rx="1.5" />
+            <g fill="#fbbf24" opacity="0.28">
+              <rect x="875" y="902" width="170" height="5" rx="2.5" />
+              <rect x="905" y="920" width="110" height="4" rx="2" />
+              <rect x="930" y="938" width="60" height="3.5" rx="1.5" />
+              <rect x="1555" y="906" width="140" height="4" rx="2" fill="#38bdf8" />
             </g>
             ${monorailUnit('#ef4444', 845, false)}
             ${ferryUnit(920, false)}
@@ -1181,42 +1466,84 @@
           <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
             ${sharedDefs}
             <defs>
-              <radialGradient id="sseGlow" cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#f0abfc" />
-                <stop offset="48%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#1e1b4b" />
+              <radialGradient id="sseGlow" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#f5d0fe" />
+                <stop offset="45%" stop-color="#38bdf8" />
+                <stop offset="82%" stop-color="#1e3a8a" />
+                <stop offset="100%" stop-color="#0f172a" />
               </radialGradient>
             </defs>
             <path d="M0,885 Q480,850 960,875 T1920,865 L1920,1080 L0,1080 Z" fill="#0d2247" />
-            <polygon points="180,885 280,745 380,885" fill="#1e293b" />
+            <!-- Mexico Stepped Pyramid (Far Left) -->
             <g fill="#1e293b">
-              <rect x="470" y="750" width="44" height="135" />
-              <polygon points="440,762 492,732 544,762" />
-              <polygon points="448,798 492,772 536,798" />
-              <polygon points="454,832 492,810 530,832" />
+              <polygon points="115,885 155,835 305,835 345,885" />
+              <polygon points="145,835 178,788 282,788 315,835" />
+              <polygon points="175,788 205,746 255,746 285,788" />
+              <rect x="208" y="728" width="44" height="18" />
+              <rect x="224" y="838" width="12" height="47" fill="#fbbf24" opacity="0.55" />
             </g>
-            <path d="M1530,885 L1568,700 L1586,700 L1624,885 L1600,885 L1577,790 L1554,885 Z" fill="#1e293b" />
+            <!-- Japan / China Multi-Tiered Pagoda (Mid-Left) -->
+            <g fill="#1e293b">
+              <rect x="462" y="750" width="48" height="135" />
+              <polygon points="430,764 486,732 542,764" />
+              <polygon points="438,800 486,772 534,800" />
+              <polygon points="444,834 486,810 528,834" />
+              <line x1="486" y1="732" x2="486" y2="704" stroke="#94a3b8" stroke-width="3" />
+              <rect x="476" y="846" width="20" height="39" fill="#fde047" opacity="0.5" />
+            </g>
+            <!-- American Adventure Rotunda (Mid-Right) -->
+            <g fill="#1e293b">
+              <rect x="1285" y="810" width="150" height="75" />
+              <polygon points="1318,810 1360,774 1402,810" />
+              <rect x="1348" y="746" width="24" height="32" />
+              <polygon points="1346,746 1360,722 1374,746" />
+              <rect x="1332" y="832" width="12" height="22" fill="#fde047" opacity="0.6" />
+              <rect x="1376" y="832" width="12" height="22" fill="#fde047" opacity="0.6" />
+            </g>
+            <!-- France Eiffel Tower Lattice (Far Right) -->
+            <g fill="#1e293b">
+              <path d="M1535,885 L1576,680 L1594,680 L1635,885 L1610,885 L1585,788 L1560,885 Z" />
+              <rect x="1552" y="795" width="66" height="7" fill="#334155" />
+              <rect x="1564" y="745" width="42" height="6" fill="#334155" />
+              <line x1="1585" y1="680" x2="1585" y2="652" stroke="#fde047" stroke-width="3" />
+              <circle cx="1585" cy="652" r="3.5" fill="#fde047" />
+            </g>
+            <!-- Detailed Spaceship Earth Geodesic Sphere (Center) -->
             <g>
-              <line x1="890" y1="775" x2="855" y2="890" stroke="#0f172a" stroke-width="22" />
-              <line x1="1030" y1="775" x2="1065" y2="890" stroke="#0f172a" stroke-width="22" />
-              <circle cx="960" cy="645" r="165" fill="url(#sseGlow)" />
-              <g stroke="#ffffff" stroke-width="1.5" opacity="0.34">
-                <line x1="805" y1="595" x2="1115" y2="595" />
-                <line x1="795" y1="645" x2="1125" y2="645" />
-                <line x1="805" y1="695" x2="1115" y2="695" />
-                <line x1="880" y1="495" x2="880" y2="795" />
-                <line x1="960" y1="480" x2="960" y2="810" />
-                <line x1="1040" y1="495" x2="1040" y2="795" />
-                <line x1="835" y1="535" x2="1085" y2="755" />
-                <line x1="1085" y1="535" x2="835" y2="755" />
+              <line x1="888" y1="772" x2="848" y2="890" stroke="#0f172a" stroke-width="24" />
+              <line x1="1032" y1="772" x2="1072" y2="890" stroke="#0f172a" stroke-width="24" />
+              <line x1="960" y1="798" x2="960" y2="890" stroke="#1e293b" stroke-width="18" />
+              <circle cx="960" cy="642" r="168" fill="url(#sseGlow)" />
+              <!-- Crisp Geodesic Triangular Lattice -->
+              <g stroke="#ffffff" stroke-width="1.4" opacity="0.34" fill="none">
+                <line x1="802" y1="592" x2="1118" y2="592" />
+                <line x1="792" y1="642" x2="1128" y2="642" />
+                <line x1="802" y1="692" x2="1118" y2="692" />
+                <line x1="835" y1="542" x2="1085" y2="542" />
+                <line x1="835" y1="742" x2="1085" y2="742" />
+                <line x1="880" y1="490" x2="880" y2="794" />
+                <line x1="960" y1="474" x2="960" y2="810" />
+                <line x1="1040" y1="490" x2="1040" y2="794" />
+                <line x1="832" y1="532" x2="1088" y2="752" />
+                <line x1="1088" y1="532" x2="832" y2="752" />
+                <line x1="880" y1="490" x2="1118" y2="692" />
+                <line x1="1040" y1="490" x2="802" y2="692" />
               </g>
-              <circle cx="915" cy="585" r="4.5" fill="#fde047" />
-              <circle cx="1010" cy="620" r="4.5" fill="#ffffff" />
-              <circle cx="950" cy="705" r="4" fill="#f472b6" />
+              <!-- Beacon of Magic Points of Light -->
+              <g>
+                <circle cx="912" cy="580" r="4.5" fill="#fde047" />
+                <circle cx="1012" cy="614" r="4.5" fill="#ffffff" />
+                <circle cx="952" cy="702" r="4.5" fill="#f472b6" />
+                <circle cx="876" cy="642" r="3.5" fill="#38bdf8" />
+                <circle cx="1044" cy="670" r="3.5" fill="#fde047" />
+                <circle cx="960" cy="542" r="4" fill="#ffffff" />
+              </g>
             </g>
+            <!-- World Showcase Lagoon & Reflections -->
             <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-epcot)" />
-            <rect x="855" y="908" width="210" height="5" rx="2.5" fill="#38bdf8" opacity="0.35" />
-            <rect x="895" y="928" width="130" height="4" rx="2" fill="#f0abfc" opacity="0.28" />
+            <rect x="850" y="906" width="220" height="5" rx="2.5" fill="#38bdf8" opacity="0.38" />
+            <rect x="890" y="925" width="140" height="4" rx="2" fill="#f0abfc" opacity="0.32" />
+            <rect x="920" y="942" width="80" height="3" rx="1.5" fill="#fde047" opacity="0.25" />
             ${skylinerUnit}
             ${monorailUnit('#38bdf8', 845, true)}
           </svg>
@@ -1229,31 +1556,63 @@
             ${sharedDefs}
             <defs>
               <linearGradient id="totStucco" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#a88878" />
-                <stop offset="100%" stop-color="#3d2c28" />
+                <stop offset="0%" stop-color="#b89888" />
+                <stop offset="55%" stop-color="#6b4f45" />
+                <stop offset="100%" stop-color="#2c1f1d" />
               </linearGradient>
             </defs>
+            <!-- Sweeping Hollywood Premiere Searchlights -->
             <g opacity="0.18">
-              <polygon class="anim-search-l" points="1020,890 880,200 1010,200" fill="#fde047" />
-              <polygon class="anim-search-r" points="1340,890 1380,200 1510,200" fill="#fde047" />
+              <polygon class="anim-search-l" points="1020,890 880,180 1010,180" fill="#fde047" />
+              <polygon class="anim-search-r" points="1340,890 1380,180 1510,180" fill="#fde047" />
             </g>
-            <path d="M120,885 L195,700 L250,755 L320,650 L390,770 L445,720 L515,885 Z" fill="#1e293b" />
-            <g fill="#334155">
-              <rect x="650" y="755" width="250" height="130" />
-              <path d="M618,760 Q775,695 932,760 Z" fill="#0f766e" />
-              <path d="M675,722 Q775,668 875,722 Z" fill="#115e59" />
-              <rect x="745" y="805" width="60" height="80" fill="#fbbf24" opacity="0.78" />
+            <!-- Galaxy's Edge Batuu Spires (Left) -->
+            <g fill="#1e293b">
+              <path d="M90,885 L155,730 L195,775 L255,645 L305,745 L365,670 L425,775 L475,720 L540,885 Z" />
+              <path d="M255,645 L270,885 M365,670 L380,885" stroke="#0f172a" stroke-width="4" opacity="0.55" />
             </g>
-            <g transform="translate(1070, 445)">
-              <rect x="40" y="120" width="165" height="320" fill="url(#totStucco)" />
-              <rect x="68" y="68" width="110" height="56" fill="url(#totStucco)" />
-              <polygon points="58,72 123,20 188,72" fill="#0f766e" />
-              <rect x="205" y="200" width="76" height="240" fill="#2c1f1d" />
-              <rect x="-25" y="235" width="65" height="205" fill="#2c1f1d" />
-              <rect x="102" y="160" width="42" height="54" fill="#fde047" opacity="0.65" />
-              <rect class="anim-neon" x="56" y="242" width="134" height="16" rx="4" fill="#ef4444" />
+            <!-- Detailed Chinese Theatre (Center-Left) -->
+            <g>
+              <rect x="635" y="758" width="280" height="127" fill="#334155" />
+              <rect x="665" y="788" width="220" height="97" fill="#1e293b" />
+              <!-- Upturned Pagoda Roofs -->
+              <path d="M605,764 Q775,692 945,764 Q775,748 605,764 Z" fill="#0f766e" />
+              <path d="M660,724 Q775,664 890,724 Q775,710 660,724 Z" fill="#115e59" />
+              <rect x="744" y="802" width="62" height="83" fill="#fbbf24" opacity="0.82" />
+              <rect x="688" y="818" width="26" height="44" fill="#fde047" opacity="0.55" />
+              <rect x="836" y="818" width="26" height="44" fill="#fde047" opacity="0.55" />
             </g>
+            <!-- Detailed Hollywood Tower Hotel / Tower of Terror (Right) -->
+            <g transform="translate(1065, 430)">
+              <!-- Wing Towers -->
+              <rect x="-32" y="235" width="72" height="220" fill="#3d2c28" />
+              <polygon points="-38,238 4,205 46,238" fill="#0f766e" />
+              <rect x="205" y="195" width="82" height="260" fill="#3d2c28" />
+              <polygon points="198,198 246,162 294,198" fill="#0f766e" />
+              <!-- Main Stucco Tower -->
+              <rect x="38" y="118" width="168" height="337" fill="url(#totStucco)" />
+              <rect x="66" y="64" width="112" height="58" fill="url(#totStucco)" />
+              <!-- Iconic Moorish Roof & Dome -->
+              <polygon points="56,68 122,14 188,68" fill="#0f766e" />
+              <path d="M104,24 Q122,-4 140,24 Z" fill="#115e59" />
+              <!-- Elevator Drop Shaft Openings -->
+              <rect x="98" y="152" width="48" height="62" rx="4" fill="#0f172a" />
+              <rect x="104" y="158" width="36" height="50" fill="#fde047" opacity="0.65" />
+              <!-- Balcony Arches -->
+              <g fill="#1c1917" opacity="0.75">
+                <rect x="54" y="290" width="18" height="34" rx="9" />
+                <rect x="113" y="290" width="18" height="34" rx="9" />
+                <rect x="172" y="290" width="18" height="34" rx="9" />
+                <rect x="54" y="352" width="18" height="34" rx="9" />
+                <rect x="172" y="352" width="18" height="34" rx="9" />
+              </g>
+              <!-- Glowing Hollywood Tower Hotel Neon Sign -->
+              <rect class="anim-neon" x="52" y="242" width="140" height="18" rx="4" fill="#ef4444" />
+            </g>
+            <!-- Echo Lake & Reflections -->
             <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-hs)" />
+            <rect x="1120" y="906" width="120" height="4" rx="2" fill="#ef4444" opacity="0.35" />
+            <rect x="740" y="910" width="80" height="4" rx="2" fill="#fbbf24" opacity="0.32" />
             ${skylinerUnit}
             ${ferryUnit(915, true)}
           </svg>
@@ -1264,26 +1623,48 @@
         return `
           <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
             ${sharedDefs}
-            <g fill="#1e3a5f" opacity="0.88">
-              <path d="M160,615 Q235,550 310,615 L262,715 L208,715 Z" />
-              <path d="M340,655 Q395,605 450,655 L412,735 L378,735 Z" />
-            </g>
-            <path d="M1320,885 L1460,605 L1535,705 L1635,555 L1750,720 L1855,885 Z" fill="#1e293b" />
-            <path d="M1635,555 L1595,640 L1635,618 L1675,642 Z" fill="#f8fafc" opacity="0.72" />
+            <!-- Pandora Floating Mountains with Waterfalls & Vines (Left) -->
             <g>
-              <path d="M875,885 Q915,785 908,695 L1012,695 Q1005,785 1045,885 Z" fill="#5c4033" />
-              <path d="M940,885 L952,720 M980,885 L970,730" stroke="#3e2723" stroke-width="6" opacity="0.6" />
-              <ellipse cx="960" cy="670" rx="220" ry="88" fill="#064e3b" />
-              <ellipse cx="835" cy="692" rx="130" ry="58" fill="#065f46" />
-              <ellipse cx="1085" cy="688" rx="134" ry="60" fill="#047857" />
-              <ellipse cx="960" cy="615" rx="158" ry="58" fill="#10b981" opacity="0.82" />
+              <path d="M135,610 Q220,535 305,610 L262,725 L195,725 Z" fill="#1e3a5f" opacity="0.92" />
+              <path d="M165,585 Q220,560 275,585" stroke="#10b981" stroke-width="8" fill="none" opacity="0.65" />
+              <line x1="230" y1="620" x2="230" y2="875" stroke="#7dd3fc" stroke-width="3.5" opacity="0.45" />
+              <path d="M335,655 Q395,595 455,655 L418,742 L372,742 Z" fill="#1e3a5f" opacity="0.88" />
+              <line x1="395" y1="670" x2="395" y2="875" stroke="#7dd3fc" stroke-width="2.5" opacity="0.35" />
             </g>
+            <!-- Expedition Everest Himalayan Peaks & Snowcaps (Right) -->
+            <g>
+              <path d="M1310,885 L1455,595 L1535,698 L1640,540 L1755,710 L1870,885 Z" fill="#1e293b" />
+              <path d="M1640,540 L1588,645 L1640,615 L1692,650 Z" fill="#f8fafc" opacity="0.82" />
+              <path d="M1455,595 L1420,665 L1455,648 L1490,670 Z" fill="#e2e8f0" opacity="0.65" />
+            </g>
+            <!-- Detailed Tree of Life (Center) -->
+            <g>
+              <!-- Sculpted Gnarled Roots & Trunk -->
+              <path d="M845,885 Q905,795 904,692 L1016,692 Q1015,795 1075,885 Z" fill="#5c4033" />
+              <path d="M890,885 Q935,805 935,710 M960,885 L960,705 M1030,885 Q985,805 985,710" stroke="#3e2723" stroke-width="7" fill="none" opacity="0.7" />
+              <!-- Multi-Layered Lush Canopy -->
+              <ellipse cx="960" cy="672" rx="235" ry="92" fill="#064e3b" />
+              <ellipse cx="820" cy="692" rx="140" ry="62" fill="#065f46" />
+              <ellipse cx="1100" cy="688" rx="142" ry="62" fill="#047857" />
+              <ellipse cx="960" cy="614" rx="172" ry="62" fill="#059669" opacity="0.88" />
+              <ellipse cx="895" cy="596" rx="95" ry="38" fill="#10b981" opacity="0.65" />
+              <ellipse cx="1028" cy="602" rx="90" ry="36" fill="#34d399" opacity="0.45" />
+            </g>
+            <!-- Soaring Birds -->
             <g class="anim-birds" stroke="#f1f5f9" stroke-width="3.5" fill="none" opacity="0.9">
               <path d="M20,560 Q36,542 52,560 Q68,542 84,560" />
               <path d="M105,532 Q117,518 129,532 Q141,518 153,532" />
               <path d="M68,595 Q80,582 92,595 Q104,582 116,595" />
             </g>
+            <!-- Savanna Bank & Acacia Tree Silhouettes -->
             <path d="M0,885 Q480,842 980,875 T1920,865 L1920,910 L0,910 Z" fill="#14532d" />
+            <g fill="#0c2f1b">
+              <rect x="590" y="810" width="8" height="65" />
+              <ellipse cx="594" cy="806" rx="46" ry="12" />
+              <rect x="1225" y="815" width="8" height="60" />
+              <ellipse cx="1229" cy="812" rx="42" ry="11" />
+            </g>
+            <!-- Kilimanjaro Safari Truck -->
             <g class="anim-safari">
               <g transform="translate(0, 825)">
                 <rect x="0" y="16" width="136" height="32" rx="6" fill="#d97706" />
@@ -1305,19 +1686,42 @@
         return `
           <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
             ${sharedDefs}
-            <path d="M160,885 Q295,690 430,885 Z" fill="#334155" />
-            <path d="M1340,885 L1510,550 L1680,885 Z" fill="#334155" />
-            <path d="M1510,550 L1462,652 L1510,628 L1558,656 Z" fill="#f8fafc" opacity="0.8" />
-            <g transform="translate(760, 495)">
-              <rect x="30" y="255" width="340" height="135" fill="#e2e8f0" />
-              <rect x="112" y="178" width="176" height="86" fill="#fbcfe8" />
-              <polygon points="200,52 162,182 238,182" fill="#2563eb" />
-              <circle cx="200" cy="48" r="5" fill="#F5C542" />
-              <polygon points="104,122 78,255 130,255" fill="#2563eb" />
-              <polygon points="296,122 270,255 322,255" fill="#2563eb" />
-              <path d="M174,390 L174,316 Q200,290 226,316 L226,390 Z" fill="#fbbf24" opacity="0.92" />
+            <!-- Space Mountain Dome (Left) -->
+            <g>
+              <path d="M135,885 Q285,675 435,885 Z" fill="#334155" />
+              <path d="M285,688 L285,885 M285,688 Q225,785 185,885 M285,688 Q345,785 385,885" stroke="#94a3b8" stroke-width="2" opacity="0.4" fill="none" />
+            </g>
+            <!-- Matterhorn Bobsleds Jagged Alpine Peak (Right) -->
+            <g>
+              <path d="M1330,885 L1465,610 L1510,540 L1560,625 L1615,670 L1695,885 Z" fill="#334155" />
+              <path d="M1510,540 L1462,648 L1510,624 L1560,654 Z" fill="#f8fafc" opacity="0.85" />
+            </g>
+            <!-- Detailed Sleeping Beauty Castle (Center) -->
+            <g transform="translate(755, 480)">
+              <rect x="20" y="270" width="370" height="135" fill="#e2e8f0" />
+              <rect x="65" y="218" width="280" height="65" fill="#fbcfe8" />
+              <rect x="115" y="172" width="180" height="60" fill="#f9a8d4" />
+              <!-- Outer Turrets -->
+              <rect x="30" y="205" width="32" height="70" fill="#e2e8f0" />
+              <polygon points="46,145 24,208 68,208" fill="#2563eb" />
+              <rect x="348" y="205" width="32" height="70" fill="#e2e8f0" />
+              <polygon points="364,145 342,208 386,208" fill="#2563eb" />
+              <!-- Inner Spires -->
+              <polygon points="108,118 80,222 136,222" fill="#2563eb" />
+              <circle cx="108" cy="114" r="4" fill="#F5C542" />
+              <polygon points="302,118 274,222 330,222" fill="#2563eb" />
+              <circle cx="302" cy="114" r="4" fill="#F5C542" />
+              <!-- Main Spire -->
+              <polygon points="205,46 164,178 246,178" fill="#1d4ed8" />
+              <line x1="205" y1="46" x2="205" y2="24" stroke="#F5C542" stroke-width="3.5" />
+              <polygon points="205,24 226,32 205,40" fill="#F5C542" />
+              <!-- Drawbridge Arch & Glowing Windows -->
+              <path d="M174,405 L174,324 Q205,292 236,324 L236,405 Z" fill="#fbbf24" opacity="0.92" />
+              <rect x="115" y="315" width="14" height="26" rx="7" fill="#fde047" />
+              <rect x="281" y="315" width="14" height="26" rx="7" fill="#fde047" />
             </g>
             <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-dl)" />
+            <rect x="895" y="906" width="130" height="4.5" rx="2" fill="#fbbf24" opacity="0.28" />
             ${monorailUnit('#22c55e', 845, false)}
             ${ferryUnit(915, true)}
           </svg>
@@ -1327,27 +1731,47 @@
       return `
         <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
           ${sharedDefs}
-          <path d="M1260,885 L1390,655 L1465,605 L1535,660 L1635,710 L1745,885 Z" fill="#334155" />
-          <g stroke="#e2e8f0" stroke-width="7" fill="none" opacity="0.88">
-            <path d="M720,885 Q875,675 1030,885" />
-            <circle cx="875" cy="755" r="68" stroke="#ef4444" stroke-width="8" />
-          </g>
+          <!-- Grizzly Peak Bear-Shaped Mountain Silhouette (Right) -->
           <g>
-            <line x1="540" y1="740" x2="455" y2="890" stroke="#1e293b" stroke-width="14" />
-            <line x1="540" y1="740" x2="625" y2="890" stroke="#1e293b" stroke-width="14" />
-            <g class="anim-ferris">
-              <circle cx="540" cy="740" r="126" stroke="#f8fafc" stroke-width="9" fill="none" />
-              <circle cx="540" cy="740" r="126" stroke="#38bdf8" stroke-width="4" stroke-dasharray="12 18" fill="none" />
-              <circle cx="540" cy="740" r="76" stroke="#fbbf24" stroke-width="5" fill="none" />
-              <circle cx="540" cy="740" r="34" fill="#F5C542" />
-              <line x1="540" y1="614" x2="540" y2="866" stroke="#cbd5e1" stroke-width="4" />
-              <line x1="414" y1="740" x2="666" y2="740" stroke="#cbd5e1" stroke-width="4" />
-              <line x1="451" y1="651" x2="629" y2="829" stroke="#cbd5e1" stroke-width="4" />
-              <line x1="629" y1="651" x2="451" y2="829" stroke="#cbd5e1" stroke-width="4" />
-            </g>
+            <path d="M1230,885 L1365,655 L1430,618 L1462,592 L1505,622 L1548,660 L1645,710 L1760,885 Z" fill="#334155" />
+            <path d="M1430,618 Q1462,585 1505,622" stroke="#64748b" stroke-width="4" fill="none" opacity="0.6" />
           </g>
+          <!-- Incredicoaster Track & Iconic Red Loop -->
+          <g stroke="#e2e8f0" stroke-width="7" fill="none" opacity="0.9">
+            <path d="M705,885 Q875,665 1045,885" />
+            <path d="M1015,885 Q1135,735 1245,885" stroke-width="5" opacity="0.7" />
+            <circle cx="875" cy="755" r="70" stroke="#ef4444" stroke-width="9" />
+          </g>
+          <!-- Detailed Pixar Pal-A-Round with Mickey Hub -->
+          <g>
+            <line x1="540" y1="740" x2="452" y2="890" stroke="#1e293b" stroke-width="15" />
+            <line x1="540" y1="740" x2="628" y2="890" stroke="#1e293b" stroke-width="15" />
+            <g class="anim-ferris">
+              <circle cx="540" cy="740" r="128" stroke="#f8fafc" stroke-width="9" fill="none" />
+              <circle cx="540" cy="740" r="128" stroke="#38bdf8" stroke-width="4" stroke-dasharray="14 18" fill="none" />
+              <circle cx="540" cy="740" r="78" stroke="#fbbf24" stroke-width="5" fill="none" />
+              <line x1="540" y1="612" x2="540" y2="868" stroke="#cbd5e1" stroke-width="4" />
+              <line x1="412" y1="740" x2="668" y2="740" stroke="#cbd5e1" stroke-width="4" />
+              <line x1="450" y1="650" x2="630" y2="830" stroke="#cbd5e1" stroke-width="4" />
+              <line x1="630" y1="650" x2="450" y2="830" stroke="#cbd5e1" stroke-width="4" />
+              <!-- Colorful Gondolas Around Rim -->
+              <circle cx="540" cy="612" r="9" fill="#ef4444" /><circle cx="540" cy="868" r="9" fill="#38bdf8" />
+              <circle cx="412" cy="740" r="9" fill="#F5C542" /><circle cx="668" cy="740" r="9" fill="#34d399" />
+              <circle cx="450" cy="650" r="9" fill="#a78bfa" /><circle cx="630" cy="830" r="9" fill="#f472b6" />
+              <circle cx="630" cy="650" r="9" fill="#F5C542" /><circle cx="450" cy="830" r="9" fill="#ef4444" />
+            </g>
+            <!-- Classic Mickey Face Hub (Non-Rotating) -->
+            <circle cx="540" cy="740" r="36" fill="#F5C542" stroke="#0f172a" stroke-width="3" />
+            <circle cx="523" cy="712" r="13" fill="#0f172a" />
+            <circle cx="557" cy="712" r="13" fill="#0f172a" />
+            <circle cx="540" cy="742" r="18" fill="#0f172a" />
+          </g>
+          <!-- Paradise Bay & Reflections -->
           <rect x="0" y="885" width="1920" height="195" fill="url(#lagoon-dca)" />
+          <rect x="470" y="906" width="140" height="4.5" rx="2" fill="#38bdf8" opacity="0.35" />
+          <rect x="815" y="910" width="120" height="4" rx="2" fill="#ef4444" opacity="0.32" />
           <rect x="0" y="882" width="1920" height="6" fill="#475569" />
+          <!-- Red Car Trolley -->
           <g class="anim-trolley">
             <g transform="translate(0, 836)">
               <rect x="0" y="10" width="150" height="38" rx="6" fill="#dc2626" />
@@ -2529,6 +2953,28 @@
      * 12. ANIMATED ATMOSPHERIC CANVASES (TINKERBELL PIXIE DUST, FIREFLIES, FIREWORKS)
      * ============================================================================
      */
+    function spawnMickeySparks(arr, x, y, col, scale, useAlphaKey) {
+      const add = (vx, vy) => {
+        if (useAlphaKey) arr.push({ x, y, vx, vy, alpha: 1, col, isMickey: true });
+        else arr.push({ x, y, vx, vy, a: 1, col, isMickey: true });
+      };
+      // Main Mickey head ring (20 sparks)
+      const headR = 2.0 * scale;
+      for (let k = 0; k < 20; k++) {
+        const a = (Math.PI * 2 * k) / 20;
+        add(Math.cos(a) * headR, Math.sin(a) * headR);
+      }
+      // Left & Right Mickey ears (11 sparks each)
+      const earR = 1.12 * scale;
+      const earOffX = 1.62 * scale;
+      const earOffY = -1.68 * scale;
+      for (let k = 0; k < 11; k++) {
+        const a = (Math.PI * 2 * k) / 11;
+        add(-earOffX + Math.cos(a) * earR, earOffY + Math.sin(a) * earR);
+        add(earOffX + Math.cos(a) * earR, earOffY + Math.sin(a) * earR);
+      }
+    }
+
     function draw4PointStar(ctx, x, y, r, color, alpha) {
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
@@ -2648,16 +3094,20 @@
           ctx.fillStyle = '#fef08a';
           ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2); ctx.fill();
           if (r.y <= r.targetY) {
-            for (let k = 0; k < 34; k++) {
-              const ang = (Math.PI * 2 * k) / 34, spd = 1.0 + Math.random() * 2.8;
-              shells.push({ x: r.x, y: r.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, col: r.col });
+            if (Math.random() < 0.35) {
+              spawnMickeySparks(shells, r.x, r.y, r.col, 0.95, false);
+            } else {
+              for (let k = 0; k < 34; k++) {
+                const ang = (Math.PI * 2 * k) / 34, spd = 1.0 + Math.random() * 2.8;
+                shells.push({ x: r.x, y: r.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, col: r.col });
+              }
             }
             rockets.splice(i, 1);
           }
         }
         for (let i = shells.length - 1; i >= 0; i--) {
           const s = shells[i];
-          s.x += s.vx; s.y += s.vy; s.vy += 0.028; s.a -= 0.015;
+          s.x += s.vx; s.y += s.vy; if (s.isMickey) { s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.012; s.a -= 0.012; } else { s.vy += 0.028; s.a -= 0.015; }
           if (s.a <= 0) { shells.splice(i, 1); continue; }
           ctx.globalAlpha = s.a;
           ctx.fillStyle = s.col;
@@ -2761,9 +3211,13 @@
           ctx.fillStyle = '#fef08a';
           ctx.beginPath(); ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2); ctx.fill();
           if (r.y <= r.targetY) {
-            for (let k = 0; k < 44; k++) {
-              const a = (Math.PI * 2 * k) / 44, s = 1.2 + Math.random() * 3.4;
-              sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, alpha: 1, col: r.col });
+            if (Math.random() < 0.35) {
+              spawnMickeySparks(sparks, r.x, r.y, r.col, 1.05, true);
+            } else {
+              for (let k = 0; k < 44; k++) {
+                const a = (Math.PI * 2 * k) / 44, s = 1.2 + Math.random() * 3.4;
+                sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, alpha: 1, col: r.col });
+              }
             }
             rockets.splice(i, 1);
           }
@@ -2772,7 +3226,7 @@
         const waterLine = h * 0.82;
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
-          s.x += s.vx; s.y += s.vy; s.vy += 0.036; s.alpha -= 0.015;
+          s.x += s.vx; s.y += s.vy; if (s.isMickey) { s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.014; s.alpha -= 0.012; } else { s.vy += 0.036; s.alpha -= 0.015; }
           if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
           ctx.globalAlpha = s.alpha;
           ctx.fillStyle = s.col;
@@ -3015,6 +3469,33 @@
      * ============================================================================
      */
     window.addEventListener('DOMContentLoaded', () => {
+      // 0. Monorail Doors Startup Reveal (auto-removes from DOM after opening for 0 TV overhead)
+      try {
+        const splash = getEl('monorailSplash');
+        if (splash) {
+          let opened = false;
+          const openMonorailDoors = () => {
+            if (opened) return;
+            opened = true;
+            splash.classList.add('doors-ready');
+            setTimeout(() => {
+              splash.classList.add('doors-open');
+              splash.style.pointerEvents = 'none';
+            }, 180);
+            setTimeout(() => {
+              splash.remove();
+            }, 1480);
+          };
+          // Tap/Click or press OK/Enter to open immediately & unlock audio
+          splash.addEventListener('click', () => {
+            if (!settings.isMuted) syncActiveAudio();
+            openMonorailDoors();
+          });
+          // Smooth automatic opening once the home screen is painted behind the doors
+          setTimeout(openMonorailDoors, 950);
+        }
+      } catch (e) { console.warn('Monorail splash error:', e); }
+
       // 1. Live Clocks (Immediate + 1000ms interval)
       try {
         updateClocks();
