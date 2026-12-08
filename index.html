@@ -911,48 +911,76 @@
     <!-- ==================================================================== -->
     <!-- VIEW 4: PARKS (LIVE WAIT TIMES + PARK WEATHER BANNER)                -->
     <!-- ==================================================================== -->
-    <section id="view-parks" class="view-panel hidden absolute inset-0 night-sky-bg flex flex-col p-4 sm:p-6 gap-3 overflow-hidden">
-      <div class="flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-        <div id="parksTabBar" class="flex flex-wrap items-center gap-2"></div>
-        <div class="flex items-center gap-2 ml-auto">
+    <section id="view-parks" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="view-panel hidden absolute inset-0 night-sky-bg flex flex-col p-3 sm:p-6 gap-3 overflow-y-auto lg:overflow-hidden custom-scroll">
+      <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div id="parksTabBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 max-w-full"></div>
+        <div class="flex items-center gap-2 ml-auto flex-wrap sm:flex-nowrap">
           <input id="parksSearchInput" type="text" placeholder="Filter rides..." class="tv-focusable w-32 sm:w-44 px-3 py-1.5 rounded-xl bg-[#081633]/90 border border-white/20 text-white text-xs sm:text-sm placeholder-blue-200/50" />
           <select id="parksSortSelect" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#081633]/90 border border-white/20 text-white text-xs sm:text-sm cursor-pointer">
             <option value="wait-desc">Longest Wait</option>
             <option value="wait-asc">Shortest Wait</option>
             <option value="name">A–Z</option>
           </select>
-          <button id="parksRefreshBtn" type="button" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-[#F5C542]/15 hover:bg-[#F5C542]/25 border border-[#F5C542]/45 text-[#F5C542] font-bold text-xs sm:text-sm cursor-pointer">
+          <button id="parksRefreshBtn" type="button" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-[#F5C542]/20 hover:bg-[#F5C542]/30 border border-[#F5C542]/50 text-[#F5C542] font-bold text-xs sm:text-sm cursor-pointer">
             ↻ Refresh
           </button>
         </div>
       </div>
 
-      <div class="bg-[#081633]/85 border border-white/15 rounded-2xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h2 id="parksActiveTitle" class="text-xl sm:text-2xl font-extrabold text-white">Magic Kingdom</h2>
-            <span id="parksDataBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">Sample Data (Live on Netlify)</span>
+      <!-- Vibrant Park-Themed Hero Banner -->
+      <div id="parksHeroBanner" class="relative overflow-hidden rounded-2xl px-4 sm:px-6 py-4 border border-white/20 shadow-2xl shrink-0 bg-gradient-to-r from-[#0e2a66] via-[#133b8c] to-[#081633]">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="parksHeroIcon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/12 border border-white/25 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-lg">🏰</div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="parksActiveTitle" class="font-serif-display text-xl sm:text-3xl font-black text-white tracking-tight truncate">Magic Kingdom</h2>
+                <span id="parksDataBadge" class="text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">Sample Data</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm mt-1">
+                <span id="parksActiveHours" class="font-bold text-[#F5C542]">Today: 8:00 AM - 10:00 PM</span>
+                <span id="parksRideCount" class="text-blue-100/90 font-medium">9 of 9 Open</span>
+              </div>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm mt-0.5">
-            <span id="parksActiveHours" class="font-semibold text-[#F5C542]">Today: 8:00 AM - 10:00 PM</span>
-            <span id="parksRideCount" class="text-blue-200/80">9 of 9 Open</span>
-          </div>
-        </div>
 
-        <div id="parksWeatherBanner" class="flex items-center gap-3 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm">
-          <span id="pwIcon" class="text-2xl leading-none">⛅</span>
-          <div>
-            <div class="font-extrabold text-white"><span id="pwTemp">74°F</span> • <span id="pwCond">Partly Cloudy</span></div>
-            <div class="text-[11px] text-blue-200/80">H/L <span id="pwHiLo">79°/61°</span> • Humidity <span id="pwHum">62%</span> • Rain <span id="pwRain">15%</span></div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <!-- Quick Wait Stats -->
+            <div class="flex items-center gap-2 bg-black/25 border border-white/15 rounded-xl px-3 py-2 text-center">
+              <div class="px-1.5">
+                <div class="text-[9px] uppercase tracking-wider text-blue-200/75 font-bold">Avg</div>
+                <div id="parksStatAvg" class="text-sm sm:text-base font-black text-white tabular-nums">--</div>
+              </div>
+              <div class="w-px h-6 bg-white/15"></div>
+              <div class="px-1.5">
+                <div class="text-[9px] uppercase tracking-wider text-emerald-300/85 font-bold">Low</div>
+                <div id="parksStatLow" class="text-sm sm:text-base font-black text-emerald-300 tabular-nums">--</div>
+              </div>
+              <div class="w-px h-6 bg-white/15"></div>
+              <div class="px-1.5">
+                <div class="text-[9px] uppercase tracking-wider text-rose-300/85 font-bold">High</div>
+                <div id="parksStatHigh" class="text-sm sm:text-base font-black text-rose-300 tabular-nums">--</div>
+              </div>
+            </div>
+
+            <!-- Park Weather Pill -->
+            <div id="parksWeatherBanner" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-black/25 border border-white/15 text-xs sm:text-sm">
+              <span id="pwIcon" class="text-2xl leading-none">⛅</span>
+              <div>
+                <div class="font-extrabold text-white"><span id="pwTemp">74°F</span> • <span id="pwCond">Partly Cloudy</span></div>
+                <div class="text-[11px] text-blue-200/85">H/L <span id="pwHiLo">79°/61°</span> • Rain <span id="pwRain">15%</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div id="parksGridScroll" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="flex-1 min-h-0 overflow-y-auto custom-scroll pr-1">
-        <div id="parksWaitGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 pb-3"></div>
+      <!-- On mobile, flows naturally inside #view-parks scroller; on TV/desktop (lg), inner scroller -->
+      <div id="parksGridScroll" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scroll pr-1">
+        <div id="parksWaitGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 pb-4"></div>
       </div>
 
-      <div class="text-right text-[11px] text-blue-200/60 shrink-0">
+      <div class="text-right text-[11px] text-blue-200/60 shrink-0 pb-2 lg:pb-0">
         Powered by <a href="https://themeparks.wiki" target="_blank" rel="noopener noreferrer" class="text-[#F5C542] hover:underline">ThemeParks.wiki</a> • Weather by Open-Meteo
       </div>
     </section>
@@ -2815,7 +2843,7 @@
       PARKS.forEach((p, i) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = `tv-focusable px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+        b.className = `tv-focusable shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
           i === parksTabIdx ? 'bg-[#F5C542] text-[#081633] border-[#F5C542]' : 'bg-[#081633]/80 text-blue-100 border-white/15 hover:bg-white/15'
         }`;
         b.textContent = `${p.icon} ${p.short}`;
@@ -2827,6 +2855,19 @@
     async function loadParksDashboard(force = false) {
       const park = PARKS[parksTabIdx];
       setText('parksActiveTitle', park.name);
+      setText('parksHeroIcon', park.icon);
+      const PARK_THEMES = {
+        mk: 'from-[#0e2a66] via-[#1b459c] to-[#081633] border-sky-400/35',
+        epcot: 'from-[#2e1065] via-[#1e3a8a] to-[#081633] border-fuchsia-400/35',
+        hs: 'from-[#4c0519] via-[#7f1d1d] to-[#081633] border-amber-400/35',
+        ak: 'from-[#064e3b] via-[#065f46] to-[#081633] border-emerald-400/35',
+        dl: 'from-[#1e3a8a] via-[#6d28d9] to-[#081633] border-pink-400/35',
+        dca: 'from-[#7c2d12] via-[#b45309] to-[#081633] border-amber-300/35'
+      };
+      const hero = getEl('parksHeroBanner');
+      if (hero) {
+        hero.className = `relative overflow-hidden rounded-2xl px-4 sm:px-6 py-4 border shadow-2xl shrink-0 bg-gradient-to-r ${PARK_THEMES[park.key] || PARK_THEMES.mk}`;
+      }
       updateWeatherDisplays();
       const grid = getEl('parksWaitGrid');
       if (!grid) return;
@@ -2835,10 +2876,22 @@
       setText('parksActiveHours', `Today: ${data.hours}`);
       const badge = getEl('parksDataBadge');
       if (badge) {
-        badge.textContent = data.isFallback ? 'Sample Data (Live on Netlify)' : 'Live API';
+        badge.textContent = data.isFallback ? 'Sample Data' : 'Live API';
         badge.className = data.isFallback
-          ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40'
-          : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35';
+          ? 'text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40'
+          : 'text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/45';
+      }
+
+      const openWaits = data.rides.filter((r) => r.status === 'OPERATING' && typeof r.wait === 'number').map((r) => r.wait);
+      if (openWaits.length) {
+        const avg = Math.round(openWaits.reduce((a, b) => a + b, 0) / openWaits.length);
+        setText('parksStatAvg', `${avg}m`);
+        setText('parksStatLow', `${Math.min(...openWaits)}m`);
+        setText('parksStatHigh', `${Math.max(...openWaits)}m`);
+      } else {
+        setText('parksStatAvg', '--');
+        setText('parksStatLow', '--');
+        setText('parksStatHigh', '--');
       }
 
       const q = (getEl('parksSearchInput')?.value || '').trim().toLowerCase();
@@ -2855,23 +2908,50 @@
 
       grid.innerHTML = '';
       list.forEach((ride) => {
-        let st = 'bg-slate-700/70 text-slate-300 border-slate-500/40', lbl = 'Closed', sub = '';
+        let st = 'bg-slate-700/70 text-slate-300 border-slate-500/40',
+            barColor = 'bg-slate-500',
+            accentBorder = 'border-l-slate-500',
+            lbl = 'Closed',
+            sub = '',
+            pct = 0;
         if (ride.status === 'OPERATING') {
           if (typeof ride.wait === 'number') {
             lbl = `${ride.wait}`; sub = 'MIN';
-            st = ride.wait <= 25 ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400/50'
-              : ride.wait <= 55 ? 'bg-amber-500/25 text-amber-300 border-amber-400/50'
-              : 'bg-rose-500/25 text-rose-300 border-rose-400/50';
-          } else { lbl = 'Open'; st = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'; }
+            pct = Math.min(100, Math.max(8, Math.round((ride.wait / 90) * 100)));
+            if (ride.wait <= 25) {
+              st = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50';
+              barColor = 'bg-emerald-400';
+              accentBorder = 'border-l-emerald-400';
+            } else if (ride.wait <= 55) {
+              st = 'bg-amber-500/20 text-amber-300 border-amber-400/50';
+              barColor = 'bg-amber-400';
+              accentBorder = 'border-l-amber-400';
+            } else {
+              st = 'bg-rose-500/20 text-rose-300 border-rose-400/50';
+              barColor = 'bg-rose-400';
+              accentBorder = 'border-l-rose-400';
+            }
+          } else {
+            lbl = 'Open';
+            st = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
+            barColor = 'bg-emerald-400';
+            accentBorder = 'border-l-emerald-400';
+            pct = 15;
+          }
         }
         const card = document.createElement('div');
-        card.className = 'rounded-xl p-3.5 bg-[#0c1d42]/90 border border-white/12 flex items-center justify-between gap-3';
+        card.className = `rounded-xl p-3.5 bg-gradient-to-br from-[#0e224d]/95 to-[#081533]/95 border border-white/12 border-l-4 ${accentBorder} flex items-center justify-between gap-3 shadow-lg`;
         card.innerHTML = `
           <div class="min-w-0 flex-1">
             <div class="text-sm sm:text-base font-bold text-white truncate">${ride.name}</div>
-            <div class="text-xs text-blue-200/70 mt-0.5">${ride.status === 'OPERATING' ? 'Operating' : ride.status}</div>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-[11px] font-semibold ${ride.status === 'OPERATING' ? 'text-blue-200/80' : 'text-slate-400'}">${ride.status === 'OPERATING' ? '● Operating' : ride.status}</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-2">
+              <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+            </div>
           </div>
-          <div class="shrink-0 min-w-[66px] h-[52px] px-2 rounded-xl border flex flex-col items-center justify-center ${st}">
+          <div class="shrink-0 min-w-[68px] h-[54px] px-2 rounded-xl border flex flex-col items-center justify-center ${st}">
             <span class="${sub ? 'text-2xl font-black leading-none tabular-nums' : 'text-xs font-extrabold uppercase'}">${lbl}</span>
             ${sub ? `<span class="text-[10px] font-bold tracking-widest opacity-85">${sub}</span>` : ''}
           </div>
