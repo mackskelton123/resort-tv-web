@@ -63,6 +63,11 @@
     .park-scene-layer.active {
       opacity: 1;
     }
+    /* TV-Turbo: Pause all SVG animations on hidden views & inactive parks */
+    .view-panel.hidden *,
+    .park-scene-layer:not(.active) * {
+      animation-play-state: paused !important;
+    }
 
     .park-text-anim {
       transition: opacity 0.3s ease, transform 0.3s ease;
@@ -125,8 +130,8 @@
       50% { transform: rotate(-18deg); }
     }
     @keyframes neonPulse {
-      0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px #ff4d4d); }
-      50% { opacity: 0.72; filter: drop-shadow(0 0 3px #ff4d4d); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
     }
     @keyframes mossSway {
       0%, 100% { transform: rotate(-2.5deg); }
@@ -471,7 +476,7 @@
             <div class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[#F5C542] font-bold mb-0.5 tv-text-shadow">
               Walt Disney World &amp; Disneyland Resort
             </div>
-            <h1 id="resortParkHeadline" class="text-xl sm:text-4xl lg:text-5xl font-light text-white tracking-wide tv-text-shadow leading-tight">
+            <h1 id="resortParkHeadline" class="text-xl sm:text-3xl lg:text-4xl font-light text-white tracking-wide tv-text-shadow leading-tight">
               Magic Kingdom Park Hours
             </h1>
           </div>
@@ -491,9 +496,9 @@
         </div>
 
         <!-- Middle Row: Translucent Park Hours & Live Weather Card -->
-        <div class="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-3 sm:gap-6 my-auto py-2 sm:py-4 pb-3 sm:pb-6 lg:pb-10">
+        <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-3 sm:gap-5 my-auto py-1.5 sm:py-3 pb-2 sm:pb-4 lg:pb-8">
           <!-- Park Hours Glass Panel -->
-          <div id="resortHoursBlock" class="park-text-anim w-full max-w-md lg:max-w-lg bg-[#061538]/85 border border-white/15 rounded-2xl px-4 sm:px-7 py-3.5 sm:py-5 space-y-2 sm:space-y-3 shadow-2xl">
+          <div id="resortHoursBlock" class="park-text-anim w-full max-w-md md:max-w-[54%] lg:max-w-lg bg-[#061538]/85 border border-white/15 rounded-2xl px-4 sm:px-6 py-3 sm:py-4 space-y-2 sm:space-y-2.5 shadow-2xl">
             <div>
               <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-blue-200/90 font-semibold">Today's Hours</div>
               <div id="resortTodayHours" class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tv-text-shadow">8:00 AM - 10:00 PM</div>
@@ -511,7 +516,7 @@
           </div>
 
           <!-- Frosted-Glass Live Park Weather Card -->
-          <div id="resortWeatherCard" class="park-text-anim w-full max-w-md lg:max-w-[330px] bg-[#061538]/85 border border-white/20 rounded-2xl p-3.5 sm:p-4 shadow-2xl">
+          <div id="resortWeatherCard" class="park-text-anim w-full max-w-md md:max-w-[300px] lg:max-w-[330px] bg-[#061538]/85 border border-white/20 rounded-2xl p-3 sm:p-4 shadow-2xl shrink-0">
             <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
@@ -2994,24 +2999,29 @@
       const canvas = getEl('resortFxCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, t = 0;
-      const stars = Array.from({ length: 65 }, () => ({ x: Math.random(), y: Math.random() * 0.55, r: 0.8 + Math.random() * 1.5, ph: Math.random() * 6.28 }));
-      const clouds = Array.from({ length: 5 }, (_, i) => ({ x: i * 0.25, y: 0.12 + (i % 3) * 0.10, s: 140 + i * 35, sp: 0.00018 + i * 0.00004 }));
+      const SCALE = 0.5;
+      let w = 0, h = 0, t = 0, lastFrame = 0;
+      const stars = Array.from({ length: 50 }, () => ({ x: Math.random(), y: Math.random() * 0.55, r: 0.6 + Math.random() * 1.1, ph: Math.random() * 6.28 }));
+      const clouds = Array.from({ length: 4 }, (_, i) => ({ x: i * 0.28, y: 0.12 + (i % 3) * 0.10, s: 75 + i * 20, sp: 0.00035 + i * 0.00008 }));
       const dust = [], rockets = [], shells = [];
-      let nextRocket = 45;
+      let nextRocket = 25;
 
       function resize() {
-        w = canvas.width = canvas.offsetWidth || window.innerWidth;
-        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+        w = canvas.width = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
+        h = canvas.height = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
       }
       resize();
       window.addEventListener('resize', resize);
 
-      function frame() {
+      function frame(now) {
         requestAnimationFrame(frame);
         if (currentView !== 'resort') return;
-        if (canvas.width !== (canvas.offsetWidth || window.innerWidth) || canvas.height !== (canvas.offsetHeight || window.innerHeight)) resize();
-        t += 0.012;
+        if (now - lastFrame < 33) return;
+        lastFrame = now;
+        const tw = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
+        const th = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
+        if (canvas.width !== tw || canvas.height !== th) resize();
+        t += 0.024;
 
         // Royal-blue Resort TV Sky
         const sky = ctx.createLinearGradient(0, 0, 0, h);
@@ -3045,21 +3055,21 @@
         // Tinkerbell Golden Pixie Dust Trail curving & looping across the sky
         const tx = w * 0.5 + Math.sin(t * 0.85) * (w * 0.37) + Math.cos(t * 1.65) * (w * 0.06);
         const ty = h * 0.26 + Math.sin(t * 1.7) * (h * 0.15);
-        const emit = settings.fxIntensity === 'high' ? 6 : 4;
+        const emit = settings.fxIntensity === 'high' ? 4 : 3;
         for (let i = 0; i < emit; i++) {
           dust.push({
-            x: tx + (Math.random() - 0.5) * 10,
-            y: ty + (Math.random() - 0.5) * 10,
+            x: tx + (Math.random() - 0.5) * 6,
+            y: ty + (Math.random() - 0.5) * 6,
             vx: (Math.random() - 0.5) * 0.7,
-            vy: 0.25 + Math.random() * 0.75,
+            vy: 0.25 + Math.random() * 0.7,
             a: 1,
-            r: 1.4 + Math.random() * 2.6,
+            r: 0.9 + Math.random() * 1.5,
             star: Math.random() < 0.32
           });
         }
         for (let i = dust.length - 1; i >= 0; i--) {
           const p = dust[i];
-          p.x += p.vx; p.y += p.vy; p.a -= 0.012;
+          p.x += p.vx; p.y += p.vy; p.a -= 0.024;
           if (p.a <= 0) { dust.splice(i, 1); continue; }
           if (p.star) {
             draw4PointStar(ctx, p.x, p.y, p.r * 2.2, '#fff7cc', p.a);
@@ -3069,13 +3079,13 @@
           }
         }
         // Bright Tinkerbell Core Orb + 4-Point Sparkle
-        const orb = ctx.createRadialGradient(tx, ty, 1, tx, ty, 28);
+        const orb = ctx.createRadialGradient(tx, ty, 0.5, tx, ty, 15);
         orb.addColorStop(0, 'rgba(255,255,255,1)');
         orb.addColorStop(0.35, 'rgba(255,232,140,0.9)');
         orb.addColorStop(1, 'rgba(255,215,90,0)');
         ctx.fillStyle = orb;
-        ctx.beginPath(); ctx.arc(tx, ty, 28, 0, Math.PI * 2); ctx.fill();
-        draw4PointStar(ctx, tx, ty, 14 + Math.sin(t * 8) * 3, '#ffffff', 0.95);
+        ctx.beginPath(); ctx.arc(tx, ty, 15, 0, Math.PI * 2); ctx.fill();
+        draw4PointStar(ctx, tx, ty, 8 + Math.sin(t * 8) * 1.8, '#ffffff', 0.95);
 
         // Periodic Nightly Fireworks Rockets & Bursting Shells
         if (--nextRocket <= 0) {
@@ -3083,22 +3093,22 @@
             x: w * (0.15 + Math.random() * 0.7),
             y: h * 0.85,
             targetY: h * (0.14 + Math.random() * 0.26),
-            vy: -(6 + Math.random() * 2.5),
+            vy: -(5.5 + Math.random() * 2.0),
             col: ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'][Math.floor(Math.random() * 6)]
           });
-          nextRocket = settings.fxIntensity === 'high' ? 65 + Math.random() * 55 : 95 + Math.random() * 75;
+          nextRocket = settings.fxIntensity === 'high' ? 35 + Math.random() * 30 : 50 + Math.random() * 40;
         }
         for (let i = rockets.length - 1; i >= 0; i--) {
           const r = rockets[i];
           r.y += r.vy;
           ctx.fillStyle = '#fef08a';
-          ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(r.x, r.y, 1.4, 0, Math.PI * 2); ctx.fill();
           if (r.y <= r.targetY) {
             if (Math.random() < 0.35) {
               spawnMickeySparks(shells, r.x, r.y, r.col, 0.95, false);
             } else {
-              for (let k = 0; k < 34; k++) {
-                const ang = (Math.PI * 2 * k) / 34, spd = 1.0 + Math.random() * 2.8;
+              for (let k = 0; k < 28; k++) {
+                const ang = (Math.PI * 2 * k) / 28, spd = 0.9 + Math.random() * 2.4;
                 shells.push({ x: r.x, y: r.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, col: r.col });
               }
             }
@@ -3107,40 +3117,45 @@
         }
         for (let i = shells.length - 1; i >= 0; i--) {
           const s = shells[i];
-          s.x += s.vx; s.y += s.vy; if (s.isMickey) { s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.012; s.a -= 0.012; } else { s.vy += 0.028; s.a -= 0.015; }
+          s.x += s.vx; s.y += s.vy; if (s.isMickey) { s.vx *= 0.97; s.vy = s.vy * 0.97 + 0.022; s.a -= 0.024; } else { s.vy += 0.052; s.a -= 0.028; }
           if (s.a <= 0) { shells.splice(i, 1); continue; }
           ctx.globalAlpha = s.a;
           ctx.fillStyle = s.col;
-          ctx.beginPath(); ctx.arc(s.x, s.y, 2.1, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(s.x, s.y, 1.4, 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 1;
       }
-      frame();
+      requestAnimationFrame(frame);
     }
 
     function startRiversideFxCanvas() {
       const canvas = getEl('riversideFxCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, t = 0;
-      const fireflies = Array.from({ length: 38 }, () => ({
+      const SCALE = 0.5;
+      let w = 0, h = 0, t = 0, lastFrame = 0;
+      const fireflies = Array.from({ length: 28 }, () => ({
         x: Math.random(), y: 0.42 + Math.random() * 0.48,
-        vx: (Math.random() - 0.5) * 0.0005, vy: (Math.random() - 0.5) * 0.0003,
-        ph: Math.random() * 6.28, r: 2.2 + Math.random() * 2.5
+        vx: (Math.random() - 0.5) * 0.0009, vy: (Math.random() - 0.5) * 0.0005,
+        ph: Math.random() * 6.28, r: 1.4 + Math.random() * 1.5
       }));
 
       function resize() {
-        w = canvas.width = canvas.offsetWidth || window.innerWidth;
-        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+        w = canvas.width = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
+        h = canvas.height = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
       }
       resize();
       window.addEventListener('resize', resize);
 
-      function frame() {
+      function frame(now) {
         requestAnimationFrame(frame);
         if (currentView !== 'riverside') return;
-        if (canvas.width !== (canvas.offsetWidth || window.innerWidth) || canvas.height !== (canvas.offsetHeight || window.innerHeight)) resize();
-        t += 0.022;
+        if (now - lastFrame < 33) return;
+        lastFrame = now;
+        const tw = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
+        const th = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
+        if (canvas.width !== tw || canvas.height !== th) resize();
+        t += 0.044;
 
         const sky = ctx.createLinearGradient(0, 0, 0, h);
         sky.addColorStop(0, '#14102b');
@@ -3153,45 +3168,48 @@
 
         fireflies.forEach((f) => {
           f.x = (f.x + f.vx + 1) % 1;
-          f.y = Math.max(0.38, Math.min(0.92, f.y + f.vy + Math.sin(t + f.ph) * 0.0002));
+          f.y = Math.max(0.38, Math.min(0.92, f.y + f.vy + Math.sin(t + f.ph) * 0.0004));
           const glow = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.8 + f.ph));
           const fx = f.x * w, fy = f.y * h;
-          const g = ctx.createRadialGradient(fx, fy, 0.5, fx, fy, f.r * 4);
+          const g = ctx.createRadialGradient(fx, fy, 0.4, fx, fy, f.r * 4);
           g.addColorStop(0, `rgba(254, 240, 138, ${glow.toFixed(2)})`);
           g.addColorStop(1, 'rgba(251, 191, 36, 0)');
           ctx.fillStyle = g;
           ctx.beginPath(); ctx.arc(fx, fy, f.r * 4, 0, Math.PI * 2); ctx.fill();
         });
       }
-      frame();
+      requestAnimationFrame(frame);
     }
 
     function initFireworksCanvas(canvasId, viewName, withWaterReflections = false) {
       const canvas = getEl(canvasId);
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, timer = 15;
+      const SCALE = 0.5;
+      let w = 0, h = 0, timer = 10, lastFrame = 0;
       const rockets = [], sparks = [];
 
       function resize() {
-        w = canvas.width = canvas.offsetWidth || window.innerWidth;
-        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+        w = canvas.width = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
+        h = canvas.height = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
       }
       resize();
       window.addEventListener('resize', resize);
 
-      function loop() {
+      function loop(now) {
         requestAnimationFrame(loop);
         if (currentView !== viewName) return;
-        const cw = canvas.offsetWidth || window.innerWidth;
-        const ch = canvas.offsetHeight || window.innerHeight;
+        if (now - lastFrame < 33) return;
+        lastFrame = now;
+        const cw = Math.max(320, Math.floor((canvas.offsetWidth || window.innerWidth) * SCALE));
+        const ch = Math.max(180, Math.floor((canvas.offsetHeight || window.innerHeight) * SCALE));
         if (cw > 0 && ch > 0 && (canvas.width !== cw || canvas.height !== ch)) {
           w = canvas.width = cw;
           h = canvas.height = ch;
         }
         if (w <= 0 || h <= 0) return;
 
-        ctx.fillStyle = 'rgba(4, 10, 26, 0.22)';
+        ctx.fillStyle = 'rgba(4, 10, 26, 0.28)';
         ctx.fillRect(0, 0, w, h);
 
         if (--timer <= 0) {
@@ -3199,23 +3217,23 @@
             x: w * (0.14 + Math.random() * 0.72),
             y: h * 0.85,
             targetY: h * (0.12 + Math.random() * 0.32),
-            vy: -(6.5 + Math.random() * 2.5),
+            vy: -(6.0 + Math.random() * 2.2),
             col: ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'][Math.floor(Math.random() * 6)]
           });
-          timer = 26 + Math.random() * 34;
+          timer = 15 + Math.random() * 20;
         }
 
         for (let i = rockets.length - 1; i >= 0; i--) {
           const r = rockets[i];
           r.y += r.vy;
           ctx.fillStyle = '#fef08a';
-          ctx.beginPath(); ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(r.x, r.y, 1.5, 0, Math.PI * 2); ctx.fill();
           if (r.y <= r.targetY) {
             if (Math.random() < 0.35) {
-              spawnMickeySparks(sparks, r.x, r.y, r.col, 1.05, true);
+              spawnMickeySparks(sparks, r.x, r.y, r.col, 1.0, true);
             } else {
-              for (let k = 0; k < 44; k++) {
-                const a = (Math.PI * 2 * k) / 44, s = 1.2 + Math.random() * 3.4;
+              for (let k = 0; k < 34; k++) {
+                const a = (Math.PI * 2 * k) / 34, s = 1.0 + Math.random() * 2.8;
                 sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, alpha: 1, col: r.col });
               }
             }
@@ -3226,21 +3244,21 @@
         const waterLine = h * 0.82;
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
-          s.x += s.vx; s.y += s.vy; if (s.isMickey) { s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.014; s.alpha -= 0.012; } else { s.vy += 0.036; s.alpha -= 0.015; }
+          s.x += s.vx; s.y += s.vy; if (s.isMickey) { s.vx *= 0.97; s.vy = s.vy * 0.97 + 0.024; s.alpha -= 0.024; } else { s.vy += 0.064; s.alpha -= 0.028; }
           if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
           ctx.globalAlpha = s.alpha;
           ctx.fillStyle = s.col;
-          ctx.beginPath(); ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(s.x, s.y, 1.5, 0, Math.PI * 2); ctx.fill();
           // Shimmering Seven Seas Lagoon water reflection on Virtual Terrace
           if (withWaterReflections && s.y < waterLine) {
             const reflY = waterLine + (waterLine - s.y) * 0.22;
             ctx.globalAlpha = s.alpha * 0.28;
-            ctx.fillRect(s.x - 4, reflY, 8, 2);
+            ctx.fillRect(s.x - 2.5, reflY, 5, 1.5);
           }
         }
         ctx.globalAlpha = 1;
       }
-      loop();
+      requestAnimationFrame(loop);
     }
 
     /**
