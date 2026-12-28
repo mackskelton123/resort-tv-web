@@ -1,14 +1,19 @@
 /**
- * RESORT Home Screen View — 6 Cross-Fading Scenic Park Layers & Auto-Cycle
+ * RESORT Home Screen View — 6 Cross-Fading Scenic Park Layers, Dynamic Sky Sync,
+ * Authentic Resort TV Ticker & Auto-Cycle
  */
 import { PARKS, SAMPLE_RIDES } from '../config/parks.js';
-import { appState } from '../state.js';
+import { buildResortTickerItems } from '../config/resort-tips.js';
+import { appState, isRidePinned } from '../state.js';
 import { getEl, setText } from '../utils/dom.js';
 import { buildParkSceneSVG } from '../scenes/park-scenes.js';
 import { getParkLiveInfo } from '../services/themeparks.js';
 import { updateWeatherDisplays } from '../services/weather.js';
+import { refreshResortSky } from '../fx/fx-director.js';
 
 let resortCycleTimer = null;
+let tickerTimer = null;
+let tickerIdx = 0;
 
 export function mountAllParkScenes() {
   const stage = getEl('parkScenesStage');
@@ -42,17 +47,53 @@ export function renderParkIconStrip() {
   });
 }
 
+export function renderResortTicker(animate = true) {
+  const items = buildResortTickerItems();
+  if (!items.length) return;
+  const item = items[tickerIdx % items.length];
+  const textEl = getEl('resortTickerText');
+  const tagEl = getEl('resortTickerTag');
+  if (!textEl || !tagEl) return;
+
+  const apply = () => {
+    tagEl.textContent = item.tag;
+    textEl.textContent = item.text;
+    textEl.classList.remove('fading');
+  };
+
+  if (animate) {
+    textEl.classList.add('fading');
+    setTimeout(apply, 160);
+  } else {
+    apply();
+  }
+}
+
+function startResortTicker() {
+  if (tickerTimer) clearInterval(tickerTimer);
+  renderResortTicker(false);
+  tickerTimer = setInterval(() => {
+    if (appState.currentView !== 'resort' || appState.isModalOpen) return;
+    tickerIdx++;
+    renderResortTicker(true);
+  }, 8000);
+}
+
 function applyResortParkText(park, data) {
   setText('resortParkHeadline', park.headline);
   setText('resortTodayHours', (data && data.hours) || park.defaultHours);
   setText('resortEarlyEntry', park.earlyEntry);
   const rides = (data && data.rides) || SAMPLE_RIDES[park.id] || [];
-  const top = rides
-    .filter((r) => r.status === 'OPERATING' && typeof r.wait === 'number')
+  const openRides = rides.filter((r) => r.status === 'OPERATING' && typeof r.wait === 'number');
+
+  // Prefer user's pinned favorite ride for this park if open
+  const pinnedTop = openRides
+    .filter((r) => isRidePinned(park.id, r.name))
     .sort((a, b) => b.wait - a.wait)[0];
+  const top = pinnedTop || [...openRides].sort((a, b) => b.wait - a.wait)[0];
 
   if (top) {
-    setText('resortThirdLabel', 'Featured Wait');
+    setText('resortThirdLabel', pinnedTop ? '★ Pinned Favorite Wait' : 'Featured Wait');
     setText('resortThirdValue', `${top.name} • ${top.wait} min`);
   } else {
     setText('resortThirdLabel', 'Special Event');
@@ -71,6 +112,9 @@ export async function showResortPark(idx, animate = true) {
   });
   renderParkIconStrip();
   updateWeatherDisplays();
+  refreshResortSky(false);
+  tickerIdx = 0;
+  renderResortTicker(false);
 
   const textEls = [getEl('resortHeadlineWrap'), getEl('resortHoursBlock'), getEl('resortWeatherCard')].filter(Boolean);
   if (animate) textEls.forEach((el) => el.classList.add('fading'));
@@ -91,6 +135,7 @@ export async function showResortPark(idx, animate = true) {
   const liveData = await getParkLiveInfo(park);
   if (PARKS[appState.resortParkIdx].id === park.id) {
     applyResortParkText(park, liveData);
+    renderResortTicker(false);
   }
 }
 
@@ -118,4 +163,5 @@ export function initResortView() {
     appState.isAutoCycleOn = !appState.isAutoCycleOn;
     restartResortCycleTimer();
   });
+  startResortTicker();
 }

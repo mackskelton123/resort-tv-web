@@ -23,6 +23,13 @@ export function resizeAllCanvases() {
   });
 }
 
+export function refreshResortSky(force = false) {
+  const resortRenderer = renderers.get('resort');
+  if (resortRenderer && typeof resortRenderer.refreshSkyPhase === 'function') {
+    resortRenderer.refreshSkyPhase(force);
+  }
+}
+
 function tick(now) {
   rafId = requestAnimationFrame(tick);
   if (document.hidden) return;

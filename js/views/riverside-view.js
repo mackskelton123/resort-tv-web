@@ -1,9 +1,14 @@
 /**
- * RIVERSIDE View — Port Orleans – Riverside Scenic Mount & MP3 Drop/Upload
+ * RIVERSIDE View — Port Orleans – Riverside Scenic Mount, Volume Slider & MP3 Drop/Upload
  */
-import { getEl } from '../utils/dom.js';
+import { getEl, setText } from '../utils/dom.js';
 import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js';
-import { handlePorMp3File, clearPorMp3 } from '../audio/audio-manager.js';
+import {
+  handlePorMp3File,
+  clearPorMp3,
+  getRiversideVolume,
+  setRiversideVolume
+} from '../audio/audio-manager.js';
 
 export function mountRiversideScene() {
   const stage = getEl('riversideSceneStage');
@@ -13,6 +18,14 @@ export function mountRiversideScene() {
 
 export function initRiversideView() {
   mountRiversideScene();
+
+  const vol = getRiversideVolume();
+  const volSlider = getEl('porVolSlider');
+  if (volSlider) {
+    volSlider.value = String(vol);
+    setText('porVolVal', `${Math.round(vol * 100)}%`);
+    volSlider.addEventListener('input', (e) => setRiversideVolume(Number(e.target.value)));
+  }
 
   getEl('porMp3Input')?.addEventListener('change', (e) => {
     if (e.target.files?.[0]) handlePorMp3File(e.target.files[0]);

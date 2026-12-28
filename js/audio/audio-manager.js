@@ -1,5 +1,6 @@
 /**
- * Unified Audio Manager — Main Street Synth, Port Orleans MP3/IDB/Bayou Synth, & Global Mute
+ * Unified Audio Manager — Smooth Fade Transitions, Main Street Synth,
+ * Port Orleans MP3/IDB/Bayou Synth, Persisted Volumes & Global Mute
  */
 import { appState, saveSettings } from '../state.js';
 import { getEl, setText } from '../utils/dom.js';
@@ -13,9 +14,12 @@ let porLocalMp3Available = false;
 let porMp3ObjectUrl = null;
 let porMp3FileName = null;
 let porAudioMode = 'bayou';
+let riversideFadeTimer = null;
+
+const initMix = appState.settings.mixer || {};
 
 export const mainStreetEngine = new MainStreetAudioEngine({
-  masterVolume: 0.75,
+  masterVolume: typeof initMix.master === 'number' ? initMix.master : 0.75,
   autoRotate: true,
   onTrackChange: (title, idx) => {
     const sel = getEl('vipTrackSelect');
@@ -24,10 +28,111 @@ export const mainStreetEngine = new MainStreetAudioEngine({
   }
 });
 
+// Restore persisted channel volumes before AudioContext initializes
+if (typeof initMix.piano === 'number') mainStreetEngine.channels.piano.volume = initMix.piano;
+if (typeof initMix.bass === 'number') mainStreetEngine.channels.bass.volume = initMix.bass;
+if (typeof initMix.calliope === 'number') mainStreetEngine.channels.calliope.volume = initMix.calliope;
+if (typeof initMix.percussion === 'number') mainStreetEngine.channels.percussion.volume = initMix.percussion;
+
 export const bayouEngine = new BayouJazzAudioEngine();
 
 function getRiversideAudioEl() {
   return getEl('riversideAudioEl');
+}
+
+export function getRiversideVolume() {
+  const v = appState.settings.mixer?.riverside;
+  return typeof v === 'number' ? Math.max(0, Math.min(1, v)) : 0.85;
+}
+
+function rampHtmlAudioVolume(el, targetVol, durationMs = 340, onDone = null) {
+  if (!el) {
+    if (onDone) onDone();
+    return;
+  }
+  if (riversideFadeTimer) {
+    clearInterval(riversideFadeTimer);
+    riversideFadeTimer = null;
+  }
+  const steps = 10;
+  const stepMs = Math.max(16, Math.round(durationMs / steps));
+  const startVol = el.volume;
+  const delta = (targetVol - startVol) / steps;
+  let step = 0;
+
+  riversideFadeTimer = setInterval(() => {
+    step++;
+    if (step >= steps) {
+      el.volume = Math.max(0, Math.min(1, targetVol));
+      clearInterval(riversideFadeTimer);
+      riversideFadeTimer = null;
+      if (onDone) onDone();
+    } else {
+      el.volume = Math.max(0, Math.min(1, startVol + delta * step));
+    }
+  }, stepMs);
+}
+
+function fadeOutHtmlAudio(el) {
+  if (!el || el.paused) return;
+  rampHtmlAudioVolume(el, 0, 260, () => {
+    el.pause();
+    el.volume = getRiversideVolume();
+  });
+}
+
+const synthFadeTimers = new WeakMap();
+
+function cancelSynthFadeOut(engine) {
+  const tid = synthFadeTimers.get(engine);
+  if (tid) {
+    clearTimeout(tid);
+    synthFadeTimers.delete(engine);
+    return true;
+  }
+  return false;
+}
+
+function fadeOutSynth(engine) {
+  if (!engine || !engine.isPlaying) return;
+  cancelSynthFadeOut(engine);
+  if (engine.masterGain && engine.audioCtx) {
+    const now = engine.audioCtx.currentTime;
+    engine.masterGain.gain.cancelScheduledValues(now);
+    engine.masterGain.gain.setTargetAtTime(0.0001, now, 0.06);
+  }
+  const tid = setTimeout(() => {
+    synthFadeTimers.delete(engine);
+    if (!engine.isPlaying) return;
+    engine.stop();
+  }, 180);
+  synthFadeTimers.set(engine, tid);
+}
+
+function fadeInSynth(engine, targetVol) {
+  cancelSynthFadeOut(engine);
+  if (!engine?.masterGain || !engine?.audioCtx) return;
+  const now = engine.audioCtx.currentTime;
+  engine.masterGain.gain.cancelScheduledValues(now);
+  engine.masterGain.gain.setValueAtTime(0.0001, now);
+  engine.masterGain.gain.linearRampToValueAtTime(Math.max(0.001, targetVol), now + 0.35);
+}
+
+export function setRiversideVolume(v) {
+  const clamped = Math.max(0, Math.min(1, v));
+  saveSettings({ mixer: { riverside: clamped } });
+  const el = getRiversideAudioEl();
+  if (el && !el.paused) el.volume = clamped;
+  if (bayouEngine.masterGain && bayouEngine.audioCtx) {
+    bayouEngine.masterGain.gain.setTargetAtTime(clamped * 0.78, bayouEngine.audioCtx.currentTime, 0.03);
+  }
+  const pct = `${Math.round(clamped * 100)}%`;
+  setText('porVolVal', pct);
+  setText('mixRiversideVal', pct);
+  const porSlider = getEl('porVolSlider');
+  if (porSlider && Number(porSlider.value) !== clamped) porSlider.value = String(clamped);
+  const vipSlider = getEl('mixRiverside');
+  if (vipSlider && Number(vipSlider.value) !== clamped) vipSlider.value = String(clamped);
 }
 
 export async function checkLocalPortOrleansMp3() {
@@ -78,11 +183,17 @@ export function updateRiversidePlayerUI() {
   }
 }
 
-export function pauseAllBackgroundAudio() {
-  mainStreetEngine.stop();
-  bayouEngine.stop();
+export function pauseAllBackgroundAudio(immediate = false) {
   const el = getRiversideAudioEl();
-  if (el) el.pause();
+  if (immediate) {
+    mainStreetEngine.stop();
+    bayouEngine.stop();
+    if (el) el.pause();
+  } else {
+    fadeOutSynth(mainStreetEngine);
+    fadeOutSynth(bayouEngine);
+    fadeOutHtmlAudio(el);
+  }
 }
 
 export async function syncActiveAudio() {
@@ -90,30 +201,46 @@ export async function syncActiveAudio() {
   const riversideAudioEl = getRiversideAudioEl();
 
   if (appState.settings.isMuted || (appState.currentView === 'terrace' && appState.terraceVideoActive)) {
-    pauseAllBackgroundAudio();
+    pauseAllBackgroundAudio(false);
     if (banner) banner.classList.add('hidden');
     updateGlobalAudioUI();
     return;
   }
 
   if (appState.currentView === 'riverside') {
-    mainStreetEngine.stop();
+    fadeOutSynth(mainStreetEngine);
     let ok = false;
+    const targetVol = getRiversideVolume();
+
     if (porLocalMp3Available && riversideAudioEl) {
       porAudioMode = 'local';
-      bayouEngine.stop();
+      fadeOutSynth(bayouEngine);
       if (!riversideAudioEl.src.endsWith('port-orleans.mp3')) riversideAudioEl.src = POR_LOCAL_MP3_URL;
-      try { await riversideAudioEl.play(); ok = true; } catch {}
+      if (riversideAudioEl.paused) riversideAudioEl.volume = 0.02;
+      try {
+        await riversideAudioEl.play();
+        rampHtmlAudioVolume(riversideAudioEl, targetVol, 420);
+        ok = true;
+      } catch {}
     } else if (porMp3ObjectUrl && riversideAudioEl) {
       porAudioMode = 'idb';
-      bayouEngine.stop();
+      fadeOutSynth(bayouEngine);
       if (riversideAudioEl.src !== porMp3ObjectUrl) riversideAudioEl.src = porMp3ObjectUrl;
-      try { await riversideAudioEl.play(); ok = true; } catch {}
+      if (riversideAudioEl.paused) riversideAudioEl.volume = 0.02;
+      try {
+        await riversideAudioEl.play();
+        rampHtmlAudioVolume(riversideAudioEl, targetVol, 420);
+        ok = true;
+      } catch {}
     } else {
       porAudioMode = 'bayou';
-      if (riversideAudioEl) riversideAudioEl.pause();
+      fadeOutHtmlAudio(riversideAudioEl);
+      const wasFading = cancelSynthFadeOut(bayouEngine);
+      const wasPlaying = bayouEngine.isPlaying;
       ok = await bayouEngine.start();
+      if (ok && (!wasPlaying || wasFading)) fadeInSynth(bayouEngine, targetVol * 0.78);
     }
+
     updateRiversidePlayerUI();
     const hdrName =
       porAudioMode === 'local' ? 'port-orleans.mp3'
@@ -122,9 +249,12 @@ export async function syncActiveAudio() {
     updateGlobalAudioUI(hdrName);
     if (banner) banner.classList.toggle('hidden', ok);
   } else {
-    bayouEngine.stop();
-    if (riversideAudioEl) riversideAudioEl.pause();
+    fadeOutSynth(bayouEngine);
+    fadeOutHtmlAudio(riversideAudioEl);
+    const wasFading = cancelSynthFadeOut(mainStreetEngine);
+    const wasPlaying = mainStreetEngine.isPlaying;
     const ok = await mainStreetEngine.start();
+    if (ok && (!wasPlaying || wasFading)) fadeInSynth(mainStreetEngine, mainStreetEngine.masterVolume);
     updateGlobalAudioUI(mainStreetEngine.tracks[mainStreetEngine.currentTrackIndex].title);
     if (banner) banner.classList.toggle('hidden', ok);
   }

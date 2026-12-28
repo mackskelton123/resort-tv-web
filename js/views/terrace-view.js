@@ -1,9 +1,33 @@
 /**
- * TERRACE View — Virtual Terrace Ambient Fireworks & YouTube Nighttime Spectaculars
+ * TERRACE View — Virtual Terrace Ambient Fireworks, Data-Driven Nighttime Spectaculars,
+ * Live Orlando Countdown & Cinema Fullscreen Mode
  */
+import { TERRACE_SHOWS } from '../config/parks.js';
 import { appState } from '../state.js';
-import { getEl } from '../utils/dom.js';
+import { getEl, escapeHtml } from '../utils/dom.js';
 import { pauseAllBackgroundAudio, syncActiveAudio } from '../audio/audio-manager.js';
+import { resizeAllCanvases } from '../fx/fx-director.js';
+
+function renderTerraceShowList() {
+  const list = getEl('terraceShowList');
+  if (!list) return;
+  list.innerHTML = TERRACE_SHOWS.map(
+    (s) => `
+      <button type="button" data-yt="${escapeHtml(s.yt)}" data-show="${escapeHtml(s.title)}" class="terrace-show-btn tv-focusable w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 transition-all cursor-pointer flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] ${s.parkColor} uppercase font-bold tracking-wider">${s.parkLabel}</div>
+          <div class="text-sm font-bold text-white truncate">${escapeHtml(s.title)}</div>
+          <div class="text-[11px] text-blue-200/70">${escapeHtml(s.subtitle)}</div>
+        </div>
+        <span class="show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-blue-100">▶</span>
+      </button>
+    `
+  ).join('');
+
+  list.querySelectorAll('.terrace-show-btn').forEach((btn) => {
+    btn.addEventListener('click', () => playTerraceVideo(btn.dataset.yt));
+  });
+}
 
 function updateTerraceShowButtons(activeVideoId) {
   document.querySelectorAll('.terrace-show-btn').forEach((btn) => {
@@ -22,11 +46,31 @@ function updateTerraceShowButtons(activeVideoId) {
   });
 }
 
+export function setTerraceCinemaMode(enabled) {
+  appState.terraceCinemaMode = Boolean(enabled);
+  const topBar = getEl('terraceTopBar');
+  const urlForm = getEl('terraceUrlForm');
+  const sidebar = getEl('terraceSplitSidebar');
+  const exitBtn = getEl('terraceExitCinemaBtn');
+  const view = getEl('view-terrace');
+
+  if (topBar) topBar.classList.toggle('hidden', appState.terraceCinemaMode);
+  if (urlForm) urlForm.classList.toggle('hidden', appState.terraceCinemaMode);
+  if (sidebar) sidebar.classList.toggle('hidden', appState.terraceCinemaMode);
+  if (exitBtn) exitBtn.classList.toggle('hidden', !appState.terraceCinemaMode);
+  if (view) {
+    view.classList.toggle('p-1', appState.terraceCinemaMode);
+    view.classList.toggle('sm:p-2', appState.terraceCinemaMode);
+    view.classList.toggle('p-4', !appState.terraceCinemaMode);
+    view.classList.toggle('sm:p-6', !appState.terraceCinemaMode);
+  }
+  requestAnimationFrame(resizeAllCanvases);
+}
+
 export function playTerraceVideo(videoId) {
   if (!videoId) return;
   appState.terraceVideoActive = true;
-  // Pause background synth/MP3 so YouTube show audio plays cleanly without overlap
-  pauseAllBackgroundAudio();
+  pauseAllBackgroundAudio(false);
   const iframe = getEl('terraceIframe');
   if (iframe) {
     iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
@@ -49,9 +93,7 @@ export function stopTerraceVideo(resumeAudio = true) {
 }
 
 export function initTerraceView() {
-  document.querySelectorAll('.terrace-show-btn').forEach((btn) => {
-    btn.addEventListener('click', () => playTerraceVideo(btn.dataset.yt));
-  });
+  renderTerraceShowList();
 
   getEl('terraceUrlForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -70,5 +112,9 @@ export function initTerraceView() {
     if (!sb) return;
     const h = sb.classList.toggle('hidden');
     e.currentTarget.textContent = h ? 'Split Clock: OFF' : 'Split Clock: ON';
+    requestAnimationFrame(resizeAllCanvases);
   });
+
+  getEl('terraceCinemaBtn')?.addEventListener('click', () => setTerraceCinemaMode(true));
+  getEl('terraceExitCinemaBtn')?.addEventListener('click', () => setTerraceCinemaMode(false));
 }

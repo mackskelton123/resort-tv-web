@@ -6,6 +6,7 @@ import { appState } from '../state.js';
 import { getEl } from '../utils/dom.js';
 import { syncActiveAudio, toggleGlobalMute } from '../audio/audio-manager.js';
 import { closeSettings } from './settings-modal.js';
+import { setTerraceCinemaMode } from '../views/terrace-view.js';
 
 const tvNavState = { zone: 2, index: 2, activeEl: null };
 
@@ -31,6 +32,7 @@ function getActiveScroller() {
   if (appState.currentView === 'riverside') return document.querySelector('#view-riverside > .overflow-y-auto');
   if (appState.currentView === 'terrace') return getEl('view-terrace');
   if (appState.currentView === 'vip') return getEl('view-vip');
+  if (appState.currentView === 'vacation') return getEl('view-vacation');
   if (appState.currentView === 'resort') return getEl('resortOverlayScroll');
   return null;
 }
@@ -108,6 +110,11 @@ export function initTvRemoteNavigation(switchView) {
 
     if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'BrowserBack') {
       e.preventDefault();
+      if (appState.currentView === 'terrace' && appState.terraceCinemaMode) {
+        setTerraceCinemaMode(false);
+        setTvFocus(1, 0);
+        return;
+      }
       switchView('resort');
       setTvFocus(2, 2);
       return;

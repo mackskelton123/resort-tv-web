@@ -7,22 +7,24 @@ import { initMonorailSplash } from './ui/splash.js';
 import { updateClocks } from './ui/clocks.js';
 import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js';
 import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js';
+import { initChannelMode } from './ui/channel-mode.js';
 import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js';
 import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js';
-import { registerFxRenderer, resizeAllCanvases, startFxDirector } from './fx/fx-director.js';
+import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js';
 import { createResortFxRenderer } from './fx/resort-sky.js';
 import { createRiversideFxRenderer } from './fx/fireflies.js';
 import { createFireworksRenderer } from './fx/fireworks.js';
-import { initResortView, mountAllParkScenes, showResortPark } from './views/resort-view.js';
+import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js';
 import { initRiversideView } from './views/riverside-view.js';
-import { initTerraceView, stopTerraceVideo } from './views/terrace-view.js';
+import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js';
 import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js';
 import { initVacationView } from './views/vacation-view.js';
 import { initVipView, renderVipMultiview } from './views/vip-view.js';
 
 export function switchView(viewName) {
-  if (appState.currentView === 'terrace' && viewName !== 'terrace' && appState.terraceVideoActive) {
-    stopTerraceVideo(false);
+  if (appState.currentView === 'terrace' && viewName !== 'terrace') {
+    if (appState.terraceVideoActive) stopTerraceVideo(false);
+    if (appState.terraceCinemaMode) setTerraceCinemaMode(false);
   }
   appState.currentView = viewName;
 
@@ -43,7 +45,10 @@ export function switchView(viewName) {
   updateWeatherDisplays();
   syncActiveAudio();
 
-  if (viewName === 'parks') {
+  if (viewName === 'resort') {
+    refreshResortSky(false);
+    renderResortTicker(false);
+  } else if (viewName === 'parks') {
     renderParksTabBar();
     loadParksDashboard(false);
   } else if (viewName === 'vip') {
@@ -64,13 +69,13 @@ function bootstrap() {
     initMonorailSplash();
   } catch (e) { console.warn('Monorail splash error:', e); }
 
-  // 1. Live Clocks (Immediate + 1000ms interval)
+  // 1. Live Clocks, Milestones & Terrace Show Countdown (Immediate + 1000ms interval)
   try {
     updateClocks();
     setInterval(updateClocks, 1000);
   } catch (e) { console.warn('Clock init error:', e); }
 
-  // 2. Wire Controls, Views & Modals
+  // 2. Wire Controls, Views, Channel Mode & Modals
   try {
     initAudioControls();
     initNavigationButtons();
@@ -81,17 +86,10 @@ function bootstrap() {
     initParksView();
     initVacationView();
     initVipView();
+    initChannelMode(switchView);
   } catch (e) { console.warn('View bindings init error:', e); }
 
-  // 3. Mount Scenic Park Backdrops & Initial View
-  try {
-    mountAllParkScenes();
-    applySettingsUI();
-    switchView('resort');
-    showResortPark(0, false);
-  } catch (e) { console.warn('Park switcher init error:', e); }
-
-  // 4. Centralized Crash-Proof Canvas FX Director (single ~28fps rAF loop, SCALE = 0.45)
+  // 3. Centralized Crash-Proof Canvas FX Director (single ~28fps rAF loop, SCALE = 0.45)
   try {
     registerFxRenderer(createResortFxRenderer());
     registerFxRenderer(createRiversideFxRenderer());
@@ -99,6 +97,14 @@ function bootstrap() {
     registerFxRenderer(createFireworksRenderer('vacationFireworksCanvas', 'vacation', false));
     startFxDirector();
   } catch (e) { console.warn('FX director init error:', e); }
+
+  // 4. Mount Scenic Park Backdrops & Initial View
+  try {
+    mountAllParkScenes();
+    applySettingsUI();
+    switchView('resort');
+    showResortPark(0, false);
+  } catch (e) { console.warn('Park switcher init error:', e); }
 
   // 5. Google TV 3-Zone D-Pad Navigation
   try {

@@ -6,6 +6,8 @@ import { getEl, setText } from '../utils/dom.js';
 import { updateClocks } from './clocks.js';
 import { updateGlobalAudioUI } from '../audio/audio-manager.js';
 import { restartResortCycleTimer } from '../views/resort-view.js';
+import { refreshResortSky } from '../fx/fx-director.js';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js';
 
 export function applySettingsUI() {
   setText('headerFamilyName', appState.settings.familyName);
@@ -14,6 +16,8 @@ export function applySettingsUI() {
   restartResortCycleTimer();
   updateClocks();
   updateGlobalAudioUI();
+  refreshResortSky(true);
+  updateChannelModeUI();
 }
 
 export function openSettings() {
@@ -23,6 +27,9 @@ export function openSettings() {
   const vd = getEl('setVacDate'); if (vd) vd.value = appState.settings.vacDate;
   const cs = getEl('setCycleSpeed'); if (cs) cs.value = String(appState.settings.cycleSpeed);
   const fx = getEl('setFxIntensity'); if (fx) fx.value = appState.settings.fxIntensity;
+  const sm = getEl('setSkyMode'); if (sm) sm.value = appState.settings.skyMode || 'realtime';
+  const cm = getEl('setChannelMode'); if (cm) cm.value = appState.settings.channelMode ? 'on' : 'off';
+
   const m = getEl('settingsModal');
   if (m) {
     m.classList.remove('hidden');
@@ -50,13 +57,16 @@ export function initSettingsModal() {
   });
   getEl('settingsForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
+    const channelEnabled = (getEl('setChannelMode')?.value || 'off') === 'on';
     saveSettings({
       familyName: (getEl('setFamilyName')?.value || '').trim() || DEFAULT_SETTINGS.familyName,
       vacTitle: (getEl('setVacTitle')?.value || '').trim() || DEFAULT_SETTINGS.vacTitle,
       vacDate: getEl('setVacDate')?.value || DEFAULT_SETTINGS.vacDate,
       cycleSpeed: Number(getEl('setCycleSpeed')?.value ?? 12),
-      fxIntensity: getEl('setFxIntensity')?.value || 'normal'
+      fxIntensity: getEl('setFxIntensity')?.value || 'normal',
+      skyMode: getEl('setSkyMode')?.value || 'realtime'
     });
+    setChannelMode(channelEnabled);
     applySettingsUI();
     closeSettings();
   });

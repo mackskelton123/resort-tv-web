@@ -1,8 +1,9 @@
 /**
- * PARKS View — Live ThemeParks.wiki Wait Times Dashboard + Park-Themed Hero Banner
+ * PARKS 2.0 View — Live Wait Times, Wait-Time Trends, Lightning Lane Badges,
+ * Pinned Favorites (★), and Live Entertainment / Showtimes
  */
 import { PARKS, PARK_THEMES } from '../config/parks.js';
-import { appState } from '../state.js';
+import { appState, isRidePinned, togglePinnedRide } from '../state.js';
 import { getEl, setText, escapeHtml } from '../utils/dom.js';
 import { getParkLiveInfo } from '../services/themeparks.js';
 import { updateWeatherDisplays } from '../services/weather.js';
@@ -29,10 +30,56 @@ export function renderParksTabBar() {
   });
 }
 
+function updateSubTabButtons() {
+  document.querySelectorAll('.parks-subtab-btn').forEach((btn) => {
+    const active = btn.dataset.subtab === appState.parksSubTab;
+    btn.className = active
+      ? 'parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-extrabold bg-[#F5C542] text-[#081633] cursor-pointer'
+      : 'parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-blue-100 cursor-pointer';
+  });
+}
+
+function renderShowsGrid(grid, shows) {
+  grid.innerHTML = '';
+  if (!shows.length) {
+    grid.innerHTML = `
+      <div class="col-span-full text-center py-10 text-blue-200/75 text-sm bg-[#081633]/60 rounded-2xl border border-white/10">
+        No scheduled showtimes posted right now for this park.
+      </div>
+    `;
+    return;
+  }
+
+  shows.forEach((show) => {
+    const card = document.createElement('div');
+    card.className = 'rounded-xl p-4 bg-gradient-to-br from-[#13204a]/95 to-[#081533]/95 border border-white/15 border-l-4 border-l-[#F5C542] shadow-lg flex flex-col justify-between gap-2.5';
+    const timesHtml = show.times
+      .map(
+        (t, idx) =>
+          `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold tabular-nums ${
+            idx === 0
+              ? 'bg-[#F5C542]/25 text-[#F5C542] border border-[#F5C542]/50'
+              : 'bg-white/10 text-blue-100 border border-white/10'
+          }">${escapeHtml(t)}</span>`
+      )
+      .join('');
+
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-2">
+        <div class="text-sm sm:text-base font-extrabold text-white leading-snug">🎭 ${escapeHtml(show.name)}</div>
+        <span class="shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">Today</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">${timesHtml}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
 export async function loadParksDashboard(force = false) {
   const park = PARKS[appState.parksTabIdx];
   setText('parksActiveTitle', park.name);
   setText('parksHeroIcon', park.icon);
+  updateSubTabButtons();
 
   const hero = getEl('parksHeroBanner');
   if (hero) {
@@ -70,9 +117,29 @@ export async function loadParksDashboard(force = false) {
   }
 
   const q = (getEl('parksSearchInput')?.value || '').trim().toLowerCase();
+  const pinnedCount = data.rides.filter((r) => isRidePinned(park.id, r.name)).length;
+  setText('parksPinnedCount', pinnedCount ? `★ Pinned (${pinnedCount})` : '★ Pinned');
+  setText('parksShowsCount', `🎭 Shows (${(data.shows || []).length})`);
+
+  if (appState.parksSubTab === 'shows') {
+    const filteredShows = (data.shows || []).filter((s) => !q || s.name.toLowerCase().includes(q));
+    setText('parksRideCount', `${filteredShows.length} Live Show${filteredShows.length === 1 ? '' : 's'} Today`);
+    renderShowsGrid(grid, filteredShows);
+    return;
+  }
+
   const sortMode = getEl('parksSortSelect')?.value || 'wait-desc';
-  const list = data.rides.filter((r) => !q || r.name.toLowerCase().includes(q));
+  let list = data.rides.filter((r) => !q || r.name.toLowerCase().includes(q));
+  if (appState.parksSubTab === 'pinned') {
+    list = list.filter((r) => isRidePinned(park.id, r.name));
+  }
+
+  // Sort: Pinned favorites always float to top, then by chosen sort mode
   list.sort((a, b) => {
+    const ap = isRidePinned(park.id, a.name) ? 1 : 0;
+    const bp = isRidePinned(park.id, b.name) ? 1 : 0;
+    if (ap !== bp) return bp - ap;
+
     const aw = a.status === 'OPERATING' && typeof a.wait === 'number' ? a.wait : -1;
     const bw = b.status === 'OPERATING' && typeof b.wait === 'number' ? b.wait : -1;
     if (sortMode === 'name') return a.name.localeCompare(b.name);
@@ -83,7 +150,17 @@ export async function loadParksDashboard(force = false) {
   setText('parksRideCount', `${data.rides.filter((r) => r.status === 'OPERATING').length} of ${data.rides.length} Open`);
 
   grid.innerHTML = '';
+  if (!list.length) {
+    grid.innerHTML = `
+      <div class="col-span-full text-center py-10 text-blue-200/75 text-sm bg-[#081633]/60 rounded-2xl border border-white/10">
+        ${appState.parksSubTab === 'pinned' ? 'No pinned rides for this park yet. Tap ★ on any attraction to pin it here & on the RESORT home screen!' : 'No attractions match your filter.'}
+      </div>
+    `;
+    return;
+  }
+
   list.forEach((ride) => {
+    const pinned = isRidePinned(park.id, ride.name);
     let st = 'bg-slate-700/70 text-slate-300 border-slate-500/40';
     let barColor = 'bg-slate-500';
     let accentBorder = 'border-l-slate-500';
@@ -118,13 +195,40 @@ export async function loadParksDashboard(force = false) {
       }
     }
 
+    let trendBadge = '';
+    if (ride.trend === 'up' && ride.delta > 0) {
+      trendBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/30">▲ +${ride.delta}m</span>`;
+    } else if (ride.trend === 'down' && ride.delta < 0) {
+      trendBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">▼ ${ride.delta}m</span>`;
+    }
+
+    const llBadge = ride.ll
+      ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-400/35">⚡ ${escapeHtml(ride.ll)}</span>`
+      : '';
+    const srBadge = ride.sr
+      ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-400/30">SR</span>`
+      : '';
+
     const card = document.createElement('div');
-    card.className = `rounded-xl p-3.5 bg-gradient-to-br from-[#0e224d]/95 to-[#081533]/95 border border-white/12 border-l-4 ${accentBorder} flex items-center justify-between gap-3 shadow-lg`;
+    card.className = `rounded-xl p-3.5 bg-gradient-to-br from-[#0e224d]/95 to-[#081533]/95 border ${
+      pinned ? 'border-[#F5C542]/55' : 'border-white/12'
+    } border-l-4 ${accentBorder} flex items-center justify-between gap-2.5 shadow-lg`;
+
     card.innerHTML = `
       <div class="min-w-0 flex-1">
-        <div class="text-sm sm:text-base font-bold text-white truncate">${escapeHtml(ride.name)}</div>
-        <div class="flex items-center gap-2 mt-1">
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="pin-ride-btn tv-focusable shrink-0 w-6 h-6 rounded-lg flex items-center justify-center text-sm transition-all cursor-pointer ${
+            pinned ? 'text-[#F5C542] bg-[#F5C542]/15' : 'text-blue-200/45 hover:text-[#F5C542] hover:bg-white/10'
+          }" title="${pinned ? 'Unpin Favorite' : 'Pin Favorite'}" aria-label="Pin ${escapeHtml(ride.name)}">
+            ${pinned ? '★' : '☆'}
+          </button>
+          <div class="text-sm sm:text-base font-bold text-white truncate">${escapeHtml(ride.name)}</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 mt-1 pl-0.5">
           <span class="text-[11px] font-semibold ${ride.status === 'OPERATING' ? 'text-blue-200/80' : 'text-slate-400'}">${ride.status === 'OPERATING' ? '● Operating' : escapeHtml(ride.status)}</span>
+          ${trendBadge}
+          ${llBadge}
+          ${srBadge}
         </div>
         <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-2">
           <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
@@ -135,6 +239,12 @@ export async function loadParksDashboard(force = false) {
         ${sub ? `<span class="text-[10px] font-bold tracking-widest opacity-85">${sub}</span>` : ''}
       </div>
     `;
+
+    card.querySelector('.pin-ride-btn')?.addEventListener('click', () => {
+      togglePinnedRide(park.id, ride.name);
+      loadParksDashboard(false);
+    });
+
     grid.appendChild(card);
   });
 }
@@ -143,4 +253,10 @@ export function initParksView() {
   getEl('parksSearchInput')?.addEventListener('input', () => loadParksDashboard(false));
   getEl('parksSortSelect')?.addEventListener('change', () => loadParksDashboard(false));
   getEl('parksRefreshBtn')?.addEventListener('click', () => loadParksDashboard(true));
+  document.querySelectorAll('.parks-subtab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      appState.parksSubTab = btn.dataset.subtab || 'rides';
+      loadParksDashboard(false);
+    });
+  });
 }

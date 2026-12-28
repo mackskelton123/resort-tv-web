@@ -1,12 +1,47 @@
 /**
- * VIP View — Main Street Bandstand Mixer + 2-Screen Multiview
+ * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
+ * Riverside Audio Level & 2-Screen Multiview
  */
 import { PARKS } from '../config/parks.js';
 import { appState, saveSettings } from '../state.js';
 import { getEl, setText, escapeHtml } from '../utils/dom.js';
-import { mainStreetEngine } from '../audio/audio-manager.js';
+import {
+  mainStreetEngine,
+  getRiversideVolume,
+  setRiversideVolume
+} from '../audio/audio-manager.js';
 import { getParkLiveInfo } from '../services/themeparks.js';
 import { restartResortCycleTimer } from './resort-view.js';
+
+const MIXER_PRESETS = {
+  classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },
+  lobby: { master: 0.50, piano: 0.80, bass: 0.55, calliope: 0.30, percussion: 0.25 },
+  parade: { master: 0.85, piano: 0.90, bass: 0.95, calliope: 0.90, percussion: 0.75 }
+};
+
+function applyMixerValues(m, persist = true) {
+  const setSlider = (id, valId, val) => {
+    const el = getEl(id);
+    if (el) el.value = String(val);
+    setText(valId, `${Math.round(val * 100)}%`);
+  };
+
+  setSlider('mixMaster', 'mixMasterVal', m.master);
+  setSlider('mixPiano', 'mixPianoVal', m.piano);
+  setSlider('mixBass', 'mixBassVal', m.bass);
+  setSlider('mixCalliope', 'mixCalliopeVal', m.calliope);
+  setSlider('mixPerc', 'mixPercVal', m.percussion);
+
+  mainStreetEngine.setMasterVolume(m.master);
+  mainStreetEngine.setChannelVolume('piano', m.piano);
+  mainStreetEngine.setChannelVolume('bass', m.bass);
+  mainStreetEngine.setChannelVolume('calliope', m.calliope);
+  mainStreetEngine.setChannelVolume('percussion', m.percussion);
+
+  if (persist) {
+    saveSettings({ mixer: m });
+  }
+}
 
 export async function renderVipMultiview() {
   const cyc = getEl('vipCycleSelect');
@@ -42,6 +77,13 @@ export async function renderVipMultiview() {
 }
 
 export function initVipView() {
+  // Restore persisted mixer settings into sliders
+  applyMixerValues(appState.settings.mixer, false);
+  const rivVol = getRiversideVolume();
+  const rivEl = getEl('mixRiverside');
+  if (rivEl) rivEl.value = String(rivVol);
+  setText('mixRiversideVal', `${Math.round(rivVol * 100)}%`);
+
   getEl('vipTrackSelect')?.addEventListener('change', (e) => mainStreetEngine.setTrack(Number(e.target.value)));
 
   getEl('vipAutoRotateBtn')?.addEventListener('click', (e) => {
@@ -56,16 +98,29 @@ export function initVipView() {
     restartResortCycleTimer();
   });
 
-  const bindMixer = (id, valId, fn) => {
+  document.querySelectorAll('.vip-preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = MIXER_PRESETS[btn.dataset.preset];
+      if (preset) applyMixerValues(preset, true);
+    });
+  });
+
+  const bindMixer = (id, valId, key, fn) => {
     getEl(id)?.addEventListener('input', (e) => {
       const v = Number(e.target.value);
       setText(valId, `${Math.round(v * 100)}%`);
       fn(v);
+      saveSettings({ mixer: { [key]: v } });
     });
   };
-  bindMixer('mixMaster', 'mixMasterVal', (v) => mainStreetEngine.setMasterVolume(v));
-  bindMixer('mixPiano', 'mixPianoVal', (v) => mainStreetEngine.setChannelVolume('piano', v));
-  bindMixer('mixBass', 'mixBassVal', (v) => mainStreetEngine.setChannelVolume('bass', v));
-  bindMixer('mixCalliope', 'mixCalliopeVal', (v) => mainStreetEngine.setChannelVolume('calliope', v));
-  bindMixer('mixPerc', 'mixPercVal', (v) => mainStreetEngine.setChannelVolume('percussion', v));
+
+  bindMixer('mixMaster', 'mixMasterVal', 'master', (v) => mainStreetEngine.setMasterVolume(v));
+  bindMixer('mixPiano', 'mixPianoVal', 'piano', (v) => mainStreetEngine.setChannelVolume('piano', v));
+  bindMixer('mixBass', 'mixBassVal', 'bass', (v) => mainStreetEngine.setChannelVolume('bass', v));
+  bindMixer('mixCalliope', 'mixCalliopeVal', 'calliope', (v) => mainStreetEngine.setChannelVolume('calliope', v));
+  bindMixer('mixPerc', 'mixPercVal', 'percussion', (v) => mainStreetEngine.setChannelVolume('percussion', v));
+
+  getEl('mixRiverside')?.addEventListener('input', (e) => {
+    setRiversideVolume(Number(e.target.value));
+  });
 }
