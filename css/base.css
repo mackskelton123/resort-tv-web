@@ -1,0 +1,118 @@
+:root {
+  --gold: #F5C542;
+  --gold-focus: #ffd700;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #061026;
+  color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Bright Gold Google TV Remote (D-Pad) Focus Ring */
+.tv-focusable:focus-visible,
+.tv-focusable:focus,
+.tv-focused {
+  outline: none !important;
+  box-shadow: 0 0 0 3.5px var(--gold-focus), 0 0 22px rgba(255, 215, 0, 0.8) !important;
+  transform: scale(1.04);
+  z-index: 45;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.night-sky-bg {
+  background: radial-gradient(circle at 50% 15%, #162e6b 0%, #091533 55%, #040a1a 100%);
+}
+
+/* Smooth Park Cross-Fade Layers */
+.park-scene-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.85s ease-in-out;
+  pointer-events: none;
+}
+.park-scene-layer.active {
+  opacity: 1;
+}
+
+.park-text-anim {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.park-text-anim.fading {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Bottom Nav Button Active States */
+.nav-pill { transition: all 0.2s ease; }
+.nav-pill-active {
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+  background: rgba(56, 189, 248, 0.30) !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), inset 0 0 10px rgba(56, 189, 248, 0.35);
+}
+.nav-pill-riverside-active {
+  border-color: #fbbf24 !important;
+  color: #fef3c7 !important;
+  background: rgba(245, 158, 11, 0.30) !important;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.65), inset 0 0 10px rgba(251, 191, 36, 0.25);
+}
+.nav-pill-vip {
+  background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
+  border-color: rgba(255, 255, 255, 0.9) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
+}
+.nav-pill-vip-active {
+  box-shadow: 0 0 24px rgba(245, 197, 66, 0.95), 0 0 14px rgba(236, 72, 153, 0.95) !important;
+  transform: scale(1.04);
+}
+
+/* Custom Scrollbar */
+.custom-scroll::-webkit-scrollbar { width: 8px; }
+.custom-scroll::-webkit-scrollbar-track { background: rgba(8, 22, 51, 0.45); border-radius: 9999px; }
+.custom-scroll::-webkit-scrollbar-thumb { background: rgba(245, 197, 66, 0.45); border-radius: 9999px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(245, 197, 66, 0.75); }
+
+/* Range Slider Styling for VIP Mixer */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #F5C542;
+  border: 2px solid #081633;
+  cursor: pointer;
+}
+
+.tv-text-shadow {
+  text-shadow: 0 2px 14px rgba(4, 12, 32, 0.85), 0 1px 4px rgba(4, 12, 32, 0.95);
+}
+
+/* Hide horizontal scrollbar on nav pill strip */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

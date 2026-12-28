@@ -1,0 +1,124 @@
+/**
+ * Disney Resort TV Channel — Main Entry & Independent Startup Orchestrator
+ */
+import { appState } from './state.js';
+import { getEl } from './utils/dom.js';
+import { initMonorailSplash } from './ui/splash.js';
+import { updateClocks } from './ui/clocks.js';
+import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js';
+import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js';
+import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js';
+import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js';
+import { registerFxRenderer, resizeAllCanvases, startFxDirector } from './fx/fx-director.js';
+import { createResortFxRenderer } from './fx/resort-sky.js';
+import { createRiversideFxRenderer } from './fx/fireflies.js';
+import { createFireworksRenderer } from './fx/fireworks.js';
+import { initResortView, mountAllParkScenes, showResortPark } from './views/resort-view.js';
+import { initRiversideView } from './views/riverside-view.js';
+import { initTerraceView, stopTerraceVideo } from './views/terrace-view.js';
+import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js';
+import { initVacationView } from './views/vacation-view.js';
+import { initVipView, renderVipMultiview } from './views/vip-view.js';
+
+export function switchView(viewName) {
+  if (appState.currentView === 'terrace' && viewName !== 'terrace' && appState.terraceVideoActive) {
+    stopTerraceVideo(false);
+  }
+  appState.currentView = viewName;
+
+  document.querySelectorAll('.view-panel').forEach((el) => el.classList.add('hidden'));
+  getEl(`view-${viewName}`)?.classList.remove('hidden');
+  requestAnimationFrame(resizeAllCanvases);
+
+  document.querySelectorAll('#bottomNavBar .nav-pill').forEach((btn) => {
+    const t = btn.dataset.view;
+    btn.classList.remove('nav-pill-active', 'nav-pill-riverside-active', 'nav-pill-vip-active');
+    if (t === viewName) {
+      if (t === 'riverside') btn.classList.add('nav-pill-riverside-active');
+      else if (t === 'vip') btn.classList.add('nav-pill-vip-active');
+      else btn.classList.add('nav-pill-active');
+    }
+  });
+
+  updateWeatherDisplays();
+  syncActiveAudio();
+
+  if (viewName === 'parks') {
+    renderParksTabBar();
+    loadParksDashboard(false);
+  } else if (viewName === 'vip') {
+    renderVipMultiview();
+  }
+}
+
+function initNavigationButtons() {
+  document.querySelectorAll('#bottomNavBar .nav-pill').forEach((b) => {
+    b.addEventListener('click', () => switchView(b.dataset.view));
+  });
+  getEl('navHomeBtn')?.addEventListener('click', () => switchView('resort'));
+}
+
+function bootstrap() {
+  // 0. Monorail Doors Startup Reveal (auto-removes from DOM after opening for 0 TV overhead)
+  try {
+    initMonorailSplash();
+  } catch (e) { console.warn('Monorail splash error:', e); }
+
+  // 1. Live Clocks (Immediate + 1000ms interval)
+  try {
+    updateClocks();
+    setInterval(updateClocks, 1000);
+  } catch (e) { console.warn('Clock init error:', e); }
+
+  // 2. Wire Controls, Views & Modals
+  try {
+    initAudioControls();
+    initNavigationButtons();
+    initSettingsModal();
+    initResortView();
+    initRiversideView();
+    initTerraceView();
+    initParksView();
+    initVacationView();
+    initVipView();
+  } catch (e) { console.warn('View bindings init error:', e); }
+
+  // 3. Mount Scenic Park Backdrops & Initial View
+  try {
+    mountAllParkScenes();
+    applySettingsUI();
+    switchView('resort');
+    showResortPark(0, false);
+  } catch (e) { console.warn('Park switcher init error:', e); }
+
+  // 4. Centralized Crash-Proof Canvas FX Director (single ~28fps rAF loop, SCALE = 0.45)
+  try {
+    registerFxRenderer(createResortFxRenderer());
+    registerFxRenderer(createRiversideFxRenderer());
+    registerFxRenderer(createFireworksRenderer('terraceCanvas', 'terrace', true));
+    registerFxRenderer(createFireworksRenderer('vacationFireworksCanvas', 'vacation', false));
+    startFxDirector();
+  } catch (e) { console.warn('FX director init error:', e); }
+
+  // 5. Google TV 3-Zone D-Pad Navigation
+  try {
+    initTvRemoteNavigation(switchView);
+    setTvFocus(2, 2);
+  } catch (e) { console.warn('TV Nav init error:', e); }
+
+  // 6. Live Open-Meteo Weather (with immediate realistic fallback)
+  try {
+    updateWeatherDisplays();
+    fetchAllWeather();
+    setInterval(fetchAllWeather, 900000);
+  } catch (e) { console.warn('Weather init error:', e); }
+
+  // 7. Port Orleans MP3 Priority Check (./port-orleans.mp3 -> IndexedDB -> Bayou Synth)
+  initRiversideAudioSources().catch((e) => console.warn('Riverside audio init error:', e));
+}
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
+}
