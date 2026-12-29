@@ -20,28 +20,72 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v15" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v15" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v15" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v16" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v16" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v16" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
   <!-- ====================================================================== -->
-  <!-- 0. MONORAIL DOORS STARTUP SPLASH (SLIDES OPEN TO HOME SCREEN)          -->
+  <!-- 0. REALISTIC MARK VI MONORAIL DOORS STARTUP SPLASH                     -->
   <!-- ====================================================================== -->
   <div id="monorailSplash" role="presentation" aria-label="Opening Monorail Doors">
+    <div class="monorail-overhead">
+      <div class="monorail-route-strip">
+        <span class="monorail-station active"><span class="monorail-station-dot"></span>Magic Kingdom</span>
+        <span class="monorail-route-line"></span>
+        <span class="monorail-station monorail-station-hide-sm"><span class="monorail-station-dot"></span>Contemporary</span>
+        <span class="monorail-route-line monorail-route-line-hide-sm"></span>
+        <span class="monorail-station"><span class="monorail-station-dot"></span>TTC</span>
+        <span class="monorail-route-line monorail-route-line-hide-sm"></span>
+        <span class="monorail-station monorail-station-hide-sm"><span class="monorail-station-dot"></span>Polynesian</span>
+        <span class="monorail-route-line"></span>
+        <span class="monorail-station"><span class="monorail-station-dot"></span>Grand Floridian</span>
+      </div>
+    </div>
+
     <div class="monorail-door monorail-door-left">
-      <div class="monorail-window"></div>
-      <div class="monorail-stripe"></div>
+      <div class="monorail-window">
+        <div class="monorail-window-glass">
+          <div class="monorail-window-decal">Do Not Lean On Door</div>
+        </div>
+      </div>
+      <div class="monorail-handle"></div>
+      <div class="monorail-stripe">
+        <span class="monorail-stripe-delta hidden sm:inline">Mark VI</span>
+      </div>
+      <div class="monorail-kickplate"></div>
+      <div class="monorail-gasket"></div>
     </div>
+
     <div class="monorail-door monorail-door-right">
-      <div class="monorail-window"></div>
-      <div class="monorail-stripe"></div>
+      <div class="monorail-window">
+        <div class="monorail-window-glass">
+          <div class="monorail-window-decal">No Se Apoye En La Puerta</div>
+        </div>
+      </div>
+      <div class="monorail-handle"></div>
+      <div class="monorail-stripe">
+        <span class="monorail-stripe-delta hidden sm:inline">Express</span>
+      </div>
+      <div class="monorail-kickplate"></div>
+      <div class="monorail-gasket"></div>
     </div>
+
+    <div class="monorail-floor-sill">
+      <div class="monorail-caution-strip">
+        <span class="monorail-caution-label">Watch Your Step • Cuidado Al Bajar</span>
+      </div>
+    </div>
+
     <div class="monorail-center-badge">
+      <span class="monorail-rivet tl"></span>
+      <span class="monorail-rivet tr"></span>
+      <span class="monorail-rivet bl"></span>
+      <span class="monorail-rivet br"></span>
       <div class="flex items-center justify-center gap-2 mb-1.5">
         <span class="monorail-status-light"></span>
-        <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.25em] text-[#F5C542]">Monorail Resort Line</span>
+        <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.24em] text-[#F5C542]">Monorail Resort Line • Mark VI</span>
       </div>
       <div class="text-sm sm:text-lg font-extrabold text-white tracking-wide">
         Please stand clear of the doors.
@@ -1078,6 +1122,6 @@
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v15"></script>
+  <script type="module" src="./js/main.js?v=20261228v16"></script>
 </body>
 </html>

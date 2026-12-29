@@ -1,9 +1,9 @@
 /**
  * Pinned Ride "Low Wait Alert" Toast + Top-of-the-Hour Automatic Fireworks Finale
  */
-import { appState, isRidePinned, getRideAlertThreshold } from '../state.js?v=20261228v15';
-import { getEl, setText } from '../utils/dom.js?v=20261228v15';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v15';
+import { appState, isRidePinned, getRideAlertThreshold } from '../state.js?v=20261228v16';
+import { getEl, setText } from '../utils/dom.js?v=20261228v16';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v16';
 
 const lastAlertSent = new Map();
 let toastHideTimer = null;

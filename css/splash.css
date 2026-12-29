@@ -1,5 +1,7 @@
 /* ====================================================================== */
-/* MONORAIL DOORS STARTUP SPLASH (GPU-ACCELERATED, AUTO-REMOVED ON OPEN)  */
+/* REALISTIC MARK VI MONORAIL DOORS STARTUP SPLASH                        */
+/* 100% GPU-accelerated translate3d, ZERO backdrop-blur / drop-shadow,    */
+/* auto-removed from DOM immediately after sliding open (0% TV overhead). */
 /* ====================================================================== */
 #monorailSplash {
   position: fixed;
@@ -11,94 +13,418 @@
   overflow: hidden;
   background: transparent;
   cursor: pointer;
+  --mono-stripe-top: #ef4444;
+  --mono-stripe-mid: #dc2626;
+  --mono-stripe-bot: #991b1b;
+  --mono-trim: #F5C542;
 }
 
+/* Theme-matched Monorail Fleet Livery Colors */
+[data-theme="royal-amethyst"] #monorailSplash {
+  --mono-stripe-top: #a855f7;
+  --mono-stripe-mid: #7e22ce;
+  --mono-stripe-bot: #581c87;
+  --mono-trim: #fde047;
+}
+
+[data-theme="bayou-gold"] #monorailSplash {
+  --mono-stripe-top: #fbbf24;
+  --mono-stripe-mid: #d97706;
+  --mono-stripe-bot: #92400e;
+  --mono-trim: #fef3c7;
+}
+
+/* Overhead Brushed-Aluminum Door Header & Resort Line Route Map */
+.monorail-overhead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 62px;
+  z-index: 106;
+  background: linear-gradient(180deg, #1e293b 0%, #334155 46%, #475569 52%, #1e293b 90%, #090e1a 100%);
+  border-bottom: 4px solid #090e1a;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  will-change: transform, opacity;
+  transition: transform 0.85s cubic-bezier(0.55, 0.04, 0.25, 1), opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.monorail-route-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #060e24 0%, #0c1b3e 100%);
+  border: 1.5px solid rgba(245, 197, 66, 0.55);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.75);
+  max-width: 94vw;
+  overflow: hidden;
+}
+
+.monorail-station {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.monorail-station.active {
+  color: #F5C542;
+}
+
+.monorail-station-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #64748b;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.monorail-station.active .monorail-station-dot {
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.monorail-route-line {
+  width: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(245, 197, 66, 0.35), rgba(245, 197, 66, 0.85), rgba(245, 197, 66, 0.35));
+}
+
+#monorailSplash.doors-open .monorail-overhead {
+  transform: translate3d(0, -110%, 0);
+  opacity: 0;
+}
+
+/* Bottom Floor Threshold Sill + Classic Yellow/Black Safety Strip */
+.monorail-floor-sill {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  z-index: 106;
+  background: linear-gradient(180deg, #111827 0%, #374151 22%, #6b7280 48%, #374151 75%, #111827 100%);
+  border-top: 3px solid #090e1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  transition: transform 0.85s cubic-bezier(0.55, 0.04, 0.25, 1), opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.monorail-caution-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 18px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #facc15 0px,
+    #facc15 10px,
+    #111827 10px,
+    #111827 20px
+  );
+  border: 1px solid #090e1a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.monorail-caution-label {
+  background: #111827;
+  color: #fde047;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 2px 10px;
+  border-radius: 2px;
+}
+
+#monorailSplash.doors-open .monorail-floor-sill {
+  transform: translate3d(0, 115%, 0);
+  opacity: 0;
+}
+
+/* Sculpted Mark VI Fiberglass-Cream & Brushed-Aluminum Door Leaves */
 .monorail-door {
   position: relative;
   width: 50%;
   height: 100%;
-  background: linear-gradient(180deg, #f8fafc 0%, #e8eef5 52%, #cbd5e1 100%);
+  background:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.14) 0%, rgba(255, 255, 255, 0.28) 12%, rgba(255, 255, 255, 0.04) 48%, rgba(15, 23, 42, 0.10) 100%),
+    linear-gradient(180deg, #dde4ee 0%, #f5f7fa 14%, #eef2f7 48%, #d7e0eb 78%, #b8c4d4 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   will-change: transform;
-  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
-  box-shadow: inset 0 0 40px rgba(15, 23, 42, 0.12);
+  transition: transform 1.32s cubic-bezier(0.55, 0.04, 0.25, 1);
+  overflow: hidden;
+}
+
+/* Subtle recessed interior door molding frame */
+.monorail-door::before {
+  content: '';
+  position: absolute;
+  top: 72px;
+  bottom: 92px;
+  left: 22px;
+  right: 28px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(100, 116, 139, 0.26);
+  box-shadow: inset 0 2px 12px rgba(255, 255, 255, 0.45), inset 0 -2px 10px rgba(15, 23, 42, 0.08);
+  pointer-events: none;
+}
+
+/* Brushed Stainless-Steel Bottom Kickplate */
+.monorail-kickplate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 36px;
+  height: 62px;
+  background: linear-gradient(180deg, #64748b 0%, #94a3b8 14%, #cbd5e1 44%, #94a3b8 78%, #475569 100%);
+  border-top: 2px solid #475569;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+/* Thick Interlocking Black Rubber Pneumatic Center Safety Gasket */
+.monorail-gasket {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  z-index: 8;
+  background: linear-gradient(90deg, #0b1120 0%, #1e293b 32%, #334155 52%, #111827 78%, #020617 100%);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
 }
 
 .monorail-door-left {
-  border-right: 6px solid #0f172a;
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45), inset -10px 0 18px rgba(15, 23, 42, 0.14);
+  box-shadow: 6px 0 28px rgba(0, 0, 0, 0.55);
+}
+
+.monorail-door-left .monorail-gasket {
+  right: 0;
+  border-left: 2px solid #475569;
 }
 
 .monorail-door-right {
-  border-left: 6px solid #0f172a;
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.45), inset 10px 0 18px rgba(15, 23, 42, 0.14);
+  box-shadow: -6px 0 28px rgba(0, 0, 0, 0.55);
+}
+
+.monorail-door-right .monorail-gasket {
+  left: 0;
+  border-right: 2px solid #475569;
+}
+
+/* Stainless-Steel Vertical Recessed Door Handle */
+.monorail-handle {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 118px;
+  z-index: 6;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #475569 0%, #e2e8f0 38%, #f8fafc 55%, #64748b 85%, #1e293b 100%);
+  border: 1.5px solid #334155;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+
+.monorail-door-left .monorail-handle {
+  right: 34px;
+}
+
+.monorail-door-right .monorail-handle {
+  left: 34px;
+}
+
+/* Realistic Pneumatic Unlatch Jolt before Full Slide */
+#monorailSplash.doors-ready .monorail-door-left {
+  transition: transform 0.22s ease-out;
+  transform: translate3d(-8px, 0, 0);
+}
+
+#monorailSplash.doors-ready .monorail-door-right {
+  transition: transform 0.22s ease-out;
+  transform: translate3d(8px, 0, 0);
 }
 
 #monorailSplash.doors-open .monorail-door-left {
-  transform: translateX(-104%);
+  transition: transform 1.32s cubic-bezier(0.55, 0.04, 0.25, 1);
+  transform: translate3d(-104%, 0, 0);
 }
 
 #monorailSplash.doors-open .monorail-door-right {
-  transform: translateX(104%);
+  transition: transform 1.32s cubic-bezier(0.55, 0.04, 0.25, 1);
+  transform: translate3d(104%, 0, 0);
 }
 
-/* Classic Monorail Red & Gold Stripe */
+/* Automotive-Gloss Mark VI Monorail Livery Stripe with Metallic Specular Sheen */
 .monorail-stripe {
   position: absolute;
   left: 0;
   right: 0;
   top: 63%;
-  height: 13%;
-  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
-  border-top: 4px solid #F5C542;
-  border-bottom: 4px solid #F5C542;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  height: 13.5%;
+  z-index: 3;
+  background:
+    linear-gradient(108deg, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0.22) 34%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0) 56%),
+    linear-gradient(180deg, var(--mono-stripe-top) 0%, var(--mono-stripe-mid) 46%, var(--mono-stripe-bot) 100%);
+  border-top: 4px solid var(--mono-trim);
+  border-bottom: 4px solid var(--mono-trim);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.30), inset 0 2px 4px rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.28);
   pointer-events: none;
 }
 
-/* Authentic Mark VI Rounded Door Window */
+.monorail-stripe-delta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.monorail-door-left .monorail-stripe-delta {
+  left: 28px;
+}
+
+.monorail-door-right .monorail-stripe-delta {
+  right: 28px;
+}
+
+/* Deep Rubber-Gasketed Curved Mark VI Door Window */
 .monorail-window {
   position: relative;
-  z-index: 2;
-  width: 66%;
-  max-width: 360px;
-  height: 38%;
-  margin-bottom: 14vh;
-  border-radius: 26px;
-  background: linear-gradient(145deg, #0b1b3d 0%, #153166 48%, #071126 100%);
-  border: 7px solid #64748b;
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(15, 23, 42, 0.25);
+  z-index: 4;
+  width: 68%;
+  max-width: 390px;
+  height: 39%;
+  margin-bottom: 12vh;
+  border-radius: 30px;
+  padding: 8px;
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #334155 100%);
+  border: 3px solid #94a3b8;
+  box-shadow:
+    0 8px 20px rgba(15, 23, 42, 0.32),
+    inset 0 2px 6px rgba(255, 255, 255, 0.22),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.75);
+}
+
+.monorail-window-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 28% 72%, rgba(245, 197, 66, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 72% 32%, rgba(56, 189, 248, 0.18) 0%, transparent 48%),
+    linear-gradient(155deg, #07132c 0%, #102854 44%, #183a74 72%, #061026 100%);
+  border: 2px solid #020617;
+  box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.82);
   overflow: hidden;
 }
 
-.monorail-window::after {
+/* Curved Tinted-Glass Specular Reflection Sheen */
+.monorail-window-glass::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 40%);
+  inset: -10%;
+  background: linear-gradient(
+    122deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.07) 26%,
+    transparent 29%,
+    transparent 52%,
+    rgba(255, 255, 255, 0.08) 56%,
+    rgba(255, 255, 255, 0.02) 63%,
+    transparent 66%
+  );
   pointer-events: none;
 }
 
-/* Center Safety Plaque & Status Light */
+/* Subtle Distant Lagoon & Castle Lights Through the Tinted Glass */
+.monorail-window-glass::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 12, 32, 0.65) 55%, rgba(2, 6, 20, 0.92) 100%);
+  pointer-events: none;
+}
+
+/* Authentic "DO NOT LEAN ON DOOR" Safety Decal Inside Lower Window Corner */
+.monorail-window-decal {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(248, 250, 252, 0.82);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Riveted Dark-Navy & Brushed-Gold WDW Monorail Safety Plaque */
 .monorail-center-badge {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 105;
+  z-index: 108;
   text-align: center;
-  background: #07142e;
+  background: linear-gradient(180deg, #0b1b42 0%, #050d24 100%);
   border: 2.5px solid #F5C542;
   border-radius: 18px;
-  padding: 14px 26px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+  padding: 16px 30px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transition: opacity 0.28s ease, transform 0.28s ease;
   pointer-events: none;
   max-width: 88vw;
 }
+
+.monorail-rivet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #fef3c7, #b45309);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.55);
+}
+
+.monorail-rivet.tl { top: 8px; left: 8px; }
+.monorail-rivet.tr { top: 8px; right: 8px; }
+.monorail-rivet.bl { bottom: 8px; left: 8px; }
+.monorail-rivet.br { bottom: 8px; right: 8px; }
 
 #monorailSplash.doors-open .monorail-center-badge {
   opacity: 0;
@@ -106,8 +432,8 @@
 }
 
 .monorail-status-light {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 9999px;
   background: #f59e0b;
   box-shadow: 0 0 12px #f59e0b;
@@ -116,5 +442,16 @@
 
 #monorailSplash.doors-ready .monorail-status-light {
   background: #34d399;
-  box-shadow: 0 0 16px #34d399;
+  box-shadow: 0 0 18px #34d399;
+}
+
+@media (max-width: 640px) {
+  .monorail-overhead { height: 50px; }
+  .monorail-station-hide-sm { display: none; }
+  .monorail-route-line-hide-sm { display: none; }
+  .monorail-window { width: 78%; height: 34%; border-radius: 22px; padding: 6px; }
+  .monorail-handle { width: 10px; height: 84px; }
+  .monorail-door-left .monorail-handle { right: 26px; }
+  .monorail-door-right .monorail-handle { left: 26px; }
+  .monorail-gasket { width: 14px; }
 }

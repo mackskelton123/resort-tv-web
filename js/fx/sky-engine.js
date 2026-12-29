@@ -4,11 +4,11 @@
  * Guardrails: Zero per-frame createRadialGradient, zero layout reads in draw(),
  * upper-sky tints fade to 0 above scenic park landmarks so icons stay 100% untinted.
  */
-import { PARKS } from '../config/parks.js?v=20261228v15';
-import { appState } from '../state.js?v=20261228v15';
-import { getEl, setText } from '../utils/dom.js?v=20261228v15';
-import { weatherCache } from '../services/weather.js?v=20261228v15';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v15';
+import { PARKS } from '../config/parks.js?v=20261228v16';
+import { appState } from '../state.js?v=20261228v16';
+import { getEl, setText } from '../utils/dom.js?v=20261228v16';
+import { weatherCache } from '../services/weather.js?v=20261228v16';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v16';
 
 export const SKY_PHASES = {
   dawn: {
