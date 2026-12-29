@@ -1,375 +1,426 @@
 /**
- * The Sensational Six — Warm Twilight-Lit Scenic SVG Cameos
- * Mickey, Minnie, Donald, Daisy, Goofy & Pluto placed naturally along solid walkways,
- * bridges, piers, riverbanks & balconies across all 8 park & resort scenes.
- * Pure lightweight SVG + CSS transform micro-animations (auto-paused when view/park hidden).
+ * The Sensational Six — Painterly Twilight-Shaded Scenic Cameos (True Architectural Scale)
+ * Crafted with muted twilight oil-painting gradients, warm golden lantern rim-highlights,
+ * soft grounded shadows, natural 3/4 park-gazing poses, and ZERO harsh cartoon outlines
+ * so every character blends authentically into the HD illustrated backdrops.
  */
 
-function groundShadow(rx = 16) {
-  return `<ellipse cx="0" cy="2" rx="${rx}" ry="4.2" fill="#040a18" opacity="0.52" />`;
+function buildCharacterDefs(id) {
+  return `
+    <defs>
+      <radialGradient id="${id}-shad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#050814" stop-opacity="0.62" />
+        <stop offset="65%" stop-color="#050814" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#050814" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="${id}-ink" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2b3048" />
+        <stop offset="55%" stop-color="#191d30" />
+        <stop offset="100%" stop-color="#0e111f" />
+      </linearGradient>
+      <linearGradient id="${id}-red" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#b84a4f" />
+        <stop offset="55%" stop-color="#872b35" />
+        <stop offset="100%" stop-color="#4e1620" />
+      </linearGradient>
+      <linearGradient id="${id}-blue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4a6fa5" />
+        <stop offset="55%" stop-color="#2c4678" />
+        <stop offset="100%" stop-color="#18284a" />
+      </linearGradient>
+      <linearGradient id="${id}-cream" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#efe3cf" />
+        <stop offset="55%" stop-color="#c9c1bd" />
+        <stop offset="100%" stop-color="#8b8b9e" />
+      </linearGradient>
+      <linearGradient id="${id}-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e3b868" />
+        <stop offset="55%" stop-color="#b3823b" />
+        <stop offset="100%" stop-color="#6b4a1e" />
+      </linearGradient>
+      <linearGradient id="${id}-peach" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e6c49e" />
+        <stop offset="100%" stop-color="#a88468" />
+      </linearGradient>
+      <linearGradient id="${id}-purple" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#9e6eb5" />
+        <stop offset="60%" stop-color="#6c4587" />
+        <stop offset="100%" stop-color="#3e2554" />
+      </linearGradient>
+      <linearGradient id="${id}-pink" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#cf6f94" />
+        <stop offset="100%" stop-color="#7c3655" />
+      </linearGradient>
+      <linearGradient id="${id}-orange" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#cc7841" />
+        <stop offset="60%" stop-color="#944d24" />
+        <stop offset="100%" stop-color="#572a13" />
+      </linearGradient>
+      <linearGradient id="${id}-green" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#5a9465" />
+        <stop offset="60%" stop-color="#346141" />
+        <stop offset="100%" stop-color="#1c3826" />
+      </linearGradient>
+      <linearGradient id="${id}-brown" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#8c5c3a" />
+        <stop offset="100%" stop-color="#452a19" />
+      </linearGradient>
+    </defs>
+  `;
 }
 
-export function drawMickey(x, y, scale = 1, flip = false, backView = false) {
+function softGroundShadow(id, rx = 16) {
+  return `<ellipse cx="0" cy="2" rx="${rx}" ry="4.5" fill="url(#${id}-shad)" />`;
+}
+
+function drawMickey(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
-  const face = backView
-    ? ''
-    : `
-      <ellipse cx="0" cy="-42" rx="8.5" ry="7.2" fill="#f3cfa8" />
-      <ellipse cx="2.5" cy="-41" rx="2.6" ry="1.8" fill="#111827" />
-      <circle cx="-2.4" cy="-44.2" r="1.2" fill="#0f172a" />
-      <circle cx="2.2" cy="-44.2" r="1.2" fill="#0f172a" />
-      <path d="M-3,-38 Q0.5,-35.8 4.2,-38.2" stroke="#7c2d12" stroke-width="1.1" fill="none" stroke-linecap="round" />
-    `;
   return `
     <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
-      ${groundShadow(15)}
+      ${softGroundShadow(id, 15)}
       <g class="anim-char-sway">
+        <!-- Tail -->
+        <path d="M-7,-17 Q-18,-13 -21,-22" stroke="url(#${id}-ink)" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.85" />
         <!-- Shoes -->
-        <ellipse cx="-5.5" cy="-1.5" rx="6.5" ry="3.4" fill="#eab308" stroke="#713f12" stroke-width="0.8" />
-        <ellipse cx="6.2" cy="-1.5" rx="6.5" ry="3.4" fill="#eab308" stroke="#713f12" stroke-width="0.8" />
+        <ellipse cx="-4.5" cy="-1.2" rx="6" ry="3.1" fill="url(#${id}-gold)" />
+        <ellipse cx="5.8" cy="-1.2" rx="6.2" ry="3.1" fill="url(#${id}-gold)" />
         <!-- Legs -->
-        <line x1="-4.5" y1="-15" x2="-5" y2="-3.5" stroke="#111827" stroke-width="3.6" stroke-linecap="round" />
-        <line x1="4.5" y1="-15" x2="5" y2="-3.5" stroke="#111827" stroke-width="3.6" stroke-linecap="round" />
-        <!-- Red Shorts + Gold Buttons -->
-        <rect x="-10" y="-27" width="20" height="14" rx="5.5" fill="#c81e1e" stroke="#7f1d1d" stroke-width="0.8" />
-        ${backView ? '' : '<ellipse cx="-3.6" cy="-21.5" rx="1.6" ry="2.4" fill="#fef3c7" /><ellipse cx="3.6" cy="-21.5" rx="1.6" ry="2.4" fill="#fef3c7" />'}
+        <path d="M-4,-15 L-4.5,-3" stroke="url(#${id}-ink)" stroke-width="3.4" stroke-linecap="round" />
+        <path d="M4,-15 L5,-3" stroke="url(#${id}-ink)" stroke-width="3.4" stroke-linecap="round" />
+        <!-- Velvet Twilight Red Shorts -->
+        <rect x="-9.2" y="-26.5" width="18.4" height="13.5" rx="5.5" fill="url(#${id}-red)" />
+        ${backView ? '' : `<ellipse cx="-2.4" cy="-21" rx="1.4" ry="2.2" fill="url(#${id}-cream)" opacity="0.88" /><ellipse cx="3.8" cy="-21" rx="1.4" ry="2.2" fill="url(#${id}-cream)" opacity="0.88" />`}
         <!-- Torso -->
-        <ellipse cx="0" cy="-31" rx="8.8" ry="8" fill="#111827" />
-        <!-- Left Arm -->
-        <path d="M-8,-33 Q-15,-28 -14,-21" stroke="#111827" stroke-width="3.2" fill="none" stroke-linecap="round" />
-        <circle cx="-14" cy="-20.5" r="3.4" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.6" />
-        <!-- Waving Right Arm -->
-        <g class="anim-char-wave" style="transform-origin: 8px -33px;">
-          <path d="M8,-33 Q17,-38 20,-47" stroke="#111827" stroke-width="3.2" fill="none" stroke-linecap="round" />
-          <circle cx="20.5" cy="-48" r="3.6" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.6" />
+        <ellipse cx="0" cy="-31" rx="8.2" ry="7.8" fill="url(#${id}-ink)" />
+        <!-- Relaxed Back Arm -->
+        <path d="M-7.5,-32 Q-13,-26 -11.5,-19" stroke="url(#${id}-ink)" stroke-width="3" fill="none" stroke-linecap="round" />
+        <circle cx="-11.5" cy="-18.5" r="2.9" fill="url(#${id}-cream)" />
+        <!-- Natural Gesturing Arm Looking Out at the Park -->
+        <g class="anim-char-wave" style="transform-origin: 7px -32px;">
+          <path d="M7,-32 Q15,-35 18.5,-42" stroke="url(#${id}-ink)" stroke-width="3" fill="none" stroke-linecap="round" />
+          <circle cx="19" cy="-42.5" r="3" fill="url(#${id}-cream)" />
         </g>
-        <!-- Head & Classic Round Ears (Warm Twilight Rim Highlight) -->
-        <circle cx="-11.5" cy="-54.5" r="7.4" fill="#0f172a" stroke="#fde68a" stroke-opacity="0.32" stroke-width="0.9" />
-        <circle cx="11.5" cy="-54.5" r="7.4" fill="#0f172a" stroke="#fde68a" stroke-opacity="0.32" stroke-width="0.9" />
-        <circle cx="0" cy="-44" r="11.2" fill="#0f172a" stroke="#fde68a" stroke-opacity="0.28" stroke-width="0.9" />
-        ${face}
+        <!-- Head & Iconic Round Ears with Soft Golden Lantern Rim Light -->
+        <circle cx="-10.8" cy="-53.5" r="7.2" fill="url(#${id}-ink)" stroke="#f3d49c" stroke-opacity="0.28" stroke-width="0.9" />
+        <circle cx="10.2" cy="-54" r="7.2" fill="url(#${id}-ink)" stroke="#f3d49c" stroke-opacity="0.34" stroke-width="0.9" />
+        <circle cx="0" cy="-43.5" r="10.6" fill="url(#${id}-ink)" stroke="#f3d49c" stroke-opacity="0.24" stroke-width="0.8" />
+        ${backView ? '' : `
+          <ellipse cx="2.5" cy="-41.5" rx="7.6" ry="6.6" fill="url(#${id}-peach)" />
+          <ellipse cx="8.5" cy="-41.5" rx="3.4" ry="2.1" fill="url(#${id}-peach)" />
+          <circle cx="11.2" cy="-42.2" r="1.7" fill="#121624" />
+          <circle cx="3.8" cy="-44" r="1" fill="#121624" />
+        `}
       </g>
     </g>
   `;
 }
 
-export function drawMinnie(x, y, scale = 1, flip = false, backView = false) {
+function drawMinnie(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
-  const face = backView
-    ? ''
-    : `
-      <ellipse cx="0" cy="-41" rx="8.2" ry="7" fill="#f5d4b2" />
-      <ellipse cx="-2.2" cy="-40.5" rx="2.3" ry="1.6" fill="#111827" />
-      <circle cx="-2.2" cy="-43.5" r="1.15" fill="#0f172a" />
-      <circle cx="2.2" cy="-43.5" r="1.15" fill="#0f172a" />
-      <path d="M-3.5,-37.5 Q0,-35.3 3.5,-37.5" stroke="#be123c" stroke-width="1.1" fill="none" stroke-linecap="round" />
-    `;
   return `
     <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
-      ${groundShadow(16)}
+      ${softGroundShadow(id, 15)}
       <g class="anim-char-sway-alt">
-        <!-- Yellow Pumps -->
-        <ellipse cx="-4.8" cy="-1.5" rx="5.6" ry="3" fill="#eab308" stroke="#713f12" stroke-width="0.7" />
-        <ellipse cx="5.2" cy="-1.5" rx="5.6" ry="3" fill="#eab308" stroke="#713f12" stroke-width="0.7" />
+        <!-- Golden Shoes -->
+        <ellipse cx="-4.2" cy="-1.2" rx="5.2" ry="2.7" fill="url(#${id}-gold)" />
+        <ellipse cx="4.8" cy="-1.2" rx="5.2" ry="2.7" fill="url(#${id}-gold)" />
         <!-- Legs -->
-        <line x1="-4" y1="-13" x2="-4.2" y2="-3.5" stroke="#111827" stroke-width="3" stroke-linecap="round" />
-        <line x1="4" y1="-13" x2="4.2" y2="-3.5" stroke="#111827" stroke-width="3" stroke-linecap="round" />
-        <!-- Classic Red Polka-Dot Flared Dress -->
-        <path d="M-7,-33 L7,-33 L15,-12 Q0,-8 -15,-12 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8" />
-        <g fill="#fffbeb" opacity="0.88">
-          <circle cx="-5" cy="-19" r="1.7" /><circle cx="4" cy="-21" r="1.7" />
-          <circle cx="-9" cy="-14" r="1.6" /><circle cx="0" cy="-14.5" r="1.7" /><circle cx="9" cy="-14.5" r="1.6" />
+        <path d="M-3.6,-12.5 L-4,-3" stroke="url(#${id}-ink)" stroke-width="2.7" stroke-linecap="round" />
+        <path d="M3.6,-12.5 L4,-3" stroke="url(#${id}-ink)" stroke-width="2.7" stroke-linecap="round" />
+        <!-- Soft Twilight Crimson Flared Dress with Subtle Cream Dots -->
+        <path d="M-6.5,-32.5 L6.5,-32.5 L14.5,-11.5 Q0,-8.5 -14.5,-11.5 Z" fill="url(#${id}-red)" />
+        <g fill="url(#${id}-cream)" opacity="0.72">
+          <circle cx="-4.8" cy="-18.5" r="1.4" /><circle cx="3.8" cy="-20.5" r="1.4" />
+          <circle cx="-8.2" cy="-14" r="1.3" /><circle cx="0.2" cy="-14.2" r="1.4" /><circle cx="8.2" cy="-14" r="1.3" />
         </g>
         <!-- Arms -->
-        <path d="M-7,-31 Q-14,-26 -13,-19" stroke="#111827" stroke-width="2.8" fill="none" stroke-linecap="round" />
-        <circle cx="-13" cy="-18.5" r="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.6" />
-        <g class="anim-char-wave-alt" style="transform-origin: 7px -31px;">
-          <path d="M7,-31 Q15,-35 18,-43" stroke="#111827" stroke-width="2.8" fill="none" stroke-linecap="round" />
-          <circle cx="18.5" cy="-44" r="3.2" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.6" />
+        <path d="M-6.5,-30.5 Q-12.5,-25 -11,-18.5" stroke="url(#${id}-ink)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+        <circle cx="-11" cy="-18" r="2.6" fill="url(#${id}-cream)" />
+        <g class="anim-char-wave-alt" style="transform-origin: 6.5px -30.5px;">
+          <path d="M6.5,-30.5 Q13,-33 15.5,-39" stroke="url(#${id}-ink)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <circle cx="16" cy="-39.5" r="2.7" fill="url(#${id}-cream)" />
         </g>
-        <!-- Head, Round Ears & Iconic Red Polka-Dot Bow -->
-        <circle cx="-11" cy="-53.5" r="7.2" fill="#0f172a" stroke="#fde68a" stroke-opacity="0.32" stroke-width="0.9" />
-        <circle cx="11" cy="-53.5" r="7.2" fill="#0f172a" stroke="#fde68a" stroke-opacity="0.32" stroke-width="0.9" />
-        <circle cx="0" cy="-43.5" r="10.8" fill="#0f172a" stroke="#fde68a" stroke-opacity="0.28" stroke-width="0.9" />
-        ${face}
-        <!-- Iconic Bow -->
-        <path d="M0,-54 L-10,-61 Q-12,-53 -3,-51 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.7" />
-        <path d="M0,-54 L10,-61 Q12,-53 3,-51 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.7" />
-        <circle cx="0" cy="-53.5" r="2.6" fill="#dc2626" />
-        <circle cx="-6" cy="-56" r="1.1" fill="#ffffff" /><circle cx="6" cy="-56" r="1.1" fill="#ffffff" />
+        <!-- Head, Ears & Soft Twilight Polka-Dot Bow -->
+        <circle cx="-10.4" cy="-52.5" r="6.9" fill="url(#${id}-ink)" stroke="#f3d49c" stroke-opacity="0.30" stroke-width="0.9" />
+        <circle cx="10.4" cy="-52.5" r="6.9" fill="url(#${id}-ink)" stroke="#f3d49c" stroke-opacity="0.30" stroke-width="0.9" />
+        <circle cx="0" cy="-42.8" r="10.2" fill="url(#${id}-ink)" stroke="#f3d49c" stroke-opacity="0.24" stroke-width="0.8" />
+        ${backView ? '' : `
+          <ellipse cx="-2" cy="-41" rx="7.2" ry="6.2" fill="url(#${id}-peach)" />
+          <circle cx="-8.2" cy="-41.5" r="1.5" fill="#121624" />
+          <circle cx="-3.4" cy="-43.4" r="0.95" fill="#121624" />
+        `}
+        <path d="M0,-52.5 L-9.5,-59.5 Q-11,-52 -2.5,-50 Z" fill="url(#${id}-red)" />
+        <path d="M0,-52.5 L9.5,-59.5 Q11,-52 2.5,-50 Z" fill="url(#${id}-red)" />
+        <circle cx="0" cy="-52" r="2.4" fill="url(#${id}-red)" />
+        <circle cx="-5.5" cy="-55" r="0.9" fill="url(#${id}-cream)" opacity="0.8" />
+        <circle cx="5.5" cy="-55" r="0.9" fill="url(#${id}-cream)" opacity="0.8" />
       </g>
     </g>
   `;
 }
 
-export function drawDonald(x, y, scale = 1, flip = false, backView = false) {
+function drawDonald(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
-  const bill = backView
-    ? ''
-    : `
-      <ellipse cx="7.5" cy="-38" rx="6.2" ry="2.8" fill="#f59e0b" stroke="#b45309" stroke-width="0.7" />
-      <circle cx="2" cy="-43.5" r="1.2" fill="#0f172a" />
-      <circle cx="-2.2" cy="-43.5" r="1.2" fill="#0f172a" />
-    `;
   return `
     <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
-      ${groundShadow(15)}
+      ${softGroundShadow(id, 14)}
       <g class="anim-char-sway">
-        <!-- Orange Webbed Feet -->
-        <ellipse cx="-5" cy="-1.5" rx="6.5" ry="3" fill="#f59e0b" stroke="#b45309" stroke-width="0.7" />
-        <ellipse cx="6" cy="-1.5" rx="6.5" ry="3" fill="#f59e0b" stroke="#b45309" stroke-width="0.7" />
-        <line x1="-4" y1="-12" x2="-4.5" y2="-3" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" />
-        <line x1="4.5" y1="-12" x2="5" y2="-3" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" />
-        <!-- Fluffy White Tail Feathers -->
-        <ellipse cx="0" cy="-17" rx="11.5" ry="7.8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7" />
-        <!-- Blue Sailor Tunic with Gold Trim & Red Bow Tie -->
-        <path d="M-9,-35 L9,-35 L11,-18 Q0,-15 -11,-18 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.8" />
-        <path d="M-10,-20 Q0,-17 10,-20" stroke="#F5C542" stroke-width="1.8" fill="none" />
-        ${backView ? '' : '<polygon points="0,-32 -4.5,-34.5 -4.5,-29.5" fill="#dc2626" /><polygon points="0,-32 4.5,-34.5 4.5,-29.5" fill="#dc2626" />'}
+        <!-- Feet -->
+        <ellipse cx="-4.5" cy="-1.2" rx="6" ry="2.6" fill="url(#${id}-gold)" />
+        <ellipse cx="5.5" cy="-1.2" rx="6" ry="2.6" fill="url(#${id}-gold)" />
+        <path d="M-3.8,-11.5 L-4.2,-2.8" stroke="url(#${id}-gold)" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M4.2,-11.5 L4.6,-2.8" stroke="url(#${id}-gold)" stroke-width="2.8" stroke-linecap="round" />
+        <!-- Twilight-Shaded Tail Feathers -->
+        <ellipse cx="-1" cy="-16.5" rx="10.8" ry="7.2" fill="url(#${id}-cream)" />
+        <!-- Muted Navy Sailor Tunic + Subtle Gold Trim -->
+        <path d="M-8.5,-34 L8.5,-34 L10.2,-17.5 Q0,-14.8 -10.2,-17.5 Z" fill="url(#${id}-blue)" />
+        <path d="M-9.2,-19.8 Q0,-17.2 9.2,-19.8" stroke="url(#${id}-gold)" stroke-width="1.5" fill="none" opacity="0.85" />
+        ${backView ? '' : `<polygon points="1,-31 -3.2,-33.2 -3.2,-28.8" fill="url(#${id}-red)" /><polygon points="1,-31 5.2,-33.2 5.2,-28.8" fill="url(#${id}-red)" />`}
         <!-- Arms -->
-        <path d="M-9,-32 Q-15,-26 -13,-19" stroke="#1d4ed8" stroke-width="3.4" fill="none" stroke-linecap="round" />
-        <circle cx="-13" cy="-18.5" r="3" fill="#f8fafc" />
-        <g class="anim-char-wave" style="transform-origin: 9px -32px;">
-          <path d="M9,-32 Q17,-36 19,-45" stroke="#1d4ed8" stroke-width="3.4" fill="none" stroke-linecap="round" />
-          <circle cx="19.5" cy="-46" r="3.2" fill="#f8fafc" />
+        <path d="M-8,-31 Q-13.5,-25.5 -11.5,-19" stroke="url(#${id}-blue)" stroke-width="3" fill="none" stroke-linecap="round" />
+        <circle cx="-11.5" cy="-18.5" r="2.6" fill="url(#${id}-cream)" />
+        <g class="anim-char-wave" style="transform-origin: 8px -31px;">
+          <path d="M8,-31 Q15,-34 17,-41" stroke="url(#${id}-blue)" stroke-width="3" fill="none" stroke-linecap="round" />
+          <circle cx="17.5" cy="-41.5" r="2.7" fill="url(#${id}-cream)" />
         </g>
-        <!-- White Duck Head & Blue Sailor Cap -->
-        <circle cx="0" cy="-42.5" r="10.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8" />
-        ${bill}
-        <!-- Sailor Cap + Ribbon -->
-        <ellipse cx="-1" cy="-53" rx="9.5" ry="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.8" transform="rotate(-10 -1 -53)" />
-        <path d="M-9,-53 L-15,-49 L-14,-46 L-8,-50 Z" fill="#0f172a" />
+        <!-- Head & Sailor Cap -->
+        <circle cx="0" cy="-41.5" r="9.6" fill="url(#${id}-cream)" stroke="#f3d49c" stroke-opacity="0.24" stroke-width="0.8" />
+        ${backView ? '' : `
+          <ellipse cx="8.2" cy="-38.5" rx="5.8" ry="2.5" fill="url(#${id}-gold)" />
+          <circle cx="3.4" cy="-43.2" r="1" fill="#121624" />
+        `}
+        <ellipse cx="-1" cy="-51.5" rx="9" ry="4.2" fill="url(#${id}-blue)" transform="rotate(-10 -1 -51.5)" />
+        <path d="M-8.5,-51.5 L-14.5,-47.5 L-13.5,-44.8 L-7.5,-48.8 Z" fill="url(#${id}-ink)" />
       </g>
     </g>
   `;
 }
 
-export function drawDaisy(x, y, scale = 1, flip = false, backView = false) {
+function drawDaisy(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
-  const bill = backView
-    ? ''
-    : `
-      <ellipse cx="-7" cy="-38" rx="5.8" ry="2.5" fill="#f59e0b" stroke="#b45309" stroke-width="0.7" />
-      <circle cx="-2.2" cy="-43.2" r="1.15" fill="#0f172a" />
-      <circle cx="2" cy="-43.2" r="1.15" fill="#0f172a" />
-    `;
   return `
     <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
-      ${groundShadow(15)}
+      ${softGroundShadow(id, 14)}
       <g class="anim-char-sway-alt">
-        <!-- Pink Pumps -->
-        <ellipse cx="-4.5" cy="-1.5" rx="5.5" ry="2.8" fill="#ec4899" stroke="#9d174d" stroke-width="0.7" />
-        <ellipse cx="5" cy="-1.5" rx="5.5" ry="2.8" fill="#ec4899" stroke="#9d174d" stroke-width="0.7" />
-        <line x1="-3.8" y1="-12" x2="-4" y2="-3" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round" />
-        <line x1="4" y1="-12" x2="4.2" y2="-3" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round" />
-        <!-- Fluffy White Skirt + Lavender Blouse -->
-        <ellipse cx="0" cy="-16.5" rx="11.5" ry="7.2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" />
-        <path d="M-8,-34 L8,-34 L11,-19 Q0,-16 -11,-19 Z" fill="#a855f7" stroke="#6b21a8" stroke-width="0.8" />
+        <!-- Muted Rose Pumps -->
+        <ellipse cx="-4" cy="-1.2" rx="5" ry="2.5" fill="url(#${id}-pink)" />
+        <ellipse cx="4.5" cy="-1.2" rx="5" ry="2.5" fill="url(#${id}-pink)" />
+        <path d="M-3.5,-11.5 L-3.8,-2.8" stroke="url(#${id}-gold)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M3.8,-11.5 L4,-2.8" stroke="url(#${id}-gold)" stroke-width="2.5" stroke-linecap="round" />
+        <!-- Feathers + Twilight Lavender Blouse -->
+        <ellipse cx="0.5" cy="-16" rx="10.8" ry="6.8" fill="url(#${id}-cream)" />
+        <path d="M-7.5,-33 L7.5,-33 L10,-18.5 Q0,-15.8 -10,-18.5 Z" fill="url(#${id}-purple)" />
         <!-- Arms -->
-        <path d="M-8,-31 Q-14,-25 -12,-19" stroke="#a855f7" stroke-width="3" fill="none" stroke-linecap="round" />
-        <circle cx="-12" cy="-18.5" r="2.8" fill="#f8fafc" />
-        <path d="M8,-31 Q15,-27 14,-20" stroke="#a855f7" stroke-width="3" fill="none" stroke-linecap="round" />
-        <circle cx="14" cy="-19.5" r="2.8" fill="#f8fafc" />
-        <!-- White Duck Head & Iconic Pink Bow -->
-        <circle cx="0" cy="-42" r="9.8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8" />
-        ${bill}
-        <path d="M0,-52 L-9,-59 Q-11,-51 -3,-49 Z" fill="#ec4899" stroke="#9d174d" stroke-width="0.7" />
-        <path d="M0,-52 L9,-59 Q11,-51 3,-49 Z" fill="#ec4899" stroke="#9d174d" stroke-width="0.7" />
-        <circle cx="0" cy="-51.5" r="2.5" fill="#db2777" />
+        <path d="M-7.5,-30 Q-12.5,-24.5 -10.8,-18.5" stroke="url(#${id}-purple)" stroke-width="2.7" fill="none" stroke-linecap="round" />
+        <circle cx="-10.8" cy="-18" r="2.5" fill="url(#${id}-cream)" />
+        <path d="M7.5,-30 Q13,-26 12,-19.5" stroke="url(#${id}-purple)" stroke-width="2.7" fill="none" stroke-linecap="round" />
+        <circle cx="12" cy="-19" r="2.5" fill="url(#${id}-cream)" />
+        <!-- Head & Muted Rose Bow -->
+        <circle cx="0" cy="-41" r="9.2" fill="url(#${id}-cream)" stroke="#f3d49c" stroke-opacity="0.24" stroke-width="0.8" />
+        ${backView ? '' : `
+          <ellipse cx="-7.6" cy="-38.2" rx="5.4" ry="2.3" fill="url(#${id}-gold)" />
+          <circle cx="-3.2" cy="-42.8" r="0.95" fill="#121624" />
+        `}
+        <path d="M0,-50.5 L-8.8,-57.2 Q-10.2,-49.8 -2.5,-48 Z" fill="url(#${id}-pink)" />
+        <path d="M0,-50.5 L8.8,-57.2 Q10.2,-49.8 2.5,-48 Z" fill="url(#${id}-pink)" />
+        <circle cx="0" cy="-50" r="2.2" fill="url(#${id}-pink)" />
       </g>
     </g>
   `;
 }
 
-export function drawGoofy(x, y, scale = 1, flip = false, backView = false) {
+function drawGoofy(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
-  const face = backView
-    ? ''
-    : `
-      <ellipse cx="4.5" cy="-59" rx="7.5" ry="5.5" fill="#f3cfa8" />
-      <circle cx="10.5" cy="-60.5" r="2.4" fill="#0f172a" />
-      <circle cx="1" cy="-65" r="1.2" fill="#0f172a" />
-    `;
   return `
     <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
-      ${groundShadow(18)}
+      ${softGroundShadow(id, 17)}
       <g class="anim-char-sway">
-        <!-- Oversized Brown Shoes -->
-        <ellipse cx="-6.5" cy="-2" rx="9" ry="4" fill="#92400e" stroke="#451a03" stroke-width="0.8" />
-        <ellipse cx="7.5" cy="-2" rx="9" ry="4" fill="#92400e" stroke="#451a03" stroke-width="0.8" />
-        <!-- Long Blue Trousers -->
-        <line x1="-5" y1="-29" x2="-6" y2="-4.5" stroke="#2563eb" stroke-width="5.2" stroke-linecap="round" />
-        <line x1="5" y1="-29" x2="6" y2="-4.5" stroke="#2563eb" stroke-width="5.2" stroke-linecap="round" />
-        <!-- Orange Turtleneck + Black Vest -->
-        <path d="M-9,-51 L9,-51 L10,-28 L-10,-28 Z" fill="#ea580c" stroke="#9a3412" stroke-width="0.8" />
-        <path d="M-8,-50 L-2,-50 L-3,-30 L-9,-30 Z M2,-50 L8,-50 L9,-30 L3,-30 Z" fill="#111827" />
+        <!-- Oversized Muted Brown Shoes -->
+        <ellipse cx="-5.8" cy="-1.6" rx="8.2" ry="3.5" fill="url(#${id}-brown)" />
+        <ellipse cx="6.8" cy="-1.6" rx="8.4" ry="3.5" fill="url(#${id}-brown)" />
+        <!-- Long Twilight Denim Trousers -->
+        <path d="M-4.6,-28 L-5.4,-4" stroke="url(#${id}-blue)" stroke-width="4.8" stroke-linecap="round" />
+        <path d="M4.6,-28 L5.4,-4" stroke="url(#${id}-blue)" stroke-width="4.8" stroke-linecap="round" />
+        <!-- Muted Burnt-Orange Sweater + Dark Vest -->
+        <path d="M-8.5,-49.5 L8.5,-49.5 L9.4,-27.5 L-9.4,-27.5 Z" fill="url(#${id}-orange)" />
+        <path d="M-7.5,-48.5 L-2,-48.5 L-2.8,-29 L-8.4,-29 Z M2,-48.5 L7.5,-48.5 L8.4,-29 L2.8,-29 Z" fill="url(#${id}-ink)" />
         <!-- Arms -->
-        <path d="M-9,-47 Q-18,-38 -15,-27" stroke="#ea580c" stroke-width="3.6" fill="none" stroke-linecap="round" />
-        <circle cx="-15" cy="-26" r="3.6" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.6" />
-        <g class="anim-char-wave" style="transform-origin: 9px -47px;">
-          <path d="M9,-47 Q20,-54 24,-66" stroke="#ea580c" stroke-width="3.6" fill="none" stroke-linecap="round" />
-          <circle cx="24.5" cy="-67" r="3.8" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.6" />
+        <path d="M-8.5,-46 Q-16,-37 -13.5,-26.5" stroke="url(#${id}-orange)" stroke-width="3.2" fill="none" stroke-linecap="round" />
+        <circle cx="-13.5" cy="-26" r="3.1" fill="url(#${id}-cream)" />
+        <g class="anim-char-wave" style="transform-origin: 8.5px -46px;">
+          <path d="M8.5,-46 Q17.5,-52 21,-61" stroke="url(#${id}-orange)" stroke-width="3.2" fill="none" stroke-linecap="round" />
+          <circle cx="21.5" cy="-61.8" r="3.2" fill="url(#${id}-cream)" />
         </g>
-        <!-- Head, Long Floppy Ears & Iconic Tall Green Hat -->
-        <path d="M-9,-62 Q-16,-52 -13,-44 Q-9,-48 -7,-58 Z" fill="#0f172a" />
-        <path d="M7,-62 Q13,-52 10,-45 Q6,-49 5,-58 Z" fill="#0f172a" />
-        <ellipse cx="0" cy="-63" rx="9" ry="10.5" fill="#0f172a" stroke="#fde68a" stroke-opacity="0.28" stroke-width="0.8" />
-        ${face}
-        <!-- Tall Green Hat -->
-        <path d="M-8,-71 L8,-71 L5,-84 Q0,-86 -5,-84 Z" fill="#16a34a" stroke="#14532d" stroke-width="0.8" />
-        <rect x="-7.5" y="-74.5" width="15" height="3" fill="#0f172a" />
+        <!-- Floppy Ears, Head & Muted Forest-Green Hat -->
+        <path d="M-8.2,-60 Q-14.5,-50 -11.5,-42.5 Q-8,-46.5 -6.2,-56 Z" fill="url(#${id}-ink)" />
+        <path d="M6.5,-60 Q11.8,-50 9,-43.5 Q5.8,-47.5 4.8,-56 Z" fill="url(#${id}-ink)" />
+        <ellipse cx="0" cy="-61" rx="8.4" ry="9.8" fill="url(#${id}-ink)" stroke="#f3d49c" stroke-opacity="0.24" stroke-width="0.8" />
+        ${backView ? '' : `
+          <ellipse cx="5" cy="-57.5" rx="7" ry="4.8" fill="url(#${id}-peach)" />
+          <circle cx="11" cy="-58.8" r="2.1" fill="#121624" />
+          <circle cx="2" cy="-62.8" r="1" fill="#121624" />
+        `}
+        <path d="M-7.5,-69 L7.5,-69 L4.8,-81.5 Q0,-83.5 -4.8,-81.5 Z" fill="url(#${id}-green)" />
+        <rect x="-7" y="-72.5" width="14" height="2.6" fill="url(#${id}-ink)" />
       </g>
     </g>
   `;
 }
 
-export function drawPluto(x, y, scale = 1, flip = false, backView = false) {
+function drawPluto(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
   return `
     <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
-      ${groundShadow(18)}
+      ${softGroundShadow(id, 17)}
       <g>
         <!-- Wagging Tail -->
-        <g class="anim-tail-wag" style="transform-origin: -14px -15px;">
-          <path d="M-14,-15 Q-24,-24 -22,-34" stroke="#111827" stroke-width="2.6" fill="none" stroke-linecap="round" />
+        <g class="anim-tail-wag" style="transform-origin: -13px -14px;">
+          <path d="M-13,-14 Q-22,-22 -20,-31" stroke="url(#${id}-ink)" stroke-width="2.2" fill="none" stroke-linecap="round" />
         </g>
-        <!-- Golden Hound Body (Sitting / Happy Stance) -->
-        <ellipse cx="-2" cy="-13" rx="14" ry="9.5" fill="#eab308" stroke="#a16207" stroke-width="0.8" />
-        <!-- Legs & Paws -->
-        <line x1="-10" y1="-8" x2="-11" y2="-1.5" stroke="#eab308" stroke-width="4.2" stroke-linecap="round" />
-        <line x1="7" y1="-10" x2="9" y2="-1.5" stroke="#eab308" stroke-width="4.2" stroke-linecap="round" />
-        <ellipse cx="-11" cy="-1" rx="4.2" ry="2.2" fill="#facc15" />
-        <ellipse cx="10" cy="-1" rx="4.6" ry="2.2" fill="#facc15" />
-        <!-- Iconic Green Collar -->
-        <path d="M3,-22 L12,-17" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" />
-        <!-- Head, Snout & Floppy Black Ears -->
-        <circle cx="11" cy="-26" r="7.5" fill="#facc15" stroke="#a16207" stroke-width="0.7" />
-        ${backView ? '' : '<ellipse cx="18" cy="-24.5" rx="6" ry="3.6" fill="#facc15" stroke="#a16207" stroke-width="0.6" /><circle cx="23" cy="-25.5" r="2.2" fill="#0f172a" /><circle cx="12.5" cy="-28.2" r="1.1" fill="#0f172a" />'}
-        <path d="M6,-29 Q2,-20 5,-14 Q9,-17 9,-26 Z" fill="#0f172a" />
-        <path d="M10,-30 Q14,-22 12,-16" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round" />
+        <!-- Warm Ochre Hound Body -->
+        <ellipse cx="-2" cy="-12.5" rx="13.2" ry="8.8" fill="url(#${id}-gold)" />
+        <path d="M-9.5,-7.5 L-10.2,-1.5" stroke="url(#${id}-gold)" stroke-width="3.8" stroke-linecap="round" />
+        <path d="M6.8,-9.5 L8.4,-1.5" stroke="url(#${id}-gold)" stroke-width="3.8" stroke-linecap="round" />
+        <ellipse cx="-10.2" cy="-1" rx="3.8" ry="2" fill="url(#${id}-gold)" />
+        <ellipse cx="9.2" cy="-1" rx="4.2" ry="2" fill="url(#${id}-gold)" />
+        <!-- Muted Forest-Green Collar -->
+        <path d="M3,-20.5 L11.5,-16" stroke="url(#${id}-green)" stroke-width="3.2" stroke-linecap="round" />
+        <!-- Head, Snout & Floppy Ears -->
+        <circle cx="10.5" cy="-24.5" r="7" fill="url(#${id}-gold)" />
+        ${backView ? '' : `<ellipse cx="17" cy="-23.2" rx="5.5" ry="3.2" fill="url(#${id}-gold)" /><circle cx="21.8" cy="-24" r="1.9" fill="#121624" /><circle cx="12" cy="-26.6" r="0.95" fill="#121624" />`}
+        <path d="M5.8,-27.5 Q2,-19 4.8,-13.5 Q8.5,-16.5 8.5,-24.5 Z" fill="url(#${id}-ink)" />
+        <path d="M9.5,-28.5 Q13.2,-21 11.4,-15.5" stroke="url(#${id}-ink)" stroke-width="2.8" fill="none" stroke-linecap="round" />
       </g>
     </g>
   `;
 }
 
 /**
- * Scene-calibrated Sensational Six placements (1920x1080 space).
- * Every pair/group stands strictly on solid ground/promenades/bridges/piers/balconies!
+ * True-to-life architectural scale placements across all 8 scenes (1920x1080 space).
+ * Scaled accurately relative to nearby lampposts, wooden railings, doorways, and boats!
  */
 export function buildParkCharactersSVG(sceneKey) {
+  const id = `c-${sceneKey}`;
+
   if (sceneKey === 'mk') {
-    // Magic Kingdom: Mickey & Minnie on right castle promenade + Goofy & Pluto on Frontierland left shore (cleanly clear of monorail beam)
+    // Distant waterfront paths across Seven Seas Lagoon: realistically petite relative to lampposts (~18px lamps -> ~26-30px figures)
     return `
-      <g class="sensational-six-layer" opacity="0.93">
-        ${drawMickey(1418, 898, 0.70, true)}
-        ${drawMinnie(1446, 898, 0.68, false)}
-        ${drawGoofy(168, 920, 0.65, false)}
-        ${drawPluto(206, 922, 0.64, false)}
+      <g class="sensational-six-layer" opacity="0.86">
+        ${buildCharacterDefs(id)}
+        ${drawMickey(id, 1425, 898, 0.40, true)}
+        ${drawMinnie(id, 1442, 898, 0.39, false)}
+        ${drawGoofy(id, 152, 912, 0.42, false)}
+        ${drawPluto(id, 178, 914, 0.40, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'epcot') {
-    // EPCOT: Donald & Daisy on World Showcase promenade + Mickey, Minnie & Pluto on left promenade ABOVE the monorail beam
+    // World Showcase Lagoon promenades: realistically proportioned to American Adventure & Japan lampposts
     return `
-      <g class="sensational-six-layer" opacity="0.93">
-        ${drawDonald(1505, 840, 0.66, false)}
-        ${drawDaisy(1534, 840, 0.65, false)}
-        ${drawMickey(228, 838, 0.66, false)}
-        ${drawMinnie(256, 838, 0.65, true)}
-        ${drawPluto(288, 840, 0.64, false)}
+      <g class="sensational-six-layer" opacity="0.86">
+        ${buildCharacterDefs(id)}
+        ${drawDonald(id, 1510, 840, 0.38, false)}
+        ${drawDaisy(id, 1528, 840, 0.37, false)}
+        ${drawMickey(id, 224, 842, 0.40, false)}
+        ${drawMinnie(id, 242, 842, 0.39, true)}
+        ${drawPluto(id, 264, 844, 0.38, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'hs') {
-    // Hollywood Studios: Donald & Daisy on left Echo Lake boardwalk + Mickey & Minnie on Chinese Theatre terrace + Goofy by Tower of Terror
+    // Echo Lake stone balustrade & Chinese Theatre terrace: proportioned cleanly to the stone railings & street lamps!
     return `
-      <g class="sensational-six-layer" opacity="0.93">
-        ${drawDonald(210, 842, 0.80, false)}
-        ${drawDaisy(248, 842, 0.78, true)}
-        ${drawMickey(808, 822, 0.66, false)}
-        ${drawMinnie(836, 822, 0.64, true)}
-        ${drawGoofy(1612, 842, 0.78, true)}
+      <g class="sensational-six-layer" opacity="0.88">
+        ${buildCharacterDefs(id)}
+        ${drawDonald(id, 212, 846, 0.50, false)}
+        ${drawDaisy(id, 236, 846, 0.49, false)}
+        ${drawMickey(id, 814, 822, 0.38, false)}
+        ${drawMinnie(id, 832, 822, 0.37, false)}
+        ${drawGoofy(id, 1612, 846, 0.48, true)}
       </g>
     `;
   }
 
   if (sceneKey === 'ak') {
-    // Animal Kingdom: Mickey, Goofy & Pluto on lush left riverbank (clear of bottom ticker!) + Donald & Daisy on right riverbank
+    // Close grassy riverbanks in the foreground (larger than distant shores, naturally sized to foreground grass blades & clear of bottom ticker)
     return `
-      <g class="sensational-six-layer" opacity="0.94">
-        ${drawMickey(178, 944, 0.78, false)}
-        ${drawGoofy(220, 946, 0.78, false)}
-        ${drawPluto(264, 948, 0.76, false)}
-        ${drawDonald(1588, 962, 0.80, true)}
-        ${drawDaisy(1624, 962, 0.78, false)}
+      <g class="sensational-six-layer" opacity="0.89">
+        ${buildCharacterDefs(id)}
+        ${drawMickey(id, 168, 948, 0.54, false)}
+        ${drawGoofy(id, 198, 950, 0.54, false)}
+        ${drawPluto(id, 230, 952, 0.52, false)}
+        ${drawDonald(id, 1612, 958, 0.54, true)}
+        ${drawDaisy(id, 1638, 958, 0.53, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'dl') {
-    // Disneyland: Mickey & Minnie strolling across right fairytale stone bridge + Donald, Daisy, Goofy & Pluto on left lantern walkway
+    // Fairytale stone bridge & left lantern walkway: realistically scaled to the bridge arch & lampposts!
     return `
-      <g class="sensational-six-layer" opacity="0.93">
-        ${drawMickey(1628, 926, 0.70, true)}
-        ${drawMinnie(1658, 926, 0.68, false)}
-        ${drawDonald(292, 920, 0.68, false)}
-        ${drawDaisy(322, 920, 0.66, false)}
-        ${drawGoofy(358, 920, 0.70, false)}
-        ${drawPluto(394, 922, 0.66, false)}
+      <g class="sensational-six-layer" opacity="0.87">
+        ${buildCharacterDefs(id)}
+        ${drawMickey(id, 1636, 922, 0.42, true)}
+        ${drawMinnie(id, 1655, 922, 0.41, false)}
+        ${drawDonald(id, 294, 918, 0.42, false)}
+        ${drawDaisy(id, 314, 918, 0.41, false)}
+        ${drawGoofy(id, 338, 918, 0.43, false)}
+        ${drawPluto(id, 362, 920, 0.40, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'dca') {
-    // California Adventure: Donald & Daisy on Pixar Pier boardwalk + Goofy & Pluto at Grizzly Peak waterfall lookout
+    // Pixar Pier wooden boardwalk & Grizzly Peak overlook: scaled accurately to boardwalk lamp posts & railing height!
     return `
-      <g class="sensational-six-layer" opacity="0.93">
-        ${drawDonald(198, 876, 0.74, false)}
-        ${drawDaisy(232, 876, 0.72, false)}
-        ${drawGoofy(1735, 922, 0.78, true)}
-        ${drawPluto(1778, 924, 0.74, true)}
+      <g class="sensational-six-layer" opacity="0.87">
+        ${buildCharacterDefs(id)}
+        ${drawDonald(id, 196, 875, 0.45, false)}
+        ${drawDaisy(id, 218, 875, 0.44, false)}
+        ${drawGoofy(id, 1750, 920, 0.48, true)}
+        ${drawPluto(id, 1780, 922, 0.45, true)}
       </g>
     `;
   }
 
   if (sceneKey === 'riverside') {
-    // Port Orleans - Riverside: All 6 friends! Mickey & Minnie on Magnolia Bend walkway, Donald & Daisy by mansion steps, Goofy & Pluto on Riverside Mill wooden pier
+    // Port Orleans - Riverside: accurately scaled to the wooden mill porch railing (~28px) & Magnolia Bend front doorway (~42px)!
     return `
-      <g class="sensational-six-layer" opacity="0.94">
-        ${drawGoofy(518, 912, 0.82, false)}
-        ${drawPluto(562, 914, 0.78, false)}
-        ${drawMickey(1345, 862, 0.78, false)}
-        ${drawMinnie(1378, 862, 0.76, true)}
-        ${drawDonald(1515, 850, 0.72, true)}
-        ${drawDaisy(1546, 850, 0.70, false)}
+      <g class="sensational-six-layer" opacity="0.90">
+        ${buildCharacterDefs(id)}
+        ${drawGoofy(id, 522, 910, 0.50, false)}
+        ${drawPluto(id, 550, 912, 0.46, false)}
+        ${drawMickey(id, 1348, 856, 0.46, false)}
+        ${drawMinnie(id, 1368, 856, 0.45, false)}
+        ${drawDonald(id, 1506, 846, 0.42, true)}
+        ${drawDaisy(id, 1526, 846, 0.41, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'terrace') {
-    // Virtual Terrace: All 6 friends together along a subtle dark wooden Seven Seas Lagoon balcony railing watching Cinderella Castle fireworks!
+    // Virtual Terrace: close foreground wooden lagoon balcony with all 6 friends warmly backlit by Cinderella Castle & fireworks
     return `
-      <g class="sensational-six-layer" opacity="0.92">
-        <!-- Subtle Twilight Terrace Balcony Balustrade Along Bottom-Right -->
+      <g class="sensational-six-layer" opacity="0.90">
+        ${buildCharacterDefs(id)}
         <g opacity="0.88">
-          <rect x="1220" y="996" width="660" height="84" fill="#070e20" />
-          <rect x="1210" y="986" width="680" height="12" rx="4" fill="#1e293b" stroke="#F5C542" stroke-opacity="0.35" stroke-width="1.2" />
-          <g fill="#0f172a">
-            <rect x="1250" y="998" width="12" height="82" /><rect x="1330" y="998" width="12" height="82" />
-            <rect x="1410" y="998" width="12" height="82" /><rect x="1490" y="998" width="12" height="82" />
-            <rect x="1570" y="998" width="12" height="82" /><rect x="1650" y="998" width="12" height="82" />
-            <rect x="1730" y="998" width="12" height="82" /><rect x="1810" y="998" width="12" height="82" />
+          <rect x="1280" y="1008" width="600" height="72" fill="#060b1a" />
+          <rect x="1272" y="998" width="616" height="10" rx="3" fill="#182238" stroke="#e3b868" stroke-opacity="0.28" stroke-width="1" />
+          <g fill="#0c1326">
+            <rect x="1310" y="1008" width="10" height="72" /><rect x="1385" y="1008" width="10" height="72" />
+            <rect x="1460" y="1008" width="10" height="72" /><rect x="1535" y="1008" width="10" height="72" />
+            <rect x="1610" y="1008" width="10" height="72" /><rect x="1685" y="1008" width="10" height="72" />
+            <rect x="1760" y="1008" width="10" height="72" /><rect x="1835" y="1008" width="10" height="72" />
           </g>
         </g>
-        <!-- All Six Friends Watching the Castle Fireworks Together! -->
-        ${drawPluto(1310, 1002, 1.15, false, true)}
-        ${drawGoofy(1386, 1006, 1.18, false, true)}
-        ${drawMickey(1465, 1004, 1.18, false, true)}
-        ${drawMinnie(1522, 1004, 1.16, true, true)}
-        ${drawDonald(1602, 1004, 1.16, false, true)}
-        ${drawDaisy(1660, 1004, 1.14, true, true)}
+        ${drawPluto(id, 1365, 1012, 0.88, false, true)}
+        ${drawGoofy(id, 1426, 1016, 0.90, false, true)}
+        ${drawMickey(id, 1490, 1014, 0.90, false, true)}
+        ${drawMinnie(id, 1536, 1014, 0.88, true, true)}
+        ${drawDonald(id, 1598, 1014, 0.88, false, true)}
+        ${drawDaisy(id, 1644, 1014, 0.86, true, true)}
       </g>
     `;
   }

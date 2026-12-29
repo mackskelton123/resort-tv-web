@@ -2,13 +2,13 @@
  * 3-Zone Google TV Remote (D-Pad) Spatial Navigation
  * Zone 0: Header | Zone 1: Active View Panel | Zone 2: Bottom Nav Bar
  */
-import { appState } from '../state.js?v=20261228v18';
-import { getEl } from '../utils/dom.js?v=20261228v18';
-import { syncActiveAudio, toggleGlobalMute } from '../audio/audio-manager.js?v=20261228v18';
-import { closeSettings } from './settings-modal.js?v=20261228v18';
-import { closeWeatherModal } from './weather-modal.js?v=20261228v18';
-import { closeShareModal } from './share-modal.js?v=20261228v18';
-import { setTerraceCinemaMode } from '../views/terrace-view.js?v=20261228v18';
+import { appState } from '../state.js?v=20261228v19';
+import { getEl } from '../utils/dom.js?v=20261228v19';
+import { syncActiveAudio, toggleGlobalMute } from '../audio/audio-manager.js?v=20261228v19';
+import { closeSettings } from './settings-modal.js?v=20261228v19';
+import { closeWeatherModal } from './weather-modal.js?v=20261228v19';
+import { closeShareModal } from './share-modal.js?v=20261228v19';
+import { setTerraceCinemaMode } from '../views/terrace-view.js?v=20261228v19';
 
 const tvNavState = { zone: 2, index: 2, activeEl: null };
 

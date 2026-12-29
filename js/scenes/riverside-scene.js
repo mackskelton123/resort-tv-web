@@ -3,7 +3,7 @@
  * + True 3D Front-3/4 Sassagoula River Cruise Water Taxi sailing right down the
  *   winding Sassagoula River from the distant bayou horizon toward the viewer!
  */
-import { buildParkCharactersSVG } from './characters.js?v=20261228v18';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v19';
 
 export function buildRiversideSceneSVG() {
   return `

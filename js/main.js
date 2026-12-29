@@ -1,29 +1,29 @@
 /**
  * Disney Resort TV Channel — Main Entry & Independent Startup Orchestrator
  */
-import { appState } from './state.js?v=20261228v18';
-import { getEl } from './utils/dom.js?v=20261228v18';
-import { initMonorailSplash } from './ui/splash.js?v=20261228v18';
-import { updateClocks } from './ui/clocks.js?v=20261228v18';
-import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v18';
-import { initWeatherModal } from './ui/weather-modal.js?v=20261228v18';
-import { initShareModal } from './ui/share-modal.js?v=20261228v18';
-import { showResortToast } from './ui/alerts.js?v=20261228v18';
-import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v18';
-import { initChannelMode } from './ui/channel-mode.js?v=20261228v18';
-import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v18';
-import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v18';
-import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v18';
-import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v18';
-import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v18';
-import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v18';
-import { createPageSkyRenderer } from './fx/sky-engine.js?v=20261228v18';
-import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v18';
-import { initRiversideView } from './views/riverside-view.js?v=20261228v18';
-import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v18';
-import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v18';
-import { initVacationView } from './views/vacation-view.js?v=20261228v18';
-import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v18';
+import { appState } from './state.js?v=20261228v19';
+import { getEl } from './utils/dom.js?v=20261228v19';
+import { initMonorailSplash } from './ui/splash.js?v=20261228v19';
+import { updateClocks } from './ui/clocks.js?v=20261228v19';
+import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v19';
+import { initWeatherModal } from './ui/weather-modal.js?v=20261228v19';
+import { initShareModal } from './ui/share-modal.js?v=20261228v19';
+import { showResortToast } from './ui/alerts.js?v=20261228v19';
+import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v19';
+import { initChannelMode } from './ui/channel-mode.js?v=20261228v19';
+import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v19';
+import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v19';
+import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v19';
+import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v19';
+import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v19';
+import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v19';
+import { createPageSkyRenderer } from './fx/sky-engine.js?v=20261228v19';
+import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v19';
+import { initRiversideView } from './views/riverside-view.js?v=20261228v19';
+import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v19';
+import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v19';
+import { initVacationView } from './views/vacation-view.js?v=20261228v19';
+import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v19';
 
 export function switchView(viewName) {
   if (appState.currentView === 'terrace' && viewName !== 'terrace') {
