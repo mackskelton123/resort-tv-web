@@ -3,12 +3,12 @@
  * Port Orleans MP3/IDB/Bayou Synth, Monorail Welcome Announcement,
  * Cozy Layered Ambient Soundscapes & Global Mute
  */
-import { appState, saveSettings } from '../state.js?v=20261228v9';
-import { getEl, setText } from '../utils/dom.js?v=20261228v9';
-import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v9';
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v9';
-import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v9';
-import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v9';
+import { appState, saveSettings } from '../state.js?v=20261228v10';
+import { getEl, setText } from '../utils/dom.js?v=20261228v10';
+import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v10';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v10';
+import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v10';
+import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v10';
 
 const POR_LOCAL_MP3_URL = './port-orleans.mp3';
 const MONORAIL_CUSTOM_MP3_URL = './monorail-welcome.mp3';
@@ -21,6 +21,8 @@ let porAudioMode = 'bayou';
 let riversideFadeTimer = null;
 let monorailAudioEl = null;
 let monorailPendingOnUnlock = false;
+let isAppBackgrounded = false;
+let blurSuspendTimer = null;
 
 const initMix = appState.settings.mixer || {};
 
@@ -52,7 +54,7 @@ export function getRiversideVolume() {
 }
 
 export async function playMonorailAnnouncement() {
-  if (appState.settings.isMuted) return false;
+  if (appState.settings.isMuted || document.hidden || isAppBackgrounded) return false;
   try {
     if (!monorailAudioEl) {
       monorailAudioEl = new Audio();
@@ -169,7 +171,39 @@ export function setRiversideVolume(v) {
 }
 
 export function syncAmbientAudio() {
-  ambientEngine.sync().catch(() => {});
+  ambientEngine.sync(isAppBackgrounded || document.hidden).catch(() => {});
+}
+
+export function suspendAudioForBackground() {
+  isAppBackgrounded = true;
+  if (riversideFadeTimer) {
+    clearInterval(riversideFadeTimer);
+    riversideFadeTimer = null;
+  }
+  cancelSynthFadeOut(mainStreetEngine);
+  cancelSynthFadeOut(bayouEngine);
+  mainStreetEngine.stop();
+  bayouEngine.stop();
+  ambientEngine.suspendImmediate();
+
+  const el = getRiversideAudioEl();
+  if (el && !el.paused) {
+    el.pause();
+  }
+  if (monorailAudioEl && !monorailAudioEl.paused) {
+    monorailAudioEl.pause();
+  }
+}
+
+export function resumeAudioFromBackground() {
+  if (blurSuspendTimer) {
+    clearTimeout(blurSuspendTimer);
+    blurSuspendTimer = null;
+  }
+  if (document.hidden) return;
+  if (!isAppBackgrounded) return;
+  isAppBackgrounded = false;
+  syncActiveAudio();
 }
 
 export async function checkLocalPortOrleansMp3() {
@@ -234,20 +268,32 @@ export function updateRiversidePlayerUI() {
 export function pauseAllBackgroundAudio(immediate = false) {
   const el = getRiversideAudioEl();
   if (immediate) {
+    if (riversideFadeTimer) {
+      clearInterval(riversideFadeTimer);
+      riversideFadeTimer = null;
+    }
+    cancelSynthFadeOut(mainStreetEngine);
+    cancelSynthFadeOut(bayouEngine);
     mainStreetEngine.stop();
     bayouEngine.stop();
     if (el) el.pause();
+    ambientEngine.suspendImmediate();
   } else {
     fadeOutSynth(mainStreetEngine);
     fadeOutSynth(bayouEngine);
     fadeOutHtmlAudio(el);
+    syncAmbientAudio();
   }
-  syncAmbientAudio();
 }
 
 export async function syncActiveAudio() {
   const banner = getEl('audioUnlockBanner');
   const riversideAudioEl = getRiversideAudioEl();
+
+  if (document.hidden || isAppBackgrounded) {
+    suspendAudioForBackground();
+    return;
+  }
 
   if (appState.settings.isMuted || (appState.currentView === 'terrace' && appState.terraceVideoActive)) {
     pauseAllBackgroundAudio(false);
@@ -364,6 +410,39 @@ export function initAudioControls() {
   window.addEventListener('touchstart', unlockOnGesture);
 
   window.addEventListener('resort:weather-updated', () => syncAmbientAudio());
+
+  // Immediately silence & suspend ALL audio when backing out of the app on Google TV, tablet, or phone
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      suspendAudioForBackground();
+    } else {
+      resumeAudioFromBackground();
+    }
+  });
+  window.addEventListener('pagehide', suspendAudioForBackground);
+  document.addEventListener('freeze', suspendAudioForBackground);
+  window.addEventListener('pageshow', () => {
+    if (!document.hidden) resumeAudioFromBackground();
+  });
+  document.addEventListener('resume', () => {
+    if (!document.hidden) resumeAudioFromBackground();
+  });
+
+  // Extra safety net for Android / Google TV WebView APK wrappers that fire blur/focus on Home press
+  const isAndroidOrTv = /Android|Mobile|TV|WebView|wv/i.test(navigator.userAgent || '');
+  if (isAndroidOrTv) {
+    window.addEventListener('blur', () => {
+      if (blurSuspendTimer) clearTimeout(blurSuspendTimer);
+      blurSuspendTimer = setTimeout(() => {
+        blurSuspendTimer = null;
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') return;
+        suspendAudioForBackground();
+      }, 80);
+    });
+    window.addEventListener('focus', () => {
+      resumeAudioFromBackground();
+    });
+  }
 }
 
 export async function initRiversideAudioSources() {

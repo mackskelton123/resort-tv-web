@@ -2,20 +2,20 @@
  * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
  * Riverside Audio Level & 2-Screen Multiview
  */
-import { PARKS } from '../config/parks.js?v=20261228v9';
-import { appState, saveSettings } from '../state.js?v=20261228v9';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v9';
+import { PARKS } from '../config/parks.js?v=20261228v10';
+import { appState, saveSettings } from '../state.js?v=20261228v10';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v10';
 import {
   mainStreetEngine,
   getRiversideVolume,
   setRiversideVolume,
   syncAmbientAudio
-} from '../audio/audio-manager.js?v=20261228v9';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v9';
-import { restartResortCycleTimer } from './resort-view.js?v=20261228v9';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v9';
-import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v9';
-import { replayMonorailSplash } from '../ui/splash.js?v=20261228v9';
+} from '../audio/audio-manager.js?v=20261228v10';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v10';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v10';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v10';
+import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v10';
+import { replayMonorailSplash } from '../ui/splash.js?v=20261228v10';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },

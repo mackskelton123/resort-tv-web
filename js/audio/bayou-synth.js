@@ -1,7 +1,7 @@
 /**
  * Bayou Dixieland Jazz Engine (Port Orleans – Riverside Fallback Synth)
  */
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v9';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v10';
 
 export class BayouJazzAudioEngine {
   constructor() {
@@ -152,6 +152,7 @@ export class BayouJazzAudioEngine {
     this.isPlaying = true;
     this.nextTime = this.audioCtx.currentTime + 0.05;
     this.timerId = setInterval(() => {
+      if (!this.isPlaying || !this.audioCtx || document.hidden) return;
       while (this.nextTime < this.audioCtx.currentTime + 0.12) {
         this.schedule(this.step, this.nextTime);
         this.nextTime += (60 / 98) * (this.step % 2 === 0 ? 0.58 : 0.42);
@@ -166,6 +167,9 @@ export class BayouJazzAudioEngine {
     if (this.timerId) {
       clearInterval(this.timerId);
       this.timerId = null;
+    }
+    if (this.audioCtx && this.audioCtx.state === 'running') {
+      this.audioCtx.suspend().catch(() => {});
     }
   }
 }

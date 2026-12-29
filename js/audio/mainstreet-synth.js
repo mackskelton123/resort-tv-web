@@ -368,7 +368,7 @@ export class MainStreetAudioEngine {
   }
 
   tick() {
-    if (!this.isPlaying || !this.audioCtx) return;
+    if (!this.isPlaying || !this.audioCtx || document.hidden) return;
     while (this.nextNoteTime < this.audioCtx.currentTime + this.scheduleAheadSec) {
       this.scheduleStep(this.currentStep, this.nextNoteTime);
       this.advanceStep();
@@ -397,6 +397,9 @@ export class MainStreetAudioEngine {
     if (this.schedulerTimerId) {
       clearInterval(this.schedulerTimerId);
       this.schedulerTimerId = null;
+    }
+    if (this.audioCtx && this.audioCtx.state === 'running') {
+      this.audioCtx.suspend().catch(() => {});
     }
   }
 

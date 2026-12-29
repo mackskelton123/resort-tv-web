@@ -4,8 +4,8 @@
  * - Louisiana Bayou Crickets (gentle rhythmic high-Q twilight chirps)
  * - Seven Seas Lagoon Night Breeze (soft low-frequency ocean/lagoon shimmer)
  */
-import { appState } from '../state.js?v=20261228v9';
-import { getActiveWeatherKind } from '../services/weather.js?v=20261228v9';
+import { appState } from '../state.js?v=20261228v10';
+import { getActiveWeatherKind } from '../services/weather.js?v=20261228v10';
 
 export class AmbientSoundscapeEngine {
   constructor() {
@@ -98,7 +98,24 @@ export class AmbientSoundscapeEngine {
     }
   }
 
-  async sync() {
+  suspendImmediate() {
+    if (this.cricketTimer) {
+      clearInterval(this.cricketTimer);
+      this.cricketTimer = null;
+    }
+    if (this.ctx) {
+      const now = this.ctx.currentTime;
+      this.rainGain?.gain.setValueAtTime(0, now);
+      this.breezeGain?.gain.setValueAtTime(0, now);
+      this.cricketGain?.gain.setValueAtTime(0, now);
+      if (this.ctx.state === 'running') {
+        this.ctx.suspend().catch(() => {});
+      }
+    }
+    this.isRunning = false;
+  }
+
+  async sync(forceBackgrounded = false) {
     const amb = appState.settings.ambient || { rain: 0, crickets: 0, breeze: 0, autoRain: true };
     const weatherKind = getActiveWeatherKind();
     const autoRainLevel = amb.autoRain && (weatherKind === 'rain' || weatherKind === 'storm') ? 0.35 : 0;
@@ -107,15 +124,23 @@ export class AmbientSoundscapeEngine {
     const cricketLvl = amb.crickets || 0;
     const breezeLvl = amb.breeze || 0;
 
-    const mutedOrVideo = appState.settings.isMuted || (appState.currentView === 'terrace' && appState.terraceVideoActive);
+    const mutedOrVideo =
+      forceBackgrounded ||
+      document.hidden ||
+      appState.settings.isMuted ||
+      (appState.currentView === 'terrace' && appState.terraceVideoActive);
     const wantsAny = !mutedOrVideo && (rainLvl > 0.01 || cricketLvl > 0.01 || breezeLvl > 0.01);
 
     if (!wantsAny) {
       if (this.ctx && this.master) {
         const now = this.ctx.currentTime;
-        this.rainGain?.gain.setTargetAtTime(0, now, 0.15);
-        this.breezeGain?.gain.setTargetAtTime(0, now, 0.15);
-        this.cricketGain?.gain.setTargetAtTime(0, now, 0.15);
+        this.rainGain?.gain.setTargetAtTime(0, now, 0.12);
+        this.breezeGain?.gain.setTargetAtTime(0, now, 0.12);
+        this.cricketGain?.gain.setTargetAtTime(0, now, 0.12);
+        if (forceBackgrounded || document.hidden) {
+          this.suspendImmediate();
+          return;
+        }
       }
       if (this.cricketTimer) {
         clearInterval(this.cricketTimer);
