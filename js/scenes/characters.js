@@ -303,124 +303,127 @@ export function buildParkCharactersSVG(sceneKey) {
   const id = `c-${sceneKey}`;
 
   if (sceneKey === 'mk') {
-    // Distant waterfront paths across Seven Seas Lagoon: realistically petite relative to lampposts (~18px lamps -> ~26-30px figures)
+    // Magic Kingdom: Goofy & Pluto on Frontierland left sandy shore (y=912) + Mickey & Minnie on Tomorrowland waterfront stone path (y=893)
     return `
       <g class="sensational-six-layer" opacity="0.86">
         ${buildCharacterDefs(id)}
-        ${drawMickey(id, 1425, 898, 0.40, true)}
-        ${drawMinnie(id, 1442, 898, 0.39, false)}
-        ${drawGoofy(id, 152, 912, 0.42, false)}
-        ${drawPluto(id, 178, 914, 0.40, false)}
+        ${drawMickey(id, 1422, 893, 0.38, true)}
+        ${drawMinnie(id, 1438, 893, 0.37, false)}
+        ${drawGoofy(id, 152, 912, 0.40, false)}
+        ${drawPluto(id, 178, 913, 0.38, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'epcot') {
-    // World Showcase Lagoon promenades: realistically proportioned to American Adventure & Japan lampposts
+    // EPCOT: Donald & Daisy on bright American Adventure stone promenade (y=835) + Mickey, Minnie & Pluto on flat Mexico pyramid stone patio (x=305..346, y=846)
     return `
       <g class="sensational-six-layer" opacity="0.86">
         ${buildCharacterDefs(id)}
-        ${drawDonald(id, 1510, 840, 0.38, false)}
-        ${drawDaisy(id, 1528, 840, 0.37, false)}
-        ${drawMickey(id, 224, 842, 0.40, false)}
-        ${drawMinnie(id, 242, 842, 0.39, true)}
-        ${drawPluto(id, 264, 844, 0.38, false)}
+        ${drawDonald(id, 1506, 835, 0.38, false)}
+        ${drawDaisy(id, 1524, 835, 0.37, false)}
+        ${drawMickey(id, 306, 845, 0.39, false)}
+        ${drawMinnie(id, 324, 845, 0.38, true)}
+        ${drawPluto(id, 346, 846, 0.37, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'hs') {
-    // Echo Lake stone balustrade & Chinese Theatre terrace: proportioned cleanly to the stone railings & street lamps!
+    // Hollywood Studios: feet firmly planted on flat stone walkways (y=860 left, y=844 center terrace, y=862 right Sunset Blvd)
     return `
       <g class="sensational-six-layer" opacity="0.88">
         ${buildCharacterDefs(id)}
-        ${drawDonald(id, 212, 846, 0.50, false)}
-        ${drawDaisy(id, 236, 846, 0.49, false)}
-        ${drawMickey(id, 814, 822, 0.38, false)}
-        ${drawMinnie(id, 832, 822, 0.37, false)}
-        ${drawGoofy(id, 1612, 846, 0.48, true)}
+        ${drawDonald(id, 212, 860, 0.48, false)}
+        ${drawDaisy(id, 236, 860, 0.47, false)}
+        ${drawMickey(id, 782, 844, 0.38, false)}
+        ${drawMinnie(id, 800, 844, 0.37, false)}
+        ${drawGoofy(id, 1618, 862, 0.46, true)}
       </g>
     `;
   }
 
   if (sceneKey === 'ak') {
-    // Close grassy riverbanks in the foreground (larger than distant shores, naturally sized to foreground grass blades & clear of bottom ticker)
+    // Animal Kingdom: planted squarely on solid grassy banks (left foreground grass bank y=996 + right grassy mound y=986)
     return `
       <g class="sensational-six-layer" opacity="0.89">
         ${buildCharacterDefs(id)}
-        ${drawMickey(id, 168, 948, 0.54, false)}
-        ${drawGoofy(id, 198, 950, 0.54, false)}
-        ${drawPluto(id, 230, 952, 0.52, false)}
-        ${drawDonald(id, 1612, 958, 0.54, true)}
-        ${drawDaisy(id, 1638, 958, 0.53, false)}
+        ${drawMickey(id, 128, 996, 0.50, false)}
+        ${drawGoofy(id, 156, 998, 0.50, false)}
+        ${drawPluto(id, 188, 1000, 0.48, false)}
+        ${drawDonald(id, 1638, 986, 0.50, true)}
+        ${drawDaisy(id, 1664, 986, 0.49, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'dl') {
-    // Fairytale stone bridge & left lantern walkway: realistically scaled to the bridge arch & lampposts!
+    // Disneyland: planted squarely ON the flat stone bridge deck (y=904) & left stone walkway (y=902)
     return `
       <g class="sensational-six-layer" opacity="0.87">
         ${buildCharacterDefs(id)}
-        ${drawMickey(id, 1636, 922, 0.42, true)}
-        ${drawMinnie(id, 1655, 922, 0.41, false)}
-        ${drawDonald(id, 294, 918, 0.42, false)}
-        ${drawDaisy(id, 314, 918, 0.41, false)}
-        ${drawGoofy(id, 338, 918, 0.43, false)}
-        ${drawPluto(id, 362, 920, 0.40, false)}
+        ${drawMickey(id, 1630, 904, 0.40, true)}
+        ${drawMinnie(id, 1648, 904, 0.39, false)}
+        ${drawDonald(id, 292, 902, 0.40, false)}
+        ${drawDaisy(id, 312, 902, 0.39, false)}
+        ${drawGoofy(id, 336, 902, 0.41, false)}
+        ${drawPluto(id, 360, 903, 0.38, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'dca') {
-    // Pixar Pier wooden boardwalk & Grizzly Peak overlook: scaled accurately to boardwalk lamp posts & railing height!
+    // California Adventure: Donald & Daisy on Pixar Pier boardwalk (y=872) + Goofy & Pluto on lit Paradise Pavilion plaza boardwalk (x=1254..1286, y=860)
     return `
       <g class="sensational-six-layer" opacity="0.87">
         ${buildCharacterDefs(id)}
-        ${drawDonald(id, 196, 875, 0.45, false)}
-        ${drawDaisy(id, 218, 875, 0.44, false)}
-        ${drawGoofy(id, 1750, 920, 0.48, true)}
-        ${drawPluto(id, 1780, 922, 0.45, true)}
+        ${drawDonald(id, 196, 872, 0.44, false)}
+        ${drawDaisy(id, 218, 872, 0.43, false)}
+        ${drawGoofy(id, 1254, 860, 0.42, true)}
+        ${drawPluto(id, 1282, 861, 0.40, true)}
       </g>
     `;
   }
 
   if (sceneKey === 'riverside') {
-    // Port Orleans - Riverside: accurately scaled to the wooden mill porch railing (~28px) & Magnolia Bend front doorway (~42px)!
+    // Port Orleans - Riverside: Goofy & Pluto squarely on wooden pier planks (y=896), Mickey & Minnie + Donald & Daisy squarely on Magnolia Bend paved brick garden path (y=853 / y=846)
     return `
       <g class="sensational-six-layer" opacity="0.90">
         ${buildCharacterDefs(id)}
-        ${drawGoofy(id, 522, 910, 0.50, false)}
-        ${drawPluto(id, 550, 912, 0.46, false)}
-        ${drawMickey(id, 1348, 856, 0.46, false)}
-        ${drawMinnie(id, 1368, 856, 0.45, false)}
-        ${drawDonald(id, 1506, 846, 0.42, true)}
-        ${drawDaisy(id, 1526, 846, 0.41, false)}
+        ${drawGoofy(id, 518, 896, 0.48, false)}
+        ${drawPluto(id, 544, 897, 0.44, false)}
+        ${drawMickey(id, 1348, 853, 0.45, false)}
+        ${drawMinnie(id, 1368, 853, 0.44, false)}
+        ${drawDonald(id, 1226, 846, 0.43, false)}
+        ${drawDaisy(id, 1246, 846, 0.42, true)}
       </g>
     `;
   }
 
   if (sceneKey === 'terrace') {
-    // Virtual Terrace: close foreground wooden lagoon balcony with all 6 friends warmly backlit by Cinderella Castle & fireworks
+    // Virtual Terrace: All 6 friends standing BEHIND a foreground dark wooden Seven Seas Lagoon balcony handrail watching fireworks together!
     return `
-      <g class="sensational-six-layer" opacity="0.90">
+      <g class="sensational-six-layer" opacity="0.92">
         ${buildCharacterDefs(id)}
-        <g opacity="0.88">
-          <rect x="1280" y="1008" width="600" height="72" fill="#060b1a" />
-          <rect x="1272" y="998" width="616" height="10" rx="3" fill="#182238" stroke="#e3b868" stroke-opacity="0.28" stroke-width="1" />
+        <!-- Dark Balcony Floor Behind Rail -->
+        <rect x="1280" y="1028" width="600" height="52" fill="#050914" opacity="0.92" />
+        <!-- All Six Friends Standing on Balcony Floor (y=1042) Watching Castle Fireworks -->
+        ${drawPluto(id, 1365, 1036, 0.88, false, true)}
+        ${drawGoofy(id, 1428, 1044, 0.90, false, true)}
+        ${drawMickey(id, 1492, 1042, 0.90, false, true)}
+        ${drawMinnie(id, 1538, 1042, 0.88, true, true)}
+        ${drawDonald(id, 1600, 1042, 0.88, false, true)}
+        ${drawDaisy(id, 1646, 1042, 0.86, true, true)}
+        <!-- Foreground Balcony Balustrade Rendered IN FRONT of Their Lower Legs for Realistic Grounding -->
+        <g opacity="0.94">
+          <rect x="1272" y="1018" width="616" height="10" rx="3" fill="#182238" stroke="#e3b868" stroke-opacity="0.32" stroke-width="1" />
           <g fill="#0c1326">
-            <rect x="1310" y="1008" width="10" height="72" /><rect x="1385" y="1008" width="10" height="72" />
-            <rect x="1460" y="1008" width="10" height="72" /><rect x="1535" y="1008" width="10" height="72" />
-            <rect x="1610" y="1008" width="10" height="72" /><rect x="1685" y="1008" width="10" height="72" />
-            <rect x="1760" y="1008" width="10" height="72" /><rect x="1835" y="1008" width="10" height="72" />
+            <rect x="1310" y="1028" width="10" height="52" /><rect x="1385" y="1028" width="10" height="52" />
+            <rect x="1460" y="1028" width="10" height="52" /><rect x="1535" y="1028" width="10" height="52" />
+            <rect x="1610" y="1028" width="10" height="52" /><rect x="1685" y="1028" width="10" height="52" />
+            <rect x="1760" y="1028" width="10" height="52" /><rect x="1835" y="1028" width="10" height="52" />
           </g>
         </g>
-        ${drawPluto(id, 1365, 1012, 0.88, false, true)}
-        ${drawGoofy(id, 1426, 1016, 0.90, false, true)}
-        ${drawMickey(id, 1490, 1014, 0.90, false, true)}
-        ${drawMinnie(id, 1536, 1014, 0.88, true, true)}
-        ${drawDonald(id, 1598, 1014, 0.88, false, true)}
-        ${drawDaisy(id, 1644, 1014, 0.86, true, true)}
       </g>
     `;
   }

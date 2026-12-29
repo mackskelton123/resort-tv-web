@@ -4,11 +4,11 @@
  * Guardrails: Zero per-frame createRadialGradient, zero layout reads in draw(),
  * upper-sky tints fade to 0 above scenic park landmarks so icons stay 100% untinted.
  */
-import { PARKS } from '../config/parks.js?v=20261228v19';
-import { appState } from '../state.js?v=20261228v19';
-import { getEl, setText } from '../utils/dom.js?v=20261228v19';
-import { weatherCache } from '../services/weather.js?v=20261228v19';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v19';
+import { PARKS } from '../config/parks.js?v=20261228v20';
+import { appState } from '../state.js?v=20261228v20';
+import { getEl, setText } from '../utils/dom.js?v=20261228v20';
+import { weatherCache } from '../services/weather.js?v=20261228v20';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v20';
 
 export const SKY_PHASES = {
   dawn: {
@@ -40,14 +40,14 @@ export const SKY_PHASES = {
   afternoon: {
     id: 'afternoon',
     label: '🌤️ Afternoon',
-    skyCss: 'linear-gradient(180deg, #1458c4 0%, #3a89e8 48%, #8bc6f8 82%, #f3cf9c 100%)',
-    pageSkyCss: 'linear-gradient(180deg, #0b367d 0%, #1754a8 44%, #2a6db5 76%, #14284f 100%)',
-    tintCss: 'linear-gradient(180deg, rgba(38,118,224,0.19) 0%, rgba(124,180,242,0.08) 14%, rgba(246,204,138,0) 24%, rgba(6,14,34,0) 82%, rgba(4,10,26,0.28) 100%)',
+    skyCss: 'linear-gradient(180deg, #1248a8 0%, #2d79d4 44%, #7fb8e8 74%, #e8be7d 100%)',
+    pageSkyCss: 'linear-gradient(180deg, #103b8c 0%, #2466b8 42%, #5e7aa8 74%, #1d2948 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(36,112,216,0.16) 0%, rgba(242,196,118,0.13) 16%, rgba(246,204,138,0) 27%, rgba(6,14,34,0) 82%, rgba(4,10,26,0.28) 100%)',
     starAlpha: 0.0,
     moonAlpha: 0.0,
     fireflyAlpha: 0.10,
     sunStyle: 'afternoon',
-    cloudStyle: 'light',
+    cloudStyle: 'warm',
     fireworks: false
   },
   dusk: {
@@ -143,9 +143,9 @@ export function getRegionTimeInfo(region = 'orl') {
   try {
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: tz,
-      hour: 'numeric',
+      hour: '2-digit',
       minute: '2-digit',
-      hour12: false
+      hourCycle: 'h23'
     }).formatToParts(now);
     const hPart = parts.find((p) => p.type === 'hour');
     const mPart = parts.find((p) => p.type === 'minute');
@@ -302,10 +302,10 @@ export function drawAtmosphericSkyWeather(ctx, w, h, t, phase, weatherKind, atla
 
   // 1. Soft Glowing Sun + Gossamer Feathered Light Rays (Dawn / Morning / Afternoon / Dusk)
   if (phase.sunStyle && !isRaining) {
-    const isWarm = phase.sunStyle === 'dawn' || phase.sunStyle === 'dusk';
+    const isWarm = phase.sunStyle === 'dawn' || phase.sunStyle === 'dusk' || phase.sunStyle === 'afternoon';
     const sunX =
       phase.sunStyle === 'dusk' ? w * 0.16
-      : phase.sunStyle === 'afternoon' ? w * 0.68
+      : phase.sunStyle === 'afternoon' ? w * 0.62
       : w * 0.84;
     const sunY =
       phase.sunStyle === 'morning' ? h * 0.11

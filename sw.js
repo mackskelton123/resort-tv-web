@@ -4,7 +4,7 @@
  * - Cache-First for static HD scene JPGs & app icons
  * - Pass-through (never intercept) for live APIs & audio Range requests (MP3/WAV)
  */
-const CACHE_NAME = 'resort-tv-static-v1';
+const CACHE_NAME = 'resort-tv-static-v2';
 const STATIC_ASSETS = [
   './',
   './manifest.json',

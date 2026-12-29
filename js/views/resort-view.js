@@ -2,17 +2,17 @@
  * RESORT Home Screen View — 6 Cross-Fading Scenic Park Layers, Dynamic Sky Sync,
  * Authentic Resort TV Ticker & Auto-Cycle
  */
-import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v19';
-import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v19';
-import { appState, isRidePinned } from '../state.js?v=20261228v19';
-import { getEl, setText } from '../utils/dom.js?v=20261228v19';
-import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v19';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v19';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v19';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v19';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v19';
-import { checkWaitAlerts, showResortToast } from '../ui/alerts.js?v=20261228v19';
-import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v19';
+import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v20';
+import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v20';
+import { appState, isRidePinned } from '../state.js?v=20261228v20';
+import { getEl, setText } from '../utils/dom.js?v=20261228v20';
+import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v20';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v20';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v20';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v20';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v20';
+import { checkWaitAlerts, showResortToast } from '../ui/alerts.js?v=20261228v20';
+import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v20';
 
 let resortCycleTimer = null;
 let tickerTimer = null;

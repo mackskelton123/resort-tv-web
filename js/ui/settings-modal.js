@@ -1,15 +1,15 @@
 /**
  * Customize Resort TV Settings Modal
  */
-import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v19';
-import { getEl, setText } from '../utils/dom.js?v=20261228v19';
-import { updateClocks } from './clocks.js?v=20261228v19';
-import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v19';
-import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v19';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v19';
-import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v19';
-import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v19';
-import { replayMonorailSplash } from './splash.js?v=20261228v19';
+import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v20';
+import { getEl, setText } from '../utils/dom.js?v=20261228v20';
+import { updateClocks } from './clocks.js?v=20261228v20';
+import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v20';
+import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v20';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v20';
+import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v20';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v20';
+import { replayMonorailSplash } from './splash.js?v=20261228v20';
 
 export function applySettingsUI() {
   const activeTheme = appState.settings.theme || 'wdw-navy';
