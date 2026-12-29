@@ -3,7 +3,7 @@
  * Zero pixelation: Full-bleed crisp 16:9 illustrated artwork composited on GPU with
  * authentic multi-layered animated Disney resort transportation gliding across the foreground.
  */
-import { buildMonorailUnit, buildSkylinerUnit, buildFerryUnit } from './transport.js';
+import { buildMonorailUnit, buildSkylinerUnit, buildFerryUnit } from './transport.js?v=20261228v3';
 
 const SCENE_ASSETS = {
   mk: { img: './assets/scenes/mk.jpg', alt: 'Magic Kingdom Twilight Vista' },

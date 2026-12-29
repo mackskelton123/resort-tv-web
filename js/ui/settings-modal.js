@@ -5,7 +5,7 @@ import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js';
 import { getEl, setText } from '../utils/dom.js';
 import { updateClocks } from './clocks.js';
 import { updateGlobalAudioUI } from '../audio/audio-manager.js';
-import { restartResortCycleTimer } from '../views/resort-view.js';
+import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v3';
 import { refreshResortSky } from '../fx/fx-director.js';
 import { setChannelMode, updateChannelModeUI } from './channel-mode.js';
 

@@ -11,7 +11,7 @@ import {
   setRiversideVolume
 } from '../audio/audio-manager.js';
 import { getParkLiveInfo } from '../services/themeparks.js';
-import { restartResortCycleTimer } from './resort-view.js';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v3';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },
