@@ -3,13 +3,13 @@
  * the User Selects (Art, Animated 3D Transport, Regional Weather, Highlights, Nav Label & Music!)
  * Port Orleans – Riverside remains 100% untouched as the classic default.
  */
-import { appState, saveSettings } from '../state.js?v=20261228v26';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v26';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v26';
-import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v26';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v26';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v26';
-import { showResortToast } from '../ui/alerts.js?v=20261228v26';
+import { appState, saveSettings } from '../state.js?v=20261228v27';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v27';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v27';
+import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v27';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v27';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v27';
+import { showResortToast } from '../ui/alerts.js?v=20261228v27';
 import {
   handlePorMp3File,
   clearPorMp3,
@@ -17,7 +17,7 @@ import {
   setRiversideVolume,
   updateRiversidePlayerUI,
   syncActiveAudio
-} from '../audio/audio-manager.js?v=20261228v26';
+} from '../audio/audio-manager.js?v=20261228v27';
 
 let mountedResortId = null;
 

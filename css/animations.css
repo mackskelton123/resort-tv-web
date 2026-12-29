@@ -108,18 +108,21 @@
 }
 
 /* 7) HOME RESORT DEDICATED BOAT PATHS — Natural Open-Water Routes (Zero Land/Foliage Overlap, Zero Clip Walls) */
-/* POLYNESIAN — Glides past the bungalows, banks smoothly around the point & sails straight toward Cinderella Castle! */
+/* POLYNESIAN — Leg 1: Full-size cruise past bungalows & cleanly off right edge; Leg 2: Comes back around in distance & sails straight toward Cinderella Castle! */
 @keyframes resortPolyPath {
-  0%   { transform: translate3d(520px, 975px, 0) scale(1.22, 1.22); opacity: 0; }
-  10%  { transform: translate3d(720px, 962px, 0) scale(1.16, 1.16); opacity: 0.96; }
-  28%  { transform: translate3d(1060px, 926px, 0) scale(1.00, 1.00); opacity: 1; }
-  46%  { transform: translate3d(1390px, 872px, 0) scale(0.82, 0.82); opacity: 1; }
-  60%  { transform: translate3d(1630px, 788px, 0) scale(0.62, 0.62); opacity: 1; }
-  68%  { transform: translate3d(1712px, 706px, 0) scale(0.26, 0.50); opacity: 0.98; }
-  74%  { transform: translate3d(1704px, 638px, 0) scale(-0.34, 0.42); opacity: 0.96; }
-  84%  { transform: translate3d(1612px, 554px, 0) scale(-0.27, 0.27); opacity: 0.90; }
-  93%  { transform: translate3d(1518px, 492px, 0) scale(-0.17, 0.17); opacity: 0.68; }
-  100% { transform: translate3d(1465px, 468px, 0) scale(-0.11, 0.11); opacity: 0; }
+  0%   { transform: translate3d(440px, 974px, 0) scale(1.24, 1.24); opacity: 0; }
+  8%   { transform: translate3d(640px, 966px, 0) scale(1.22, 1.22); opacity: 0.96; }
+  25%  { transform: translate3d(1040px, 938px, 0) scale(1.14, 1.14); opacity: 1; }
+  41%  { transform: translate3d(1420px, 864px, 0) scale(0.98, 0.98); opacity: 1; }
+  52%  { transform: translate3d(1735px, 732px, 0) scale(0.80, 0.80); opacity: 1; }
+  59%  { transform: translate3d(2060px, 696px, 0) scale(0.72, 0.72); opacity: 0.92; }
+  61%  { transform: translate3d(2140px, 690px, 0) scale(0.70, 0.70); opacity: 0; }
+  66%  { transform: translate3d(2040px, 586px, 0) scale(-0.44, 0.44); opacity: 0; }
+  70%  { transform: translate3d(1900px, 570px, 0) scale(-0.40, 0.40); opacity: 0.94; }
+  80%  { transform: translate3d(1720px, 534px, 0) scale(-0.32, 0.32); opacity: 0.95; }
+  90%  { transform: translate3d(1565px, 496px, 0) scale(-0.22, 0.22); opacity: 0.88; }
+  96%  { transform: translate3d(1488px, 474px, 0) scale(-0.15, 0.15); opacity: 0.55; }
+  100% { transform: translate3d(1455px, 466px, 0) scale(-0.11, 0.11); opacity: 0; }
 }
 
 @keyframes resortPofqPath {
@@ -238,7 +241,7 @@
 .anim-ak-boat { animation: akBoatPath 28s linear infinite; }
 .anim-dl-boat { animation: dlBoatPath 30s linear infinite; }
 .anim-dca-boat { animation: dcaBoatPath 30s linear infinite; }
-.anim-resort-poly { animation: resortPolyPath 36s linear infinite; }
+.anim-resort-poly { animation: resortPolyPath 38s linear infinite; }
 .anim-resort-pofq { animation: resortPofqPath 28s linear infinite; }
 .anim-resort-gf { animation: resortGfPath 34s linear infinite; }
 .anim-resort-contemp { animation: resortContempPath 32s linear infinite; }
