@@ -1,25 +1,25 @@
 /**
  * Disney Resort TV Channel — Main Entry & Independent Startup Orchestrator
  */
-import { appState } from './state.js';
-import { getEl } from './utils/dom.js';
-import { initMonorailSplash } from './ui/splash.js';
-import { updateClocks } from './ui/clocks.js';
-import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js';
-import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js';
-import { initChannelMode } from './ui/channel-mode.js';
-import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js';
-import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js';
-import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js';
-import { createResortFxRenderer } from './fx/resort-sky.js';
-import { createRiversideFxRenderer } from './fx/fireflies.js';
-import { createFireworksRenderer } from './fx/fireworks.js';
-import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v6';
-import { initRiversideView } from './views/riverside-view.js?v=20261228v6';
-import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js';
-import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js';
-import { initVacationView } from './views/vacation-view.js';
-import { initVipView, renderVipMultiview } from './views/vip-view.js';
+import { appState } from './state.js?v=20261228v8';
+import { getEl } from './utils/dom.js?v=20261228v8';
+import { initMonorailSplash } from './ui/splash.js?v=20261228v8';
+import { updateClocks } from './ui/clocks.js?v=20261228v8';
+import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v8';
+import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v8';
+import { initChannelMode } from './ui/channel-mode.js?v=20261228v8';
+import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v8';
+import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v8';
+import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v8';
+import { createResortFxRenderer } from './fx/resort-sky.js?v=20261228v8';
+import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v8';
+import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v8';
+import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v8';
+import { initRiversideView } from './views/riverside-view.js?v=20261228v8';
+import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v8';
+import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v8';
+import { initVacationView } from './views/vacation-view.js?v=20261228v8';
+import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v8';
 
 export function switchView(viewName) {
   if (appState.currentView === 'terrace' && viewName !== 'terrace') {
@@ -64,6 +64,9 @@ function initNavigationButtons() {
 }
 
 function bootstrap() {
+  // Apply saved theme immediately before splash opens
+  document.documentElement.dataset.theme = appState.settings.theme || 'wdw-navy';
+
   // 0. Monorail Doors Startup Reveal (auto-removes from DOM after opening for 0 TV overhead)
   try {
     initMonorailSplash();
@@ -114,6 +117,7 @@ function bootstrap() {
 
   // 6. Live Open-Meteo Weather (with immediate realistic fallback)
   try {
+    window.addEventListener('resort:weather-updated', () => refreshResortSky(false));
     updateWeatherDisplays();
     fetchAllWeather();
     setInterval(fetchAllWeather, 900000);

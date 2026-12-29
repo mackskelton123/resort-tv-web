@@ -12,9 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v7" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v7" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v7" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v8" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v8" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v8" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -39,7 +39,7 @@
         Please stand clear of the doors.
       </div>
       <div class="text-[11px] sm:text-xs font-medium text-blue-200/85 italic mt-0.5">
-        Por favor manténganse alejado de las puertas.
+        Por favor, manténganse alejado de las puertas.
       </div>
     </div>
   </div>
@@ -47,7 +47,7 @@
   <!-- ====================================================================== -->
   <!-- 1. PERSISTENT TOP HEADER BAR (VISIBLE ON EVERY SCREEN)                 -->
   <!-- ====================================================================== -->
-  <header class="relative z-40 bg-[#07142e]/95 border-b border-white/15 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4 shrink-0 shadow-xl">
+  <header class="resort-header relative z-40 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4 shrink-0 shadow-xl">
     <!-- Left: Personalized Welcome -->
     <div class="min-w-0 shrink">
       <div class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-200/75 leading-tight">
@@ -114,6 +114,18 @@
     </div>
   </header>
 
+  <!-- Floating Resort Toast (Pinned Ride Low Wait Alerts & Top-of-the-Hour Fireworks Finale) -->
+  <div id="resortToast" class="hidden fixed top-16 sm:top-[74px] left-1/2 -translate-x-1/2 z-50 max-w-xl w-[92%] sm:w-auto pointer-events-none">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#06112b] border-2 border-[#F5C542] shadow-[0_8px_32px_rgba(0,0,0,0.75)]">
+      <span id="resortToastTag" class="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F5C542] text-[#040a1d]">
+        ✨ RESORT ALERT
+      </span>
+      <span id="resortToastMsg" class="text-xs sm:text-sm font-bold text-white leading-snug">
+        Magical update!
+      </span>
+    </div>
+  </div>
+
   <!-- Subtle Autoplay Unlock Pill (Shown ONLY if AudioContext is suspended & unmuted) -->
   <div id="audioUnlockBanner" class="hidden fixed top-14 sm:top-[68px] left-1/2 -translate-x-1/2 z-50 pointer-events-auto">
     <button
@@ -166,6 +178,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="resortFinaleBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-full bg-[#F5C542]/20 hover:bg-[#F5C542]/35 border border-[#F5C542]/60 text-[11px] sm:text-xs font-extrabold tracking-wider text-[#F5C542] flex items-center gap-1 cursor-pointer" title="Launch 15-Second Fireworks Finale">
+              <span>🎆</span>
+              <span>FINALE</span>
+            </button>
             <button id="resortChannelModeBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-full bg-black/40 hover:bg-black/60 border border-white/25 text-[11px] sm:text-xs font-semibold tracking-wider text-white flex items-center gap-1.5 cursor-pointer" title="Hands-Free Resort TV Auto-Rotation Across Tabs">
               <span>📺</span>
               <span id="resortChannelModeLabel">TV CHANNEL</span>
@@ -356,6 +372,9 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="terraceFinaleBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-[#F5C542]/20 hover:bg-[#F5C542]/35 border border-[#F5C542]/60 text-[#F5C542] font-extrabold text-xs sm:text-sm cursor-pointer">
+            🎆 Finale
+          </button>
           <button id="terraceAmbientBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-[#F5C542] text-[#081633] font-bold text-xs sm:text-sm cursor-pointer">
             Ambient Skyline
           </button>
@@ -633,6 +652,60 @@
         </div>
       </div>
 
+      <!-- Cozy Layered Ambient Soundscapes + Quick Theme / Sky Preview / Monorail Replay -->
+      <div class="bg-[#081633]/90 border border-sky-300/25 rounded-2xl p-4 sm:p-5 shrink-0 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-300">Atmosphere &amp; Magic</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Ambient Soundscapes, Theme &amp; Sky Preview</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="ambAutoRainBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/50 text-sky-200 font-bold text-xs cursor-pointer">
+              🌧️ Auto-Rain w/ Weather: ON
+            </button>
+            <button id="vipReplayMonorailBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#F5C542]/20 hover:bg-[#F5C542]/35 border border-[#F5C542]/55 text-[#F5C542] font-extrabold text-xs cursor-pointer">
+              🚝 Replay Monorail Welcome
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-2"><span>🌧️ Florida Rain</span><span id="ambRainVal" class="text-sky-300">0%</span></div>
+            <input id="ambRain" type="range" min="0" max="1" step="0.01" value="0" class="w-full" />
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-2"><span>🦗 Bayou Crickets</span><span id="ambCricketsVal" class="text-amber-300">0%</span></div>
+            <input id="ambCrickets" type="range" min="0" max="1" step="0.01" value="0" class="w-full" />
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-2"><span>🌊 Lagoon Breeze</span><span id="ambBreezeVal" class="text-blue-200">0%</span></div>
+            <input id="ambBreeze" type="range" min="0" max="1" step="0.01" value="0" class="w-full" />
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col justify-between">
+            <label for="vipThemeSelect" class="text-[11px] font-bold text-blue-200 mb-1.5">🎨 Color Theme</label>
+            <select id="vipThemeSelect" class="tv-focusable w-full px-2.5 py-1.5 rounded-lg bg-[#050e24] border border-white/20 text-white text-xs font-bold cursor-pointer">
+              <option value="wdw-navy">WDW Midnight Sapphire</option>
+              <option value="royal-amethyst">Enchanted Royal Amethyst</option>
+              <option value="bayou-gold">Port Orleans Bayou Gold</option>
+            </select>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col justify-between">
+            <label for="vipSkyPreviewSelect" class="text-[11px] font-bold text-blue-200 mb-1.5">🌤️ Sky &amp; Weather Preview</label>
+            <select id="vipSkyPreviewSelect" class="tv-focusable w-full px-2.5 py-1.5 rounded-lg bg-[#050e24] border border-white/20 text-white text-xs font-bold cursor-pointer">
+              <option value="auto">Live Real-Time (Auto)</option>
+              <option value="dawn">🌅 Sunrise</option>
+              <option value="day">☀️ Florida Day</option>
+              <option value="golden">🌇 Golden Hour</option>
+              <option value="twilight">🌆 Twilight</option>
+              <option value="night">🌙 Enchanted Night</option>
+              <option value="rain">🌧️ Florida Rain</option>
+              <option value="storm">⛈️ Florida Storm</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[240px]">
         <div class="bg-[#081633]/85 border border-white/15 rounded-2xl p-5 flex flex-col">
           <h3 class="text-lg font-extrabold text-[#F5C542] mb-3 flex items-center gap-2"><span>🕒</span> Today's Resort Park Hours</h3>
@@ -656,7 +729,7 @@
   <nav
     id="bottomNavBar"
     aria-label="Resort TV Navigation"
-    class="relative z-40 bg-gradient-to-b from-[#1559ce] to-[#0d43a3] border-t-2 border-blue-300/35 px-2.5 sm:px-6 lg:px-10 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 shrink-0 shadow-[0_-6px_25px_rgba(4,16,41,0.6)]"
+    class="resort-nav relative z-40 px-2.5 sm:px-6 lg:px-10 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 shrink-0"
   >
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <button id="navSettingsBtn" type="button" class="tv-focusable w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/10 hover:bg-white/25 border border-white/30 flex items-center justify-center text-white cursor-pointer" aria-label="Settings" title="Settings">
@@ -736,10 +809,33 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="setSkyMode" class="block text-sm font-semibold text-blue-100 mb-1">Resort Home Sky</label>
+            <label for="setTheme" class="block text-sm font-semibold text-blue-100 mb-1">Resort Color Theme</label>
+            <select id="setTheme" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+              <option value="wdw-navy">WDW Midnight Sapphire (Default)</option>
+              <option value="royal-amethyst">Enchanted Royal Amethyst</option>
+              <option value="bayou-gold">Port Orleans Bayou Gold</option>
+            </select>
+          </div>
+          <div>
+            <label for="setSkyOverride" class="block text-sm font-semibold text-blue-100 mb-1">Sky &amp; Weather Preview</label>
+            <select id="setSkyOverride" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+              <option value="auto">Live Real-Time (Auto)</option>
+              <option value="dawn">🌅 Sunrise</option>
+              <option value="day">☀️ Florida Day</option>
+              <option value="golden">🌇 Golden Hour</option>
+              <option value="twilight">🌆 Twilight</option>
+              <option value="night">🌙 Enchanted Night</option>
+              <option value="rain">🌧️ Florida Rain</option>
+              <option value="storm">⛈️ Florida Storm</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="setSkyMode" class="block text-sm font-semibold text-blue-100 mb-1">Resort Home Sky Mode</label>
             <select id="setSkyMode" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
               <option value="realtime">Real-Time Park Sky (Auto)</option>
-              <option value="classic">Classic Royal Blue</option>
+              <option value="classic">Classic WDW Midnight Blue</option>
             </select>
           </div>
           <div>
@@ -750,9 +846,14 @@
             </select>
           </div>
         </div>
-        <div class="pt-4 border-t border-white/15 flex items-center justify-end gap-3">
-          <button id="cancelSettingsBtn" type="button" class="tv-focusable px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold cursor-pointer">Cancel</button>
-          <button type="submit" class="tv-focusable px-6 py-2.5 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#081633] font-extrabold cursor-pointer">Save Changes</button>
+        <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+          <button id="replayMonorailSettingsBtn" type="button" class="tv-focusable px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-[#F5C542]/45 text-[#F5C542] font-bold text-xs sm:text-sm cursor-pointer">
+            🚝 Replay Monorail Doors
+          </button>
+          <div class="flex items-center gap-3 ml-auto">
+            <button id="cancelSettingsBtn" type="button" class="tv-focusable px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold cursor-pointer">Cancel</button>
+            <button type="submit" class="tv-focusable px-6 py-2.5 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#081633] font-extrabold cursor-pointer">Save Changes</button>
+          </div>
         </div>
       </form>
     </div>
@@ -761,6 +862,6 @@
   <!-- Hidden HTML5 Audio Element for Port Orleans – Riverside MP3 Playback -->
   <audio id="riversideAudioEl" loop preload="auto"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v6"></script>
+  <script type="module" src="./js/main.js?v=20261228v8"></script>
 </body>
 </html>

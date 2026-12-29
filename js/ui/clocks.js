@@ -2,9 +2,10 @@
  * Live Clocks (Local + Orlando ET), Vacation Countdown, Disney Trip Milestones,
  * and Live Orlando Nighttime Spectacular Countdown
  */
-import { TERRACE_SHOWS } from '../config/parks.js';
-import { appState, getDefaultDateStr } from '../state.js';
-import { getEl, setText } from '../utils/dom.js';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v8';
+import { appState, getDefaultDateStr } from '../state.js?v=20261228v8';
+import { getEl, setText } from '../utils/dom.js?v=20261228v8';
+import { checkTopOfHourFinale } from './alerts.js?v=20261228v8';
 
 function formatShortDate(dateObj) {
   return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -120,6 +121,7 @@ export function updateClocks() {
   setText('headerDate', dateStr);
   setText('terraceSideClock', orlTimeStr);
   updateTerraceNextShow(now);
+  checkTopOfHourFinale();
 
   const p = (appState.settings.vacDate || getDefaultDateStr()).split('-');
   const target = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 0, 0, 0);

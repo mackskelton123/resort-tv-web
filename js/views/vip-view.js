@@ -2,16 +2,20 @@
  * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
  * Riverside Audio Level & 2-Screen Multiview
  */
-import { PARKS } from '../config/parks.js';
-import { appState, saveSettings } from '../state.js';
-import { getEl, setText, escapeHtml } from '../utils/dom.js';
+import { PARKS } from '../config/parks.js?v=20261228v8';
+import { appState, saveSettings } from '../state.js?v=20261228v8';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v8';
 import {
   mainStreetEngine,
   getRiversideVolume,
-  setRiversideVolume
-} from '../audio/audio-manager.js';
-import { getParkLiveInfo } from '../services/themeparks.js';
-import { restartResortCycleTimer } from './resort-view.js?v=20261228v6';
+  setRiversideVolume,
+  syncAmbientAudio
+} from '../audio/audio-manager.js?v=20261228v8';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v8';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v8';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v8';
+import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v8';
+import { replayMonorailSplash } from '../ui/splash.js?v=20261228v8';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },
@@ -46,6 +50,10 @@ function applyMixerValues(m, persist = true) {
 export async function renderVipMultiview() {
   const cyc = getEl('vipCycleSelect');
   if (cyc) cyc.value = String(appState.settings.cycleSpeed);
+  const th = getEl('vipThemeSelect');
+  if (th) th.value = appState.settings.theme || 'wdw-navy';
+  const sky = getEl('vipSkyPreviewSelect');
+  if (sky) sky.value = appState.settings.skyOverride || 'auto';
 
   const hrs = getEl('vipHoursList');
   if (hrs) {
@@ -122,5 +130,70 @@ export function initVipView() {
 
   getEl('mixRiverside')?.addEventListener('input', (e) => {
     setRiversideVolume(Number(e.target.value));
+  });
+
+  // Cozy Layered Ambient Soundscapes (Rain, Bayou Crickets, Lagoon Breeze)
+  const amb = appState.settings.ambient || { rain: 0, crickets: 0, breeze: 0, autoRain: true };
+  const restoreAmb = (id, valId, val) => {
+    const el = getEl(id);
+    if (el) el.value = String(val);
+    setText(valId, `${Math.round(val * 100)}%`);
+  };
+  restoreAmb('ambRain', 'ambRainVal', amb.rain || 0);
+  restoreAmb('ambCrickets', 'ambCricketsVal', amb.crickets || 0);
+  restoreAmb('ambBreeze', 'ambBreezeVal', amb.breeze || 0);
+
+  const updateAutoRainBtn = () => {
+    const btn = getEl('ambAutoRainBtn');
+    if (!btn) return;
+    const on = Boolean(appState.settings.ambient?.autoRain);
+    btn.textContent = on ? '🌧️ Auto-Rain w/ Weather: ON' : '🌧️ Auto-Rain w/ Weather: OFF';
+    btn.className = on
+      ? 'tv-focusable px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/50 text-sky-200 font-bold text-xs cursor-pointer'
+      : 'tv-focusable px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-blue-100 font-bold text-xs cursor-pointer';
+  };
+  updateAutoRainBtn();
+
+  const bindAmbient = (id, valId, key) => {
+    getEl(id)?.addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      setText(valId, `${Math.round(v * 100)}%`);
+      saveSettings({ ambient: { [key]: v } });
+      syncAmbientAudio();
+    });
+  };
+  bindAmbient('ambRain', 'ambRainVal', 'rain');
+  bindAmbient('ambCrickets', 'ambCricketsVal', 'crickets');
+  bindAmbient('ambBreeze', 'ambBreezeVal', 'breeze');
+
+  getEl('ambAutoRainBtn')?.addEventListener('click', () => {
+    const cur = Boolean(appState.settings.ambient?.autoRain);
+    saveSettings({ ambient: { autoRain: !cur } });
+    updateAutoRainBtn();
+    syncAmbientAudio();
+  });
+
+  // Quick Theme, Sky/Weather Preview & Monorail Welcome Replay
+  const themeSel = getEl('vipThemeSelect');
+  if (themeSel) {
+    themeSel.value = appState.settings.theme || 'wdw-navy';
+    themeSel.addEventListener('change', (e) => {
+      saveSettings({ theme: e.target.value });
+      applySettingsUI();
+    });
+  }
+
+  const skySel = getEl('vipSkyPreviewSelect');
+  if (skySel) {
+    skySel.value = appState.settings.skyOverride || 'auto';
+    skySel.addEventListener('change', (e) => {
+      saveSettings({ skyOverride: e.target.value });
+      refreshResortSky(true);
+      syncAmbientAudio();
+    });
+  }
+
+  getEl('vipReplayMonorailBtn')?.addEventListener('click', () => {
+    replayMonorailSplash();
   });
 }

@@ -1,6 +1,44 @@
-:root {
+:root,
+[data-theme="wdw-navy"] {
   --gold: #F5C542;
   --gold-focus: #ffd700;
+  --bg-base: #040a1d;
+  --header-bg: rgba(4, 11, 32, 0.96);
+  --header-border: rgba(245, 197, 66, 0.22);
+  --nav-bg: linear-gradient(180deg, #0b1e54 0%, #050f30 100%);
+  --nav-border: rgba(245, 197, 66, 0.34);
+  --night-sky: radial-gradient(circle at 50% 15%, #0d1f52 0%, #06102e 55%, #030716 100%);
+  --pill-active-border: #38bdf8;
+  --pill-active-bg: rgba(56, 189, 248, 0.26);
+  --pill-active-glow: rgba(56, 189, 248, 0.58);
+}
+
+[data-theme="royal-amethyst"] {
+  --gold: #F5C542;
+  --gold-focus: #ffd700;
+  --bg-base: #08061c;
+  --header-bg: rgba(14, 9, 38, 0.96);
+  --header-border: rgba(196, 181, 253, 0.28);
+  --nav-bg: linear-gradient(180deg, #28145c 0%, #120933 100%);
+  --nav-border: rgba(216, 180, 254, 0.38);
+  --night-sky: radial-gradient(circle at 50% 15%, #231152 0%, #10082c 55%, #060314 100%);
+  --pill-active-border: #c084fc;
+  --pill-active-bg: rgba(192, 132, 252, 0.28);
+  --pill-active-glow: rgba(192, 132, 252, 0.65);
+}
+
+[data-theme="bayou-gold"] {
+  --gold: #F5C542;
+  --gold-focus: #ffd700;
+  --bg-base: #0d0819;
+  --header-bg: rgba(19, 12, 34, 0.96);
+  --header-border: rgba(251, 191, 36, 0.30);
+  --nav-bg: linear-gradient(180deg, #2d1842 0%, #140b24 100%);
+  --nav-border: rgba(251, 191, 36, 0.42);
+  --night-sky: radial-gradient(circle at 50% 15%, #2a173d 0%, #130b24 55%, #080512 100%);
+  --pill-active-border: #fbbf24;
+  --pill-active-bg: rgba(251, 191, 36, 0.26);
+  --pill-active-glow: rgba(251, 191, 36, 0.60);
 }
 
 * { box-sizing: border-box; }
@@ -11,7 +49,7 @@ html, body {
   width: 100%;
   height: 100%;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #061026;
+  background-color: var(--bg-base);
   color: #ffffff;
   overflow: hidden;
   user-select: none;
@@ -20,6 +58,18 @@ html, body {
 
 .font-serif-display {
   font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Themed Top Header & Bottom Navigation Bar (Authentic Deep WDW Midnight Palette) */
+.resort-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+}
+
+.resort-nav {
+  background: var(--nav-bg);
+  border-top: 2px solid var(--nav-border);
+  box-shadow: 0 -6px 28px rgba(2, 6, 20, 0.78);
 }
 
 /* Bright Gold Google TV Remote (D-Pad) Focus Ring */
@@ -34,7 +84,7 @@ html, body {
 }
 
 .night-sky-bg {
-  background: radial-gradient(circle at 50% 15%, #162e6b 0%, #091533 55%, #040a1a 100%);
+  background: var(--night-sky);
 }
 
 /* Smooth Park Cross-Fade Layers + Crisp HD Illustrated Artwork */
@@ -81,10 +131,10 @@ html, body {
 /* Bottom Nav Button Active States */
 .nav-pill { transition: all 0.2s ease; }
 .nav-pill-active {
-  border-color: #38bdf8 !important;
+  border-color: var(--pill-active-border) !important;
   color: #ffffff !important;
-  background: rgba(56, 189, 248, 0.30) !important;
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), inset 0 0 10px rgba(56, 189, 248, 0.35);
+  background: var(--pill-active-bg) !important;
+  box-shadow: 0 0 18px var(--pill-active-glow), inset 0 0 10px var(--pill-active-bg);
 }
 .nav-pill-riverside-active {
   border-color: #fbbf24 !important;
@@ -93,10 +143,10 @@ html, body {
   box-shadow: 0 0 18px rgba(251, 191, 36, 0.65), inset 0 0 10px rgba(251, 191, 36, 0.25);
 }
 .nav-pill-vip {
-  background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #7c3aed 100%);
   border-color: rgba(255, 255, 255, 0.9) !important;
   color: #ffffff !important;
-  box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
 }
 .nav-pill-vip-active {
   box-shadow: 0 0 24px rgba(245, 197, 66, 0.95), 0 0 14px rgba(236, 72, 153, 0.95) !important;
@@ -105,7 +155,7 @@ html, body {
 
 /* Custom Scrollbar */
 .custom-scroll::-webkit-scrollbar { width: 8px; }
-.custom-scroll::-webkit-scrollbar-track { background: rgba(8, 22, 51, 0.45); border-radius: 9999px; }
+.custom-scroll::-webkit-scrollbar-track { background: rgba(4, 11, 30, 0.55); border-radius: 9999px; }
 .custom-scroll::-webkit-scrollbar-thumb { background: rgba(245, 197, 66, 0.45); border-radius: 9999px; }
 .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(245, 197, 66, 0.75); }
 
@@ -130,7 +180,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .tv-text-shadow {
-  text-shadow: 0 2px 14px rgba(4, 12, 32, 0.9), 0 1px 4px rgba(4, 12, 32, 0.95);
+  text-shadow: 0 2px 14px rgba(4, 12, 32, 0.92), 0 1px 4px rgba(4, 12, 32, 0.98);
 }
 
 /* Hide horizontal scrollbar on nav pill strip */

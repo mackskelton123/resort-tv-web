@@ -2,11 +2,13 @@
  * TERRACE View — Virtual Terrace Ambient Fireworks, Data-Driven Nighttime Spectaculars,
  * Live Orlando Countdown & Cinema Fullscreen Mode
  */
-import { TERRACE_SHOWS } from '../config/parks.js';
-import { appState } from '../state.js';
-import { getEl, escapeHtml } from '../utils/dom.js';
-import { pauseAllBackgroundAudio, syncActiveAudio } from '../audio/audio-manager.js';
-import { resizeAllCanvases } from '../fx/fx-director.js';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v8';
+import { appState } from '../state.js?v=20261228v8';
+import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v8';
+import { pauseAllBackgroundAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v8';
+import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v8';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v8';
+import { showResortToast } from '../ui/alerts.js?v=20261228v8';
 
 function renderTerraceShowList() {
   const list = getEl('terraceShowList');
@@ -106,6 +108,11 @@ export function initTerraceView() {
   });
 
   getEl('terraceAmbientBtn')?.addEventListener('click', () => stopTerraceVideo(true));
+  getEl('terraceFinaleBtn')?.addEventListener('click', () => {
+    if (appState.terraceVideoActive) stopTerraceVideo(true);
+    triggerFireworksFinale(15000);
+    showResortToast('🎆 TERRACE FINALE', 'Seven Seas Lagoon 15-second Fireworks Finale!', 5500);
+  });
 
   getEl('terraceClockToggleBtn')?.addEventListener('click', (e) => {
     const sb = getEl('terraceSplitSidebar');

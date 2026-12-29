@@ -1,12 +1,19 @@
 /**
  * PARKS 2.0 View — Live Wait Times, Wait-Time Trends, Lightning Lane Badges,
- * Pinned Favorites (★), and Live Entertainment / Showtimes
+ * Pinned Favorites (★), Low-Wait Alert Thresholds (🔔) & Live Showtimes
  */
-import { PARKS, PARK_THEMES } from '../config/parks.js';
-import { appState, isRidePinned, togglePinnedRide } from '../state.js';
-import { getEl, setText, escapeHtml } from '../utils/dom.js';
-import { getParkLiveInfo } from '../services/themeparks.js';
-import { updateWeatherDisplays } from '../services/weather.js';
+import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v8';
+import {
+  appState,
+  isRidePinned,
+  togglePinnedRide,
+  getRideAlertThreshold,
+  cycleRideAlertThreshold
+} from '../state.js?v=20261228v8';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v8';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v8';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v8';
+import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v8';
 
 export function renderParksTabBar() {
   const bar = getEl('parksTabBar');
@@ -52,7 +59,7 @@ function renderShowsGrid(grid, shows) {
 
   shows.forEach((show) => {
     const card = document.createElement('div');
-    card.className = 'rounded-xl p-4 bg-gradient-to-br from-[#13204a]/95 to-[#081533]/95 border border-white/15 border-l-4 border-l-[#F5C542] shadow-lg flex flex-col justify-between gap-2.5';
+    card.className = 'rounded-xl p-4 bg-gradient-to-br from-[#0e1a42]/95 to-[#060f29]/95 border border-white/15 border-l-4 border-l-[#F5C542] shadow-lg flex flex-col justify-between gap-2.5';
     const timesHtml = show.times
       .map(
         (t, idx) =>
@@ -91,6 +98,7 @@ export async function loadParksDashboard(force = false) {
   if (!grid) return;
 
   const data = await getParkLiveInfo(park, force);
+  checkWaitAlerts(park, data.rides);
   setText('parksActiveHours', `Today: ${data.hours}`);
 
   const badge = getEl('parksDataBadge');
@@ -134,7 +142,6 @@ export async function loadParksDashboard(force = false) {
     list = list.filter((r) => isRidePinned(park.id, r.name));
   }
 
-  // Sort: Pinned favorites always float to top, then by chosen sort mode
   list.sort((a, b) => {
     const ap = isRidePinned(park.id, a.name) ? 1 : 0;
     const bp = isRidePinned(park.id, b.name) ? 1 : 0;
@@ -153,7 +160,7 @@ export async function loadParksDashboard(force = false) {
   if (!list.length) {
     grid.innerHTML = `
       <div class="col-span-full text-center py-10 text-blue-200/75 text-sm bg-[#081633]/60 rounded-2xl border border-white/10">
-        ${appState.parksSubTab === 'pinned' ? 'No pinned rides for this park yet. Tap ★ on any attraction to pin it here & on the RESORT home screen!' : 'No attractions match your filter.'}
+        ${appState.parksSubTab === 'pinned' ? 'No pinned rides for this park yet. Tap ★ on any attraction to pin it here & set Low-Wait Alerts!' : 'No attractions match your filter.'}
       </div>
     `;
     return;
@@ -161,6 +168,7 @@ export async function loadParksDashboard(force = false) {
 
   list.forEach((ride) => {
     const pinned = isRidePinned(park.id, ride.name);
+    const alertMin = pinned ? getRideAlertThreshold(park.id, ride.name) : 0;
     let st = 'bg-slate-700/70 text-slate-300 border-slate-500/40';
     let barColor = 'bg-slate-500';
     let accentBorder = 'border-l-slate-500';
@@ -208,9 +216,16 @@ export async function loadParksDashboard(force = false) {
     const srBadge = ride.sr
       ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-400/30">SR</span>`
       : '';
+    const alertBtn = pinned
+      ? `<button type="button" class="alert-ride-btn tv-focusable text-[10px] font-extrabold px-1.5 py-0.5 rounded border cursor-pointer transition-all ${
+          alertMin > 0
+            ? 'bg-[#F5C542]/25 text-[#F5C542] border-[#F5C542]/55'
+            : 'bg-white/5 text-blue-200/70 border-white/15 hover:bg-white/15'
+        }" title="Cycle Low-Wait Alert Threshold">${alertMin > 0 ? `🔔 ≤${alertMin}m` : '🔔 Alert'}</button>`
+      : '';
 
     const card = document.createElement('div');
-    card.className = `rounded-xl p-3.5 bg-gradient-to-br from-[#0e224d]/95 to-[#081533]/95 border ${
+    card.className = `rounded-xl p-3.5 bg-gradient-to-br from-[#0b193d]/95 to-[#060f29]/95 border ${
       pinned ? 'border-[#F5C542]/55' : 'border-white/12'
     } border-l-4 ${accentBorder} flex items-center justify-between gap-2.5 shadow-lg`;
 
@@ -229,6 +244,7 @@ export async function loadParksDashboard(force = false) {
           ${trendBadge}
           ${llBadge}
           ${srBadge}
+          ${alertBtn}
         </div>
         <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-2">
           <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
@@ -242,6 +258,11 @@ export async function loadParksDashboard(force = false) {
 
     card.querySelector('.pin-ride-btn')?.addEventListener('click', () => {
       togglePinnedRide(park.id, ride.name);
+      loadParksDashboard(false);
+    });
+
+    card.querySelector('.alert-ride-btn')?.addEventListener('click', () => {
+      cycleRideAlertThreshold(park.id, ride.name);
       loadParksDashboard(false);
     });
 

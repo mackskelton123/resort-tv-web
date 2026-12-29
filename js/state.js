@@ -18,6 +18,13 @@ export const DEFAULT_MIXER = {
   riverside: 0.85
 };
 
+export const DEFAULT_AMBIENT = {
+  rain: 0,
+  crickets: 0,
+  breeze: 0,
+  autoRain: true
+};
+
 export const DEFAULT_SETTINGS = {
   familyName: 'Kenzie & Nik',
   vacTitle: 'Next Magic Kingdom Trip',
@@ -25,10 +32,14 @@ export const DEFAULT_SETTINGS = {
   cycleSpeed: 12,
   fxIntensity: 'normal',
   skyMode: 'realtime',
+  skyOverride: 'auto', // 'auto' | 'dawn' | 'day' | 'golden' | 'twilight' | 'night' | 'rain' | 'storm'
+  theme: 'wdw-navy',   // 'wdw-navy' | 'royal-amethyst' | 'bayou-gold'
   channelMode: false,
   isMuted: false,
   pinnedRides: [],
-  mixer: { ...DEFAULT_MIXER }
+  waitAlerts: {},      // { "parkId::rideName": thresholdMinutes }
+  mixer: { ...DEFAULT_MIXER },
+  ambient: { ...DEFAULT_AMBIENT }
 };
 
 function loadInitialSettings() {
@@ -38,10 +49,12 @@ function loadInitialSettings() {
       ...DEFAULT_SETTINGS,
       ...raw,
       pinnedRides: Array.isArray(raw.pinnedRides) ? raw.pinnedRides : [],
-      mixer: { ...DEFAULT_MIXER, ...(raw.mixer || {}) }
+      waitAlerts: raw.waitAlerts && typeof raw.waitAlerts === 'object' ? raw.waitAlerts : {},
+      mixer: { ...DEFAULT_MIXER, ...(raw.mixer || {}) },
+      ambient: { ...DEFAULT_AMBIENT, ...(raw.ambient || {}) }
     };
   } catch {
-    return { ...DEFAULT_SETTINGS, mixer: { ...DEFAULT_MIXER } };
+    return { ...DEFAULT_SETTINGS, mixer: { ...DEFAULT_MIXER }, ambient: { ...DEFAULT_AMBIENT } };
   }
 }
 
@@ -55,6 +68,7 @@ export const appState = {
   isModalOpen: false,
   terraceVideoActive: false,
   terraceCinemaMode: false,
+  finaleUntilMs: 0,
   parkDataCache: {}
 };
 
@@ -64,7 +78,9 @@ export function saveSettings(next) {
   appState.settings = {
     ...appState.settings,
     ...next,
-    mixer: next.mixer ? { ...appState.settings.mixer, ...next.mixer } : appState.settings.mixer
+    mixer: next.mixer ? { ...appState.settings.mixer, ...next.mixer } : appState.settings.mixer,
+    ambient: next.ambient ? { ...appState.settings.ambient, ...next.ambient } : appState.settings.ambient,
+    waitAlerts: next.waitAlerts ? { ...appState.settings.waitAlerts, ...next.waitAlerts } : appState.settings.waitAlerts
   };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.settings));
@@ -84,4 +100,23 @@ export function togglePinnedRide(parkId, rideName) {
   else list.push(key);
   saveSettings({ pinnedRides: list });
   return idx < 0;
+}
+
+export function getRideAlertThreshold(parkId, rideName) {
+  const key = `${parkId}::${rideName}`;
+  const val = appState.settings.waitAlerts?.[key];
+  return typeof val === 'number' && val > 0 ? val : 0;
+}
+
+export function cycleRideAlertThreshold(parkId, rideName) {
+  const steps = [0, 20, 30, 45, 60];
+  const curr = getRideAlertThreshold(parkId, rideName);
+  const next = steps[(steps.indexOf(curr) + 1) % steps.length];
+  const key = `${parkId}::${rideName}`;
+  const updated = { ...(appState.settings.waitAlerts || {}) };
+  if (next === 0) delete updated[key];
+  else updated[key] = next;
+  appState.settings = { ...appState.settings, waitAlerts: updated };
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.settings)); } catch {}
+  return next;
 }

@@ -1,21 +1,31 @@
 /**
  * Customize Resort TV Settings Modal
  */
-import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js';
-import { getEl, setText } from '../utils/dom.js';
-import { updateClocks } from './clocks.js';
-import { updateGlobalAudioUI } from '../audio/audio-manager.js';
-import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v6';
-import { refreshResortSky } from '../fx/fx-director.js';
-import { setChannelMode, updateChannelModeUI } from './channel-mode.js';
+import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v8';
+import { getEl, setText } from '../utils/dom.js?v=20261228v8';
+import { updateClocks } from './clocks.js?v=20261228v8';
+import { updateGlobalAudioUI, syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v8';
+import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v8';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v8';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v8';
+import { replayMonorailSplash } from './splash.js?v=20261228v8';
 
 export function applySettingsUI() {
+  const activeTheme = appState.settings.theme || 'wdw-navy';
+  document.documentElement.dataset.theme = activeTheme;
+
+  const vipTheme = getEl('vipThemeSelect');
+  if (vipTheme) vipTheme.value = activeTheme;
+  const vipSky = getEl('vipSkyPreviewSelect');
+  if (vipSky) vipSky.value = appState.settings.skyOverride || 'auto';
+
   setText('headerFamilyName', appState.settings.familyName);
   setText('vacTitle', appState.settings.vacTitle);
   appState.isAutoCycleOn = appState.settings.cycleSpeed > 0;
   restartResortCycleTimer();
   updateClocks();
   updateGlobalAudioUI();
+  syncAmbientAudio();
   refreshResortSky(true);
   updateChannelModeUI();
 }
@@ -28,6 +38,8 @@ export function openSettings() {
   const cs = getEl('setCycleSpeed'); if (cs) cs.value = String(appState.settings.cycleSpeed);
   const fx = getEl('setFxIntensity'); if (fx) fx.value = appState.settings.fxIntensity;
   const sm = getEl('setSkyMode'); if (sm) sm.value = appState.settings.skyMode || 'realtime';
+  const so = getEl('setSkyOverride'); if (so) so.value = appState.settings.skyOverride || 'auto';
+  const th = getEl('setTheme'); if (th) th.value = appState.settings.theme || 'wdw-navy';
   const cm = getEl('setChannelMode'); if (cm) cm.value = appState.settings.channelMode ? 'on' : 'off';
 
   const m = getEl('settingsModal');
@@ -55,6 +67,10 @@ export function initSettingsModal() {
   getEl('settingsModal')?.addEventListener('click', (e) => {
     if (e.target.id === 'settingsModal') closeSettings();
   });
+  getEl('replayMonorailSettingsBtn')?.addEventListener('click', () => {
+    closeSettings();
+    replayMonorailSplash();
+  });
   getEl('settingsForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const channelEnabled = (getEl('setChannelMode')?.value || 'off') === 'on';
@@ -64,7 +80,9 @@ export function initSettingsModal() {
       vacDate: getEl('setVacDate')?.value || DEFAULT_SETTINGS.vacDate,
       cycleSpeed: Number(getEl('setCycleSpeed')?.value ?? 12),
       fxIntensity: getEl('setFxIntensity')?.value || 'normal',
-      skyMode: getEl('setSkyMode')?.value || 'realtime'
+      skyMode: getEl('setSkyMode')?.value || 'realtime',
+      skyOverride: getEl('setSkyOverride')?.value || 'auto',
+      theme: getEl('setTheme')?.value || 'wdw-navy'
     });
     setChannelMode(channelEnabled);
     applySettingsUI();

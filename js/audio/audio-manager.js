@@ -1,20 +1,26 @@
 /**
  * Unified Audio Manager — Smooth Fade Transitions, Main Street Synth,
- * Port Orleans MP3/IDB/Bayou Synth, Persisted Volumes & Global Mute
+ * Port Orleans MP3/IDB/Bayou Synth, Monorail Welcome Announcement,
+ * Cozy Layered Ambient Soundscapes & Global Mute
  */
-import { appState, saveSettings } from '../state.js';
-import { getEl, setText } from '../utils/dom.js';
-import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js';
-import { MainStreetAudioEngine } from './mainstreet-synth.js';
-import { BayouJazzAudioEngine } from './bayou-synth.js';
+import { appState, saveSettings } from '../state.js?v=20261228v8';
+import { getEl, setText } from '../utils/dom.js?v=20261228v8';
+import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v8';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v8';
+import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v8';
+import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v8';
 
 const POR_LOCAL_MP3_URL = './port-orleans.mp3';
+const MONORAIL_CUSTOM_MP3_URL = './monorail-welcome.mp3';
+const MONORAIL_DEFAULT_WAV_URL = './assets/audio/monorail-welcome.wav';
 
 let porLocalMp3Available = false;
 let porMp3ObjectUrl = null;
 let porMp3FileName = null;
 let porAudioMode = 'bayou';
 let riversideFadeTimer = null;
+let monorailAudioEl = null;
+let monorailPendingOnUnlock = false;
 
 const initMix = appState.settings.mixer || {};
 
@@ -28,13 +34,13 @@ export const mainStreetEngine = new MainStreetAudioEngine({
   }
 });
 
-// Restore persisted channel volumes before AudioContext initializes
 if (typeof initMix.piano === 'number') mainStreetEngine.channels.piano.volume = initMix.piano;
 if (typeof initMix.bass === 'number') mainStreetEngine.channels.bass.volume = initMix.bass;
 if (typeof initMix.calliope === 'number') mainStreetEngine.channels.calliope.volume = initMix.calliope;
 if (typeof initMix.percussion === 'number') mainStreetEngine.channels.percussion.volume = initMix.percussion;
 
 export const bayouEngine = new BayouJazzAudioEngine();
+export const ambientEngine = new AmbientSoundscapeEngine();
 
 function getRiversideAudioEl() {
   return getEl('riversideAudioEl');
@@ -43,6 +49,33 @@ function getRiversideAudioEl() {
 export function getRiversideVolume() {
   const v = appState.settings.mixer?.riverside;
   return typeof v === 'number' ? Math.max(0, Math.min(1, v)) : 0.85;
+}
+
+export async function playMonorailAnnouncement() {
+  if (appState.settings.isMuted) return false;
+  try {
+    if (!monorailAudioEl) {
+      monorailAudioEl = new Audio();
+      monorailAudioEl.preload = 'auto';
+      // Check optional root custom override ./monorail-welcome.mp3 first, otherwise use bundled WAV
+      let src = MONORAIL_DEFAULT_WAV_URL;
+      try {
+        const res = await fetch(MONORAIL_CUSTOM_MP3_URL, { method: 'GET', headers: { Range: 'bytes=0-1' } });
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if ((res.ok || res.status === 206) && !ct.includes('text/html')) src = MONORAIL_CUSTOM_MP3_URL;
+      } catch {}
+      monorailAudioEl.src = src;
+    }
+    monorailAudioEl.currentTime = 0;
+    monorailAudioEl.volume = 0.92;
+    await monorailAudioEl.play();
+    monorailPendingOnUnlock = false;
+    return true;
+  } catch {
+    // Browser blocked autoplay before user interaction — queue once for first tap/OK press!
+    monorailPendingOnUnlock = true;
+    return false;
+  }
 }
 
 function rampHtmlAudioVolume(el, targetVol, durationMs = 340, onDone = null) {
@@ -135,6 +168,10 @@ export function setRiversideVolume(v) {
   if (vipSlider && Number(vipSlider.value) !== clamped) vipSlider.value = String(clamped);
 }
 
+export function syncAmbientAudio() {
+  ambientEngine.sync().catch(() => {});
+}
+
 export async function checkLocalPortOrleansMp3() {
   try {
     const res = await fetch(POR_LOCAL_MP3_URL, { method: 'HEAD' });
@@ -144,7 +181,6 @@ export async function checkLocalPortOrleansMp3() {
       return true;
     }
   } catch {}
-  // Fallback range probe for CDNs/WebViews that abort HEAD requests on large MP3s
   try {
     const res = await fetch(POR_LOCAL_MP3_URL, {
       method: 'GET',
@@ -206,6 +242,7 @@ export function pauseAllBackgroundAudio(immediate = false) {
     fadeOutSynth(bayouEngine);
     fadeOutHtmlAudio(el);
   }
+  syncAmbientAudio();
 }
 
 export async function syncActiveAudio() {
@@ -270,6 +307,8 @@ export async function syncActiveAudio() {
     updateGlobalAudioUI(mainStreetEngine.tracks[mainStreetEngine.currentTrackIndex].title);
     if (banner) banner.classList.toggle('hidden', ok);
   }
+
+  syncAmbientAudio();
 }
 
 export function toggleGlobalMute() {
@@ -306,10 +345,16 @@ export async function clearPorMp3() {
 
 export function initAudioControls() {
   getEl('globalMuteBtn')?.addEventListener('click', toggleGlobalMute);
-  getEl('audioUnlockBtn')?.addEventListener('click', () => syncActiveAudio());
+  getEl('audioUnlockBtn')?.addEventListener('click', () => {
+    if (monorailPendingOnUnlock) playMonorailAnnouncement();
+    syncActiveAudio();
+  });
 
   function unlockOnGesture() {
-    if (!appState.settings.isMuted) syncActiveAudio();
+    if (!appState.settings.isMuted) {
+      if (monorailPendingOnUnlock) playMonorailAnnouncement();
+      syncActiveAudio();
+    }
     window.removeEventListener('click', unlockOnGesture);
     window.removeEventListener('keydown', unlockOnGesture);
     window.removeEventListener('touchstart', unlockOnGesture);
@@ -317,6 +362,8 @@ export function initAudioControls() {
   window.addEventListener('click', unlockOnGesture);
   window.addEventListener('keydown', unlockOnGesture);
   window.addEventListener('touchstart', unlockOnGesture);
+
+  window.addEventListener('resort:weather-updated', () => syncAmbientAudio());
 }
 
 export async function initRiversideAudioSources() {

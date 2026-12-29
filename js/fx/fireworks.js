@@ -1,11 +1,11 @@
 /**
- * HD Sprite Fireworks Engine (Mickey & Classic Bursts + Lagoon Reflections)
+ * HD Sprite Fireworks Engine (Mickey & Classic Bursts + Lagoon Reflections + Finale Barrage)
  * Zero pixelation: crisp native-res transparent canvas (capped at 1280x720),
  * pre-rendered glow sprites stamped via drawImage, bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js';
-import { getEl } from '../utils/dom.js';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js';
+import { appState } from '../state.js?v=20261228v8';
+import { getEl } from '../utils/dom.js?v=20261228v8';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v8';
 
 const PALETTE = ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 
@@ -14,13 +14,11 @@ export function spawnMickeySparks(arr, x, y, col, scale, useAlphaKey) {
     if (useAlphaKey) arr.push({ x, y, vx, vy, alpha: 1, col, isMickey: true, sz: 10 });
     else arr.push({ x, y, vx, vy, a: 1, col, isMickey: true, sz: 10 });
   };
-  // Main Mickey head ring (18 sparks)
   const headR = 2.6 * scale;
   for (let k = 0; k < 18; k++) {
     const a = (Math.PI * 2 * k) / 18;
     add(Math.cos(a) * headR, Math.sin(a) * headR);
   }
-  // Left & Right Mickey ears (10 sparks each)
   const earR = 1.42 * scale;
   const earOffX = 2.08 * scale;
   const earOffY = -2.14 * scale;
@@ -59,21 +57,23 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
       return;
     }
 
-    // Clean transparent frame clear so HD backdrop shines through sharply
     ctx.clearRect(0, 0, w, h);
 
-    if (--timer <= 0 && rockets.length < 2) {
+    const isFinale = Date.now() < appState.finaleUntilMs;
+    const maxRockets = isFinale ? 5 : 2;
+    const maxSparks = isFinale ? 140 : 75;
+
+    if (--timer <= 0 && rockets.length < maxRockets) {
       rockets.push({
-        x: w * (0.16 + Math.random() * 0.68),
+        x: w * (0.14 + Math.random() * 0.72),
         y: h * 0.78,
-        targetY: h * (0.12 + Math.random() * 0.30),
+        targetY: h * (0.10 + Math.random() * 0.30),
         vy: -(7.2 + Math.random() * 2.8),
         col: PALETTE[Math.floor(Math.random() * PALETTE.length)]
       });
-      timer = 20 + Math.random() * 24;
+      timer = isFinale ? 8 + Math.random() * 10 : 20 + Math.random() * 24;
     }
 
-    // Rockets with crisp glowing tips & delicate tail
     for (let i = rockets.length - 1; i >= 0; i--) {
       const r = rockets[i];
       r.y += r.vy;
@@ -84,9 +84,9 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
       ctx.drawImage(orb, r.x - 4, r.y + 4, 8, 16);
 
       if (r.y <= r.targetY) {
-        if (sparks.length < 75) {
-          if (Math.random() < 0.4) {
-            spawnMickeySparks(sparks, r.x, r.y, r.col, 1.05, true);
+        if (sparks.length < maxSparks) {
+          if (Math.random() < (isFinale ? 0.5 : 0.4)) {
+            spawnMickeySparks(sparks, r.x, r.y, r.col, isFinale ? 1.15 : 1.05, true);
           } else {
             for (let k = 0; k < 26; k++) {
               const a = (Math.PI * 2 * k) / 26;

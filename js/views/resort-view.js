@@ -2,14 +2,17 @@
  * RESORT Home Screen View — 6 Cross-Fading Scenic Park Layers, Dynamic Sky Sync,
  * Authentic Resort TV Ticker & Auto-Cycle
  */
-import { PARKS, SAMPLE_RIDES } from '../config/parks.js';
-import { buildResortTickerItems } from '../config/resort-tips.js';
-import { appState, isRidePinned } from '../state.js';
-import { getEl, setText } from '../utils/dom.js';
-import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v6';
-import { getParkLiveInfo } from '../services/themeparks.js';
-import { updateWeatherDisplays } from '../services/weather.js';
-import { refreshResortSky } from '../fx/fx-director.js';
+import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v8';
+import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v8';
+import { appState, isRidePinned } from '../state.js?v=20261228v8';
+import { getEl, setText } from '../utils/dom.js?v=20261228v8';
+import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v8';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v8';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v8';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v8';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v8';
+import { checkWaitAlerts, showResortToast } from '../ui/alerts.js?v=20261228v8';
+import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v8';
 
 let resortCycleTimer = null;
 let tickerTimer = null;
@@ -113,6 +116,7 @@ export async function showResortPark(idx, animate = true) {
   renderParkIconStrip();
   updateWeatherDisplays();
   refreshResortSky(false);
+  syncAmbientAudio();
   tickerIdx = 0;
   renderResortTicker(false);
 
@@ -133,6 +137,7 @@ export async function showResortPark(idx, animate = true) {
 
   // 3. Refresh with live API data in background if not freshly cached
   const liveData = await getParkLiveInfo(park);
+  checkWaitAlerts(park, liveData.rides);
   if (PARKS[appState.resortParkIdx].id === park.id) {
     applyResortParkText(park, liveData);
     renderResortTicker(false);
@@ -162,6 +167,10 @@ export function initResortView() {
   getEl('resortCycleToggleBtn')?.addEventListener('click', () => {
     appState.isAutoCycleOn = !appState.isAutoCycleOn;
     restartResortCycleTimer();
+  });
+  getEl('resortFinaleBtn')?.addEventListener('click', () => {
+    triggerFireworksFinale(15000);
+    showResortToast('🎆 FIREWORKS FINALE', 'Enjoy a 15-second Disney Resort Fireworks Finale!', 5500);
   });
   startResortTicker();
 }
