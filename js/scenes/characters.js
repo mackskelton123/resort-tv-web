@@ -258,26 +258,26 @@ export function drawPluto(x, y, scale = 1, flip = false, backView = false) {
  */
 export function buildParkCharactersSVG(sceneKey) {
   if (sceneKey === 'mk') {
-    // Magic Kingdom: Mickey & Minnie on right castle promenade + Goofy & Pluto on Frontierland left shore
+    // Magic Kingdom: Mickey & Minnie on right castle promenade + Goofy & Pluto on Frontierland left shore (cleanly clear of monorail beam)
     return `
       <g class="sensational-six-layer" opacity="0.93">
         ${drawMickey(1418, 898, 0.70, true)}
         ${drawMinnie(1446, 898, 0.68, false)}
-        ${drawGoofy(172, 906, 0.72, false)}
-        ${drawPluto(212, 908, 0.68, false)}
+        ${drawGoofy(168, 920, 0.65, false)}
+        ${drawPluto(206, 922, 0.64, false)}
       </g>
     `;
   }
 
   if (sceneKey === 'epcot') {
-    // EPCOT: Donald & Daisy on World Showcase promenade + Mickey, Minnie & Pluto on left lagoon shore
+    // EPCOT: Donald & Daisy on World Showcase promenade + Mickey, Minnie & Pluto on left promenade ABOVE the monorail beam
     return `
       <g class="sensational-six-layer" opacity="0.93">
         ${drawDonald(1505, 840, 0.66, false)}
         ${drawDaisy(1534, 840, 0.65, false)}
-        ${drawMickey(228, 868, 0.72, false)}
-        ${drawMinnie(258, 868, 0.70, true)}
-        ${drawPluto(292, 870, 0.68, false)}
+        ${drawMickey(228, 838, 0.66, false)}
+        ${drawMinnie(256, 838, 0.65, true)}
+        ${drawPluto(288, 840, 0.64, false)}
       </g>
     `;
   }
@@ -296,14 +296,14 @@ export function buildParkCharactersSVG(sceneKey) {
   }
 
   if (sceneKey === 'ak') {
-    // Animal Kingdom: Mickey, Goofy & Pluto on lush left riverbank + Donald & Daisy on right riverbank
+    // Animal Kingdom: Mickey, Goofy & Pluto on lush left riverbank (clear of bottom ticker!) + Donald & Daisy on right riverbank
     return `
       <g class="sensational-six-layer" opacity="0.94">
-        ${drawMickey(320, 976, 0.84, false)}
-        ${drawGoofy(364, 978, 0.84, false)}
-        ${drawPluto(412, 980, 0.82, false)}
-        ${drawDonald(1588, 978, 0.82, true)}
-        ${drawDaisy(1624, 978, 0.80, false)}
+        ${drawMickey(178, 944, 0.78, false)}
+        ${drawGoofy(220, 946, 0.78, false)}
+        ${drawPluto(264, 948, 0.76, false)}
+        ${drawDonald(1588, 962, 0.80, true)}
+        ${drawDaisy(1624, 962, 0.78, false)}
       </g>
     `;
   }

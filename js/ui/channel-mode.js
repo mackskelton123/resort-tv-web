@@ -3,8 +3,8 @@
  * Gently rotates: RESORT (2 parks) -> PARKS -> RIVERSIDE -> VACATION -> RESORT
  * Ideal for Google TV living-room display & 10.4" Galaxy Tab S6 Lite tabletop frame.
  */
-import { appState, saveSettings } from '../state.js?v=20261228v17';
-import { getEl, setText } from '../utils/dom.js?v=20261228v17';
+import { appState, saveSettings } from '../state.js?v=20261228v18';
+import { getEl, setText } from '../utils/dom.js?v=20261228v18';
 
 const CHANNEL_SEQUENCE = [
   { view: 'resort', durationMs: 26000 },
