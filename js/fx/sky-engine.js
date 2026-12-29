@@ -4,12 +4,12 @@
  * Guardrails: Zero per-frame createRadialGradient, zero layout reads in draw(),
  * upper-sky tints fade to 0 above scenic park landmarks so icons stay 100% untinted.
  */
-import { PARKS } from '../config/parks.js?v=20261228v22';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v22';
-import { appState } from '../state.js?v=20261228v22';
-import { getEl, setText } from '../utils/dom.js?v=20261228v22';
-import { weatherCache } from '../services/weather.js?v=20261228v22';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v22';
+import { PARKS } from '../config/parks.js?v=20261228v23';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v23';
+import { appState } from '../state.js?v=20261228v23';
+import { getEl, setText } from '../utils/dom.js?v=20261228v23';
+import { weatherCache } from '../services/weather.js?v=20261228v23';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v23';
 
 export function resolveActiveSeason() {
   const ov = appState.settings.seasonOverride || 'auto';

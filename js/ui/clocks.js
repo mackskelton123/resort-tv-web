@@ -2,12 +2,12 @@
  * Live Clocks (Local + Orlando ET), Vacation Countdown, Disney Trip Milestones,
  * and Live Orlando Nighttime Spectacular Countdown
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v22';
-import { appState, getDefaultDateStr } from '../state.js?v=20261228v22';
-import { getEl, setText } from '../utils/dom.js?v=20261228v22';
-import { checkTopOfHourFinale } from './alerts.js?v=20261228v22';
-import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v22';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v22';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v23';
+import { appState, getDefaultDateStr } from '../state.js?v=20261228v23';
+import { getEl, setText } from '../utils/dom.js?v=20261228v23';
+import { checkTopOfHourFinale } from './alerts.js?v=20261228v23';
+import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v23';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v23';
 
 function formatShortDate(dateObj) {
   return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });

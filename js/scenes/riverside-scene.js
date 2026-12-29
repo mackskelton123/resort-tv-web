@@ -5,13 +5,12 @@
  * - Every other Home Resort renders its own Nano Banana 3 HD twilight artwork + custom animated
  *   Disney transportation & ambient glow (Boats, 3D Monorails, Character Skyliner, Savanna Birds, Tiki Glow).
  */
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v22';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v22';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v23';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v23';
 import {
   buildSkylinerUnit,
-  buildFerryUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v22';
+} from './transport.js?v=20261228v23';
 
 function buildSassagoulaBoat3D(uid = 'por3d') {
   return `
@@ -112,22 +111,22 @@ function buildResortForegroundSVG(sceneType) {
     case 'pofq':
       return `
         ${buildWaterShimmerRipples(915)}
-        ${buildFriendshipBoatUnit(true, 'hr-pofq', 'anim-ak-boat')}
+        ${buildFriendshipBoatUnit(true, 'hr-pofq', 'anim-resort-river')}
       `;
     case 'poly':
       return `
         ${buildWaterShimmerRipples(905)}
-        ${buildFerryUnit(false, 'hr-poly', 'anim-mk-boat')}
+        ${buildFriendshipBoatUnit(false, 'hr-poly', 'anim-resort-lagoon')}
       `;
     case 'gf':
       return `
         ${buildWaterShimmerRipples(915)}
-        ${buildFerryUnit(false, 'hr-gf', 'anim-mk-boat')}
+        ${buildFriendshipBoatUnit(false, 'hr-gf', 'anim-resort-lagoon')}
       `;
     case 'contemp':
       return `
         ${buildWaterShimmerRipples(930)}
-        ${buildFriendshipBoatUnit(false, 'hr-contemp', 'anim-mk-boat')}
+        ${buildFriendshipBoatUnit(false, 'hr-contemp', 'anim-resort-bay')}
       `;
     case 'wl':
       return `
@@ -135,7 +134,7 @@ function buildResortForegroundSVG(sceneType) {
           <ellipse cx="685" cy="835" rx="64" ry="8" fill="#e0f2fe" opacity="0.45" />
           <ellipse cx="1220" cy="940" rx="88" ry="5" fill="#fde68a" opacity="0.30" />
         </g>
-        ${buildFriendshipBoatUnit(false, 'hr-wl', 'anim-epcot-boat')}
+        ${buildFriendshipBoatUnit(false, 'hr-wl', 'anim-resort-bay')}
       `;
     case 'akl':
       return `
@@ -146,7 +145,7 @@ function buildResortForegroundSVG(sceneType) {
     case 'bw':
       return `
         ${buildWaterShimmerRipples(912)}
-        ${buildFriendshipBoatUnit(false, 'hr-bw', 'anim-epcot-boat')}
+        ${buildFriendshipBoatUnit(false, 'hr-bw', 'anim-resort-bay')}
       `;
     case 'riv':
       return `

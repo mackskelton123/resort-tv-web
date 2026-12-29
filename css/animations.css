@@ -50,61 +50,86 @@
   50%      { transform: rotate(2.2deg); }
 }
 
-/* 1) MAGIC KINGDOM — Seven Seas Lagoon Ferryboat (100% open water y=950..1045, clear of Big Thunder rocks x<600) */
+/* 1) MAGIC KINGDOM — Seven Seas Lagoon Ferryboat (true architectural scale vs Castle & Monorail) */
 @keyframes mkBoatPath {
-  0%   { transform: translate3d(640px, 954px, 0) scale(0.56); opacity: 0; }
-  10%  { transform: translate3d(760px, 962px, 0) scale(0.64); opacity: 0.96; }
-  45%  { transform: translate3d(1180px, 988px, 0) scale(0.84); opacity: 1; }
-  78%  { transform: translate3d(1620px, 1018px, 0) scale(1.02); opacity: 1; }
-  92%  { transform: translate3d(1850px, 1034px, 0) scale(1.10); opacity: 0.92; }
-  100% { transform: translate3d(2040px, 1044px, 0) scale(1.14); opacity: 0; }
+  0%   { transform: translate3d(640px, 954px, 0) scale(0.40); opacity: 0; }
+  10%  { transform: translate3d(760px, 962px, 0) scale(0.46); opacity: 0.96; }
+  45%  { transform: translate3d(1180px, 988px, 0) scale(0.58); opacity: 1; }
+  78%  { transform: translate3d(1620px, 1018px, 0) scale(0.68); opacity: 1; }
+  92%  { transform: translate3d(1850px, 1034px, 0) scale(0.72); opacity: 0.92; }
+  100% { transform: translate3d(2040px, 1044px, 0) scale(0.74); opacity: 0; }
 }
 
-/* 2) EPCOT — World Showcase Lagoon Friendship Boat (100% open water past Japan Torii x>660, y=926..1030) */
+/* 2) EPCOT — World Showcase Lagoon Friendship Boat (proportioned to Monorail & Japan Torii) */
 @keyframes epcotBoatPath {
-  0%   { transform: translate3d(680px, 926px, 0) scale(0.56); opacity: 0; }
-  10%  { transform: translate3d(800px, 938px, 0) scale(0.64); opacity: 0.96; }
-  48%  { transform: translate3d(1220px, 974px, 0) scale(0.86); opacity: 1; }
-  82%  { transform: translate3d(1660px, 1012px, 0) scale(1.04); opacity: 1; }
-  93%  { transform: translate3d(1860px, 1028px, 0) scale(1.10); opacity: 0.9; }
-  100% { transform: translate3d(2020px, 1038px, 0) scale(1.14); opacity: 0; }
+  0%   { transform: translate3d(680px, 926px, 0) scale(0.42); opacity: 0; }
+  10%  { transform: translate3d(800px, 938px, 0) scale(0.48); opacity: 0.96; }
+  48%  { transform: translate3d(1220px, 974px, 0) scale(0.60); opacity: 1; }
+  82%  { transform: translate3d(1660px, 1012px, 0) scale(0.70); opacity: 1; }
+  93%  { transform: translate3d(1860px, 1028px, 0) scale(0.74); opacity: 0.9; }
+  100% { transform: translate3d(2020px, 1038px, 0) scale(0.76); opacity: 0; }
 }
 
-/* 3) HOLLYWOOD STUDIOS — Echo Lake Friendship Boat (100% open Echo Lake water y=956..1032, well below seawall y=910) */
+/* 3) HOLLYWOOD STUDIOS — Echo Lake Friendship Boat (proportioned to Echo Lake & seawall) */
 @keyframes hsBoatPath {
-  0%   { transform: translate3d(1720px, 956px, 0) scale(0.62); opacity: 0; }
-  10%  { transform: translate3d(1540px, 966px, 0) scale(0.70); opacity: 0.96; }
-  50%  { transform: translate3d(960px, 996px, 0) scale(0.90); opacity: 1; }
-  86%  { transform: translate3d(320px, 1022px, 0) scale(1.04); opacity: 0.95; }
-  100% { transform: translate3d(40px, 1034px, 0) scale(1.10); opacity: 0; }
+  0%   { transform: translate3d(1720px, 956px, 0) scale(0.44); opacity: 0; }
+  10%  { transform: translate3d(1540px, 966px, 0) scale(0.50); opacity: 0.96; }
+  50%  { transform: translate3d(960px, 996px, 0) scale(0.64); opacity: 1; }
+  86%  { transform: translate3d(320px, 1022px, 0) scale(0.74); opacity: 0.95; }
+  100% { transform: translate3d(40px, 1034px, 0) scale(0.76); opacity: 0; }
 }
 
-/* 4) ANIMAL KINGDOM — Discovery River Boat (strictly inside the winding river channel between Tree of Life island y=965 and foreground grass banks!) */
+/* 4) ANIMAL KINGDOM — Discovery River Boat (proportioned cleanly inside the winding river channel) */
 @keyframes akBoatPath {
-  0%   { transform: translate3d(1540px, 956px, 0) scale(0.42); opacity: 0; }
-  14%  { transform: translate3d(1410px, 976px, 0) scale(0.56); opacity: 0.95; }
-  45%  { transform: translate3d(1140px, 1004px, 0) scale(0.74); opacity: 1; }
-  74%  { transform: translate3d(880px, 1016px, 0) scale(0.80); opacity: 1; }
-  90%  { transform: translate3d(680px, 1006px, 0) scale(0.70); opacity: 0.78; }
-  100% { transform: translate3d(540px, 992px, 0) scale(0.58); opacity: 0; }
+  0%   { transform: translate3d(1540px, 956px, 0) scale(0.32); opacity: 0; }
+  14%  { transform: translate3d(1410px, 976px, 0) scale(0.40); opacity: 0.95; }
+  45%  { transform: translate3d(1140px, 1004px, 0) scale(0.52); opacity: 1; }
+  74%  { transform: translate3d(880px, 1016px, 0) scale(0.56); opacity: 1; }
+  90%  { transform: translate3d(680px, 1006px, 0) scale(0.48); opacity: 0.78; }
+  100% { transform: translate3d(540px, 992px, 0) scale(0.40); opacity: 0; }
 }
 
-/* 5) DISNEYLAND — Mark Twain Paddlewheel Steamboat (strictly inside castle moat water x=350..1540, y=998..1032) */
+/* 5) DISNEYLAND — Mark Twain Paddlewheel Steamboat (realistic scale in castle moat) */
 @keyframes dlBoatPath {
-  0%   { transform: translate3d(1510px, 998px, 0) scale(0.52); opacity: 0; }
-  14%  { transform: translate3d(1360px, 1008px, 0) scale(0.62); opacity: 0.96; }
-  50%  { transform: translate3d(960px, 1024px, 0) scale(0.74); opacity: 1; }
-  84%  { transform: translate3d(540px, 1030px, 0) scale(0.78); opacity: 0.94; }
-  100% { transform: translate3d(340px, 1020px, 0) scale(0.66); opacity: 0; }
+  0%   { transform: translate3d(1510px, 998px, 0) scale(0.36); opacity: 0; }
+  14%  { transform: translate3d(1360px, 1008px, 0) scale(0.44); opacity: 0.96; }
+  50%  { transform: translate3d(960px, 1024px, 0) scale(0.54); opacity: 1; }
+  84%  { transform: translate3d(540px, 1030px, 0) scale(0.58); opacity: 0.94; }
+  100% { transform: translate3d(340px, 1020px, 0) scale(0.48); opacity: 0; }
 }
 
-/* 6) CALIFORNIA ADVENTURE — Paradise Bay Boat (100% open bay water y=962..1036, below pier y=900 & left of rocks x<1680) */
+/* 6) CALIFORNIA ADVENTURE — Paradise Bay Boat (proportioned to Pixar Pier & Red Car Trolley) */
 @keyframes dcaBoatPath {
-  0%   { transform: translate3d(1620px, 962px, 0) scale(0.54); opacity: 0; }
-  12%  { transform: translate3d(1440px, 974px, 0) scale(0.66); opacity: 0.96; }
-  50%  { transform: translate3d(880px, 1004px, 0) scale(0.88); opacity: 1; }
-  86%  { transform: translate3d(260px, 1028px, 0) scale(1.04); opacity: 0.95; }
-  100% { transform: translate3d(-100px, 1038px, 0) scale(1.10); opacity: 0; }
+  0%   { transform: translate3d(1620px, 962px, 0) scale(0.40); opacity: 0; }
+  12%  { transform: translate3d(1440px, 974px, 0) scale(0.48); opacity: 0.96; }
+  50%  { transform: translate3d(880px, 1004px, 0) scale(0.62); opacity: 1; }
+  86%  { transform: translate3d(260px, 1028px, 0) scale(0.72); opacity: 0.95; }
+  100% { transform: translate3d(-100px, 1038px, 0) scale(0.76); opacity: 0; }
+}
+
+/* 7) HOME RESORT DEDICATED BOAT PATHS — Calibrated to Each Resort's Docks, Bungalows & Moored Boats */
+@keyframes resortLagoonPath {
+  0%   { transform: translate3d(520px, 900px, 0) scale(0.34); opacity: 0; }
+  12%  { transform: translate3d(680px, 916px, 0) scale(0.40); opacity: 0.96; }
+  50%  { transform: translate3d(1180px, 954px, 0) scale(0.52); opacity: 1; }
+  85%  { transform: translate3d(1680px, 988px, 0) scale(0.60); opacity: 0.94; }
+  100% { transform: translate3d(1940px, 1004px, 0) scale(0.64); opacity: 0; }
+}
+
+@keyframes resortBayPath {
+  0%   { transform: translate3d(640px, 926px, 0) scale(0.40); opacity: 0; }
+  12%  { transform: translate3d(780px, 938px, 0) scale(0.46); opacity: 0.96; }
+  50%  { transform: translate3d(1220px, 972px, 0) scale(0.58); opacity: 1; }
+  85%  { transform: translate3d(1680px, 1006px, 0) scale(0.66); opacity: 0.94; }
+  100% { transform: translate3d(1960px, 1022px, 0) scale(0.70); opacity: 0; }
+}
+
+@keyframes resortRiverPath {
+  0%   { transform: translate3d(1460px, 868px, 0) scale(0.30); opacity: 0; }
+  14%  { transform: translate3d(1320px, 896px, 0) scale(0.38); opacity: 0.95; }
+  50%  { transform: translate3d(1020px, 952px, 0) scale(0.50); opacity: 1; }
+  84%  { transform: translate3d(720px, 1002px, 0) scale(0.58); opacity: 0.92; }
+  100% { transform: translate3d(520px, 1028px, 0) scale(0.62); opacity: 0; }
 }
 
 /* CALIFORNIA ADVENTURE — Red Car Trolley (strictly along Pixar Pier wooden boardwalk y=874, x=-180..1240, stops before right waterfall/rocks!) */
@@ -116,15 +141,15 @@
   100% { transform: translate3d(1250px, 874px, 0) scale(0.82); opacity: 0; }
 }
 
-/* 7) PORT ORLEANS – RIVERSIDE — Winding Sassagoula River Cruise Approach (dead-center on water from distant bend to foreground!) */
+/* 8) PORT ORLEANS – RIVERSIDE — Winding Sassagoula River Cruise Approach (proportioned to riverbanks, pier & waterwheel!) */
 @keyframes sassagoulaRiverApproach {
-  0%   { transform: translate3d(980px, 806px, 0) scale(0.22) rotate(0deg); opacity: 0; }
-  12%  { transform: translate3d(974px, 824px, 0) scale(0.32) rotate(-1.5deg); opacity: 0.90; }
-  32%  { transform: translate3d(966px, 854px, 0) scale(0.50) rotate(-1deg); opacity: 0.98; }
-  54%  { transform: translate3d(988px, 898px, 0) scale(0.76) rotate(2.5deg); opacity: 1; }
-  74%  { transform: translate3d(1048px, 954px, 0) scale(1.02) rotate(4deg); opacity: 1; }
-  90%  { transform: translate3d(1138px, 1012px, 0) scale(1.22) rotate(3deg); opacity: 0.95; }
-  100% { transform: translate3d(1228px, 1068px, 0) scale(1.36) rotate(2deg); opacity: 0; }
+  0%   { transform: translate3d(980px, 806px, 0) scale(0.20) rotate(0deg); opacity: 0; }
+  12%  { transform: translate3d(974px, 824px, 0) scale(0.28) rotate(-1.5deg); opacity: 0.90; }
+  32%  { transform: translate3d(966px, 854px, 0) scale(0.40) rotate(-1deg); opacity: 0.98; }
+  54%  { transform: translate3d(988px, 898px, 0) scale(0.56) rotate(2deg); opacity: 1; }
+  74%  { transform: translate3d(1048px, 954px, 0) scale(0.72) rotate(3deg); opacity: 1; }
+  90%  { transform: translate3d(1138px, 1012px, 0) scale(0.84) rotate(2.5deg); opacity: 0.95; }
+  100% { transform: translate3d(1228px, 1068px, 0) scale(0.92) rotate(2deg); opacity: 0; }
 }
 
 /* ANIMAL KINGDOM — 3D Swooping Savanna Bird Flocks (two altitudes/arcs) */
@@ -183,6 +208,9 @@
 .anim-ak-boat { animation: akBoatPath 28s linear infinite; }
 .anim-dl-boat { animation: dlBoatPath 30s linear infinite; }
 .anim-dca-boat { animation: dcaBoatPath 30s linear infinite; }
+.anim-resort-lagoon { animation: resortLagoonPath 32s linear infinite; }
+.anim-resort-bay { animation: resortBayPath 30s linear infinite; }
+.anim-resort-river { animation: resortRiverPath 28s linear infinite; }
 .anim-dca-trolley { animation: dcaTrolleyPath 24s linear infinite; }
 .anim-sassagoula { animation: sassagoulaRiverApproach 32s linear infinite; }
 .anim-birds-depth { animation: birdsDepthSoar 24s linear infinite; }
