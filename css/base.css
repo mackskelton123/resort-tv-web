@@ -15,6 +15,7 @@ html, body {
   color: #ffffff;
   overflow: hidden;
   user-select: none;
+  -webkit-font-smoothing: antialiased;
 }
 
 .font-serif-display {
@@ -36,18 +37,37 @@ html, body {
   background: radial-gradient(circle at 50% 15%, #162e6b 0%, #091533 55%, #040a1a 100%);
 }
 
-/* Smooth Park Cross-Fade Layers */
+/* Smooth Park Cross-Fade Layers + Crisp HD Illustrated Artwork */
 .park-scene-layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 0.85s ease-in-out;
+  transition: opacity 0.9s ease-in-out;
   pointer-events: none;
 }
 .park-scene-layer.active {
   opacity: 1;
+}
+
+.scene-artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.scene-transport-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .park-text-anim {
@@ -89,7 +109,7 @@ html, body {
 .custom-scroll::-webkit-scrollbar-thumb { background: rgba(245, 197, 66, 0.45); border-radius: 9999px; }
 .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(245, 197, 66, 0.75); }
 
-/* Range Slider Styling for VIP Mixer */
+/* Range Slider Styling for VIP & Riverside Mixers */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
@@ -110,7 +130,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .tv-text-shadow {
-  text-shadow: 0 2px 14px rgba(4, 12, 32, 0.85), 0 1px 4px rgba(4, 12, 32, 0.95);
+  text-shadow: 0 2px 14px rgba(4, 12, 32, 0.9), 0 1px 4px rgba(4, 12, 32, 0.95);
 }
 
 /* Hide horizontal scrollbar on nav pill strip */

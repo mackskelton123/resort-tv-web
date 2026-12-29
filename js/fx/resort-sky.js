@@ -1,60 +1,64 @@
 /**
- * Resort Home Sky — Dynamic Time-of-Day Palettes, Stars, Clouds, Tinkerbell & Fireworks
- * Guardrails: SCALE = 0.45, cached gradients rebuilt ONLY on resize/phase change,
- * fast fillRect/cross particles, bounded arrays, ZERO layout reads in render().
+ * Resort Home HD Sprite FX — Crisp Twinkling Stars, Silky Tinkerbell Pixie Dust
+ * & Radiant Mickey/Classic Fireworks over Native-Resolution CSS Sky + HD Park Artwork
+ * Guardrails: Transparent canvas capped at 1280x720, pre-rendered sprites (ZERO per-frame
+ * createRadialGradient), bounded arrays, ZERO layout reads in render().
  */
 import { PARKS } from '../config/parks.js';
 import { appState } from '../state.js';
 import { getEl, setText } from '../utils/dom.js';
-import { FX_SCALE, spawnMickeySparks, drawFastSparkle } from './fireworks.js';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js';
+import { spawnMickeySparks } from './fireworks.js';
+
+const FIREWORK_PALETTE = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 
 const SKY_PHASES = {
   classic: {
     id: 'classic',
     label: '✨ Classic Royal Blue',
-    stops: ['#071b4a', '#0f3c91', '#1e69d2', '#123e85'],
-    starAlpha: 1.0,
-    cloudAlpha: 0.07,
+    skyCss: 'linear-gradient(180deg, #06163e 0%, #0d327a 44%, #1855b5 80%, #0c2c66 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(6,22,62,0.34) 0%, rgba(13,50,122,0.12) 55%, rgba(4,12,32,0.28) 100%)',
+    starAlpha: 0.9,
     fireworks: true
   },
   dawn: {
     id: 'dawn',
     label: '🌅 Sunrise',
-    stops: ['#1a1e52', '#4c3a7d', '#c26b7a', '#f2a666'],
-    starAlpha: 0.32,
-    cloudAlpha: 0.12,
+    skyCss: 'linear-gradient(180deg, #1b1e54 0%, #523b82 42%, #cc727e 78%, #f0a868 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(27,30,84,0.22) 0%, rgba(235,148,108,0.18) 58%, rgba(20,16,44,0.22) 100%)',
+    starAlpha: 0.28,
     fireworks: false
   },
   day: {
     id: 'day',
     label: '☀️ Florida Day',
-    stops: ['#0d47a1', '#1e6bd6', '#4697f0', '#2b6cb0'],
+    skyCss: 'linear-gradient(180deg, #0e4da4 0%, #247be0 48%, #5ca8f5 84%, #1d57a8 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(20,98,210,0.22) 0%, rgba(125,211,252,0.10) 55%, rgba(6,20,52,0.18) 100%)',
     starAlpha: 0.08,
-    cloudAlpha: 0.16,
     fireworks: false
   },
   golden: {
     id: 'golden',
     label: '🌇 Golden Hour',
-    stops: ['#12255e', '#4c3375', '#b85358', '#e59049'],
-    starAlpha: 0.35,
-    cloudAlpha: 0.13,
+    skyCss: 'linear-gradient(180deg, #12235c 0%, #4e3275 44%, #be5659 78%, #e59049 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(18,35,92,0.24) 0%, rgba(229,144,73,0.18) 60%, rgba(10,16,40,0.26) 100%)',
+    starAlpha: 0.42,
     fireworks: true
   },
   twilight: {
     id: 'twilight',
     label: '🌆 Twilight',
-    stops: ['#0b1642', '#1f2b70', '#4b3b8c', '#262f6e'],
-    starAlpha: 0.78,
-    cloudAlpha: 0.09,
+    skyCss: 'linear-gradient(180deg, #09133d 0%, #1d286b 45%, #49388a 78%, #16245c 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(9,19,61,0.32) 0%, rgba(73,56,138,0.16) 55%, rgba(4,12,32,0.30) 100%)',
+    starAlpha: 0.8,
     fireworks: true
   },
   night: {
     id: 'night',
     label: '🌙 Enchanted Night',
-    stops: ['#051133', '#0b2663', '#154496', '#0d2e6b'],
+    skyCss: 'linear-gradient(180deg, #040d29 0%, #0a2057 46%, #133b87 82%, #061438 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(4,13,41,0.38) 0%, rgba(10,32,87,0.14) 55%, rgba(3,9,26,0.35) 100%)',
     starAlpha: 1.0,
-    cloudAlpha: 0.06,
     fireworks: true
   }
 };
@@ -95,54 +99,43 @@ export function resolveSkyPhase(park) {
 export function createResortFxRenderer() {
   const canvas = getEl('resortFxCanvas');
   if (!canvas) return null;
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const atlas = getFxAtlas();
   let w = 0;
   let h = 0;
   let t = 0;
-  let skyGrad = null;
   let activePhase = SKY_PHASES.classic;
   let cachedPhaseKey = '';
   let lastPhaseCheckMs = 0;
 
-  const stars = Array.from({ length: 42 }, () => ({
+  const stars = Array.from({ length: 34 }, () => ({
     x: Math.random(),
-    y: Math.random() * 0.52,
-    r: 1 + Math.random() * 1.4,
+    y: 0.03 + Math.random() * 0.42,
+    sz: 5 + Math.random() * 6,
     ph: Math.random() * 6.28
-  }));
-  const clouds = Array.from({ length: 4 }, (_, i) => ({
-    x: i * 0.28,
-    y: 0.12 + (i % 3) * 0.09,
-    rx: 75 + i * 18,
-    ry: 18 + (i % 2) * 6,
-    sp: 0.00032 + i * 0.00007
   }));
   const dust = [];
   const rockets = [];
   const shells = [];
-  let nextRocket = 30;
+  let nextRocket = 26;
 
-  function buildSkyGradient(phase) {
-    if (!h) return;
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, phase.stops[0]);
-    grad.addColorStop(0.42, phase.stops[1]);
-    grad.addColorStop(0.78, phase.stops[2]);
-    grad.addColorStop(1, phase.stops[3]);
-    skyGrad = grad;
+  function applySkyCss(phase) {
+    const bg = getEl('resortSkyBackdrop');
+    if (bg) bg.style.background = phase.skyCss;
+    const tint = getEl('resortAtmosphereTint');
+    if (tint) tint.style.background = phase.tintCss;
   }
 
   function refreshSkyPhase(force = false) {
     const park = PARKS[appState.resortParkIdx] || PARKS[0];
     const phase = resolveSkyPhase(park);
-    const key = `${phase.id}:${h}`;
     const timeInfo = getParkTimeInfo(park);
     setText('resortSkyPhaseBadge', `${phase.label} • ${timeInfo.timeStr} ${timeInfo.tzShort}`);
 
-    if (force || key !== cachedPhaseKey) {
+    if (force || phase.id !== cachedPhaseKey) {
       activePhase = phase;
-      cachedPhaseKey = key;
-      buildSkyGradient(phase);
+      cachedPhaseKey = phase.id;
+      applySkyCss(phase);
     }
   }
 
@@ -150,154 +143,137 @@ export function createResortFxRenderer() {
     const cw = canvas.clientWidth || window.innerWidth;
     const ch = canvas.clientHeight || window.innerHeight;
     if (!cw || !ch) return;
-    w = canvas.width = Math.max(320, Math.floor(cw * FX_SCALE));
-    h = canvas.height = Math.max(180, Math.floor(ch * FX_SCALE));
+    const dim = computeSharpCanvasSize(cw, ch);
+    w = canvas.width = dim.w;
+    h = canvas.height = dim.h;
     refreshSkyPhase(true);
   }
 
   function render(now) {
     if (!w || !h) return;
-    t += 0.026;
+    t += 0.025;
 
-    // Check phase at most once every 15 seconds (zero per-frame allocations)
     if (now - lastPhaseCheckMs > 15000) {
       lastPhaseCheckMs = now;
       refreshSkyPhase(false);
     }
 
-    // Cached Sky Gradient
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = skyGrad || activePhase.stops[1];
-    ctx.fillRect(0, 0, w, h);
+    // Transparent clear so 100% razor-sharp HD artwork + CSS atmosphere show beneath
+    ctx.clearRect(0, 0, w, h);
 
-    // Twinkling Stars (scaled by time-of-day starAlpha)
+    // Crisp Twinkling Star Sprites (upper sky)
     if (activePhase.starAlpha > 0.05) {
-      ctx.fillStyle = '#fffae6';
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
-        ctx.globalAlpha = (0.25 + 0.55 * Math.sin(t * 2.2 + s.ph)) * activePhase.starAlpha;
-        ctx.fillRect(s.x * w, s.y * h, s.r, s.r);
+        const a = (0.2 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.1 + s.ph))) * activePhase.starAlpha;
+        ctx.globalAlpha = a;
+        const sz = s.sz;
+        ctx.drawImage(atlas.whiteStar, s.x * w - sz * 0.5, s.y * h - sz * 0.5, sz, sz);
       }
     }
 
-    // Soft Drifting Clouds (flat layered ovals, zero radialGradient)
-    ctx.fillStyle = activePhase.id === 'golden' || activePhase.id === 'dawn' ? '#ffe4c4' : '#ffffff';
-    for (let i = 0; i < clouds.length; i++) {
-      const c = clouds[i];
-      c.x = (c.x + c.sp) % 1.3;
-      const cx = (c.x - 0.15) * w;
-      const cy = c.y * h;
-      ctx.globalAlpha = activePhase.cloudAlpha;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, c.rx, c.ry, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = activePhase.cloudAlpha * 0.85;
-      ctx.beginPath();
-      ctx.ellipse(cx + c.rx * 0.18, cy - c.ry * 0.2, c.rx * 0.6, c.ry * 0.7, 0, 0, Math.PI * 2);
-      ctx.fill();
+    if (appState.settings.fxIntensity === 'off') {
+      ctx.globalAlpha = 1;
+      return;
     }
-    ctx.globalAlpha = 1;
 
-    if (appState.settings.fxIntensity === 'off') return;
-
-    // Tinkerbell Golden Pixie Dust Trail (bounded array, zero gradients)
-    const tx = w * 0.5 + Math.sin(t * 0.85) * (w * 0.37) + Math.cos(t * 1.65) * (w * 0.06);
-    const ty = h * 0.25 + Math.sin(t * 1.7) * (h * 0.14);
+    // Silky Tinkerbell Golden Pixie Dust Trail (crisp pre-rendered stars & soft halos)
+    const tx = w * 0.5 + Math.sin(t * 0.78) * (w * 0.36) + Math.cos(t * 1.5) * (w * 0.06);
+    const ty = h * 0.22 + Math.sin(t * 1.55) * (h * 0.12);
     const emit = appState.settings.fxIntensity === 'high' ? 3 : 2;
-    for (let i = 0; i < emit && dust.length < 44; i++) {
+    for (let i = 0; i < emit && dust.length < 48; i++) {
       dust.push({
-        x: tx + (Math.random() - 0.5) * 6,
-        y: ty + (Math.random() - 0.5) * 6,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: 0.25 + Math.random() * 0.65,
+        x: tx + (Math.random() - 0.5) * 10,
+        y: ty + (Math.random() - 0.5) * 10,
+        vx: (Math.random() - 0.5) * 0.85,
+        vy: 0.35 + Math.random() * 0.85,
         a: 1,
-        r: 1.4 + Math.random() * 1.6,
-        star: Math.random() < 0.28
+        sz: 6 + Math.random() * 9,
+        star: Math.random() < 0.45
       });
     }
     for (let i = dust.length - 1; i >= 0; i--) {
       const p = dust[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.a -= 0.028;
+      p.a -= 0.025;
       if (p.a <= 0) {
         dust.splice(i, 1);
         continue;
       }
-      if (p.star) {
-        drawFastSparkle(ctx, p.x, p.y, p.r * 1.8, '#fff7cc', p.a);
-      } else {
-        ctx.globalAlpha = p.a;
-        ctx.fillStyle = '#ffe882';
-        ctx.fillRect(p.x, p.y, p.r, p.r);
-      }
+      ctx.globalAlpha = p.a;
+      const sprite = p.star ? atlas.goldStar : atlas.orbs['#fde047'];
+      const sz = p.sz * (0.65 + 0.35 * p.a);
+      ctx.drawImage(sprite, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
     }
 
-    // Lightweight Tinkerbell Glow Halo + Sparkle Cross
-    ctx.globalAlpha = 0.28;
-    ctx.fillStyle = '#ffd75a';
-    ctx.beginPath();
-    ctx.arc(tx, ty, 10, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 0.65;
-    ctx.fillStyle = '#fff5b8';
-    ctx.beginPath();
-    ctx.arc(tx, ty, 4.5, 0, Math.PI * 2);
-    ctx.fill();
-    drawFastSparkle(ctx, tx, ty, 7.5 + Math.sin(t * 8) * 1.5, '#ffffff', 0.95);
+    // Radiant Tinkerbell Core Halo + Crisp Twinkling Star
+    const haloSz = 42 + Math.sin(t * 6) * 4;
+    ctx.globalAlpha = 0.75;
+    ctx.drawImage(atlas.tinkHalo, tx - haloSz * 0.5, ty - haloSz * 0.5, haloSz, haloSz);
+    const coreSz = 26 + Math.sin(t * 8) * 3;
+    ctx.globalAlpha = 0.98;
+    ctx.drawImage(atlas.goldStar, tx - coreSz * 0.5, ty - coreSz * 0.5, coreSz, coreSz);
 
-    // Nightly/Evening/Classic Fireworks Rockets & Bursting Shells (with random Mickey!)
+    // Nightly / Golden Hour / Classic Fireworks (Crisp Pre-Rendered Glowing Orbs + Mickey Shapes!)
     const showFireworks = activePhase.fireworks || appState.settings.fxIntensity === 'high';
     if (showFireworks && --nextRocket <= 0 && rockets.length < 2) {
       rockets.push({
-        x: w * (0.15 + Math.random() * 0.7),
-        y: h * 0.85,
-        targetY: h * (0.14 + Math.random() * 0.26),
-        vy: -(5.2 + Math.random() * 1.8),
-        col: ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'][Math.floor(Math.random() * 6)]
+        x: w * (0.16 + Math.random() * 0.68),
+        y: h * 0.72,
+        targetY: h * (0.12 + Math.random() * 0.25),
+        vy: -(7.0 + Math.random() * 2.6),
+        col: FIREWORK_PALETTE[Math.floor(Math.random() * FIREWORK_PALETTE.length)]
       });
-      nextRocket = appState.settings.fxIntensity === 'high' ? 38 + Math.random() * 30 : 58 + Math.random() * 42;
+      nextRocket = appState.settings.fxIntensity === 'high' ? 36 + Math.random() * 28 : 54 + Math.random() * 38;
     }
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = '#fef08a';
+
     for (let i = rockets.length - 1; i >= 0; i--) {
       const r = rockets[i];
       r.y += r.vy;
-      ctx.fillRect(r.x - 1, r.y - 2, 2.2, 4);
+      const orb = atlas.orbs[r.col] || atlas.orbs['#fde047'];
+      ctx.globalAlpha = 0.92;
+      ctx.drawImage(orb, r.x - 5.5, r.y - 5.5, 11, 11);
+      ctx.globalAlpha = 0.36;
+      ctx.drawImage(orb, r.x - 3.5, r.y + 4, 7, 14);
+
       if (r.y <= r.targetY) {
-        if (shells.length < 50) {
-          if (Math.random() < 0.38) {
-            spawnMickeySparks(shells, r.x, r.y, r.col, 0.9, false);
+        if (shells.length < 64) {
+          if (Math.random() < 0.4) {
+            spawnMickeySparks(shells, r.x, r.y, r.col, 1.0, false);
           } else {
-            for (let k = 0; k < 22; k++) {
-              const ang = (Math.PI * 2 * k) / 22;
-              const spd = 0.9 + Math.random() * 2.2;
-              shells.push({ x: r.x, y: r.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, col: r.col });
+            for (let k = 0; k < 24; k++) {
+              const ang = (Math.PI * 2 * k) / 24;
+              const spd = 1.3 + Math.random() * 2.8;
+              shells.push({ x: r.x, y: r.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, col: r.col, sz: 9 + Math.random() * 3 });
             }
           }
         }
         rockets.splice(i, 1);
       }
     }
+
     for (let i = shells.length - 1; i >= 0; i--) {
       const s = shells[i];
       s.x += s.vx;
       s.y += s.vy;
       if (s.isMickey) {
-        s.vx *= 0.97;
-        s.vy = s.vy * 0.97 + 0.02;
-        s.a -= 0.024;
+        s.vx *= 0.968;
+        s.vy = s.vy * 0.968 + 0.022;
+        s.a -= 0.022;
       } else {
-        s.vy += 0.05;
-        s.a -= 0.03;
+        s.vx *= 0.985;
+        s.vy += 0.062;
+        s.a -= 0.026;
       }
       if (s.a <= 0) {
         shells.splice(i, 1);
         continue;
       }
+      const orb = atlas.orbs[s.col] || atlas.orbs['#fde047'];
+      const sz = s.sz || 10;
       ctx.globalAlpha = s.a;
-      ctx.fillStyle = s.col;
-      ctx.fillRect(s.x, s.y, 2.2, 2.2);
+      ctx.drawImage(orb, s.x - sz * 0.5, s.y - sz * 0.5, sz, sz);
     }
     ctx.globalAlpha = 1;
   }

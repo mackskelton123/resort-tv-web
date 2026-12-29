@@ -12,9 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css" />
-  <link rel="stylesheet" href="./css/animations.css" />
-  <link rel="stylesheet" href="./css/splash.css" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228hd" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228hd" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228hd" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -132,17 +132,23 @@
   <div class="relative flex-1 min-h-0 w-full overflow-hidden">
 
     <!-- ==================================================================== -->
-    <!-- VIEW 1: RESORT (FULL-BLEED SCENIC RESORT TV HOME SCREEN)             -->
+    <!-- VIEW 1: RESORT (FULL-BLEED HD SCENIC RESORT TV HOME SCREEN)          -->
     <!-- ==================================================================== -->
     <section id="view-resort" class="view-panel absolute inset-0 flex flex-col justify-between overflow-hidden bg-[#0a2359]">
-      <!-- LAYER 1: Full-Viewport Dynamic Time-of-Day Sky, Stars, Clouds, Tinkerbell & Fireworks Canvas -->
-      <canvas id="resortFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <!-- LAYER 0: Native-Resolution CSS Time-of-Day Sky Backdrop (0% CPU, Zero Pixelation) -->
+      <div id="resortSkyBackdrop" class="absolute inset-0 w-full h-full pointer-events-none z-0"></div>
 
-      <!-- LAYER 2: Full-Viewport Cross-Fading Scenic Park Backdrops (1920x1080 SVG) -->
+      <!-- LAYER 1: Full-Viewport Cross-Fading HD Park Backdrops + Animated Foreground Transport -->
       <div id="parkScenesStage" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden"></div>
 
-      <!-- LAYER 3: Translucent UI Overlay -->
-      <div id="resortOverlayScroll" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-20 flex flex-col justify-between h-full px-4 sm:px-10 lg:px-14 pt-3 sm:pt-5 pb-2.5 sm:pb-3.5 overflow-y-auto custom-scroll pointer-events-auto">
+      <!-- LAYER 2: Smooth CSS Time-of-Day Atmospheric Tint & Text Readability Scrim -->
+      <div id="resortAtmosphereTint" class="absolute inset-0 w-full h-full pointer-events-none z-[15]"></div>
+
+      <!-- LAYER 3: Transparent HD Sprite Canvas (Silky Tinkerbell Pixie Dust, Crisp Stars & Mickey Fireworks) -->
+      <canvas id="resortFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+      <!-- LAYER 4: Translucent UI Overlay -->
+      <div id="resortOverlayScroll" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-30 flex flex-col justify-between h-full px-4 sm:px-10 lg:px-14 pt-3 sm:pt-5 pb-3 sm:pb-5 overflow-y-auto custom-scroll pointer-events-auto">
         <!-- Top Row: Park Headline, Time-of-Day Pill & Cycle Controls -->
         <div class="flex flex-wrap items-start justify-between gap-2 sm:gap-4 pointer-events-auto">
           <div id="resortHeadlineWrap" class="park-text-anim min-w-0">
@@ -196,11 +202,11 @@
             </div>
           </div>
 
-          <div id="resortWeatherCard" class="park-text-anim w-full max-w-md md:max-w-[300px] lg:max-w-[330px] bg-[#061538]/85 border border-white/20 rounded-2xl p-3 sm:p-4 shadow-2xl shrink-0">
+          <div id="resortWeatherCard" class="park-text-anim w-full max-w-md md:max-w-[330px] lg:max-w-[360px] bg-[#061538]/85 border border-white/20 rounded-2xl p-3 sm:p-4 shadow-2xl shrink-0">
             <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span id="rwLocation" class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#F5C542] font-bold truncate">Lake Buena Vista, FL</span>
+                <div class="flex items-center gap-1.5">
+                  <span id="rwLocation" class="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#F5C542] font-bold whitespace-nowrap">Lake Buena Vista, FL</span>
                   <span id="rwSourceBadge" class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-white/10 text-blue-200 shrink-0">Sample</span>
                 </div>
                 <div id="rwCondition" class="text-sm sm:text-lg font-bold text-white mt-0.5">Partly Cloudy</div>
@@ -247,10 +253,14 @@
     <!-- VIEW 2: RIVERSIDE (PORT ORLEANS – RIVERSIDE DEDICATED PAGE)          -->
     <!-- ==================================================================== -->
     <section id="view-riverside" class="view-panel hidden absolute inset-0 flex flex-col justify-between overflow-hidden bg-[#191432]">
-      <canvas id="riversideFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <!-- LAYER 1: HD Port Orleans – Riverside Bayou Vista + Animated Sassagoula Cruise Boat -->
       <div id="riversideSceneStage" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden"></div>
+      <!-- LAYER 2: Gentle Top Readability Scrim (Zero backdrop-blur) -->
+      <div class="absolute inset-0 w-full h-full pointer-events-none z-[15]" style="background: linear-gradient(180deg, rgba(16,12,34,0.52) 0%, rgba(16,12,34,0.14) 45%, rgba(10,10,24,0.22) 100%);"></div>
+      <!-- LAYER 3: Transparent HD Golden Fireflies Sprite Canvas -->
+      <canvas id="riversideFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
 
-      <div style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-20 flex-1 overflow-y-auto custom-scroll px-4 sm:px-8 pt-3 sm:pt-4 pb-28 sm:pb-44 flex flex-col gap-3">
+      <div style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-30 flex-1 overflow-y-auto custom-scroll px-4 sm:px-8 pt-3 sm:pt-4 pb-28 sm:pb-44 flex flex-col gap-3">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <div class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-amber-300 font-bold tv-text-shadow">
@@ -375,21 +385,9 @@
             ✕ Exit Cinema
           </button>
           <div id="terraceAmbientStage" class="absolute inset-0 flex flex-col justify-end">
-            <canvas id="terraceCanvas" class="absolute inset-0 w-full h-full"></canvas>
-            <svg viewBox="0 0 800 180" preserveAspectRatio="xMidYMax slice" class="relative z-10 w-full h-36 sm:h-48 pointer-events-none opacity-95">
-              <path d="M0,180 L0,145 Q200,136 400,145 T800,142 L800,180 Z" fill="#040b1c" opacity="0.88" />
-              <g fill="#081636" transform="translate(320, 12)">
-                <rect x="25" y="88" width="110" height="50" />
-                <rect x="45" y="62" width="70" height="30" />
-                <polygon points="80,2 70,62 90,62" />
-                <polygon points="52,30 44,62 60,62" />
-                <polygon points="108,30 100,62 116,62" />
-                <rect x="76" y="74" width="8" height="14" fill="#fbbf24" opacity="0.85" />
-                <rect x="60" y="96" width="7" height="12" fill="#fde047" opacity="0.7" />
-                <rect x="93" y="96" width="7" height="12" fill="#fde047" opacity="0.7" />
-              </g>
-            </svg>
-            <div class="relative z-10 px-5 pb-4 -mt-12 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
+            <img src="./assets/scenes/terrace.jpg" alt="Seven Seas Lagoon & Cinderella Castle at Midnight" class="scene-artwork" style="object-position: center 72%;" decoding="async" />
+            <canvas id="terraceCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none"></canvas>
+            <div class="relative z-20 px-5 pb-4 pt-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
               <div class="text-xs uppercase tracking-[0.2em] text-[#F5C542] font-bold">Virtual Terrace View</div>
               <div class="text-lg sm:text-2xl font-bold text-white">Seven Seas Lagoon — Nightly Fireworks</div>
             </div>
@@ -679,8 +677,8 @@
     </div>
   </nav>
 
-  <!-- Subtle Google TV Remote Hint Strip -->
-  <div class="fixed bottom-[64px] right-3 z-30 pointer-events-none hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-[#061026]/90 border border-white/15 text-[11px] font-medium text-blue-100/80 tracking-wide">
+  <!-- Subtle Google TV Remote Hint Strip (Wide TV screens only, zero overlap with park pills) -->
+  <div class="fixed bottom-[66px] right-4 z-30 pointer-events-none hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-[#061026]/88 border border-white/15 text-[11px] font-medium text-blue-100/80 tracking-wide">
     <span>◀▶▲▼ Navigate</span>
     <span class="text-[#F5C542]">·</span>
     <span>OK Select</span>
@@ -763,6 +761,6 @@
   <!-- Hidden HTML5 Audio Element for Port Orleans – Riverside MP3 Playback -->
   <audio id="riversideAudioEl" loop preload="auto"></audio>
 
-  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/main.js?v=20261228hd"></script>
 </body>
 </html>

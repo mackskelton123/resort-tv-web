@@ -144,6 +144,18 @@ export async function checkLocalPortOrleansMp3() {
       return true;
     }
   } catch {}
+  // Fallback range probe for CDNs/WebViews that abort HEAD requests on large MP3s
+  try {
+    const res = await fetch(POR_LOCAL_MP3_URL, {
+      method: 'GET',
+      headers: { Range: 'bytes=0-1' }
+    });
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if ((res.ok || res.status === 206) && !ct.includes('text/html')) {
+      porLocalMp3Available = true;
+      return true;
+    }
+  } catch {}
   porLocalMp3Available = false;
   return false;
 }

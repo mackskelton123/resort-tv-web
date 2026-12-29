@@ -1,12 +1,12 @@
 /**
- * Centralized ~28fps FX Director (Google TV Crash-Proof Single rAF Loop)
+ * Centralized ~30fps FX Director (Google TV Crash-Proof Single rAF Loop)
  * - Only renders the active view's canvas renderer (zero idle loops on hidden views)
  * - Auto-pauses when tab/WebView is hidden (visibilitychange)
  * - Zero DOM layout reads inside the animation loop; resizes only on window resize or view switch
  */
 import { appState } from '../state.js';
 
-const MIN_FRAME_MS = 36; // ~27.7 fps cap
+const MIN_FRAME_MS = 33; // ~30 fps cap
 
 const renderers = new Map();
 let rafId = null;
