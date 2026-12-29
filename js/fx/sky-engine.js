@@ -4,11 +4,12 @@
  * Guardrails: Zero per-frame createRadialGradient, zero layout reads in draw(),
  * upper-sky tints fade to 0 above scenic park landmarks so icons stay 100% untinted.
  */
-import { PARKS } from '../config/parks.js?v=20261228v21';
-import { appState } from '../state.js?v=20261228v21';
-import { getEl, setText } from '../utils/dom.js?v=20261228v21';
-import { weatherCache } from '../services/weather.js?v=20261228v21';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v21';
+import { PARKS } from '../config/parks.js?v=20261228v22';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v22';
+import { appState } from '../state.js?v=20261228v22';
+import { getEl, setText } from '../utils/dom.js?v=20261228v22';
+import { weatherCache } from '../services/weather.js?v=20261228v22';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v22';
 
 export function resolveActiveSeason() {
   const ov = appState.settings.seasonOverride || 'auto';
@@ -176,6 +177,9 @@ export function getActiveContextRegion() {
   }
   if (appState.currentView === 'parks') {
     return (PARKS[appState.parksTabIdx] || PARKS[0]).region;
+  }
+  if (appState.currentView === 'riverside') {
+    return getEffectiveHomeResort(appState.settings.homeResort).region || 'orl';
   }
   return 'orl';
 }

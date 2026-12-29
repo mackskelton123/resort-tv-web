@@ -3,15 +3,16 @@
  * Port Orleans MP3/IDB/Bayou Synth, Monorail Welcome Announcement,
  * Cozy Layered Ambient Soundscapes & Global Mute
  */
-import { appState, saveSettings } from '../state.js?v=20261228v21';
-import { getEl, setText } from '../utils/dom.js?v=20261228v21';
-import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v21';
-import { showResortToast } from '../ui/alerts.js?v=20261228v21';
-import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v21';
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v21';
-import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v21';
-import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v21';
-import { suspendSfxContext } from './sfx-engine.js?v=20261228v21';
+import { appState, saveSettings } from '../state.js?v=20261228v22';
+import { getEl, setText } from '../utils/dom.js?v=20261228v22';
+import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v22';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v22';
+import { showResortToast } from '../ui/alerts.js?v=20261228v22';
+import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v22';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v22';
+import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v22';
+import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v22';
+import { suspendSfxContext } from './sfx-engine.js?v=20261228v22';
 
 const POR_LOCAL_MP3_URL = './port-orleans.mp3';
 const MONORAIL_CUSTOM_MP3_URL = './monorail-welcome.mp3';
@@ -21,6 +22,7 @@ let porLocalMp3Available = false;
 let porMp3ObjectUrl = null;
 let porMp3FileName = null;
 let porAudioMode = 'bayou';
+let activeResortAudioUrl = '';
 let riversideFadeTimer = null;
 let moodFadeTimer = null;
 let activeMoodUrl = '';
@@ -457,14 +459,20 @@ export function updateGlobalAudioUI(trackTitle) {
 
 export function updateRiversidePlayerUI() {
   const clearBtn = getEl('porClearMp3Btn');
-  if (porAudioMode === 'local') {
-    setText('porAudioModeBadge', 'Folder MP3');
-    setText('porAudioTrackName', 'Playing: port-orleans.mp3');
-    if (clearBtn) clearBtn.classList.add('hidden');
-  } else if (porAudioMode === 'idb' && porMp3FileName) {
+  const resort = getEffectiveHomeResort(appState.settings.homeResort);
+
+  if (porAudioMode === 'idb' && porMp3FileName) {
     setText('porAudioModeBadge', 'Saved MP3');
     setText('porAudioTrackName', `Playing: ${porMp3FileName}`);
     if (clearBtn) clearBtn.classList.remove('hidden');
+  } else if (resort.id !== 'por' && resort.audioUrl) {
+    setText('porAudioModeBadge', 'Lyria Resort');
+    setText('porAudioTrackName', `Playing: ${resort.audioTitle}`);
+    if (clearBtn) clearBtn.classList.add('hidden');
+  } else if (porAudioMode === 'local' || porLocalMp3Available) {
+    setText('porAudioModeBadge', 'Folder MP3');
+    setText('porAudioTrackName', 'Playing: port-orleans.mp3');
+    if (clearBtn) clearBtn.classList.add('hidden');
   } else {
     setText('porAudioModeBadge', 'Bayou Synth');
     setText('porAudioTrackName', 'Bayou Synth — drop port-orleans.mp3 in folder to auto-play');
@@ -524,22 +532,48 @@ export async function syncActiveAudio() {
     fadeOutMoodAudio(moodAudioEl);
     let ok = false;
     const targetVol = getRiversideVolume();
+    const resort = getEffectiveHomeResort(appState.settings.homeResort);
 
-    if (porLocalMp3Available && riversideAudioEl) {
-      porAudioMode = 'local';
+    if (porMp3ObjectUrl && riversideAudioEl) {
+      porAudioMode = 'idb';
       fadeOutSynth(bayouEngine);
-      if (!riversideAudioEl.src.endsWith('port-orleans.mp3')) riversideAudioEl.src = POR_LOCAL_MP3_URL;
-      if (riversideAudioEl.paused) riversideAudioEl.volume = 0.02;
+      if (activeResortAudioUrl !== porMp3ObjectUrl) {
+        activeResortAudioUrl = porMp3ObjectUrl;
+        riversideAudioEl.src = porMp3ObjectUrl;
+        riversideAudioEl.volume = 0.02;
+      } else if (riversideAudioEl.paused) {
+        riversideAudioEl.volume = 0.02;
+      }
       try {
         await riversideAudioEl.play();
         rampHtmlAudioVolume(riversideAudioEl, targetVol, 420);
         ok = true;
       } catch {}
-    } else if (porMp3ObjectUrl && riversideAudioEl) {
-      porAudioMode = 'idb';
+    } else if (resort.id !== 'por' && resort.audioUrl && riversideAudioEl) {
+      porAudioMode = 'resort-lyria';
       fadeOutSynth(bayouEngine);
-      if (riversideAudioEl.src !== porMp3ObjectUrl) riversideAudioEl.src = porMp3ObjectUrl;
-      if (riversideAudioEl.paused) riversideAudioEl.volume = 0.02;
+      if (activeResortAudioUrl !== resort.audioUrl) {
+        activeResortAudioUrl = resort.audioUrl;
+        riversideAudioEl.src = resort.audioUrl;
+        riversideAudioEl.volume = 0.02;
+      } else if (riversideAudioEl.paused) {
+        riversideAudioEl.volume = 0.02;
+      }
+      try {
+        await riversideAudioEl.play();
+        rampHtmlAudioVolume(riversideAudioEl, targetVol, 420);
+        ok = true;
+      } catch {}
+    } else if (porLocalMp3Available && riversideAudioEl) {
+      porAudioMode = 'local';
+      fadeOutSynth(bayouEngine);
+      if (activeResortAudioUrl !== POR_LOCAL_MP3_URL) {
+        activeResortAudioUrl = POR_LOCAL_MP3_URL;
+        riversideAudioEl.src = POR_LOCAL_MP3_URL;
+        riversideAudioEl.volume = 0.02;
+      } else if (riversideAudioEl.paused) {
+        riversideAudioEl.volume = 0.02;
+      }
       try {
         await riversideAudioEl.play();
         rampHtmlAudioVolume(riversideAudioEl, targetVol, 420);
@@ -547,6 +581,7 @@ export async function syncActiveAudio() {
       } catch {}
     } else {
       porAudioMode = 'bayou';
+      activeResortAudioUrl = '';
       fadeOutHtmlAudio(riversideAudioEl);
       const wasFading = cancelSynthFadeOut(bayouEngine);
       const wasPlaying = bayouEngine.isPlaying;
@@ -556,8 +591,9 @@ export async function syncActiveAudio() {
 
     updateRiversidePlayerUI();
     const hdrName =
-      porAudioMode === 'local' ? 'port-orleans.mp3'
-      : porAudioMode === 'idb' ? porMp3FileName
+      porAudioMode === 'idb' ? porMp3FileName
+      : porAudioMode === 'resort-lyria' ? resort.audioTitle
+      : porAudioMode === 'local' ? 'port-orleans.mp3'
       : 'Sassagoula Bayou Jazz';
     updateGlobalAudioUI(hdrName);
     if (banner) banner.classList.toggle('hidden', ok);
@@ -632,6 +668,7 @@ export async function clearPorMp3() {
     riversideAudioEl.pause();
     riversideAudioEl.removeAttribute('src');
   }
+  activeResortAudioUrl = '';
   updateRiversidePlayerUI();
   if (appState.currentView === 'riverside' && !appState.settings.isMuted) syncActiveAudio();
 }

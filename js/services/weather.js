@@ -3,9 +3,10 @@
  * Exposes structured `conditionKind` ('clear' | 'cloudy' | 'fog' | 'rain' | 'storm')
  * so the Resort Sky FX and Ambient Auto-Rain react live to real park weather!
  */
-import { PARKS } from '../config/parks.js?v=20261228v21';
-import { appState } from '../state.js?v=20261228v21';
-import { setText } from '../utils/dom.js?v=20261228v21';
+import { PARKS } from '../config/parks.js?v=20261228v22';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v22';
+import { appState } from '../state.js?v=20261228v22';
+import { setText } from '../utils/dom.js?v=20261228v22';
 
 function buildFallbackDaily(baseHi, baseLo, baseRain, baseCode) {
   const days = [];
@@ -156,9 +157,11 @@ export async function fetchAllWeather() {
 }
 
 export function updateWeatherDisplays() {
+  const homeResort = getEffectiveHomeResort(appState.settings.homeResort);
   let reg = 'orl';
   if (appState.currentView === 'resort') reg = PARKS[appState.resortParkIdx].region;
   else if (appState.currentView === 'parks') reg = PARKS[appState.parksTabIdx].region;
+  else if (appState.currentView === 'riverside') reg = homeResort.region || 'orl';
 
   const hw = weatherCache[reg] || weatherCache.orl;
   setText('hdrWeatherIcon', hw.icon);
@@ -184,7 +187,8 @@ export function updateWeatherDisplays() {
   setText('pwHum', `${pw.hum}%`);
   setText('pwRain', `${pw.rain}%`);
 
-  const por = weatherCache.orl;
+  const por = weatherCache[homeResort.region || 'orl'] || weatherCache.orl;
+  setText('porWeatherLocLabel', `Live Weather • ${por.loc}`);
   setText('porWeatherIcon', por.icon);
   setText('porWeatherTemp', `${por.temp}°F`);
   setText('porWeatherCond', por.cond);

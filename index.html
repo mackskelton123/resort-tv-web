@@ -20,9 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v21" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v21" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v21" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v22" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v22" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v22" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -392,24 +392,38 @@
       <div style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-30 flex-1 overflow-y-auto custom-scroll px-4 sm:px-8 pt-3 sm:pt-4 pb-28 sm:pb-44 flex flex-col gap-3">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-amber-300 font-bold tv-text-shadow">
+            <div id="homeResortEyebrow" class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-amber-300 font-bold tv-text-shadow">
               Disney's Port Orleans Resort
             </div>
-            <h2 class="font-serif-display text-2xl sm:text-3xl lg:text-4xl font-black text-amber-50 tracking-tight tv-text-shadow">
+            <h2 id="homeResortTitle" class="font-serif-display text-2xl sm:text-3xl lg:text-4xl font-black text-amber-50 tracking-tight tv-text-shadow">
               Port Orleans – Riverside
             </h2>
           </div>
-          <div class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-300/45 text-amber-100 text-[11px] font-bold tracking-wider">
-            🎺 Riverside Mill &amp; Magnolia Bend
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="homeResortBadge" class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-300/45 text-amber-100 text-[11px] font-bold tracking-wider">
+              🎺 Riverside Mill &amp; Magnolia Bend
+            </div>
+            <select id="homeResortQuickSelect" aria-label="Switch Home Resort" class="tv-focusable px-3 py-1.5 rounded-full bg-[#091533]/90 border border-[#F5C542]/50 text-[#F5C542] text-[11px] font-extrabold cursor-pointer">
+              <option value="por">🏨 Port Orleans – Riverside</option>
+              <option value="pofq">🎷 Port Orleans – French Quarter</option>
+              <option value="poly">🌺 Polynesian Village Resort</option>
+              <option value="gf">👑 Grand Floridian Resort &amp; Spa</option>
+              <option value="contemp">🚝 Contemporary Resort</option>
+              <option value="wl">🌲 Wilderness Lodge</option>
+              <option value="akl">🦒 Animal Kingdom Lodge</option>
+              <option value="bw">🎡 BoardWalk Inn</option>
+              <option value="riv">🚡 Disney's Riviera Resort</option>
+              <option value="dlh">🌴 Disneyland Hotel (CA)</option>
+            </select>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-6xl">
           <!-- Card 1: Live Weather -->
-          <div class="bg-[#120e26]/72 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
+          <div class="bg-[#120e26]/75 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 pb-3 border-b border-amber-200/15">
               <div>
-                <div class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold">Live Resort Weather</div>
+                <div id="porWeatherLocLabel" class="text-[11px] uppercase tracking-[0.16em] text-amber-300 font-bold">Live Weather • Lake Buena Vista, FL</div>
                 <div id="porWeatherCond" class="text-lg font-bold text-white mt-0.5">Partly Cloudy</div>
               </div>
               <div class="flex items-center gap-2">
@@ -425,11 +439,11 @@
           </div>
 
           <!-- Card 2: Resort Highlights -->
-          <div class="bg-[#120e26]/72 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl space-y-2">
+          <div class="bg-[#120e26]/75 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl space-y-2">
             <div class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold pb-2 border-b border-amber-200/15">
               Resort Highlights &amp; Hours
             </div>
-            <div class="text-xs sm:text-sm space-y-2 text-amber-50/95">
+            <div id="homeResortHighlightsList" class="text-xs sm:text-sm space-y-2 text-amber-50/95">
               <div class="flex justify-between gap-2"><span class="font-bold">🚢 Sassagoula River Cruise</span><span class="text-amber-200 shrink-0">10:00 AM – 11:00 PM</span></div>
               <div class="flex justify-between gap-2"><span class="font-bold">🏊 Ol' Man Island Pool</span><span class="text-amber-200 shrink-0">10:00 AM – 10:00 PM</span></div>
               <div class="flex justify-between gap-2"><span class="font-bold">🍽️ Riverside Mill Food Court</span><span class="text-amber-200 shrink-0">7:00 AM – 11:00 PM</span></div>
@@ -437,11 +451,11 @@
             </div>
           </div>
 
-          <!-- Card 3: Riverside Audio + Dedicated Volume Control -->
-          <div id="riversideDropZone" class="bg-[#120e26]/72 border border-amber-300/40 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between gap-2.5">
+          <!-- Card 3: Resort Audio + Dedicated Volume Control -->
+          <div id="riversideDropZone" class="bg-[#120e26]/75 border border-amber-300/40 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between gap-2.5">
             <div>
               <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-200/15">
-                <span class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold">Riverside Soundtrack</span>
+                <span id="homeResortAudioHeading" class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold">Riverside Soundtrack</span>
                 <span id="porAudioModeBadge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40">
                   Bayou Synth
                 </span>
@@ -451,7 +465,7 @@
               </div>
               <div class="mt-2 bg-white/5 rounded-xl px-2.5 py-1.5 border border-amber-200/15">
                 <div class="flex justify-between text-[11px] font-bold text-amber-100 mb-1">
-                  <span>🔊 Riverside Volume</span>
+                  <span>🔊 Resort Volume</span>
                   <span id="porVolVal" class="text-[#F5C542]">85%</span>
                 </div>
                 <input id="porVolSlider" type="range" min="0" max="1" step="0.01" value="0.85" class="w-full" />
@@ -459,7 +473,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <label tabindex="0" class="tv-focusable flex-1 text-center px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#120e26] font-extrabold text-xs sm:text-sm cursor-pointer transition-all">
-                <span>🎵 Load Riverside MP3</span>
+                <span>🎵 Load Custom MP3</span>
                 <input id="porMp3Input" type="file" accept="audio/mpeg,audio/mp3,audio/*" class="hidden" />
               </label>
               <button id="porClearMp3Btn" type="button" class="hidden tv-focusable px-3 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/45 text-rose-200 font-bold text-xs cursor-pointer">
@@ -974,7 +988,7 @@
       <button data-view="resort" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-white/80 bg-white/10 text-white font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">RESORT</button>
       <button data-view="terrace" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-white/80 bg-white/10 text-white font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">TERRACE</button>
       <button data-view="parks" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-white/80 bg-white/10 text-white font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">PARKS</button>
-      <button data-view="riverside" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-amber-200/80 bg-amber-500/15 text-amber-100 font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">RIVERSIDE</button>
+      <button id="navHomeResortBtn" data-view="riverside" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-amber-200/80 bg-amber-500/15 text-amber-100 font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">RIVERSIDE</button>
       <button data-view="vacation" type="button" class="nav-pill tv-focusable px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 border-white/80 bg-white/10 text-white font-bold text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">VACATION</button>
       <button data-view="vip" type="button" class="nav-pill nav-pill-vip tv-focusable px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-xl border-2 font-black text-[11px] sm:text-sm lg:text-base tracking-wider uppercase cursor-pointer shrink-0">VIP</button>
     </div>
@@ -1248,6 +1262,6 @@
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v21"></script>
+  <script type="module" src="./js/main.js?v=20261228v22"></script>
 </body>
 </html>

@@ -1,23 +1,79 @@
 /**
- * RIVERSIDE View — Port Orleans – Riverside Scenic Mount, Volume Slider & MP3 Drop/Upload
+ * Dynamic Home Resort View — Adapts the Dedicated Resort Tab to Whichever Disney Home Resort
+ * the User Selects (Art, Animated 3D Transport, Regional Weather, Highlights, Nav Label & Music!)
+ * Port Orleans – Riverside remains 100% untouched as the classic default.
  */
-import { getEl, setText } from '../utils/dom.js?v=20261228v21';
-import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v21';
+import { appState, saveSettings } from '../state.js?v=20261228v22';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v22';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v22';
+import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v22';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v22';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v22';
+import { showResortToast } from '../ui/alerts.js?v=20261228v22';
 import {
   handlePorMp3File,
   clearPorMp3,
   getRiversideVolume,
-  setRiversideVolume
-} from '../audio/audio-manager.js?v=20261228v21';
+  setRiversideVolume,
+  updateRiversidePlayerUI,
+  syncActiveAudio
+} from '../audio/audio-manager.js?v=20261228v22';
 
-export function mountRiversideScene() {
+let mountedResortId = null;
+
+export function mountRiversideScene(force = false) {
   const stage = getEl('riversideSceneStage');
   if (!stage) return;
-  stage.innerHTML = buildRiversideSceneSVG();
+  const resort = getEffectiveHomeResort(appState.settings.homeResort);
+  if (!force && mountedResortId === resort.id) return;
+  mountedResortId = resort.id;
+  stage.innerHTML = buildRiversideSceneSVG(resort.id);
+}
+
+export function renderHomeResortView(forceScene = false) {
+  const resort = getEffectiveHomeResort(appState.settings.homeResort);
+
+  // 1. Update Bottom Nav Tab Label to Match Active Home Resort
+  setText('navHomeResortBtn', resort.shortTab);
+
+  // 2. Update Section Background Base & Hero Titles
+  const sec = getEl('view-riverside');
+  if (sec && resort.bgColor) sec.style.backgroundColor = resort.bgColor;
+
+  setText('homeResortEyebrow', resort.eyebrow);
+  setText('homeResortTitle', resort.name);
+  setText('homeResortBadge', resort.badge);
+  setText('homeResortAudioHeading', `${resort.shortTab} Soundtrack`);
+
+  const quickSel = getEl('homeResortQuickSelect');
+  if (quickSel) quickSel.value = resort.id;
+
+  // 3. Render Resort-Specific Highlights & Hours
+  const hl = getEl('homeResortHighlightsList');
+  if (hl && Array.isArray(resort.highlights)) {
+    hl.innerHTML = resort.highlights
+      .map(
+        (item) => `
+        <div class="flex justify-between gap-2">
+          <span class="font-bold">${item.icon} ${escapeHtml(item.label)}</span>
+          <span class="text-amber-200 shrink-0">${escapeHtml(item.hours)}</span>
+        </div>
+      `
+      )
+      .join('');
+  }
+
+  // 4. Mount Resort HD Art + Animated Foreground Graphics (only re-renders if resort changed)
+  mountRiversideScene(forceScene);
+
+  // 5. Refresh Audio Label, Weather Region (ORL vs ANA) & Live Sky
+  updateRiversidePlayerUI();
+  updateWeatherDisplays();
+  refreshResortSky(false);
 }
 
 export function initRiversideView() {
-  mountRiversideScene();
+  renderHomeResortView(true);
 
   const vol = getRiversideVolume();
   const volSlider = getEl('porVolSlider');
@@ -26,6 +82,17 @@ export function initRiversideView() {
     setText('porVolVal', `${Math.round(vol * 100)}%`);
     volSlider.addEventListener('input', (e) => setRiversideVolume(Number(e.target.value)));
   }
+
+  // Instant Home Resort Switcher directly on the Home Resort page!
+  getEl('homeResortQuickSelect')?.addEventListener('change', (e) => {
+    const nextId = e.target.value || 'por';
+    saveSettings({ homeResort: nextId });
+    const resort = getEffectiveHomeResort(nextId);
+    setText('headerWelcomeLabel', resort.greeting);
+    renderHomeResortView(false);
+    syncActiveAudio();
+    showResortToast('🏨 HOME RESORT UPDATED', `Welcome home to ${resort.name}!`, 4500);
+  });
 
   getEl('porMp3Input')?.addEventListener('change', (e) => {
     if (e.target.files?.[0]) handlePorMp3File(e.target.files[0]);
