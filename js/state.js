@@ -34,6 +34,7 @@ export const DEFAULT_SETTINGS = {
   skyMode: 'realtime',
   skyOverride: 'auto', // 'auto' | 'dawn' | 'day' | 'golden' | 'twilight' | 'night' | 'rain' | 'storm'
   theme: 'wdw-navy',   // 'wdw-navy' | 'royal-amethyst' | 'bayou-gold'
+  musicMood: 'auto',   // 'auto' | 'castle-dreams' | 'sunny-morning' | 'seven-seas-sunset' | 'starlight-lullaby' | 'main-street-stroll' | 'classic-synth'
   channelMode: false,
   isMuted: false,
   pinnedRides: [],

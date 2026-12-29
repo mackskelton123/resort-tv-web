@@ -2,13 +2,13 @@
  * TERRACE View — Virtual Terrace Ambient Fireworks, Data-Driven Nighttime Spectaculars,
  * Live Orlando Countdown & Cinema Fullscreen Mode
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v10';
-import { appState } from '../state.js?v=20261228v10';
-import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v10';
-import { pauseAllBackgroundAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v10';
-import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v10';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v10';
-import { showResortToast } from '../ui/alerts.js?v=20261228v10';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v11';
+import { appState } from '../state.js?v=20261228v11';
+import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v11';
+import { pauseAllBackgroundAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v11';
+import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v11';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v11';
+import { showResortToast } from '../ui/alerts.js?v=20261228v11';
 
 function renderTerraceShowList() {
   const list = getEl('terraceShowList');

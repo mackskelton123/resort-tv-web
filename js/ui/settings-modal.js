@@ -1,14 +1,14 @@
 /**
  * Customize Resort TV Settings Modal
  */
-import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v10';
-import { getEl, setText } from '../utils/dom.js?v=20261228v10';
-import { updateClocks } from './clocks.js?v=20261228v10';
-import { updateGlobalAudioUI, syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v10';
-import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v10';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v10';
-import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v10';
-import { replayMonorailSplash } from './splash.js?v=20261228v10';
+import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v11';
+import { getEl, setText } from '../utils/dom.js?v=20261228v11';
+import { updateClocks } from './clocks.js?v=20261228v11';
+import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v11';
+import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v11';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v11';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v11';
+import { replayMonorailSplash } from './splash.js?v=20261228v11';
 
 export function applySettingsUI() {
   const activeTheme = appState.settings.theme || 'wdw-navy';
@@ -40,6 +40,7 @@ export function openSettings() {
   const sm = getEl('setSkyMode'); if (sm) sm.value = appState.settings.skyMode || 'realtime';
   const so = getEl('setSkyOverride'); if (so) so.value = appState.settings.skyOverride || 'auto';
   const th = getEl('setTheme'); if (th) th.value = appState.settings.theme || 'wdw-navy';
+  const mm = getEl('setMusicMood'); if (mm) mm.value = appState.settings.musicMood || 'auto';
   const cm = getEl('setChannelMode'); if (cm) cm.value = appState.settings.channelMode ? 'on' : 'off';
 
   const m = getEl('settingsModal');
@@ -82,10 +83,12 @@ export function initSettingsModal() {
       fxIntensity: getEl('setFxIntensity')?.value || 'normal',
       skyMode: getEl('setSkyMode')?.value || 'realtime',
       skyOverride: getEl('setSkyOverride')?.value || 'auto',
-      theme: getEl('setTheme')?.value || 'wdw-navy'
+      theme: getEl('setTheme')?.value || 'wdw-navy',
+      musicMood: getEl('setMusicMood')?.value || 'auto'
     });
     setChannelMode(channelEnabled);
     applySettingsUI();
+    syncActiveAudio();
     closeSettings();
   });
 }

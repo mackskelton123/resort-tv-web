@@ -2,20 +2,24 @@
  * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
  * Riverside Audio Level & 2-Screen Multiview
  */
-import { PARKS } from '../config/parks.js?v=20261228v10';
-import { appState, saveSettings } from '../state.js?v=20261228v10';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v10';
+import { PARKS } from '../config/parks.js?v=20261228v11';
+import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v11';
+import { appState, saveSettings } from '../state.js?v=20261228v11';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v11';
 import {
   mainStreetEngine,
+  getMasterVolume,
+  setMasterVolume,
   getRiversideVolume,
   setRiversideVolume,
-  syncAmbientAudio
-} from '../audio/audio-manager.js?v=20261228v10';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v10';
-import { restartResortCycleTimer } from './resort-view.js?v=20261228v10';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v10';
-import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v10';
-import { replayMonorailSplash } from '../ui/splash.js?v=20261228v10';
+  syncAmbientAudio,
+  setMusicMood
+} from '../audio/audio-manager.js?v=20261228v11';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v11';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v11';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v11';
+import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v11';
+import { replayMonorailSplash } from '../ui/splash.js?v=20261228v11';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },
@@ -31,6 +35,7 @@ function applyMixerValues(m, persist = true) {
   };
 
   setSlider('mixMaster', 'mixMasterVal', m.master);
+  setSlider('vipMoodVol', 'vipMoodVolVal', m.master);
   setSlider('mixPiano', 'mixPianoVal', m.piano);
   setSlider('mixBass', 'mixBassVal', m.bass);
   setSlider('mixCalliope', 'mixCalliopeVal', m.calliope);
@@ -47,7 +52,48 @@ function applyMixerValues(m, persist = true) {
   }
 }
 
+export function renderVipMoodGrid() {
+  const grid = getEl('vipMoodGrid');
+  if (!grid) return;
+  const setting = appState.settings.musicMood || 'auto';
+  const resolved = resolveActiveMood(setting);
+
+  grid.innerHTML = RESORT_MOODS.map((m) => {
+    const isSelected = m.id === setting;
+    const isResolvedNow = setting === 'auto' && m.id === resolved.id;
+    const badge = isSelected
+      ? `<span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-[#F5C542] text-[#050d24]">ACTIVE</span>`
+      : isResolvedNow
+        ? `<span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 border border-emerald-400/50">PLAYING</span>`
+        : '';
+    return `
+      <button type="button" data-mood="${escapeHtml(m.id)}" class="vip-mood-btn tv-focusable text-left p-3 rounded-xl border transition-all cursor-pointer ${
+        isSelected
+          ? 'bg-[#F5C542]/18 border-[#F5C542] shadow-[0_0_18px_rgba(245,197,66,0.28)]'
+          : isResolvedNow
+            ? 'bg-emerald-500/10 border-emerald-400/45 hover:bg-white/10'
+            : 'bg-white/5 border-white/12 hover:bg-white/12'
+      }">
+        <div class="flex items-center justify-between gap-1.5 mb-1">
+          <span class="text-lg leading-none">${m.icon}</span>
+          ${badge}
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-white leading-tight">${escapeHtml(m.name)}</div>
+        <div class="text-[11px] text-blue-200/75 leading-snug mt-0.5">${escapeHtml(m.subtitle)}</div>
+      </button>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.vip-mood-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setMusicMood(btn.dataset.mood, true);
+      renderVipMoodGrid();
+    });
+  });
+}
+
 export async function renderVipMultiview() {
+  renderVipMoodGrid();
   const cyc = getEl('vipCycleSelect');
   if (cyc) cyc.value = String(appState.settings.cycleSpeed);
   const th = getEl('vipThemeSelect');
@@ -87,6 +133,17 @@ export async function renderVipMultiview() {
 export function initVipView() {
   // Restore persisted mixer settings into sliders
   applyMixerValues(appState.settings.mixer, false);
+  renderVipMoodGrid();
+  window.addEventListener('resort:mood-updated', renderVipMoodGrid);
+
+  const mVol = getMasterVolume();
+  const moodVolEl = getEl('vipMoodVol');
+  if (moodVolEl) moodVolEl.value = String(mVol);
+  setText('vipMoodVolVal', `${Math.round(mVol * 100)}%`);
+  moodVolEl?.addEventListener('input', (e) => {
+    setMasterVolume(Number(e.target.value));
+  });
+
   const rivVol = getRiversideVolume();
   const rivEl = getEl('mixRiverside');
   if (rivEl) rivEl.value = String(rivVol);
@@ -122,7 +179,9 @@ export function initVipView() {
     });
   };
 
-  bindMixer('mixMaster', 'mixMasterVal', 'master', (v) => mainStreetEngine.setMasterVolume(v));
+  getEl('mixMaster')?.addEventListener('input', (e) => {
+    setMasterVolume(Number(e.target.value));
+  });
   bindMixer('mixPiano', 'mixPianoVal', 'piano', (v) => mainStreetEngine.setChannelVolume('piano', v));
   bindMixer('mixBass', 'mixBassVal', 'bass', (v) => mainStreetEngine.setChannelVolume('bass', v));
   bindMixer('mixCalliope', 'mixCalliopeVal', 'calliope', (v) => mainStreetEngine.setChannelVolume('calliope', v));

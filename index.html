@@ -76,8 +76,19 @@
       </button>
     </div>
 
-    <!-- Right: Global Mute/Unmute Button + Customize + Live Clock & Date -->
+    <!-- Right: Mood Switcher + Global Mute/Unmute Button + Customize + Live Clock & Date -->
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <button
+        id="headerMoodBtn"
+        type="button"
+        class="tv-focusable hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F5C542]/15 hover:bg-[#F5C542]/28 border border-[#F5C542]/45 text-[#F5C542] transition-all cursor-pointer"
+        title="Cycle Resort Soundtrack Mood (Auto, Castle Dreams, Morning, Sunset, Starlight, Main Street)"
+        aria-label="Switch Resort Music Mood"
+      >
+        <span id="headerMoodIcon" class="text-sm leading-none">✨</span>
+        <span id="headerMoodLabel" class="text-[11px] font-extrabold tracking-wide max-w-[130px] truncate">Auto-Mood</span>
+      </button>
+
       <button
         id="globalMuteBtn"
         type="button"
@@ -588,14 +599,33 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- VIEW 6: VIP (PERSISTED BANDSTAND MIXER + PRESETS + MULTIVIEW)        -->
+    <!-- VIEW 6: VIP (MAGICAL MOOD SOUNDTRACKS + AMBIENT + MIXER + MULTIVIEW) -->
     <!-- ==================================================================== -->
     <section id="view-vip" class="view-panel hidden absolute inset-0 night-sky-bg flex flex-col p-4 sm:p-6 gap-4 overflow-y-auto custom-scroll">
+      <!-- Magical Lyria Studio Resort Mood Soundtracks (Port Orleans Riverside stays untouched) -->
+      <div class="bg-[#081633]/92 border border-[#F5C542]/40 rounded-2xl p-4 sm:p-5 shrink-0 space-y-3.5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#F5C542]">Lyria Studio Soundtracks</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Magical Resort Music Moods</h2>
+            <p class="text-xs text-blue-200/75 mt-0.5">Choose a mood for every screen (Port Orleans – Riverside keeps its own dedicated soundtrack).</p>
+          </div>
+          <div class="w-full sm:w-56 bg-white/5 border border-white/15 rounded-xl px-3.5 py-2">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span>🔊 Music Volume</span>
+              <span id="vipMoodVolVal" class="text-[#F5C542]">75%</span>
+            </div>
+            <input id="vipMoodVol" type="range" min="0" max="1" step="0.01" value="0.75" class="w-full" />
+          </div>
+        </div>
+        <div id="vipMoodGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-2.5"></div>
+      </div>
+
       <div class="bg-[#081633]/90 border border-amber-300/30 rounded-2xl p-4 sm:p-5 shrink-0 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#F5C542]">VIP Resort Lounge</div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Main Street, U.S.A. Bandstand Mixer</h2>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Classic Bandstand Synth Mixer &amp; Riverside Level</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="vipTrackSelect" class="tv-focusable px-3.5 py-2 rounded-xl bg-[#0c1d42] border border-white/20 text-white font-semibold text-xs sm:text-sm cursor-pointer">
@@ -809,6 +839,18 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
+            <label for="setMusicMood" class="block text-sm font-semibold text-blue-100 mb-1">Resort Music Mood</label>
+            <select id="setMusicMood" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+              <option value="auto">✨ Auto-Mood (Time of Day)</option>
+              <option value="castle-dreams">🏰 Castle Dreams (Orchestra)</option>
+              <option value="sunny-morning">☀️ Sunny Florida Morning</option>
+              <option value="seven-seas-sunset">🌅 Seven Seas Sunset (Grand Lobby)</option>
+              <option value="starlight-lullaby">🌙 Starlight Lullaby (Late Night)</option>
+              <option value="main-street-stroll">🎺 Main Street Bandstand</option>
+              <option value="classic-synth">🎹 Classic Synth Mixer</option>
+            </select>
+          </div>
+          <div>
             <label for="setTheme" class="block text-sm font-semibold text-blue-100 mb-1">Resort Color Theme</label>
             <select id="setTheme" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
               <option value="wdw-navy">WDW Midnight Sapphire (Default)</option>
@@ -816,6 +858,8 @@
               <option value="bayou-gold">Port Orleans Bayou Gold</option>
             </select>
           </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="setSkyOverride" class="block text-sm font-semibold text-blue-100 mb-1">Sky &amp; Weather Preview</label>
             <select id="setSkyOverride" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
@@ -829,8 +873,6 @@
               <option value="storm">⛈️ Florida Storm</option>
             </select>
           </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="setSkyMode" class="block text-sm font-semibold text-blue-100 mb-1">Resort Home Sky Mode</label>
             <select id="setSkyMode" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
@@ -838,13 +880,13 @@
               <option value="classic">Classic WDW Midnight Blue</option>
             </select>
           </div>
-          <div>
-            <label for="setChannelMode" class="block text-sm font-semibold text-blue-100 mb-1">Hands-Free TV Channel</label>
-            <select id="setChannelMode" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
-              <option value="off">Off (Stay on Current Tab)</option>
-              <option value="on">On (Auto-Rotate Tabs)</option>
-            </select>
-          </div>
+        </div>
+        <div>
+          <label for="setChannelMode" class="block text-sm font-semibold text-blue-100 mb-1">Hands-Free TV Channel</label>
+          <select id="setChannelMode" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+            <option value="off">Off (Stay on Current Tab)</option>
+            <option value="on">On (Auto-Rotate Tabs)</option>
+          </select>
         </div>
         <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
           <button id="replayMonorailSettingsBtn" type="button" class="tv-focusable px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-[#F5C542]/45 text-[#F5C542] font-bold text-xs sm:text-sm cursor-pointer">
@@ -859,9 +901,10 @@
     </div>
   </div>
 
-  <!-- Hidden HTML5 Audio Element for Port Orleans – Riverside MP3 Playback -->
+  <!-- Hidden HTML5 Audio Elements: Riverside MP3 (untouched) & Resort Mood MP3 -->
   <audio id="riversideAudioEl" loop preload="auto"></audio>
+  <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v10"></script>
+  <script type="module" src="./js/main.js?v=20261228v11"></script>
 </body>
 </html>

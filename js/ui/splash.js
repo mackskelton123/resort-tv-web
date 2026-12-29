@@ -4,9 +4,9 @@
  * "Please stand clear of the doors. Por favor, manténganse alejado de las puertas.")
  * Also supports optional "./monorail-welcome.mp3" override at repo root, and replay on demand!
  */
-import { appState } from '../state.js?v=20261228v10';
-import { getEl } from '../utils/dom.js?v=20261228v10';
-import { syncActiveAudio, playMonorailAnnouncement } from '../audio/audio-manager.js?v=20261228v10';
+import { appState } from '../state.js?v=20261228v11';
+import { getEl } from '../utils/dom.js?v=20261228v11';
+import { syncActiveAudio, playMonorailAnnouncement } from '../audio/audio-manager.js?v=20261228v11';
 
 function createSplashMarkup() {
   const div = document.createElement('div');
