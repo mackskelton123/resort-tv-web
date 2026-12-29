@@ -4,15 +4,16 @@
  * Guardrails: Transparent canvas capped at 1280x720, pre-rendered sprites (ZERO per-frame
  * createRadialGradient), bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v20';
-import { getEl } from '../utils/dom.js?v=20261228v20';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v20';
-import { spawnMickeySparks } from './fireworks.js?v=20261228v20';
+import { appState } from '../state.js?v=20261228v21';
+import { getEl } from '../utils/dom.js?v=20261228v21';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v21';
+import { spawnMickeySparks } from './fireworks.js?v=20261228v21';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
-  drawAtmosphericSkyWeather
-} from './sky-engine.js?v=20261228v20';
+  drawAtmosphericSkyWeather,
+  getSeasonalFireworkPalette
+} from './sky-engine.js?v=20261228v21';
 
 const FIREWORK_PALETTE = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 
@@ -204,12 +205,13 @@ export function createResortFxRenderer() {
     const maxShells = isFinale ? 130 : 64;
 
     if (showFireworks && --nextRocket <= 0 && rockets.length < maxRockets) {
+      const pal = getSeasonalFireworkPalette(FIREWORK_PALETTE);
       rockets.push({
         x: w * (0.14 + Math.random() * 0.72),
         y: h * 0.72,
         targetY: h * (0.10 + Math.random() * 0.26),
         vy: -(7.2 + Math.random() * 2.8),
-        col: FIREWORK_PALETTE[Math.floor(Math.random() * FIREWORK_PALETTE.length)]
+        col: pal[Math.floor(Math.random() * pal.length)]
       });
       nextRocket = isFinale
         ? 8 + Math.random() * 10

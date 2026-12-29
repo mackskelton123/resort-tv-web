@@ -44,10 +44,15 @@ export const DEFAULT_SETTINGS = {
   skyOverride: 'auto', // 'auto' | 'dawn' | 'day' | 'golden' | 'twilight' | 'night' | 'rain' | 'storm'
   theme: 'wdw-navy',   // 'wdw-navy' | 'royal-amethyst' | 'bayou-gold'
   musicMood: 'auto',   // 'auto' | 'castle-dreams' | 'sunny-morning' | 'seven-seas-sunset' | 'starlight-lullaby' | 'main-street-stroll' | 'classic-synth'
+  homeResort: 'por',
+  seasonOverride: 'auto', // 'auto' | 'winter' | 'halloween' | 'spring' | 'festive' | 'none'
+  soundEffects: true,
+  hotelGuideMode: false,
   showCharacters: true,
   channelMode: false,
   isMuted: false,
   pinnedRides: [],
+  savedSnacks: [],
   waitAlerts: {},      // { "parkId::rideName": thresholdMinutes }
   tripChecklist: DEFAULT_CHECKLIST.map((i) => ({ ...i })),
   mixer: { ...DEFAULT_MIXER },
@@ -61,6 +66,7 @@ function loadInitialSettings() {
       ...DEFAULT_SETTINGS,
       ...raw,
       pinnedRides: Array.isArray(raw.pinnedRides) ? raw.pinnedRides : [],
+      savedSnacks: Array.isArray(raw.savedSnacks) ? raw.savedSnacks : [],
       waitAlerts: raw.waitAlerts && typeof raw.waitAlerts === 'object' ? raw.waitAlerts : {},
       tripChecklist: Array.isArray(raw.tripChecklist) && raw.tripChecklist.length
         ? raw.tripChecklist
@@ -164,4 +170,17 @@ export function removeChecklistItem(id) {
   const next = (appState.settings.tripChecklist || []).filter((item) => item.id !== id);
   saveSettings({ tripChecklist: next });
   return next;
+}
+
+export function isSnackSaved(snackId) {
+  return Array.isArray(appState.settings.savedSnacks) && appState.settings.savedSnacks.includes(snackId);
+}
+
+export function toggleSavedSnack(snackId) {
+  const list = Array.isArray(appState.settings.savedSnacks) ? [...appState.settings.savedSnacks] : [];
+  const idx = list.indexOf(snackId);
+  if (idx >= 0) list.splice(idx, 1);
+  else list.push(snackId);
+  saveSettings({ savedSnacks: list });
+  return idx < 0;
 }

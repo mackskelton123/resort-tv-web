@@ -3,14 +3,15 @@
  * Port Orleans MP3/IDB/Bayou Synth, Monorail Welcome Announcement,
  * Cozy Layered Ambient Soundscapes & Global Mute
  */
-import { appState, saveSettings } from '../state.js?v=20261228v20';
-import { getEl, setText } from '../utils/dom.js?v=20261228v20';
-import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v20';
-import { showResortToast } from '../ui/alerts.js?v=20261228v20';
-import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v20';
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v20';
-import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v20';
-import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v20';
+import { appState, saveSettings } from '../state.js?v=20261228v21';
+import { getEl, setText } from '../utils/dom.js?v=20261228v21';
+import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v21';
+import { showResortToast } from '../ui/alerts.js?v=20261228v21';
+import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v21';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v21';
+import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v21';
+import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v21';
+import { suspendSfxContext } from './sfx-engine.js?v=20261228v21';
 
 const POR_LOCAL_MP3_URL = './port-orleans.mp3';
 const MONORAIL_CUSTOM_MP3_URL = './monorail-welcome.mp3';
@@ -386,6 +387,7 @@ export function suspendAudioForBackground() {
   mainStreetEngine.stop();
   bayouEngine.stop();
   ambientEngine.suspendImmediate();
+  suspendSfxContext();
 
   const el = getRiversideAudioEl();
   if (el && !el.paused) {

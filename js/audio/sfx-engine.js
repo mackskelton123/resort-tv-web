@@ -1,0 +1,181 @@
+/**
+ * Ultra-Lightweight Web Audio Disney Resort UI Chimes & Distant Park Sound Easter Eggs
+ * Zero audio file downloads, respects global mute & document.hidden automatically!
+ */
+import { appState } from '../state.js?v=20261228v21';
+
+let sfxCtx = null;
+let easterEggTimer = null;
+
+function canPlaySfx() {
+  return (
+    !document.hidden &&
+    !appState.settings.isMuted &&
+    appState.settings.soundEffects !== false &&
+    !(appState.currentView === 'terrace' && appState.terraceVideoActive)
+  );
+}
+
+function getCtx() {
+  if (!sfxCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    sfxCtx = new AC();
+  }
+  if (sfxCtx.state === 'suspended') {
+    sfxCtx.resume().catch(() => {});
+  }
+  return sfxCtx.state === 'running' ? sfxCtx : null;
+}
+
+export function suspendSfxContext() {
+  if (sfxCtx && sfxCtx.state === 'running') {
+    sfxCtx.suspend().catch(() => {});
+  }
+}
+
+/** Delicate ascending golden Disney harp glissando (Hidden Mickey, Finale, Magic Wheel win!) */
+export function playHarpGlissando() {
+  if (!canPlaySfx()) return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+  const now = ctx.currentTime;
+  notes.forEach((freq, i) => {
+    const t0 = now + i * 0.055;
+    const osc = ctx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, t0);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.linearRampToValueAtTime(0.09, t0 + 0.015);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.72);
+    osc.connect(env);
+    env.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.76);
+  });
+}
+
+/** Soft warm marimba ping when pinning a favorite ride or snack */
+export function playPinChime() {
+  if (!canPlaySfx()) return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  [659.25, 987.77].forEach((freq, i) => {
+    const t0 = now + i * 0.06;
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.linearRampToValueAtTime(0.075, t0 + 0.01);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+    osc.connect(env);
+    env.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.36);
+  });
+}
+
+/** Warm distant WDW Railroad steam train chord whistle (two gentle toots) */
+export function playSteamWhistle() {
+  if (!canPlaySfx()) return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const chord = [440, 554.37, 659.25];
+  [0, 0.58].forEach((offset, idx) => {
+    const dur = idx === 0 ? 0.42 : 0.95;
+    chord.forEach((f, ci) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f * 0.98, now + offset);
+      osc.frequency.linearRampToValueAtTime(f, now + offset + 0.09);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'lowpass';
+      flt.frequency.value = 1150;
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, now + offset);
+      env.gain.linearRampToValueAtTime(ci === 0 ? 0.038 : 0.024, now + offset + 0.08);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
+      osc.connect(flt);
+      flt.connect(env);
+      env.connect(ctx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + dur + 0.05);
+    });
+  });
+}
+
+/** Soft distant Seven Seas Lagoon / Sassagoula River ferry horn */
+export function playFerryHorn() {
+  if (!canPlaySfx()) return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  [146.83, 220.0].forEach((f, idx) => {
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(f, now);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.value = 380;
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(idx === 0 ? 0.045 : 0.025, now + 0.16);
+    env.gain.setValueAtTime(idx === 0 ? 0.042 : 0.022, now + 0.85);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+    osc.connect(flt);
+    flt.connect(env);
+    env.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 1.5);
+  });
+}
+
+/** Bright brass Red Car Trolley double bell */
+export function playTrolleyBell() {
+  if (!canPlaySfx()) return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  [0, 0.24].forEach((offset) => {
+    [1318.5, 2637.0].forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, now + offset);
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, now + offset);
+      env.gain.linearRampToValueAtTime(idx === 0 ? 0.055 : 0.022, now + offset + 0.008);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.55);
+      osc.connect(env);
+      env.connect(ctx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.58);
+    });
+  });
+}
+
+/** Gentle occasional ambient sound Easter eggs (~every 75 seconds while enjoying RESORT or RIVERSIDE) */
+export function startAmbientSoundEasterEggs() {
+  if (easterEggTimer) return;
+  easterEggTimer = setInterval(() => {
+    if (!canPlaySfx()) return;
+    if (Math.random() > 0.45) return;
+    if (appState.currentView === 'riverside') {
+      playFerryHorn();
+    } else if (appState.currentView === 'resort') {
+      const idx = appState.resortParkIdx;
+      if (idx === 0 || idx === 4) {
+        if (Math.random() < 0.5) playSteamWhistle();
+        else playFerryHorn();
+      } else if (idx === 5) {
+        playTrolleyBell();
+      } else if (idx === 1) {
+        playFerryHorn();
+      }
+    }
+  }, 55000);
+}

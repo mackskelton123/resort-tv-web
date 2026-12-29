@@ -4,11 +4,57 @@
  * Guardrails: Zero per-frame createRadialGradient, zero layout reads in draw(),
  * upper-sky tints fade to 0 above scenic park landmarks so icons stay 100% untinted.
  */
-import { PARKS } from '../config/parks.js?v=20261228v20';
-import { appState } from '../state.js?v=20261228v20';
-import { getEl, setText } from '../utils/dom.js?v=20261228v20';
-import { weatherCache } from '../services/weather.js?v=20261228v20';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v20';
+import { PARKS } from '../config/parks.js?v=20261228v21';
+import { appState } from '../state.js?v=20261228v21';
+import { getEl, setText } from '../utils/dom.js?v=20261228v21';
+import { weatherCache } from '../services/weather.js?v=20261228v21';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v21';
+
+export function resolveActiveSeason() {
+  const ov = appState.settings.seasonOverride || 'auto';
+  if (ov !== 'auto') return ov;
+  const now = new Date();
+  let month = now.getMonth() + 1;
+  let day = now.getDate();
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      month: 'numeric',
+      day: 'numeric'
+    }).formatToParts(now);
+    const mPart = parts.find((p) => p.type === 'month');
+    const dPart = parts.find((p) => p.type === 'day');
+    if (mPart) month = parseInt(mPart.value, 10);
+    if (dPart) day = parseInt(dPart.value, 10);
+  } catch {}
+
+  if ((month === 7 && day >= 1 && day <= 5) || (month === 12 && day === 31) || (month === 1 && day === 1)) {
+    return 'festive';
+  }
+  if (month === 11 || month === 12 || (month === 1 && day <= 5)) return 'winter';
+  if (month === 10) return 'halloween';
+  if (month >= 3 && month <= 5) return 'spring';
+  return 'none';
+}
+
+export function getSeasonLabel(season) {
+  switch (season) {
+    case 'winter': return '❄️ Main Street Snoap';
+    case 'halloween': return '🍂 Autumn Magic';
+    case 'spring': return '🌸 Flower & Garden';
+    case 'festive': return '🎆 Celebration';
+    default: return '';
+  }
+}
+
+export function getSeasonalFireworkPalette(defaultPalette) {
+  const season = resolveActiveSeason();
+  if (season === 'festive') return ['#ef4444', '#ffffff', '#38bdf8', '#F5C542'];
+  if (season === 'halloween') return ['#a78bfa', '#f97316', '#fde047', '#ffffff'];
+  if (season === 'winter') return ['#38bdf8', '#ffffff', '#F5C542', '#fde047', '#ef4444'];
+  if (season === 'spring') return ['#f472b6', '#34d399', '#fde047', '#ffffff', '#a78bfa'];
+  return defaultPalette;
+}
 
 export const SKY_PHASES = {
   dawn: {
@@ -205,7 +251,13 @@ export function applyGlobalSkyAtmosphere(force = false) {
     : weatherKind === 'fog' ? ' • 🌫️'
     : '';
   const ovTag = isPreview ? ' (Preview)' : '';
-  const badgeText = `${phase.label}${weatherTag} • ${timeInfo.timeStr} ${timeInfo.tzShort}${ovTag}`;
+  const activeSeason = resolveActiveSeason();
+  const seasonTag = activeSeason === 'winter' ? ' • ❄️'
+    : activeSeason === 'halloween' ? ' • 🍂'
+    : activeSeason === 'spring' ? ' • 🌸'
+    : activeSeason === 'festive' ? ' • 🎆'
+    : '';
+  const badgeText = `${phase.label}${weatherTag}${seasonTag} • ${timeInfo.timeStr} ${timeInfo.tzShort}${ovTag}`;
   setText('resortSkyPhaseBadge', badgeText);
 
   const key = `${phase.id}:${weatherKind}:${region}`;
@@ -288,6 +340,14 @@ export function createSkyWeatherState(density = 'full') {
       x: 0.08 + Math.random() * 0.84,
       y: 0.80 + Math.random() * 0.14,
       p: Math.random()
+    })),
+    seasonalParticles: Array.from({ length: isLight ? 20 : 32 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      sz: 8 + Math.random() * 9,
+      vy: 0.0020 + Math.random() * 0.0026,
+      ph: Math.random() * 6.28,
+      sway: 0.0005 + Math.random() * 0.0010
     }))
   };
 }
@@ -471,6 +531,37 @@ export function drawAtmosphericSkyWeather(ctx, w, h, t, phase, weatherKind, atla
         ctx.beginPath();
         ctx.ellipse(rp.x * w, rp.y * h, 4 + rp.p * 16, 1.5 + rp.p * 4.5, 0, 0, Math.PI * 2);
         ctx.stroke();
+      }
+    }
+  }
+
+  // 8. Seasonal & Holiday Magic Overlay (Main Street Snoap, Autumn Leaves, Spring Petals, Celebration Stardust)
+  if (appState.settings.fxIntensity !== 'off' && st.seasonalParticles) {
+    const season = resolveActiveSeason();
+    if (season && season !== 'none') {
+      const sprite =
+        season === 'winter' ? atlas.snowflake
+        : season === 'spring' ? atlas.petal
+        : season === 'halloween' ? atlas.leaf
+        : atlas.goldStar;
+      const baseAlpha = (season === 'festive' ? 0.55 : season === 'winter' ? 0.78 : 0.72) * alphaScale;
+      const speedMul = season === 'festive' ? 0.55 : season === 'halloween' ? 1.15 : 1.0;
+
+      for (let i = 0; i < st.seasonalParticles.length; i++) {
+        const sp = st.seasonalParticles[i];
+        sp.y += sp.vy * speedMul;
+        sp.x += Math.sin(t * 1.4 + sp.ph) * sp.sway + (season === 'halloween' ? 0.0006 : 0.00025);
+        if (sp.y > 1.04) {
+          sp.y = -0.05;
+          sp.x = Math.random();
+        }
+        if (sp.x > 1.04) sp.x = -0.04;
+        if (sp.x < -0.04) sp.x = 1.04;
+
+        const pulse = season === 'festive' ? (0.45 + 0.55 * Math.sin(t * 3.1 + sp.ph)) : (0.72 + 0.28 * Math.sin(t * 1.8 + sp.ph));
+        const sz = sp.sz * (season === 'festive' ? 0.85 : 1.0);
+        ctx.globalAlpha = baseAlpha * pulse;
+        ctx.drawImage(sprite, sp.x * w - sz * 0.5, sp.y * h - sz * 0.5, sz, sz);
       }
     }
   }

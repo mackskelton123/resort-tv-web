@@ -3,14 +3,15 @@
  * Zero pixelation: crisp native-res transparent canvas (capped at 1280x720),
  * pre-rendered glow sprites stamped via drawImage, bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v20';
-import { getEl } from '../utils/dom.js?v=20261228v20';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v20';
+import { appState } from '../state.js?v=20261228v21';
+import { getEl } from '../utils/dom.js?v=20261228v21';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v21';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
-  drawAtmosphericSkyWeather
-} from './sky-engine.js?v=20261228v20';
+  drawAtmosphericSkyWeather,
+  getSeasonalFireworkPalette
+} from './sky-engine.js?v=20261228v21';
 
 const PALETTE = ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 const interactiveLaunchers = new Map();
@@ -59,7 +60,8 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
     if (!w || !h) return;
     const x = Math.max(w * 0.08, Math.min(w * 0.92, normX * w));
     const targetY = Math.max(h * 0.08, Math.min(h * 0.62, normY * h));
-    const col = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    const pal = getSeasonalFireworkPalette(PALETTE);
+    const col = pal[Math.floor(Math.random() * pal.length)];
     if (rockets.length < 10) {
       rockets.push({
         x,
@@ -113,12 +115,13 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
     const maxSparks = isFinale ? 140 : 75;
 
     if (--timer <= 0 && rockets.length < maxRockets) {
+      const pal = getSeasonalFireworkPalette(PALETTE);
       rockets.push({
         x: w * (0.14 + Math.random() * 0.72),
         y: h * 0.78,
         targetY: h * (0.10 + Math.random() * 0.30),
         vy: -(7.2 + Math.random() * 2.8),
-        col: PALETTE[Math.floor(Math.random() * PALETTE.length)]
+        col: pal[Math.floor(Math.random() * pal.length)]
       });
       timer = isFinale ? 8 + Math.random() * 10 : 20 + Math.random() * 24;
     }

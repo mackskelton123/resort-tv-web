@@ -2,19 +2,23 @@
  * PARKS 2.0 View — Live Wait Times, Wait-Time Trends, Lightning Lane Badges,
  * Pinned Favorites (★), Low-Wait Alert Thresholds (🔔) & Live Showtimes
  */
-import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v20';
+import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v21';
+import { PARK_DINING } from '../config/dining.js?v=20261228v21';
 import {
   appState,
   isRidePinned,
   togglePinnedRide,
+  isSnackSaved,
+  toggleSavedSnack,
   getRideAlertThreshold,
   cycleRideAlertThreshold
-} from '../state.js?v=20261228v20';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v20';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v20';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v20';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v20';
-import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v20';
+} from '../state.js?v=20261228v21';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v21';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v21';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v21';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v21';
+import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v21';
+import { playPinChime } from '../audio/sfx-engine.js?v=20261228v21';
 
 export function renderParksTabBar() {
   const bar = getEl('parksTabBar');
@@ -44,6 +48,69 @@ function updateSubTabButtons() {
     btn.className = active
       ? 'parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-extrabold bg-[#F5C542] text-[#081633] cursor-pointer'
       : 'parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-blue-100 cursor-pointer';
+  });
+}
+
+function renderDiningGrid(grid, park, q) {
+  grid.innerHTML = '';
+  const allItems = PARK_DINING[park.key] || [];
+  let items = allItems.filter((item) => {
+    if (!q) return true;
+    return `${item.name} ${item.loc} ${item.type} ${item.desc}`.toLowerCase().includes(q);
+  });
+
+  items = [...items].sort((a, b) => {
+    const as = isSnackSaved(a.id) ? 1 : 0;
+    const bs = isSnackSaved(b.id) ? 1 : 0;
+    return bs - as;
+  });
+
+  setText('parksRideCount', `${items.length} Must-Try Dining & Snack Pick${items.length === 1 ? '' : 's'}`);
+
+  if (!items.length) {
+    grid.innerHTML = `
+      <div class="col-span-full text-center py-10 text-blue-200/75 text-sm bg-[#081633]/60 rounded-2xl border border-white/10">
+        No snacks or dining picks match your filter.
+      </div>
+    `;
+    return;
+  }
+
+  items.forEach((item) => {
+    const saved = isSnackSaved(item.id);
+    const card = document.createElement('div');
+    card.className = `rounded-xl p-4 bg-gradient-to-br from-[#0e1a42]/95 to-[#060f29]/95 border ${
+      saved ? 'border-[#F5C542]/65' : 'border-white/15'
+    } border-l-4 ${saved ? 'border-l-[#F5C542]' : 'border-l-amber-400/75'} shadow-lg flex flex-col justify-between gap-2.5`;
+
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/35">${escapeHtml(item.type)}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white/10 text-blue-100">${escapeHtml(item.price)}</span>
+          </div>
+          <div class="text-sm sm:text-base font-extrabold text-white leading-snug">${escapeHtml(item.name)}</div>
+          <div class="text-[11px] font-semibold text-[#F5C542]/90 mt-0.5">📍 ${escapeHtml(item.loc)}</div>
+        </div>
+        <button type="button" class="snack-save-btn tv-focusable shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition-all cursor-pointer ${
+          saved
+            ? 'bg-[#F5C542] text-[#050d24] border-[#F5C542]'
+            : 'bg-white/10 text-blue-100 border-white/15 hover:bg-white/20'
+        }">
+          ${saved ? '★ Must-Try' : '☆ Save'}
+        </button>
+      </div>
+      <p class="text-xs text-blue-100/85 leading-relaxed">${escapeHtml(item.desc)}</p>
+    `;
+
+    card.querySelector('.snack-save-btn')?.addEventListener('click', () => {
+      const nowSaved = toggleSavedSnack(item.id);
+      if (nowSaved) playPinChime();
+      loadParksDashboard(false);
+    });
+
+    grid.appendChild(card);
   });
 }
 
@@ -128,8 +195,15 @@ export async function loadParksDashboard(force = false) {
 
   const q = (getEl('parksSearchInput')?.value || '').trim().toLowerCase();
   const pinnedCount = data.rides.filter((r) => isRidePinned(park.id, r.name)).length;
+  const savedSnacksCount = (PARK_DINING[park.key] || []).filter((s) => isSnackSaved(s.id)).length;
   setText('parksPinnedCount', pinnedCount ? `★ Pinned (${pinnedCount})` : '★ Pinned');
   setText('parksShowsCount', `🎭 Shows (${(data.shows || []).length})`);
+  setText('parksDiningCount', savedSnacksCount ? `🥨 Dining (${savedSnacksCount}★)` : '🥨 Dining');
+
+  if (appState.parksSubTab === 'dining') {
+    renderDiningGrid(grid, park, q);
+    return;
+  }
 
   if (appState.parksSubTab === 'shows') {
     const filteredShows = (data.shows || []).filter((s) => !q || s.name.toLowerCase().includes(q));
@@ -284,7 +358,8 @@ export async function loadParksDashboard(force = false) {
     `;
 
     card.querySelector('.pin-ride-btn')?.addEventListener('click', () => {
-      togglePinnedRide(park.id, ride.name);
+      const nowPinned = togglePinnedRide(park.id, ride.name);
+      if (nowPinned) playPinChime();
       loadParksDashboard(false);
     });
 

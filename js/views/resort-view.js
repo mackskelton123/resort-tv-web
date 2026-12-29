@@ -2,17 +2,19 @@
  * RESORT Home Screen View — 6 Cross-Fading Scenic Park Layers, Dynamic Sky Sync,
  * Authentic Resort TV Ticker & Auto-Cycle
  */
-import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v20';
-import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v20';
-import { appState, isRidePinned } from '../state.js?v=20261228v20';
-import { getEl, setText } from '../utils/dom.js?v=20261228v20';
-import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v20';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v20';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v20';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v20';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v20';
-import { checkWaitAlerts, showResortToast } from '../ui/alerts.js?v=20261228v20';
-import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v20';
+import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v21';
+import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v21';
+import { getHomeResort } from '../config/resorts.js?v=20261228v21';
+import { appState, isRidePinned, saveSettings } from '../state.js?v=20261228v21';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v21';
+import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v21';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v21';
+import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v21';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v21';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v21';
+import { checkWaitAlerts, showResortToast } from '../ui/alerts.js?v=20261228v21';
+import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v21';
+import { playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v21';
 
 let resortCycleTimer = null;
 let tickerTimer = null;
@@ -104,6 +106,73 @@ function applyResortParkText(park, data) {
   }
 }
 
+export function renderHotelGuidePanel() {
+  const park = PARKS[appState.resortParkIdx] || PARKS[0];
+  const data = appState.parkDataCache[park.id];
+  const rides = data?.rides || SAMPLE_RIDES[park.id] || [];
+  const w = weatherCache[park.region] || weatherCache.orl;
+
+  setText('guideWeatherMini', `${w.icon} ${w.temp}°F • ${w.cond} (${w.rain}% rain)`);
+
+  const hrsEl = getEl('guideHoursList');
+  if (hrsEl) {
+    hrsEl.innerHTML = PARKS.map((p, idx) => {
+      const active = idx === appState.resortParkIdx;
+      const hrs = appState.parkDataCache[p.id]?.hours || p.defaultHours;
+      return `
+        <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg text-[11px] ${
+          active ? 'bg-[#F5C542]/20 border border-[#F5C542]/50 text-white' : 'bg-white/5 text-blue-100/90'
+        }">
+          <span class="font-bold truncate">${p.icon} ${escapeHtml(p.short)}</span>
+          <span class="font-extrabold text-[#F5C542] shrink-0 tabular-nums">${escapeHtml(hrs)}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const waitsEl = getEl('guideWaitsList');
+  if (waitsEl) {
+    const open = rides
+      .filter((r) => r.status === 'OPERATING' && typeof r.wait === 'number')
+      .sort((a, b) => {
+        const ap = isRidePinned(park.id, a.name) ? 1 : 0;
+        const bp = isRidePinned(park.id, b.name) ? 1 : 0;
+        if (ap !== bp) return bp - ap;
+        return b.wait - a.wait;
+      })
+      .slice(0, 4);
+    waitsEl.innerHTML = open.map((r) => {
+      const pinned = isRidePinned(park.id, r.name);
+      const badgeCls = r.wait <= 25 ? 'text-emerald-300' : r.wait <= 55 ? 'text-amber-300' : 'text-rose-300';
+      return `
+        <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-white/5 text-[11px]">
+          <span class="font-semibold text-white truncate">${pinned ? '★ ' : ''}${escapeHtml(r.name)}</span>
+          <span class="font-black ${badgeCls} shrink-0 tabular-nums">${r.wait}m</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const home = getHomeResort(appState.settings.homeResort);
+  setText('guideTipText', home.tip || `${park.short} Tonight: ${park.specialEvent}`);
+}
+
+export function applyHotelGuideMode() {
+  const on = Boolean(appState.settings.hotelGuideMode);
+  const guidePanel = getEl('resortHotelGuide');
+  const weatherCard = getEl('resortWeatherCard');
+  const btn = getEl('resortGuideBtn');
+
+  if (guidePanel) guidePanel.classList.toggle('hidden', !on);
+  if (weatherCard) weatherCard.classList.toggle('hidden', on);
+  if (btn) {
+    btn.className = on
+      ? 'tv-focusable px-3 py-1.5 rounded-full bg-[#F5C542] text-[#050d24] border border-[#F5C542] text-[11px] sm:text-xs font-extrabold tracking-wider flex items-center gap-1 cursor-pointer shadow-[0_0_14px_rgba(245,197,66,0.5)]'
+      : 'tv-focusable px-3 py-1.5 rounded-full bg-black/40 hover:bg-black/60 border border-white/25 text-[11px] sm:text-xs font-semibold tracking-wider text-white flex items-center gap-1 cursor-pointer';
+  }
+  if (on) renderHotelGuidePanel();
+}
+
 export async function showResortPark(idx, animate = true) {
   appState.resortParkIdx = (idx + PARKS.length) % PARKS.length;
   const park = PARKS[appState.resortParkIdx];
@@ -130,6 +199,7 @@ export async function showResortPark(idx, animate = true) {
   };
   const reveal = (d) => {
     applyResortParkText(park, d);
+    renderHotelGuidePanel();
     requestAnimationFrame(() => textEls.forEach((el) => el.classList.remove('fading')));
   };
   if (animate) setTimeout(() => reveal(initialData), 140);
@@ -141,6 +211,7 @@ export async function showResortPark(idx, animate = true) {
   if (PARKS[appState.resortParkIdx].id === park.id) {
     applyResortParkText(park, liveData);
     renderResortTicker(false);
+    renderHotelGuidePanel();
   }
 }
 
@@ -169,8 +240,15 @@ export function initResortView() {
     restartResortCycleTimer();
   });
   getEl('resortFinaleBtn')?.addEventListener('click', () => {
+    playHarpGlissando();
     triggerFireworksFinale(15000);
     showResortToast('🎆 FIREWORKS FINALE', 'Enjoy a 15-second Disney Resort Fireworks Finale!', 5500);
   });
+  getEl('resortGuideBtn')?.addEventListener('click', () => {
+    const next = !Boolean(appState.settings.hotelGuideMode);
+    saveSettings({ hotelGuideMode: next });
+    applyHotelGuideMode();
+  });
+  applyHotelGuideMode();
   startResortTicker();
 }

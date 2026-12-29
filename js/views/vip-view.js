@@ -2,10 +2,11 @@
  * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
  * Riverside Audio Level & 2-Screen Multiview
  */
-import { PARKS } from '../config/parks.js?v=20261228v20';
-import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v20';
-import { appState, saveSettings } from '../state.js?v=20261228v20';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v20';
+import { PARKS } from '../config/parks.js?v=20261228v21';
+import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v21';
+import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v21';
+import { appState, saveSettings } from '../state.js?v=20261228v21';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v21';
 import {
   mainStreetEngine,
   getMasterVolume,
@@ -16,13 +17,20 @@ import {
   setMusicMood,
   setSleepTimer,
   updateSleepTimerUI
-} from '../audio/audio-manager.js?v=20261228v20';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v20';
-import { restartResortCycleTimer } from './resort-view.js?v=20261228v20';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v20';
-import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v20';
-import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v20';
-import { replayMonorailSplash } from '../ui/splash.js?v=20261228v20';
+} from '../audio/audio-manager.js?v=20261228v21';
+import {
+  playHarpGlissando,
+  playSteamWhistle,
+  playFerryHorn,
+  playTrolleyBell
+} from '../audio/sfx-engine.js?v=20261228v21';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v21';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v21';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v21';
+import { normalizeSkyOverride, getSeasonLabel, resolveActiveSeason } from '../fx/sky-engine.js?v=20261228v21';
+import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v21';
+import { replayMonorailSplash } from '../ui/splash.js?v=20261228v21';
+import { showResortToast } from '../ui/alerts.js?v=20261228v21';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },
@@ -103,6 +111,8 @@ export async function renderVipMultiview() {
   if (th) th.value = appState.settings.theme || 'wdw-navy';
   const sky = getEl('vipSkyPreviewSelect');
   if (sky) sky.value = normalizeSkyOverride(appState.settings.skyOverride);
+  const seas = getEl('vipSeasonSelect');
+  if (seas) seas.value = appState.settings.seasonOverride || 'auto';
 
   const hrs = getEl('vipHoursList');
   if (hrs) {
@@ -257,6 +267,110 @@ export function initVipView() {
 
   getEl('vipReplayMonorailBtn')?.addEventListener('click', () => {
     replayMonorailSplash();
+  });
+
+  // Seasonal & Holiday Magic selector
+  const seasonSel = getEl('vipSeasonSelect');
+  if (seasonSel) {
+    seasonSel.value = appState.settings.seasonOverride || 'auto';
+    seasonSel.addEventListener('change', (e) => {
+      saveSettings({ seasonOverride: e.target.value });
+      refreshResortSky(true);
+      const active = resolveActiveSeason();
+      const lbl = getSeasonLabel(active) || 'Standard Magic';
+      showResortToast('🎄 SEASONAL MAGIC', `Now showing: ${lbl}`, 4200);
+    });
+  }
+
+  // Park Chimes & Sound Easter Eggs toggle + Test Sound button
+  let testSfxIdx = 0;
+  getEl('vipSfxToggleBtn')?.addEventListener('click', () => {
+    const next = appState.settings.soundEffects === false;
+    saveSettings({ soundEffects: next });
+    applySettingsUI();
+    if (next) playHarpGlissando();
+  });
+  getEl('vipTestSfxBtn')?.addEventListener('click', () => {
+    const fns = [
+      { fn: playHarpGlissando, label: '✨ Golden Disney Harp Chime' },
+      { fn: playSteamWhistle, label: '🚂 WDW Railroad Steam Whistle' },
+      { fn: playFerryHorn, label: '🚢 Seven Seas & Sassagoula Ferry Horn' },
+      { fn: playTrolleyBell, label: '🚋 Red Car Trolley Brass Bell' }
+    ];
+    const pick = fns[testSfxIdx % fns.length];
+    testSfxIdx++;
+    if (appState.settings.soundEffects === false) {
+      saveSettings({ soundEffects: true });
+      applySettingsUI();
+    }
+    pick.fn();
+    showResortToast('🔊 PARK SOUND EASTER EGG', pick.label, 3800);
+  });
+
+  // 🎲 Spin the Disney Magic Wheel Game
+  let wheelCategory = 'all';
+  let wheelSpinning = false;
+  let lastWheelTitle = '';
+
+  const updateWheelCatButtons = () => {
+    document.querySelectorAll('.wheel-cat-btn').forEach((btn) => {
+      const active = btn.dataset.wheelCat === wheelCategory;
+      btn.className = active
+        ? 'wheel-cat-btn tv-focusable px-3 py-1 rounded-lg bg-[#F5C542] text-[#050d24] font-extrabold text-xs cursor-pointer'
+        : 'wheel-cat-btn tv-focusable px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-bold text-xs cursor-pointer';
+    });
+  };
+  document.querySelectorAll('.wheel-cat-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      wheelCategory = btn.dataset.wheelCat || 'all';
+      updateWheelCatButtons();
+    });
+  });
+
+  const renderWheelPick = (item, isFinal = false) => {
+    setText('wheelResultIcon', item.icon);
+    setText('wheelResultPark', item.park);
+    setText('wheelResultTitle', item.title);
+    setText('wheelResultDetail', item.detail);
+    const card = getEl('wheelResultCard');
+    if (card) {
+      card.classList.toggle('border-[#F5C542]', isFinal);
+      card.classList.toggle('border-white/15', !isFinal);
+    }
+  };
+
+  getEl('wheelSpinBtn')?.addEventListener('click', () => {
+    if (wheelSpinning) return;
+    const pool = wheelCategory === 'all'
+      ? MAGIC_WHEEL_ITEMS
+      : MAGIC_WHEEL_ITEMS.filter((i) => i.cat === wheelCategory);
+    if (!pool.length) return;
+
+    wheelSpinning = true;
+    const btn = getEl('wheelSpinBtn');
+    if (btn) btn.textContent = '✨ Spinning Magic...';
+
+    let step = 0;
+    const totalSteps = 14;
+    const tick = () => {
+      step++;
+      let pick = pool[Math.floor(Math.random() * pool.length)];
+      if (step === totalSteps && pool.length > 1 && pick.title === lastWheelTitle) {
+        pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+      }
+      renderWheelPick(pick, step === totalSteps);
+      if (step < totalSteps) {
+        const delay = 52 + step * step * 1.05;
+        setTimeout(tick, delay);
+      } else {
+        wheelSpinning = false;
+        lastWheelTitle = pick.title;
+        if (btn) btn.textContent = '🎲 Spin Again!';
+        playHarpGlissando();
+        showResortToast('🎲 MAGIC WHEEL PICK', `${pick.icon} ${pick.title}`, 4800);
+      }
+    };
+    tick();
   });
 
   // Cozy Sleep Timer buttons (Off / 30m / 60m / 90m)

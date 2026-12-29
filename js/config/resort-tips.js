@@ -1,9 +1,10 @@
 /**
  * Classic Disney Resort TV Ticker Messages, WDW Trivia & Personalized Countdown Callouts
  */
-import { PARKS, SAMPLE_RIDES } from './parks.js?v=20261228v20';
-import { appState, isRidePinned, getDefaultDateStr } from '../state.js?v=20261228v20';
-import { weatherCache } from '../services/weather.js?v=20261228v20';
+import { PARKS, SAMPLE_RIDES } from './parks.js?v=20261228v21';
+import { getHomeResort } from './resorts.js?v=20261228v21';
+import { appState, isRidePinned, getDefaultDateStr } from '../state.js?v=20261228v21';
+import { weatherCache } from '../services/weather.js?v=20261228v21';
 
 const STATIC_RESORT_TIPS = [
   { tag: 'TRANSPORT', text: 'Walt Disney World Monorail Resort Loop operates from 30 min before Early Entry until 1 hr after park close.' },
@@ -67,6 +68,14 @@ export function buildResortTickerItems() {
     tag: 'WEATHER',
     text: `${w.loc}: Currently ${w.temp}°F & ${w.cond} (High ${w.hi}° / Low ${w.lo}° • ${w.rain}% rain chance)`
   });
+
+  const home = getHomeResort(appState.settings.homeResort);
+  if (home.tip) {
+    items.push({
+      tag: 'HOME RESORT',
+      text: home.tip
+    });
+  }
 
   const tipOffset = appState.resortParkIdx % STATIC_RESORT_TIPS.length;
   items.push(STATIC_RESORT_TIPS[tipOffset]);

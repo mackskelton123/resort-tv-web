@@ -20,9 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v17" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v17" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v17" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v21" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v21" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v21" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -101,9 +101,9 @@
   <!-- ====================================================================== -->
   <header class="resort-header relative z-40 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4 shrink-0 shadow-xl">
     <!-- Left: Personalized Welcome (Click for Hidden Mickey Star Constellation Easter Egg!) -->
-    <div class="min-w-0 shrink-0 max-w-[180px] sm:max-w-[230px]">
-      <div class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-200/75 leading-tight">
-        WELCOME
+    <div class="min-w-0 shrink-0 max-w-[180px] sm:max-w-[235px]">
+      <div id="headerWelcomeLabel" class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5C542]/90 leading-tight truncate">
+        WELCOME HOME • PORT ORLEANS – RIVERSIDE
       </div>
       <div id="headerFamilyName" class="text-sm sm:text-lg lg:text-xl font-extrabold text-white tracking-tight leading-tight truncate cursor-pointer hover:text-[#F5C542] transition-colors" title="Click for a Hidden Mickey sky surprise!">
         Kenzie &amp; Nik
@@ -265,6 +265,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="resortGuideBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-full bg-black/40 hover:bg-black/60 border border-white/25 text-[11px] sm:text-xs font-semibold tracking-wider text-white flex items-center gap-1 cursor-pointer" title="Toggle Classic Disney Hotel TV Split-Guide">
+              <span>🖥️</span>
+              <span>GUIDE</span>
+            </button>
             <button id="resortFinaleBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-full bg-[#F5C542]/20 hover:bg-[#F5C542]/35 border border-[#F5C542]/60 text-[11px] sm:text-xs font-extrabold tracking-wider text-[#F5C542] flex items-center gap-1 cursor-pointer" title="Launch 15-Second Fireworks Finale">
               <span>🎆</span>
               <span>FINALE</span>
@@ -332,6 +336,28 @@
                 <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200/75 font-semibold">Rain</div>
                 <div id="rwRain" class="text-xs sm:text-sm font-extrabold text-sky-300 mt-0.5">15%</div>
               </div>
+            </div>
+          </div>
+
+          <!-- Classic Disney Hotel TV Split-Guide Sidebar (Toggled via 🖥️ GUIDE) -->
+          <div id="resortHotelGuide" class="hidden w-full max-w-md md:w-[360px] lg:w-[400px] bg-[#05102b]/92 border-2 border-[#F5C542]/50 rounded-2xl p-3 sm:p-3.5 shadow-2xl shrink-0 space-y-2">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-white/15">
+              <span class="text-[10px] font-black uppercase tracking-[0.18em] text-[#F5C542]">🖥️ Resort Live TV Guide</span>
+              <span id="guideWeatherMini" class="text-[10px] font-bold text-blue-100 truncate">⛅ 74°F • Partly Cloudy</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2">
+              <div>
+                <div class="text-[9px] font-extrabold uppercase tracking-wider text-blue-200/75 mb-1">Today's Park Hours</div>
+                <div id="guideHoursList" class="grid grid-cols-1 gap-1"></div>
+              </div>
+              <div>
+                <div class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-300/85 mb-1">Top &amp; Pinned Waits</div>
+                <div id="guideWaitsList" class="grid grid-cols-1 gap-1"></div>
+              </div>
+            </div>
+            <div class="pt-1.5 border-t border-white/10 space-y-1">
+              <div id="guideNextShowText" class="text-[10px] font-extrabold text-[#F5C542] truncate">✨ Next in Orlando: Loading...</div>
+              <div id="guideTipText" class="text-[10px] text-blue-100/80 leading-snug line-clamp-2">Welcome home to Disney Resort TV!</div>
             </div>
           </div>
         </div>
@@ -545,6 +571,7 @@
             <button type="button" data-subtab="rides" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-extrabold bg-[#F5C542] text-[#081633] cursor-pointer">🎢 Rides</button>
             <button type="button" data-subtab="best" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">✨ Best Now</button>
             <button type="button" data-subtab="shows" id="parksShowsCount" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">🎭 Shows</button>
+            <button type="button" data-subtab="dining" id="parksDiningCount" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">🥨 Dining</button>
             <button type="button" data-subtab="pinned" id="parksPinnedCount" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">★ Pinned</button>
           </div>
           <input id="parksSearchInput" type="text" placeholder="Filter..." class="tv-focusable w-28 sm:w-40 px-3 py-1.5 rounded-xl bg-[#081633]/90 border border-white/20 text-white text-xs sm:text-sm placeholder-blue-200/50" />
@@ -854,6 +881,59 @@
             <button type="button" data-sleep="90" class="vip-sleep-btn tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-blue-100 font-bold text-xs cursor-pointer">90 min</button>
           </div>
         </div>
+
+        <!-- Seasonal & Holiday Magic + Park Chimes & Sound Easter Eggs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-white/10">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="vipSeasonSelect" class="text-xs font-extrabold uppercase tracking-wider text-amber-200">🎄 Season Magic:</label>
+            <select id="vipSeasonSelect" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#050e24] border border-white/20 text-white text-xs font-bold cursor-pointer">
+              <option value="auto">✨ Auto by Calendar</option>
+              <option value="winter">❄️ Winter Snoap Snowfall</option>
+              <option value="halloween">🍂 Halloween Autumn Leaves</option>
+              <option value="spring">🌸 Spring Flower &amp; Garden Petals</option>
+              <option value="festive">🎆 Celebration Fireworks &amp; Sparkle</option>
+              <option value="none">Standard (No Seasonal Overlay)</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="vipSfxToggleBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-bold text-xs cursor-pointer">
+              🔔 Park Chimes &amp; Whistles: ON
+            </button>
+            <button id="vipTestSfxBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-blue-100 font-bold text-xs cursor-pointer">
+              🚂 Test Park Sound
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🎲 Spin the Disney Magic Wheel Interactive Game -->
+      <div class="relative z-10 bg-[#081633]/92 border border-[#F5C542]/45 rounded-2xl p-4 sm:p-5 shrink-0 space-y-3 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F5C542]">Family Park Challenge Game</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">🎲 Spin the Disney Magic Wheel</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 bg-[#050e24] border border-white/15 rounded-xl p-1">
+            <button type="button" data-wheel-cat="all" class="wheel-cat-btn tv-focusable px-3 py-1 rounded-lg bg-[#F5C542] text-[#050d24] font-extrabold text-xs cursor-pointer">✨ All</button>
+            <button type="button" data-wheel-cat="rides" class="wheel-cat-btn tv-focusable px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-bold text-xs cursor-pointer">🎢 Rides</button>
+            <button type="button" data-wheel-cat="snacks" class="wheel-cat-btn tv-focusable px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-bold text-xs cursor-pointer">🥨 Snacks</button>
+            <button type="button" data-wheel-cat="moments" class="wheel-cat-btn tv-focusable px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-bold text-xs cursor-pointer">✨ Moments</button>
+          </div>
+        </div>
+
+        <div id="wheelResultCard" class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#050e24]/90 border-2 border-white/15 rounded-2xl p-4 transition-all">
+          <div class="flex items-center gap-3.5 min-w-0 text-center sm:text-left flex-col sm:flex-row">
+            <div id="wheelResultIcon" class="w-14 h-14 rounded-2xl bg-[#F5C542]/15 border border-[#F5C542]/45 flex items-center justify-center text-3xl shrink-0">🎲</div>
+            <div class="min-w-0">
+              <div id="wheelResultPark" class="text-[10px] font-black uppercase tracking-[0.2em] text-[#F5C542]">Walt Disney World &amp; Disneyland</div>
+              <div id="wheelResultTitle" class="text-base sm:text-lg font-extrabold text-white leading-snug mt-0.5">Ready to pick your next magical adventure?</div>
+              <div id="wheelResultDetail" class="text-xs sm:text-sm text-blue-200/80 mt-0.5">Choose a category above and tap Spin for a fun ride, iconic snack, or cozy resort moment!</div>
+            </div>
+          </div>
+          <button id="wheelSpinBtn" type="button" class="tv-focusable shrink-0 px-5 py-3 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#050d24] font-black text-sm tracking-wide cursor-pointer shadow-[0_0_20px_rgba(245,197,66,0.35)]">
+            🎲 Spin Magic Wheel!
+          </button>
+        </div>
       </div>
 
       <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[240px]">
@@ -923,9 +1003,27 @@
         <button id="closeSettingsX" type="button" class="tv-focusable p-2 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close">✕</button>
       </div>
       <form id="settingsForm" class="mt-5 space-y-4">
-        <div>
-          <label for="setFamilyName" class="block text-sm font-semibold text-blue-100 mb-1">Welcome Name</label>
-          <input id="setFamilyName" type="text" maxlength="45" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium" placeholder="Kenzie & Nik" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="setFamilyName" class="block text-sm font-semibold text-blue-100 mb-1">Welcome Name</label>
+            <input id="setFamilyName" type="text" maxlength="45" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium" placeholder="Kenzie & Nik" />
+          </div>
+          <div>
+            <label for="setHomeResort" class="block text-sm font-semibold text-blue-100 mb-1">🏨 Home Resort Banner</label>
+            <select id="setHomeResort" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+              <option value="por">Port Orleans – Riverside</option>
+              <option value="pofq">Port Orleans – French Quarter</option>
+              <option value="poly">Polynesian Village Resort</option>
+              <option value="gf">Grand Floridian Resort &amp; Spa</option>
+              <option value="contemp">Contemporary Resort</option>
+              <option value="wl">Wilderness Lodge</option>
+              <option value="akl">Animal Kingdom Lodge</option>
+              <option value="bw">BoardWalk Inn</option>
+              <option value="riv">Disney's Riviera Resort</option>
+              <option value="dlh">Disneyland Hotel</option>
+              <option value="none">Classic Welcome (No Resort)</option>
+            </select>
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -1014,6 +1112,26 @@
             <select id="setShowCharacters" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
               <option value="on">On (Enjoying Parks &amp; Resorts)</option>
               <option value="off">Off (Empty Scenery Only)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="setSeasonOverride" class="block text-sm font-semibold text-blue-100 mb-1">🎄 Seasonal &amp; Holiday Magic</label>
+            <select id="setSeasonOverride" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+              <option value="auto">Auto by Calendar (Default)</option>
+              <option value="winter">❄️ Winter Snoap Snowfall</option>
+              <option value="halloween">🍂 Halloween Autumn Leaves</option>
+              <option value="spring">🌸 Spring Flower &amp; Garden Petals</option>
+              <option value="festive">🎆 Celebration Fireworks &amp; Sparkle</option>
+              <option value="none">Standard (Off)</option>
+            </select>
+          </div>
+          <div>
+            <label for="setSoundEffects" class="block text-sm font-semibold text-blue-100 mb-1">🔔 Park Chimes &amp; Whistles</label>
+            <select id="setSoundEffects" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+              <option value="on">On (Chimes, Train &amp; Ferry Horns)</option>
+              <option value="off">Off (Music Only)</option>
             </select>
           </div>
         </div>
@@ -1130,6 +1248,6 @@
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v20"></script>
+  <script type="module" src="./js/main.js?v=20261228v21"></script>
 </body>
 </html>

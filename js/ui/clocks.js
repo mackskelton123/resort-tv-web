@@ -2,12 +2,12 @@
  * Live Clocks (Local + Orlando ET), Vacation Countdown, Disney Trip Milestones,
  * and Live Orlando Nighttime Spectacular Countdown
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v20';
-import { appState, getDefaultDateStr } from '../state.js?v=20261228v20';
-import { getEl, setText } from '../utils/dom.js?v=20261228v20';
-import { checkTopOfHourFinale } from './alerts.js?v=20261228v20';
-import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v20';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v20';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v21';
+import { appState, getDefaultDateStr } from '../state.js?v=20261228v21';
+import { getEl, setText } from '../utils/dom.js?v=20261228v21';
+import { checkTopOfHourFinale } from './alerts.js?v=20261228v21';
+import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v21';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v21';
 
 function formatShortDate(dateObj) {
   return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -101,12 +101,16 @@ function updateTerraceNextShow(now) {
   });
 
   if (liveShow) {
-    setText('terraceNextShowBadge', `🎆 LIVE IN ORLANDO NOW: ${liveShow.title}`);
+    const liveStr = `🎆 LIVE IN ORLANDO NOW: ${liveShow.title}`;
+    setText('terraceNextShowBadge', liveStr);
+    setText('guideNextShowText', liveStr);
   } else if (best) {
     const hrs = Math.floor(bestDiff / 60);
     const mins = bestDiff % 60;
     const eta = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
-    setText('terraceNextShowBadge', `✨ Next in Orlando: ${best.title} in ${eta}`);
+    const nextStr = `✨ Next in Orlando: ${best.title} in ${eta}`;
+    setText('terraceNextShowBadge', nextStr);
+    setText('guideNextShowText', nextStr);
   }
 }
 

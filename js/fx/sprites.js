@@ -2,7 +2,7 @@
  * Pre-Rendered Offscreen Sprite Atlas (ZERO Per-Frame Gradient Allocations)
  * Eliminates canvas pixelation, blocky triangles & flat rectangles while staying 100% GPU-fast on Google TV.
  */
-const FIREWORK_COLORS = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff', '#F5C542'];
+const FIREWORK_COLORS = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff', '#F5C542', '#ef4444', '#f97316'];
 
 let atlas = null;
 
@@ -200,6 +200,65 @@ function makeMistBandSprite() {
   return c;
 }
 
+function makeSnowflakeSprite(size = 28) {
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const h = size / 2;
+  const g = ctx.createRadialGradient(h, h, 0, h, h, h);
+  g.addColorStop(0, 'rgba(255,255,255,0.96)');
+  g.addColorStop(0.42, 'rgba(224,242,254,0.62)');
+  g.addColorStop(1, 'rgba(224,242,254,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  return c;
+}
+
+function makePetalSprite(size = 24) {
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const h = size / 2;
+  ctx.save();
+  ctx.translate(h, h);
+  ctx.rotate(-0.45);
+  const g = ctx.createRadialGradient(-2, -2, 1, 0, 0, h * 0.8);
+  g.addColorStop(0, 'rgba(255,241,242,0.95)');
+  g.addColorStop(0.55, 'rgba(249,168,212,0.85)');
+  g.addColorStop(1, 'rgba(244,114,182,0.1)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, h * 0.65, h * 0.36, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  return c;
+}
+
+function makeLeafSprite(size = 26) {
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const h = size / 2;
+  ctx.save();
+  ctx.translate(h, h);
+  ctx.rotate(0.4);
+  const g = ctx.createLinearGradient(-h * 0.7, -h * 0.4, h * 0.7, h * 0.4);
+  g.addColorStop(0, 'rgba(251,191,36,0.92)');
+  g.addColorStop(0.55, 'rgba(234,88,12,0.88)');
+  g.addColorStop(1, 'rgba(154,52,18,0.80)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(-h * 0.72, 0);
+  ctx.quadraticCurveTo(0, -h * 0.56, h * 0.72, 0);
+  ctx.quadraticCurveTo(0, h * 0.56, -h * 0.72, 0);
+  ctx.fill();
+  ctx.restore();
+  return c;
+}
+
 function hexToRgba(hex, alpha) {
   const clean = hex.replace('#', '');
   const n = parseInt(clean, 16);
@@ -230,7 +289,10 @@ export function getFxAtlas() {
     cloudWarm: makeCloudSprite([255, 228, 196], [198, 128, 138]),
     cloudStorm: makeCloudSprite([118, 134, 168], [38, 48, 76]),
     lightningGlow: makeOrbSprite(260, 'rgba(239,246,255,0.88)', 'rgba(147,197,253,0.38)', 'rgba(96,165,250,0.08)'),
-    mistBand: makeMistBandSprite()
+    mistBand: makeMistBandSprite(),
+    snowflake: makeSnowflakeSprite(28),
+    petal: makePetalSprite(24),
+    leaf: makeLeafSprite(26)
   };
   return atlas;
 }

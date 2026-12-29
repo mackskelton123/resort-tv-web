@@ -210,36 +210,121 @@ export function buildMonorailUnit(stripe = '#dc2626', accent = '#991b1b', yTrack
 /* ========================================================================== */
 /* 2. 3D CONVERGING-PERSPECTIVE DISNEY SKYLINER (DEPTH SCALING + SWAY)        */
 /* ========================================================================== */
-function build3DSkylinerCabin(baseUid, colorKey, sideShade, trimColor, animClass) {
+function buildSkylinerCharacterWrap(wrapType) {
+  if (wrapType === 'mickey') {
+    // Classic Red Mickey & Minnie Skyliner Gondola Wrap!
+    return `
+      <!-- Mickey & Minnie Silhouettes Looking Out the Gondola Windows -->
+      <g opacity="0.92">
+        <!-- Left Window: Mickey Mouse -->
+        <circle cx="-17.5" cy="36.5" r="2.7" fill="#0f172a" />
+        <circle cx="-11.5" cy="36.5" r="2.7" fill="#0f172a" />
+        <circle cx="-14.5" cy="40.5" r="4.1" fill="#0f172a" />
+        <ellipse cx="-14.5" cy="41.5" rx="3.1" ry="2.5" fill="#f3cfa8" />
+        <ellipse cx="-14.5" cy="47.2" rx="4.6" ry="2.4" fill="#dc2626" />
+        <!-- Right Window: Minnie Mouse with Classic Red Bow -->
+        <circle cx="9.2" cy="36.8" r="2.6" fill="#0f172a" />
+        <circle cx="15.2" cy="36.8" r="2.6" fill="#0f172a" />
+        <circle cx="12.2" cy="40.8" r="3.9" fill="#0f172a" />
+        <ellipse cx="12.2" cy="41.8" rx="2.9" ry="2.3" fill="#f5d4b2" />
+        <polygon points="12.2,36.6 8.8,34.4 9.2,37.8" fill="#ef4444" />
+        <polygon points="12.2,36.6 15.6,34.4 15.2,37.8" fill="#ef4444" />
+        <circle cx="12.2" cy="36.6" r="1.1" fill="#fef08a" />
+      </g>
+      <!-- Lower Wrap Vinyl Graphics: Polka Dots & Classic Mickey Emblem -->
+      <g fill="#fef3c7" opacity="0.82">
+        <circle cx="-16" cy="56.5" r="1.6" /><circle cx="-9" cy="60.5" r="1.3" />
+        <circle cx="10" cy="56.5" r="1.5" /><circle cx="16.5" cy="60" r="1.3" />
+        <!-- Center Gold Mickey Head Emblem -->
+        <circle cx="-2.4" cy="55.2" r="2.1" fill="#F5C542" />
+        <circle cx="2.4" cy="55.2" r="2.1" fill="#F5C542" />
+        <circle cx="0" cy="58.4" r="3.3" fill="#F5C542" />
+      </g>
+    `;
+  }
+
+  if (wrapType === 'donald') {
+    // Classic Royal Blue Donald & Daisy Skyliner Gondola Wrap!
+    return `
+      <!-- Donald & Daisy Looking Out the Gondola Windows -->
+      <g opacity="0.92">
+        <!-- Left Window: Donald Duck in Sailor Cap -->
+        <circle cx="-14.5" cy="41.2" r="4.0" fill="#f8fafc" />
+        <ellipse cx="-11.5" cy="42.4" rx="2.6" ry="1.3" fill="#f59e0b" />
+        <ellipse cx="-15" cy="37.2" rx="3.8" ry="1.8" fill="#2563eb" transform="rotate(-10 -15 37.2)" />
+        <rect x="-18.5" y="45.2" width="8" height="3.6" rx="1.5" fill="#1d4ed8" />
+        <!-- Right Window: Daisy Duck with Pink Bow -->
+        <circle cx="12.2" cy="41.4" r="3.8" fill="#f8fafc" />
+        <ellipse cx="9.4" cy="42.5" rx="2.3" ry="1.2" fill="#f59e0b" />
+        <polygon points="12.2,37.2 8.8,35.2 9.4,38.4" fill="#ec4899" />
+        <polygon points="12.2,37.2 15.6,35.2 15.0,38.4" fill="#ec4899" />
+        <rect x="8.2" y="45.4" width="8" height="3.4" rx="1.5" fill="#a855f7" />
+      </g>
+      <!-- Lower Wrap Vinyl Graphics: Nautical Gold Star & Ribbon Stripes -->
+      <path d="M-20,57 Q-10,53 0,57 Q10,61 20,57" stroke="#bae6fd" stroke-width="1.6" fill="none" opacity="0.78" />
+      <circle cx="0" cy="58" r="2.8" fill="#F5C542" opacity="0.9" />
+    `;
+  }
+
+  // Classic Gold Goofy & Pluto Skyliner Gondola Wrap!
+  return `
+    <!-- Goofy & Pluto Looking Out the Gondola Windows -->
+    <g opacity="0.92">
+      <!-- Left Window: Goofy in Tall Green Hat -->
+      <path d="M-18,38.5 L-11,38.5 L-12.5,33.5 L-16.5,33.5 Z" fill="#16a34a" />
+      <circle cx="-14.5" cy="41.8" r="3.7" fill="#0f172a" />
+      <ellipse cx="-12.5" cy="43" rx="2.8" ry="1.9" fill="#f3cfa8" />
+      <rect x="-18.2" y="45.5" width="7.5" height="3.3" rx="1.2" fill="#ea580c" />
+      <!-- Right Window: Pluto with Floppy Ears & Green Collar -->
+      <circle cx="12" cy="41.5" r="3.8" fill="#facc15" />
+      <ellipse cx="15" cy="42.4" rx="2.5" ry="1.5" fill="#facc15" />
+      <circle cx="17" cy="42" r="1.0" fill="#0f172a" />
+      <path d="M9.2,40 Q7.5,44 9.2,46.5" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round" />
+      <rect x="8.8" y="45.2" width="7" height="2.2" rx="1" fill="#16a34a" />
+    </g>
+    <!-- Lower Wrap Vinyl Graphics: Playful Paw Prints & Starburst -->
+    <g fill="#fffbeb" opacity="0.82">
+      <circle cx="-13" cy="58.5" r="2.3" /><circle cx="-15.5" cy="55.5" r="1.1" /><circle cx="-12.5" cy="54.8" r="1.1" /><circle cx="-10" cy="55.8" r="1.1" />
+      <circle cx="12" cy="58.5" r="2.3" /><circle cx="9.5" cy="55.5" r="1.1" /><circle cx="12.5" cy="54.8" r="1.1" /><circle cx="15" cy="55.8" r="1.1" />
+    </g>
+  `;
+}
+
+function build3DSkylinerCabin(baseUid, colorKey, sideShade, trimColor, animClass, wrapType) {
   return `
     <g class="${animClass}">
       <g class="anim-cabin-sway">
-        <!-- 3D Grip Clamp on Haul Cable -->
-        <rect x="-9" y="-3.5" width="18" height="7" rx="2" fill="#1e293b" stroke="#94a3b8" stroke-width="1" />
-        <!-- Curved 3D Steel Hanger Arm -->
-        <path d="M0,3 L0,17 Q0,24 -4,28 L0,31" stroke="#334155" stroke-width="3.6" fill="none" stroke-linecap="round" />
-        <path d="M1.5,3 L1.5,17 Q1.5,24 -2.5,28" stroke="#94a3b8" stroke-width="1" fill="none" opacity="0.55" />
-        <!-- 3D Roof Pod & Ventilation Housing -->
-        <polygon points="-15,28 -11,24 15,24 19,28" fill="#e2e8f0" stroke="#334155" stroke-width="1" />
+        <g transform="scale(1.16)">
+          <!-- 3D Grip Clamp on Haul Cable -->
+          <rect x="-9" y="-3.5" width="18" height="7" rx="2" fill="#1e293b" stroke="#94a3b8" stroke-width="1" />
+          <!-- Curved 3D Steel Hanger Arm -->
+          <path d="M0,3 L0,17 Q0,24 -4,28 L0,31" stroke="#334155" stroke-width="3.6" fill="none" stroke-linecap="round" />
+          <path d="M1.5,3 L1.5,17 Q1.5,24 -2.5,28" stroke="#94a3b8" stroke-width="1" fill="none" opacity="0.55" />
+          <!-- 3D Roof Pod & Ventilation Housing -->
+          <polygon points="-15,28 -11,24 15,24 19,28" fill="#e2e8f0" stroke="#334155" stroke-width="1" />
 
-        <!-- 3D Shaded Right Depth Facet (Gives true volumetric thickness!) -->
-        <path d="M17,29 L26,26 Q32,27 32,33 L34,54 Q33,63 24,65 L17,67 Z" fill="${sideShade}" stroke="#0f172a" stroke-width="1.2" />
-        <!-- Right 3D Side Glass Panel (Angled Depth Window) -->
-        <polygon points="21,34 30,32 31,47 22,49" fill="url(#${baseUid}-glass-side)" />
+          <!-- 3D Shaded Right Depth Facet (Gives true volumetric thickness!) -->
+          <path d="M17,29 L26,26 Q32,27 32,33 L34,54 Q33,63 24,65 L17,67 Z" fill="${sideShade}" stroke="#0f172a" stroke-width="1.2" />
+          <!-- Right 3D Side Glass Panel (Angled Depth Window) -->
+          <polygon points="21,34 30,32 31,47 22,49" fill="url(#${baseUid}-glass-side)" />
 
-        <!-- Main Front-Left Curved 3D Cabin Shell -->
-        <path d="M-24,33 Q-24,28 -16,28 L16,28 Q22,28 22,33 L24,55 Q24,66 14,67 L-16,67 Q-26,66 -26,55 Z" fill="url(#${baseUid}-${colorKey}-body)" stroke="#0f172a" stroke-width="1.5" />
+          <!-- Main Front-Left Curved 3D Cabin Shell -->
+          <path d="M-24,33 Q-24,28 -16,28 L16,28 Q22,28 22,33 L24,55 Q24,66 14,67 L-16,67 Q-26,66 -26,55 Z" fill="url(#${baseUid}-${colorKey}-body)" stroke="#0f172a" stroke-width="1.5" />
 
-        <!-- Recessed Warm Illuminated Panoramic Front-Side Windows -->
-        <path d="M-21,34 L18,34 L20,49 L-22,49 Z" fill="url(#${baseUid}-glass)" />
-        <line x1="-8" y1="34" x2="-9" y2="49" stroke="#1e293b" stroke-width="1.8" />
-        <line x1="6" y1="34" x2="7" y2="49" stroke="#1e293b" stroke-width="1.8" />
-        <!-- Diagonal Glass Specular Reflection -->
-        <polygon points="-18,35 -10,35 -15,48 -20,48" fill="#ffffff" opacity="0.32" />
+          <!-- Recessed Warm Illuminated Panoramic Front-Side Windows -->
+          <path d="M-21,34 L18,34 L20,49 L-22,49 Z" fill="url(#${baseUid}-glass)" />
 
-        <!-- Lower Cabin Trim & Bottom 3D Under-Bevel -->
-        <rect x="-23" y="49.5" width="45" height="2.5" fill="${trimColor}" />
-        <path d="M-20,62 L18,62 L14,67 L-16,67 Z" fill="#0f172a" opacity="0.32" />
+          <!-- Authentic Disney World Skyliner Character Wrap Artwork! -->
+          ${buildSkylinerCharacterWrap(wrapType)}
+
+          <!-- Window Mullions & Diagonal Glass Specular Reflection -->
+          <line x1="-2" y1="34" x2="-2" y2="49" stroke="#1e293b" stroke-width="1.8" />
+          <polygon points="-18,35 -10,35 -15,48 -20,48" fill="#ffffff" opacity="0.24" />
+
+          <!-- Lower Cabin Trim & Bottom 3D Under-Bevel -->
+          <rect x="-23" y="49.5" width="45" height="2.5" fill="${trimColor}" />
+          <path d="M-20,62 L18,62 L14,67 L-16,67 Z" fill="#0f172a" opacity="0.32" />
+        </g>
       </g>
     </g>
   `;
@@ -319,10 +404,10 @@ export function buildSkylinerUnit(idSuffix = 'ep', direction = 'in') {
       <line x1="-60" y1="${cableY1 - 1}" x2="1980" y2="${cableY2 - 1}" stroke="#e2e8f0" stroke-width="0.8" opacity="0.32" />
       <line x1="-60" y1="${cableY1 + (isIn ? 4 : 11)}" x2="1980" y2="${cableY2 + (isIn ? 11 : 4)}" stroke="#0f172a" stroke-width="1.5" opacity="0.4" />
 
-      <!-- 3 Volumetric 3D Skyliner Cabins Scaling Through Perspective Depth -->
-      ${build3DSkylinerCabin(uid, 'gold', '#78350f', '#fef08a', c1)}
-      ${build3DSkylinerCabin(uid, 'blue', '#1e3a8a', '#bae6fd', c2)}
-      ${build3DSkylinerCabin(uid, 'red', '#881337', '#fecdd3', c3)}
+      <!-- 3 Volumetric Character-Wrapped Disney Skyliner Cabins Scaling Through Depth -->
+      ${build3DSkylinerCabin(uid, 'gold', '#78350f', '#fef08a', c1, 'goofy')}
+      ${build3DSkylinerCabin(uid, 'blue', '#1e3a8a', '#bae6fd', c2, 'donald')}
+      ${build3DSkylinerCabin(uid, 'red', '#881337', '#fecdd3', c3, 'mickey')}
     </g>
   `;
 }
