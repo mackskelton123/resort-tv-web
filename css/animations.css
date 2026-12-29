@@ -208,3 +208,48 @@
   transform-origin: center;
   animation: rippleShimmer 3.2s ease-in-out infinite;
 }
+
+/* ====================================================================== */
+/* SENSATIONAL SIX GENTLE MICRO-ANIMATIONS (AUTO-PAUSED WHEN HIDDEN)      */
+/* ====================================================================== */
+@keyframes charSway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50%      { transform: rotate(1.4deg); }
+}
+@keyframes charWave {
+  0%, 72%, 100% { transform: rotate(0deg); }
+  78%           { transform: rotate(-14deg); }
+  84%           { transform: rotate(8deg); }
+  90%           { transform: rotate(-12deg); }
+  96%           { transform: rotate(4deg); }
+}
+@keyframes tailWag {
+  0%, 100% { transform: rotate(-12deg); }
+  50%      { transform: rotate(14deg); }
+}
+
+.anim-char-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: charSway 4.8s ease-in-out infinite;
+}
+.anim-char-sway-alt {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: charSway 5.4s ease-in-out infinite;
+  animation-delay: -2.1s;
+}
+.anim-char-wave {
+  animation: charWave 6.4s ease-in-out infinite;
+}
+.anim-char-wave-alt {
+  animation: charWave 7.6s ease-in-out infinite;
+  animation-delay: -3.2s;
+}
+.anim-tail-wag {
+  animation: tailWag 1.1s ease-in-out infinite;
+}
+
+.hide-park-characters .sensational-six-layer {
+  display: none !important;
+}

@@ -4,7 +4,7 @@
  * - Auto-pauses when tab/WebView is hidden (visibilitychange)
  * - Zero DOM layout reads inside the animation loop; resizes only on window resize or view switch
  */
-import { appState } from '../state.js?v=20261228v16';
+import { appState } from '../state.js?v=20261228v17';
 
 const MIN_FRAME_MS = 33; // ~30 fps cap
 

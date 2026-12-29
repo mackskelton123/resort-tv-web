@@ -4,8 +4,8 @@
  * - Louisiana Bayou Crickets (gentle rhythmic high-Q twilight chirps)
  * - Seven Seas Lagoon Night Breeze (soft low-frequency ocean/lagoon shimmer)
  */
-import { appState } from '../state.js?v=20261228v16';
-import { getActiveWeatherKind } from '../services/weather.js?v=20261228v16';
+import { appState } from '../state.js?v=20261228v17';
+import { getActiveWeatherKind } from '../services/weather.js?v=20261228v17';
 
 export class AmbientSoundscapeEngine {
   constructor() {

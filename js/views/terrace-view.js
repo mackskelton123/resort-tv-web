@@ -2,14 +2,15 @@
  * TERRACE View — Virtual Terrace Ambient Fireworks, Data-Driven Nighttime Spectaculars,
  * Live Orlando Countdown & Cinema Fullscreen Mode
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v16';
-import { appState } from '../state.js?v=20261228v16';
-import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v16';
-import { pauseAllBackgroundAudio, syncActiveAudio, setMusicMood } from '../audio/audio-manager.js?v=20261228v16';
-import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v16';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v16';
-import { launchInteractiveFirework } from '../fx/fireworks.js?v=20261228v16';
-import { showResortToast } from '../ui/alerts.js?v=20261228v16';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v17';
+import { appState } from '../state.js?v=20261228v17';
+import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v17';
+import { pauseAllBackgroundAudio, syncActiveAudio, setMusicMood } from '../audio/audio-manager.js?v=20261228v17';
+import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v17';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v17';
+import { launchInteractiveFirework } from '../fx/fireworks.js?v=20261228v17';
+import { buildParkCharactersSVG } from '../scenes/characters.js?v=20261228v17';
+import { showResortToast } from '../ui/alerts.js?v=20261228v17';
 
 function renderTerraceShowList() {
   const list = getEl('terraceShowList');
@@ -97,6 +98,15 @@ export function stopTerraceVideo(resumeAudio = true) {
 
 export function initTerraceView() {
   renderTerraceShowList();
+
+  const charStage = getEl('terraceCharactersStage');
+  if (charStage) {
+    charStage.innerHTML = `
+      <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="scene-transport-svg">
+        ${buildParkCharactersSVG('terrace')}
+      </svg>
+    `;
+  }
 
   getEl('terraceUrlForm')?.addEventListener('submit', (e) => {
     e.preventDefault();

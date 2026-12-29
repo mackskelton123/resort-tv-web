@@ -1,19 +1,20 @@
 /**
  * Customize Resort TV Settings Modal
  */
-import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v16';
-import { getEl, setText } from '../utils/dom.js?v=20261228v16';
-import { updateClocks } from './clocks.js?v=20261228v16';
-import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v16';
-import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v16';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v16';
-import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v16';
-import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v16';
-import { replayMonorailSplash } from './splash.js?v=20261228v16';
+import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v17';
+import { getEl, setText } from '../utils/dom.js?v=20261228v17';
+import { updateClocks } from './clocks.js?v=20261228v17';
+import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v17';
+import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v17';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v17';
+import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v17';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v17';
+import { replayMonorailSplash } from './splash.js?v=20261228v17';
 
 export function applySettingsUI() {
   const activeTheme = appState.settings.theme || 'wdw-navy';
   document.documentElement.dataset.theme = activeTheme;
+  document.documentElement.classList.toggle('hide-park-characters', appState.settings.showCharacters === false);
 
   const vipTheme = getEl('vipThemeSelect');
   if (vipTheme) vipTheme.value = activeTheme;
@@ -42,6 +43,7 @@ export function openSettings() {
   const so = getEl('setSkyOverride'); if (so) so.value = normalizeSkyOverride(appState.settings.skyOverride);
   const th = getEl('setTheme'); if (th) th.value = appState.settings.theme || 'wdw-navy';
   const mm = getEl('setMusicMood'); if (mm) mm.value = appState.settings.musicMood || 'auto';
+  const sc = getEl('setShowCharacters'); if (sc) sc.value = appState.settings.showCharacters === false ? 'off' : 'on';
   const cm = getEl('setChannelMode'); if (cm) cm.value = appState.settings.channelMode ? 'on' : 'off';
 
   const m = getEl('settingsModal');
@@ -85,7 +87,8 @@ export function initSettingsModal() {
       skyMode: getEl('setSkyMode')?.value || 'realtime',
       skyOverride: getEl('setSkyOverride')?.value || 'auto',
       theme: getEl('setTheme')?.value || 'wdw-navy',
-      musicMood: getEl('setMusicMood')?.value || 'auto'
+      musicMood: getEl('setMusicMood')?.value || 'auto',
+      showCharacters: (getEl('setShowCharacters')?.value || 'on') !== 'off'
     });
     setChannelMode(channelEnabled);
     applySettingsUI();

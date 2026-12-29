@@ -3,6 +3,8 @@
  * + True 3D Front-3/4 Sassagoula River Cruise Water Taxi sailing right down the
  *   winding Sassagoula River from the distant bayou horizon toward the viewer!
  */
+import { buildParkCharactersSVG } from './characters.js?v=20261228v17';
+
 export function buildRiversideSceneSVG() {
   return `
     <img src="./assets/scenes/riverside.jpg" alt="Port Orleans – Riverside Bayou Twilight Vista" class="scene-artwork" decoding="async" />
@@ -43,6 +45,9 @@ export function buildRiversideSceneSVG() {
         <ellipse cx="705" cy="842" rx="44" ry="5" fill="#e0f2fe" opacity="0.45" />
         <ellipse cx="708" cy="850" rx="60" ry="4" fill="#fde68a" opacity="0.28" />
       </g>
+
+      <!-- Sensational Six Enjoying Riverside Mill Pier & Magnolia Bend Mansion Gardens -->
+      ${buildParkCharactersSVG('riverside')}
 
       <!-- True 3D Front-3/4 Sassagoula River Cruise Launch Sailing Down the Winding River -->
       <g class="anim-sassagoula">
