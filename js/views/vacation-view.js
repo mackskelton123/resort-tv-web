@@ -1,12 +1,62 @@
 /**
  * VACATION View — Persistent IndexedDB Photo Slideshow (Dual-Layer Cross-Fade)
  */
-import { getEl, setText } from '../utils/dom.js?v=20261228v11';
+import { appState, toggleChecklistItem, addChecklistItem, removeChecklistItem } from '../state.js?v=20261228v12';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v12';
+import { showResortToast } from '../ui/alerts.js?v=20261228v12';
 import {
   saveVacationPhotosToDB,
   loadVacationPhotosFromDB,
   clearVacationPhotosFromDB
-} from '../services/storage.js?v=20261228v11';
+} from '../services/storage.js?v=20261228v12';
+
+const WALT_QUOTES = [
+  '“All our dreams can come true, if we have the courage to pursue them.” — Walt Disney',
+  '“To all who come to this happy place: Welcome.” — Walt Disney',
+  '“Laughter is timeless, imagination has no age, and dreams are forever.” — Walt Disney',
+  '“Disneyland will never be completed. It will continue to grow as long as there is imagination left in the world.” — Walt Disney',
+  '“It’s kind of fun to do the impossible.” — Walt Disney'
+];
+
+function renderTripChecklist() {
+  const listEl = getEl('vacChecklistItems');
+  if (!listEl) return;
+  const items = appState.settings.tripChecklist || [];
+  const doneCount = items.filter((i) => i.done).length;
+  setText('vacChecklistProgress', `${doneCount} / ${items.length} Ready`);
+
+  listEl.innerHTML = items.map((item) => `
+    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${
+      item.done ? 'bg-emerald-500/10 border-emerald-400/30' : 'bg-white/5 border-white/10'
+    }">
+      <button type="button" data-toggle-check="${escapeHtml(item.id)}" class="tv-focusable flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer">
+        <span class="shrink-0 w-5 h-5 rounded-md flex items-center justify-center text-xs font-black ${
+          item.done ? 'bg-emerald-400 text-[#050d24]' : 'border border-white/35 text-transparent'
+        }">✓</span>
+        <span class="text-xs sm:text-sm font-semibold truncate ${item.done ? 'line-through text-blue-200/55' : 'text-white'}">${escapeHtml(item.text)}</span>
+      </button>
+      <button type="button" data-del-check="${escapeHtml(item.id)}" class="tv-focusable shrink-0 text-[11px] px-1.5 py-0.5 rounded text-blue-200/50 hover:text-rose-300 hover:bg-rose-500/15 cursor-pointer" title="Remove item" aria-label="Remove item">✕</button>
+    </div>
+  `).join('');
+
+  listEl.querySelectorAll('[data-toggle-check]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const updated = toggleChecklistItem(btn.dataset.toggleCheck);
+      renderTripChecklist();
+      const allDone = updated.length > 0 && updated.every((i) => i.done);
+      if (allDone) {
+        showResortToast('🧳 TRIP CHECKLIST COMPLETE!', 'Every Disney essential is checked off — have a magical trip!', 6000);
+      }
+    });
+  });
+
+  listEl.querySelectorAll('[data-del-check]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      removeChecklistItem(btn.dataset.delCheck);
+      renderTripChecklist();
+    });
+  });
+}
 
 let vacPhotos = [];
 let vacPhotoIdx = 0;
@@ -102,4 +152,20 @@ export function initVacationView() {
   });
 
   hydrateSavedVacationPhotos().catch(() => {});
+
+  // Walt Disney Quote of the Day & Persistent Trip Prep Checklist
+  const quoteIdx = Math.floor(Date.now() / 86400000) % WALT_QUOTES.length;
+  setText('vacQuoteText', WALT_QUOTES[quoteIdx]);
+  renderTripChecklist();
+
+  getEl('vacChecklistForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = getEl('vacChecklistInput');
+    if (!inp) return;
+    if (inp.value.trim()) {
+      addChecklistItem(inp.value);
+      inp.value = '';
+      renderTripChecklist();
+    }
+  });
 }

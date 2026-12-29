@@ -3,11 +3,17 @@
  * Zero pixelation: crisp native-res transparent canvas (capped at 1280x720),
  * pre-rendered glow sprites stamped via drawImage, bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v11';
-import { getEl } from '../utils/dom.js?v=20261228v11';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v11';
+import { appState } from '../state.js?v=20261228v12';
+import { getEl } from '../utils/dom.js?v=20261228v12';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v12';
 
 const PALETTE = ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
+const interactiveLaunchers = new Map();
+
+export function launchInteractiveFirework(viewName, normX = 0.5, normY = 0.25) {
+  const fn = interactiveLaunchers.get(viewName);
+  if (fn) fn(normX, normY);
+}
 
 export function spawnMickeySparks(arr, x, y, col, scale, useAlphaKey) {
   const add = (vx, vy) => {
@@ -39,6 +45,23 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
   let timer = 14;
   const rockets = [];
   const sparks = [];
+
+  interactiveLaunchers.set(viewName, (normX, normY) => {
+    if (!w || !h) return;
+    const x = Math.max(w * 0.08, Math.min(w * 0.92, normX * w));
+    const targetY = Math.max(h * 0.08, Math.min(h * 0.62, normY * h));
+    const col = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    if (rockets.length < 10) {
+      rockets.push({
+        x,
+        y: h * 0.78,
+        targetY,
+        vy: -(10.5 + Math.random() * 2.5),
+        col,
+        forceMickey: Math.random() < 0.65
+      });
+    }
+  });
 
   function resize() {
     const cw = canvas.clientWidth || window.innerWidth;
@@ -84,9 +107,9 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
       ctx.drawImage(orb, r.x - 4, r.y + 4, 8, 16);
 
       if (r.y <= r.targetY) {
-        if (sparks.length < maxSparks) {
-          if (Math.random() < (isFinale ? 0.5 : 0.4)) {
-            spawnMickeySparks(sparks, r.x, r.y, r.col, isFinale ? 1.15 : 1.05, true);
+        if (sparks.length < maxSparks + 40) {
+          if (r.forceMickey || Math.random() < (isFinale ? 0.5 : 0.4)) {
+            spawnMickeySparks(sparks, r.x, r.y, r.col, isFinale ? 1.18 : 1.08, true);
           } else {
             for (let k = 0; k < 26; k++) {
               const a = (Math.PI * 2 * k) / 26;

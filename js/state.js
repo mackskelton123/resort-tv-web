@@ -25,6 +25,15 @@ export const DEFAULT_AMBIENT = {
   autoRain: true
 };
 
+export const DEFAULT_CHECKLIST = [
+  { id: 'c1', text: 'Link tickets & MagicBands in My Disney Experience', done: false },
+  { id: 'c2', text: 'Book 60-day Advanced Dining Reservations (ADRs)', done: false },
+  { id: 'c3', text: 'Plan 7-day Resort Guest Lightning Lane picks', done: false },
+  { id: 'c4', text: 'Pack rain ponchos, portable chargers & cooling towels', done: false },
+  { id: 'c5', text: 'Pack Mickey ears, comfy walking shoes & sunscreen', done: false },
+  { id: 'c6', text: 'Request Port Orleans / Resort room area in app', done: false }
+];
+
 export const DEFAULT_SETTINGS = {
   familyName: 'Kenzie & Nik',
   vacTitle: 'Next Magic Kingdom Trip',
@@ -39,6 +48,7 @@ export const DEFAULT_SETTINGS = {
   isMuted: false,
   pinnedRides: [],
   waitAlerts: {},      // { "parkId::rideName": thresholdMinutes }
+  tripChecklist: DEFAULT_CHECKLIST.map((i) => ({ ...i })),
   mixer: { ...DEFAULT_MIXER },
   ambient: { ...DEFAULT_AMBIENT }
 };
@@ -51,11 +61,19 @@ function loadInitialSettings() {
       ...raw,
       pinnedRides: Array.isArray(raw.pinnedRides) ? raw.pinnedRides : [],
       waitAlerts: raw.waitAlerts && typeof raw.waitAlerts === 'object' ? raw.waitAlerts : {},
+      tripChecklist: Array.isArray(raw.tripChecklist) && raw.tripChecklist.length
+        ? raw.tripChecklist
+        : DEFAULT_CHECKLIST.map((i) => ({ ...i })),
       mixer: { ...DEFAULT_MIXER, ...(raw.mixer || {}) },
       ambient: { ...DEFAULT_AMBIENT, ...(raw.ambient || {}) }
     };
   } catch {
-    return { ...DEFAULT_SETTINGS, mixer: { ...DEFAULT_MIXER }, ambient: { ...DEFAULT_AMBIENT } };
+    return {
+      ...DEFAULT_SETTINGS,
+      tripChecklist: DEFAULT_CHECKLIST.map((i) => ({ ...i })),
+      mixer: { ...DEFAULT_MIXER },
+      ambient: { ...DEFAULT_AMBIENT }
+    };
   }
 }
 
@@ -119,5 +137,30 @@ export function cycleRideAlertThreshold(parkId, rideName) {
   else updated[key] = next;
   appState.settings = { ...appState.settings, waitAlerts: updated };
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.settings)); } catch {}
+  return next;
+}
+
+export function toggleChecklistItem(id) {
+  const next = (appState.settings.tripChecklist || []).map((item) =>
+    item.id === id ? { ...item, done: !item.done } : item
+  );
+  saveSettings({ tripChecklist: next });
+  return next;
+}
+
+export function addChecklistItem(text) {
+  const clean = String(text || '').trim().slice(0, 72);
+  if (!clean) return appState.settings.tripChecklist || [];
+  const next = [
+    ...(appState.settings.tripChecklist || []),
+    { id: `u_${Date.now()}`, text: clean, done: false }
+  ];
+  saveSettings({ tripChecklist: next });
+  return next;
+}
+
+export function removeChecklistItem(id) {
+  const next = (appState.settings.tripChecklist || []).filter((item) => item.id !== id);
+  saveSettings({ tripChecklist: next });
   return next;
 }

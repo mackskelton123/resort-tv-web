@@ -3,14 +3,14 @@
  * Port Orleans MP3/IDB/Bayou Synth, Monorail Welcome Announcement,
  * Cozy Layered Ambient Soundscapes & Global Mute
  */
-import { appState, saveSettings } from '../state.js?v=20261228v11';
-import { getEl, setText } from '../utils/dom.js?v=20261228v11';
-import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v11';
-import { showResortToast } from '../ui/alerts.js?v=20261228v11';
-import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v11';
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v11';
-import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v11';
-import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v11';
+import { appState, saveSettings } from '../state.js?v=20261228v12';
+import { getEl, setText } from '../utils/dom.js?v=20261228v12';
+import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v12';
+import { showResortToast } from '../ui/alerts.js?v=20261228v12';
+import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v12';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v12';
+import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v12';
+import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v12';
 
 const POR_LOCAL_MP3_URL = './port-orleans.mp3';
 const MONORAIL_CUSTOM_MP3_URL = './monorail-welcome.mp3';
@@ -27,6 +27,9 @@ let monorailAudioEl = null;
 let monorailPendingOnUnlock = false;
 let isAppBackgrounded = false;
 let blurSuspendTimer = null;
+let sleepEndsAtMs = 0;
+let sleepDurationMins = 0;
+let moodLoopHooked = false;
 
 const initMix = appState.settings.mixer || {};
 
@@ -217,6 +220,97 @@ export function checkAutoMoodTransition() {
   if (resolved.url && resolved.url !== activeMoodUrl) {
     syncActiveAudio();
   }
+}
+
+export function updateSleepTimerUI() {
+  const pill = getEl('hdrSleepPill');
+  const statusEl = getEl('vipSleepStatus');
+  if (!sleepEndsAtMs) {
+    if (pill) pill.classList.add('hidden');
+    if (statusEl) statusEl.textContent = 'Off';
+  } else {
+    const remSec = Math.max(0, Math.ceil((sleepEndsAtMs - Date.now()) / 1000));
+    const mins = Math.floor(remSec / 60);
+    const secs = remSec % 60;
+    const label = mins >= 1 ? `${mins}m ${String(secs).padStart(2, '0')}s` : `${secs}s`;
+    if (pill) {
+      pill.textContent = `⏱️ ${mins >= 1 ? `${mins + (secs > 0 ? 1 : 0)}m` : `${secs}s`}`;
+      pill.classList.remove('hidden');
+    }
+    if (statusEl) statusEl.textContent = `Fading out in ${label}`;
+  }
+  document.querySelectorAll('.vip-sleep-btn').forEach((btn) => {
+    const mins = Number(btn.dataset.sleep || 0);
+    const active = mins === sleepDurationMins && (mins === 0 ? !sleepEndsAtMs : Boolean(sleepEndsAtMs));
+    btn.className = active
+      ? 'vip-sleep-btn tv-focusable px-3 py-1.5 rounded-xl bg-[#F5C542] text-[#050d24] font-extrabold text-xs cursor-pointer'
+      : 'vip-sleep-btn tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-blue-100 font-bold text-xs cursor-pointer';
+  });
+}
+
+export function setSleepTimer(minutes) {
+  const mins = Number(minutes) || 0;
+  if (mins <= 0) {
+    sleepEndsAtMs = 0;
+    sleepDurationMins = 0;
+    updateSleepTimerUI();
+    showResortToast('⏱️ SLEEP TIMER', 'Sleep timer turned off.', 3500);
+    return;
+  }
+  sleepDurationMins = mins;
+  sleepEndsAtMs = Date.now() + mins * 60 * 1000;
+  updateSleepTimerUI();
+  showResortToast('🌙 SLEEP TIMER SET', `Music & soundscapes will gently fade out in ${mins} minutes.`, 5000);
+}
+
+export function tickSleepTimer() {
+  if (!sleepEndsAtMs) return;
+  const remMs = sleepEndsAtMs - Date.now();
+  if (remMs <= 0) {
+    sleepEndsAtMs = 0;
+    sleepDurationMins = 0;
+    saveSettings({ isMuted: true });
+    pauseAllBackgroundAudio(true);
+    updateGlobalAudioUI();
+    updateSleepTimerUI();
+    showResortToast('🌙 SWEET DISNEY DREAMS', 'Sleep timer finished — resort audio is now muted.', 6000);
+    return;
+  }
+  // Gentle 10-second linear fade out right before timer ends
+  if (remMs <= 10000 && !appState.settings.isMuted) {
+    const factor = Math.max(0.02, remMs / 10000);
+    const moodEl = getMoodAudioEl();
+    if (moodEl && !moodEl.paused) moodEl.volume = getMasterVolume() * factor;
+    const rivEl = getRiversideAudioEl();
+    if (rivEl && !rivEl.paused) rivEl.volume = getRiversideVolume() * factor;
+    if (mainStreetEngine.masterGain && mainStreetEngine.audioCtx) {
+      mainStreetEngine.masterGain.gain.setTargetAtTime(getMasterVolume() * factor, mainStreetEngine.audioCtx.currentTime, 0.15);
+    }
+  }
+  updateSleepTimerUI();
+}
+
+function attachMoodLoopSmoothing() {
+  if (moodLoopHooked) return;
+  const moodEl = getMoodAudioEl();
+  if (!moodEl) return;
+  moodLoopHooked = true;
+  moodEl.addEventListener('timeupdate', () => {
+    if (moodFadeTimer || sleepEndsAtMs && sleepEndsAtMs - Date.now() <= 10000) return;
+    const dur = moodEl.duration;
+    if (!dur || !isFinite(dur) || dur < 8) return;
+    const t = moodEl.currentTime;
+    const target = getMasterVolume();
+    if (dur - t < 1.25) {
+      const k = Math.max(0.08, (dur - t) / 1.25);
+      moodEl.volume = target * k;
+    } else if (t < 0.75) {
+      const k = Math.max(0.15, t / 0.75);
+      moodEl.volume = target * k;
+    } else if (Math.abs(moodEl.volume - target) > 0.03) {
+      moodEl.volume = target;
+    }
+  });
 }
 
 const synthFadeTimers = new WeakMap();
@@ -541,9 +635,12 @@ export async function clearPorMp3() {
 }
 
 export function initAudioControls() {
+  attachMoodLoopSmoothing();
   getEl('globalMuteBtn')?.addEventListener('click', toggleGlobalMute);
   getEl('headerMoodBtn')?.addEventListener('click', cycleMusicMood);
+  getEl('hdrSleepPill')?.addEventListener('click', () => setSleepTimer(0));
   updateMoodBadgeUI();
+  updateSleepTimerUI();
   getEl('audioUnlockBtn')?.addEventListener('click', () => {
     if (monorailPendingOnUnlock) playMonorailAnnouncement();
     syncActiveAudio();

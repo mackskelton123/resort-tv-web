@@ -2,18 +2,18 @@
  * PARKS 2.0 View — Live Wait Times, Wait-Time Trends, Lightning Lane Badges,
  * Pinned Favorites (★), Low-Wait Alert Thresholds (🔔) & Live Showtimes
  */
-import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v11';
+import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v12';
 import {
   appState,
   isRidePinned,
   togglePinnedRide,
   getRideAlertThreshold,
   cycleRideAlertThreshold
-} from '../state.js?v=20261228v11';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v11';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v11';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v11';
-import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v11';
+} from '../state.js?v=20261228v12';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v12';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v12';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v12';
+import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v12';
 
 export function renderParksTabBar() {
   const bar = getEl('parksTabBar');
@@ -140,21 +140,42 @@ export async function loadParksDashboard(force = false) {
   let list = data.rides.filter((r) => !q || r.name.toLowerCase().includes(q));
   if (appState.parksSubTab === 'pinned') {
     list = list.filter((r) => isRidePinned(park.id, r.name));
+  } else if (appState.parksSubTab === 'best') {
+    list = list
+      .filter((r) => r.status === 'OPERATING' && typeof r.wait === 'number')
+      .map((r) => {
+        let score = 100 - r.wait;
+        let reason = '✨ Great Wait Now';
+        if (r.wait <= 15) { score += 35; reason = '⚡ Walk-On Gem'; }
+        else if (r.trend === 'down' && r.delta < 0) { score += 28; reason = `📉 Dropping (${r.delta}m)`; }
+        else if (r.wait <= 30) { score += 16; reason = '✨ Short Line Now'; }
+        if (r.ll) score += 10;
+        return { ...r, _bestScore: score, _bestReason: reason };
+      })
+      .sort((a, b) => b._bestScore - a._bestScore)
+      .slice(0, 6);
   }
 
-  list.sort((a, b) => {
-    const ap = isRidePinned(park.id, a.name) ? 1 : 0;
-    const bp = isRidePinned(park.id, b.name) ? 1 : 0;
-    if (ap !== bp) return bp - ap;
+  if (appState.parksSubTab !== 'best') {
+    list.sort((a, b) => {
+      const ap = isRidePinned(park.id, a.name) ? 1 : 0;
+      const bp = isRidePinned(park.id, b.name) ? 1 : 0;
+      if (ap !== bp) return bp - ap;
 
-    const aw = a.status === 'OPERATING' && typeof a.wait === 'number' ? a.wait : -1;
-    const bw = b.status === 'OPERATING' && typeof b.wait === 'number' ? b.wait : -1;
-    if (sortMode === 'name') return a.name.localeCompare(b.name);
-    if (sortMode === 'wait-asc') return (aw < 0 ? 9999 : aw) - (bw < 0 ? 9999 : bw);
-    return bw - aw;
-  });
+      const aw = a.status === 'OPERATING' && typeof a.wait === 'number' ? a.wait : -1;
+      const bw = b.status === 'OPERATING' && typeof b.wait === 'number' ? b.wait : -1;
+      if (sortMode === 'name') return a.name.localeCompare(b.name);
+      if (sortMode === 'wait-asc') return (aw < 0 ? 9999 : aw) - (bw < 0 ? 9999 : bw);
+      return bw - aw;
+    });
+  }
 
-  setText('parksRideCount', `${data.rides.filter((r) => r.status === 'OPERATING').length} of ${data.rides.length} Open`);
+  setText(
+    'parksRideCount',
+    appState.parksSubTab === 'best'
+      ? `Top ${list.length} Must-Do Low Waits Right Now`
+      : `${data.rides.filter((r) => r.status === 'OPERATING').length} of ${data.rides.length} Open`
+  );
 
   grid.innerHTML = '';
   if (!list.length) {
@@ -210,6 +231,9 @@ export async function loadParksDashboard(force = false) {
       trendBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">▼ ${ride.delta}m</span>`;
     }
 
+    const bestBadge = ride._bestReason
+      ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 border border-emerald-400/45">${escapeHtml(ride._bestReason)}</span>`
+      : '';
     const llBadge = ride.ll
       ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-400/35">⚡ ${escapeHtml(ride.ll)}</span>`
       : '';
@@ -241,6 +265,7 @@ export async function loadParksDashboard(force = false) {
         </div>
         <div class="flex flex-wrap items-center gap-1.5 mt-1 pl-0.5">
           <span class="text-[11px] font-semibold ${ride.status === 'OPERATING' ? 'text-blue-200/80' : 'text-slate-400'}">${ride.status === 'OPERATING' ? '● Operating' : escapeHtml(ride.status)}</span>
+          ${bestBadge}
           ${trendBadge}
           ${llBadge}
           ${srBadge}

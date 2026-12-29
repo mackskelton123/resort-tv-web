@@ -2,13 +2,14 @@
  * TERRACE View — Virtual Terrace Ambient Fireworks, Data-Driven Nighttime Spectaculars,
  * Live Orlando Countdown & Cinema Fullscreen Mode
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v11';
-import { appState } from '../state.js?v=20261228v11';
-import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v11';
-import { pauseAllBackgroundAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v11';
-import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v11';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v11';
-import { showResortToast } from '../ui/alerts.js?v=20261228v11';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v12';
+import { appState } from '../state.js?v=20261228v12';
+import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v12';
+import { pauseAllBackgroundAudio, syncActiveAudio, setMusicMood } from '../audio/audio-manager.js?v=20261228v12';
+import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v12';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v12';
+import { launchInteractiveFirework } from '../fx/fireworks.js?v=20261228v12';
+import { showResortToast } from '../ui/alerts.js?v=20261228v12';
 
 function renderTerraceShowList() {
   const list = getEl('terraceShowList');
@@ -112,6 +113,23 @@ export function initTerraceView() {
     if (appState.terraceVideoActive) stopTerraceVideo(true);
     triggerFireworksFinale(15000);
     showResortToast('🎆 TERRACE FINALE', 'Seven Seas Lagoon 15-second Fireworks Finale!', 5500);
+  });
+
+  getEl('terraceWishesBtn')?.addEventListener('click', () => {
+    if (appState.terraceVideoActive) stopTerraceVideo(true);
+    setMusicMood('castle-dreams', false);
+    triggerFireworksFinale(30000);
+    showResortToast('🌌 WISHES SHOWTIME', 'Synced Castle Dreams Symphony + 30s Lagoon Fireworks Finale!', 6500);
+  });
+
+  // Interactive Tap-to-Launch Fireworks anywhere in the Terrace Sky!
+  getEl('terraceAmbientStage')?.addEventListener('click', (e) => {
+    if (appState.terraceVideoActive) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    launchInteractiveFirework('terrace', nx, ny);
   });
 
   getEl('terraceClockToggleBtn')?.addEventListener('click', (e) => {

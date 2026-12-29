@@ -5,12 +5,12 @@
  * Guardrails: Transparent canvas capped at 1280x720, pre-rendered sprites (ZERO per-frame
  * createRadialGradient), bounded arrays, ZERO layout reads in render().
  */
-import { PARKS } from '../config/parks.js?v=20261228v11';
-import { appState } from '../state.js?v=20261228v11';
-import { getEl, setText } from '../utils/dom.js?v=20261228v11';
-import { getActiveWeatherKind } from '../services/weather.js?v=20261228v11';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v11';
-import { spawnMickeySparks } from './fireworks.js?v=20261228v11';
+import { PARKS } from '../config/parks.js?v=20261228v12';
+import { appState } from '../state.js?v=20261228v12';
+import { getEl, setText } from '../utils/dom.js?v=20261228v12';
+import { getActiveWeatherKind } from '../services/weather.js?v=20261228v12';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v12';
+import { spawnMickeySparks } from './fireworks.js?v=20261228v12';
 
 const FIREWORK_PALETTE = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 
@@ -132,6 +132,32 @@ export function triggerFireworksFinale(durationMs = 15000) {
   appState.finaleUntilMs = Date.now() + durationMs;
 }
 
+let hiddenMickeyUntilMs = 0;
+let hiddenMickeyPos = { x: 0.28, y: 0.22 };
+
+// Pre-computed normalized star offsets forming a delicate Hidden Mickey constellation
+const HIDDEN_MICKEY_STARS = (() => {
+  const pts = [];
+  for (let i = 0; i < 12; i++) {
+    const a = (Math.PI * 2 * i) / 12;
+    pts.push({ dx: Math.cos(a) * 1.0, dy: Math.sin(a) * 1.0, gold: i % 2 === 0 });
+  }
+  for (let i = 0; i < 7; i++) {
+    const a = (Math.PI * 2 * i) / 7;
+    pts.push({ dx: -0.82 + Math.cos(a) * 0.56, dy: -0.86 + Math.sin(a) * 0.56, gold: i % 2 === 0 });
+    pts.push({ dx: 0.82 + Math.cos(a) * 0.56, dy: -0.86 + Math.sin(a) * 0.56, gold: i % 2 === 0 });
+  }
+  return pts;
+})();
+
+export function triggerHiddenMickeySky(durationMs = 8500) {
+  hiddenMickeyPos = {
+    x: 0.22 + Math.random() * 0.56,
+    y: 0.17 + Math.random() * 0.13
+  };
+  hiddenMickeyUntilMs = Date.now() + durationMs;
+}
+
 export function createResortFxRenderer() {
   const canvas = getEl('resortFxCanvas');
   if (!canvas) return null;
@@ -148,6 +174,7 @@ export function createResortFxRenderer() {
   let nextLightning = 95;
   let nextShootingStar = 160;
   let shootingStar = null;
+  let nextAutoMickey = 3800;
 
   const stars = Array.from({ length: 38 }, () => ({
     x: Math.random(),
@@ -322,6 +349,30 @@ export function createResortFxRenderer() {
           ctx.stroke();
           ctx.drawImage(atlas.whiteStar, shootingStar.x - 8, shootingStar.y - 8, 16, 16);
         }
+      }
+
+      // Rare Automatic Hidden Mickey Star Constellation Surprise
+      if (--nextAutoMickey <= 0) {
+        triggerHiddenMickeySky(8000);
+        nextAutoMickey = 4200 + Math.random() * 2400;
+      }
+    }
+
+    // 5b. Shimmering Hidden Mickey Constellation (visible whenever triggered!)
+    const nowMs = Date.now();
+    if (nowMs < hiddenMickeyUntilMs) {
+      const rem = (hiddenMickeyUntilMs - nowMs) / 1000;
+      const fade = Math.min(1, rem / 1.4, (8.5 - rem) / 1.1);
+      const cx = hiddenMickeyPos.x * w;
+      const cy = hiddenMickeyPos.y * h;
+      const rad = Math.min(w, h) * 0.055;
+      for (let i = 0; i < HIDDEN_MICKEY_STARS.length; i++) {
+        const pt = HIDDEN_MICKEY_STARS[i];
+        const tw = 0.55 + 0.45 * Math.sin(t * 3.8 + i * 0.9);
+        const sz = (pt.gold ? 13 : 9) * (0.85 + 0.25 * tw);
+        ctx.globalAlpha = Math.max(0, fade * tw * 0.92);
+        const sp = pt.gold ? atlas.goldStar : atlas.whiteStar;
+        ctx.drawImage(sp, cx + pt.dx * rad - sz * 0.5, cy + pt.dy * rad - sz * 0.5, sz, sz);
       }
     }
 

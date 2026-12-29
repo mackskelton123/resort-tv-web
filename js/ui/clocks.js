@@ -2,11 +2,11 @@
  * Live Clocks (Local + Orlando ET), Vacation Countdown, Disney Trip Milestones,
  * and Live Orlando Nighttime Spectacular Countdown
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v11';
-import { appState, getDefaultDateStr } from '../state.js?v=20261228v11';
-import { getEl, setText } from '../utils/dom.js?v=20261228v11';
-import { checkTopOfHourFinale } from './alerts.js?v=20261228v11';
-import { checkAutoMoodTransition } from '../audio/audio-manager.js?v=20261228v11';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v12';
+import { appState, getDefaultDateStr } from '../state.js?v=20261228v12';
+import { getEl, setText } from '../utils/dom.js?v=20261228v12';
+import { checkTopOfHourFinale } from './alerts.js?v=20261228v12';
+import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v12';
 
 function formatShortDate(dateObj) {
   return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -123,6 +123,7 @@ export function updateClocks() {
   setText('terraceSideClock', orlTimeStr);
   updateTerraceNextShow(now);
   checkTopOfHourFinale();
+  tickSleepTimer();
   if (now.getSeconds() === 0) checkAutoMoodTransition();
 
   const p = (appState.settings.vacDate || getDefaultDateStr()).split('-');

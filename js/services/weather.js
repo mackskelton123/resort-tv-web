@@ -3,22 +3,66 @@
  * Exposes structured `conditionKind` ('clear' | 'cloudy' | 'fog' | 'rain' | 'storm')
  * so the Resort Sky FX and Ambient Auto-Rain react live to real park weather!
  */
-import { PARKS } from '../config/parks.js?v=20261228v11';
-import { appState } from '../state.js?v=20261228v11';
-import { setText } from '../utils/dom.js?v=20261228v11';
+import { PARKS } from '../config/parks.js?v=20261228v12';
+import { appState } from '../state.js?v=20261228v12';
+import { setText } from '../utils/dom.js?v=20261228v12';
+
+function buildFallbackDaily(baseHi, baseLo, baseRain, baseCode) {
+  const days = [];
+  const now = new Date();
+  for (let i = 0; i < 5; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    const label = i === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short' });
+    const dateShort = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const code = i === 2 ? 2 : i === 3 ? 61 : baseCode;
+    const m = mapWmoCode(code, 1);
+    days.push({
+      label,
+      dateShort,
+      hi: baseHi + (i % 3) - 1,
+      lo: baseLo + (i % 2),
+      rain: i === 3 ? Math.max(baseRain, 45) : baseRain,
+      icon: m.icon,
+      cond: m.cond
+    });
+  }
+  return days;
+}
 
 export const weatherCache = {
   orl: {
     temp: 74, hi: 79, lo: 61, hum: 62, wind: 8, rain: 15,
     wmoCode: 2, conditionKind: 'cloudy',
-    icon: '⛅', cond: 'Partly Cloudy', loc: 'Lake Buena Vista, FL', shortLoc: 'ORL', isLive: false
+    icon: '⛅', cond: 'Partly Cloudy', loc: 'Lake Buena Vista, FL', shortLoc: 'ORL', isLive: false,
+    daily: []
   },
   ana: {
     temp: 68, hi: 72, lo: 55, hum: 48, wind: 6, rain: 5,
     wmoCode: 0, conditionKind: 'clear',
-    icon: '☀️', cond: 'Sunny', loc: 'Anaheim, CA', shortLoc: 'ANA', isLive: false
+    icon: '☀️', cond: 'Sunny', loc: 'Anaheim, CA', shortLoc: 'ANA', isLive: false,
+    daily: []
   }
 };
+
+weatherCache.orl.daily = buildFallbackDaily(79, 61, 15, 1);
+weatherCache.ana.daily = buildFallbackDaily(72, 55, 5, 0);
+
+export function getParkPackingTip(w) {
+  if (!w) return '✨ Enjoy a magical day in the parks!';
+  if (w.conditionKind === 'storm' || w.rain >= 55) {
+    return '⛈️ High rain/storm chance — pack rain ponchos, quick-dry shoes & a ziplock for phones!';
+  }
+  if (w.conditionKind === 'rain' || w.rain >= 35) {
+    return '🌂 Passing Florida shower possible — toss a compact umbrella or poncho in your park bag.';
+  }
+  if (w.hi >= 87) {
+    return '☀️ Warm sunny park day — bring sunscreen, sunglasses, refillable water bottle & cooling towel!';
+  }
+  if (w.lo <= 55) {
+    return '🧥 Crisp morning & fireworks evening — bring a cozy sweatshirt or light jacket for tonight!';
+  }
+  return '✨ Gorgeous park weather ahead — comfortable skies for rope drop through fireworks!';
+}
 
 export function mapWmoCode(code, isDay = 1) {
   if (code === 0) return { icon: isDay ? '☀️' : '🌙', cond: isDay ? 'Clear & Sunny' : 'Clear Sky', kind: 'clear' };
@@ -47,13 +91,13 @@ export async function fetchAllWeather() {
       key: 'orl',
       loc: 'Lake Buena Vista, FL',
       shortLoc: 'ORL',
-      url: 'https://api.open-meteo.com/v1/forecast?latitude=28.3852&longitude=-81.5639&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
+      url: 'https://api.open-meteo.com/v1/forecast?latitude=28.3852&longitude=-81.5639&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
     },
     {
       key: 'ana',
       loc: 'Anaheim, CA',
       shortLoc: 'ANA',
-      url: 'https://api.open-meteo.com/v1/forecast?latitude=33.8121&longitude=-117.9190&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
+      url: 'https://api.open-meteo.com/v1/forecast?latitude=33.8121&longitude=-117.9190&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
     }
   ];
 
@@ -70,6 +114,22 @@ export async function fetchAllWeather() {
         const d = j.daily || {};
         const code = c.weather_code ?? 1;
         const m = mapWmoCode(code, c.is_day ?? 1);
+        const daily = [];
+        const times = Array.isArray(d.time) ? d.time : [];
+        for (let i = 0; i < Math.min(5, times.length); i++) {
+          const parts = String(times[i]).split('-');
+          const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          const dm = mapWmoCode(d.weather_code?.[i] ?? code, 1);
+          daily.push({
+            label: i === 0 ? 'Today' : dt.toLocaleDateString('en-US', { weekday: 'short' }),
+            dateShort: dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+            hi: Math.round(d.temperature_2m_max?.[i] ?? 78),
+            lo: Math.round(d.temperature_2m_min?.[i] ?? 60),
+            rain: Math.round(d.precipitation_probability_max?.[i] ?? 10),
+            icon: dm.icon,
+            cond: dm.cond
+          });
+        }
         weatherCache[ep.key] = {
           temp: Math.round(c.temperature_2m ?? 74),
           hi: Math.round(d.temperature_2m_max?.[0] ?? 79),
@@ -83,7 +143,8 @@ export async function fetchAllWeather() {
           cond: m.cond,
           loc: ep.loc,
           shortLoc: ep.shortLoc,
-          isLive: true
+          isLive: true,
+          daily: daily.length ? daily : weatherCache[ep.key].daily
         };
       } catch {}
     })

@@ -1,25 +1,27 @@
 /**
  * Disney Resort TV Channel — Main Entry & Independent Startup Orchestrator
  */
-import { appState } from './state.js?v=20261228v11';
-import { getEl } from './utils/dom.js?v=20261228v11';
-import { initMonorailSplash } from './ui/splash.js?v=20261228v11';
-import { updateClocks } from './ui/clocks.js?v=20261228v11';
-import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v11';
-import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v11';
-import { initChannelMode } from './ui/channel-mode.js?v=20261228v11';
-import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v11';
-import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v11';
-import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v11';
-import { createResortFxRenderer } from './fx/resort-sky.js?v=20261228v11';
-import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v11';
-import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v11';
-import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v11';
-import { initRiversideView } from './views/riverside-view.js?v=20261228v11';
-import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v11';
-import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v11';
-import { initVacationView } from './views/vacation-view.js?v=20261228v11';
-import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v11';
+import { appState } from './state.js?v=20261228v12';
+import { getEl } from './utils/dom.js?v=20261228v12';
+import { initMonorailSplash } from './ui/splash.js?v=20261228v12';
+import { updateClocks } from './ui/clocks.js?v=20261228v12';
+import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v12';
+import { initWeatherModal } from './ui/weather-modal.js?v=20261228v12';
+import { showResortToast } from './ui/alerts.js?v=20261228v12';
+import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v12';
+import { initChannelMode } from './ui/channel-mode.js?v=20261228v12';
+import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v12';
+import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v12';
+import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v12';
+import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v12';
+import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v12';
+import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v12';
+import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v12';
+import { initRiversideView } from './views/riverside-view.js?v=20261228v12';
+import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v12';
+import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v12';
+import { initVacationView } from './views/vacation-view.js?v=20261228v12';
+import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v12';
 
 export function switchView(viewName) {
   if (appState.currentView === 'terrace' && viewName !== 'terrace') {
@@ -83,6 +85,7 @@ function bootstrap() {
     initAudioControls();
     initNavigationButtons();
     initSettingsModal();
+    initWeatherModal();
     initResortView();
     initRiversideView();
     initTerraceView();
@@ -90,6 +93,13 @@ function bootstrap() {
     initVacationView();
     initVipView();
     initChannelMode(switchView);
+
+    // Fun Easter Egg: Click Welcome Family Name to summon a Hidden Mickey Constellation in the sky!
+    getEl('headerFamilyName')?.addEventListener('click', () => {
+      if (appState.currentView !== 'resort') switchView('resort');
+      triggerHiddenMickeySky(9000);
+      showResortToast('✨ HIDDEN MICKEY!', 'Look up at the stars — a shimmering Hidden Mickey appeared!', 5500);
+    });
   } catch (e) { console.warn('View bindings init error:', e); }
 
   // 3. Centralized Crash-Proof Canvas FX Director (single ~28fps rAF loop, SCALE = 0.45)
