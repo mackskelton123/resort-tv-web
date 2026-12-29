@@ -615,44 +615,57 @@ export function buildFriendshipBoatUnit(rtl = false, idSuffix = 'ep', animClass 
     <g class="${cls}">
       <defs>
         <linearGradient id="${uid}-hull" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f8fafc" />
-          <stop offset="55%" stop-color="#0284c7" />
-          <stop offset="100%" stop-color="#0c4a6e" />
+          <stop offset="0%" stop-color="#f1ebe0" />
+          <stop offset="32%" stop-color="#1e4268" />
+          <stop offset="100%" stop-color="#0b1c33" />
+        </linearGradient>
+        <linearGradient id="${uid}-cabin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e9e2d4" />
+          <stop offset="100%" stop-color="#b6aea0" />
         </linearGradient>
         <linearGradient id="${uid}-refl" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fde047" stop-opacity="0.38" />
-          <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.44" />
+          <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="${uid}-wake" x1="1" y1="0.5" x2="0" y2="0.5">
-          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.62" />
+          <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.58" />
+          <stop offset="55%" stop-color="#93c5fd" stop-opacity="0.22" />
           <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
         </linearGradient>
       </defs>
       <g transform="translate(-90, -34)">
         <g ${flip}>
-          <ellipse class="anim-ripple" cx="92" cy="48" rx="86" ry="10" fill="url(#${uid}-refl)" />
-          <path d="M-85,40 L178,40" stroke="url(#${uid}-wake)" stroke-width="3" stroke-linecap="round" />
-          <path d="M-60,46 L165,43" stroke="url(#${uid}-wake)" stroke-width="1.8" stroke-linecap="round" />
+          <ellipse class="anim-ripple" cx="92" cy="49" rx="92" ry="11" fill="url(#${uid}-refl)" />
+          <path d="M-92,40 L178,40" stroke="url(#${uid}-wake)" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M-66,46 L165,43" stroke="url(#${uid}-wake)" stroke-width="1.6" stroke-linecap="round" />
 
-          <!-- 3D Rounded Cabin Roof Plane -->
-          <polygon points="20,4 32,-3 148,-3 140,4" fill="#f8fafc" />
-          <rect x="24" y="4" width="116" height="17" fill="#e2e8f0" />
-          <polygon points="140,4 156,8 156,21 140,21" fill="#64748b" />
-          <!-- Warm Glowing Panoramic Launch Windows -->
-          <g fill="#fde047" opacity="0.94">
-            <rect x="30" y="7" width="18" height="9" rx="1.5" />
-            <rect x="54" y="7" width="18" height="9" rx="1.5" />
-            <rect x="78" y="7" width="18" height="9" rx="1.5" />
-            <rect x="102" y="7" width="18" height="9" rx="1.5" />
-            <rect x="124" y="7" width="12" height="9" rx="1.5" />
-            <polygon points="142,8 153,10 153,17 142,16" fill="#fbbf24" />
+          <!-- 3D Curved Twilight Cabin Roof & Side Enclosure -->
+          <polygon points="18,4 30,-4 150,-4 142,4" fill="#d6d0c4" stroke="#334155" stroke-width="0.7" />
+          <rect x="22" y="4" width="120" height="17" fill="url(#${uid}-cabin)" stroke="#475569" stroke-width="0.7" />
+          <polygon points="142,4 158,8 158,21 142,21" fill="#64748b" stroke="#334155" stroke-width="0.7" />
+          <!-- Warm Candlelit Panoramic Cabin Windows -->
+          <g fill="#fcd34d" opacity="0.92" stroke="#78350f" stroke-width="0.6">
+            <rect x="28" y="7" width="18" height="9" rx="1.5" />
+            <rect x="52" y="7" width="18" height="9" rx="1.5" />
+            <rect x="76" y="7" width="18" height="9" rx="1.5" />
+            <rect x="100" y="7" width="18" height="9" rx="1.5" />
+            <rect x="124" y="7" width="13" height="9" rx="1.5" />
+            <polygon points="144,8 155,10 155,17 144,16" fill="#f59e0b" />
+          </g>
+          <!-- Subtle Overhead Brass Lantern Bulbs -->
+          <g fill="#fffbeb" opacity="0.85">
+            <circle cx="37" cy="5.2" r="1.1" /><circle cx="61" cy="5.2" r="1.1" /><circle cx="85" cy="5.2" r="1.1" />
+            <circle cx="109" cy="5.2" r="1.1" /><circle cx="131" cy="5.2" r="1.1" />
           </g>
 
-          <!-- Sculpted 3D Blue & White Friendship Hull -->
-          <path d="M12,40 L164,40 L174,21 L4,21 Z" fill="url(#${uid}-hull)" />
-          <path d="M164,40 L180,34 L184,19 L174,21 Z" fill="#075985" />
-          <path d="M6,23 L182,21" stroke="#F5C542" stroke-width="2" />
-          <circle cx="180" cy="21" r="2.8" fill="#fffbeb" />
+          <!-- Sculpted 3D Deep Nautical Navy & Mahogany-Trim Hull -->
+          <path d="M10,40 L164,40 L175,21 L4,21 Z" fill="url(#${uid}-hull)" stroke="#081426" stroke-width="0.8" />
+          <path d="M164,40 L180,34 L185,19 L175,21 Z" fill="#0d2542" stroke="#081426" stroke-width="0.8" />
+          <path d="M5,23 L183,21" stroke="#d97706" stroke-width="2" />
+          <path d="M10,36 L167,36 L181,32" stroke="#cbd5e1" stroke-width="1.2" opacity="0.42" fill="none" />
+          <!-- Soft Warm Bow Headlamp -->
+          <circle cx="181" cy="21" r="2.6" fill="#fffbeb" />
         </g>
       </g>
     </g>

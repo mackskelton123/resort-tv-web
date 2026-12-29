@@ -5,12 +5,12 @@
  * - Every other Home Resort renders its own Nano Banana 3 HD twilight artwork + custom animated
  *   Disney transportation & ambient glow (Boats, 3D Monorails, Character Skyliner, Savanna Birds, Tiki Glow).
  */
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v23';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v23';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v24';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v24';
 import {
   buildSkylinerUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v23';
+} from './transport.js?v=20261228v24';
 
 function buildSassagoulaBoat3D(uid = 'por3d') {
   return `

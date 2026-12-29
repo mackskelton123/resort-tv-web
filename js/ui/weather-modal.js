@@ -1,10 +1,10 @@
 /**
  * 5-Day Park Weather Forecast & Smart Packing Tips Modal (Orlando & Anaheim)
  */
-import { PARKS } from '../config/parks.js?v=20261228v23';
-import { appState } from '../state.js?v=20261228v23';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v23';
-import { weatherCache, getParkPackingTip } from '../services/weather.js?v=20261228v23';
+import { PARKS } from '../config/parks.js?v=20261228v24';
+import { appState } from '../state.js?v=20261228v24';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v24';
+import { weatherCache, getParkPackingTip } from '../services/weather.js?v=20261228v24';
 
 let activeRegion = 'orl';
 
