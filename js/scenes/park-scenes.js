@@ -9,7 +9,7 @@ import {
   buildFerryUnit,
   buildMarkTwainUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v4';
+} from './transport.js?v=20261228v5';
 
 const SCENE_ASSETS = {
   mk: { img: './assets/scenes/mk.jpg', alt: 'Magic Kingdom Twilight Vista' },
@@ -197,7 +197,7 @@ function buildTransportOverlaySVG(key) {
   if (key === 'mk') {
     return `
       <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="scene-transport-svg" opacity="0.96">
-        ${buildMonorailUnit('#dc2626', '#991b1b', 892, false, 'mk')}
+        ${buildMonorailUnit('#dc2626', '#991b1b', 852, false, 'mk')}
         ${buildFerryUnit(false, 'mk')}
       </svg>
     `;
@@ -207,7 +207,7 @@ function buildTransportOverlaySVG(key) {
     return `
       <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="scene-transport-svg" opacity="0.96">
         ${buildSkylinerUnit('ep', 'in')}
-        ${buildMonorailUnit('#0284c7', '#1e3a8a', 894, true, 'ep')}
+        ${buildMonorailUnit('#0284c7', '#1e3a8a', 852, true, 'ep')}
         ${buildFriendshipBoatUnit(false, 'ep')}
       </svg>
     `;
@@ -252,7 +252,7 @@ function buildTransportOverlaySVG(key) {
   if (key === 'dl') {
     return `
       <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="scene-transport-svg" opacity="0.96">
-        ${buildMonorailUnit('#16a34a', '#14532d', 894, false, 'dl')}
+        ${buildMonorailUnit('#16a34a', '#14532d', 852, false, 'dl')}
         ${buildMarkTwainUnit('dl')}
       </svg>
     `;

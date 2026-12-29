@@ -6,7 +6,7 @@ import { PARKS, SAMPLE_RIDES } from '../config/parks.js';
 import { buildResortTickerItems } from '../config/resort-tips.js';
 import { appState, isRidePinned } from '../state.js';
 import { getEl, setText } from '../utils/dom.js';
-import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v4';
+import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v5';
 import { getParkLiveInfo } from '../services/themeparks.js';
 import { updateWeatherDisplays } from '../services/weather.js';
 import { refreshResortSky } from '../fx/fx-director.js';

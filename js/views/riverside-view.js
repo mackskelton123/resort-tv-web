@@ -2,7 +2,7 @@
  * RIVERSIDE View — Port Orleans – Riverside Scenic Mount, Volume Slider & MP3 Drop/Upload
  */
 import { getEl, setText } from '../utils/dom.js';
-import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v4';
+import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v5';
 import {
   handlePorMp3File,
   clearPorMp3,

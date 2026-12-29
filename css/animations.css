@@ -11,20 +11,20 @@
 /* Depth scaling + gentle banking + natural trajectories per park scene   */
 /* ====================================================================== */
 
-/* Curved 3D Arc Monorail: locked to arched beamway (y=891 edges -> y=909 center), approaches viewer & banks */
+/* Curved 3D Arc Monorail: locked to elevated shoreline beamway (y=851 edges -> y=869 center) */
 @keyframes monorailArcLTR {
-  0%   { transform: translate3d(-440px, 885px, 0) scale(0.86) rotate(0.9deg); opacity: 0.9; }
-  25%  { transform: translate3d(340px, 900px, 0) scale(0.96) rotate(0.45deg); opacity: 1; }
-  50%  { transform: translate3d(960px, 909px, 0) scale(1.06) rotate(0deg); opacity: 1; }
-  75%  { transform: translate3d(1580px, 900px, 0) scale(0.96) rotate(-0.45deg); opacity: 1; }
-  100% { transform: translate3d(2360px, 885px, 0) scale(0.86) rotate(-0.9deg); opacity: 0.9; }
+  0%   { transform: translate3d(-440px, 845px, 0) scale(0.86) rotate(0.9deg); opacity: 0.9; }
+  25%  { transform: translate3d(340px, 860px, 0) scale(0.96) rotate(0.45deg); opacity: 1; }
+  50%  { transform: translate3d(960px, 869px, 0) scale(1.06) rotate(0deg); opacity: 1; }
+  75%  { transform: translate3d(1580px, 860px, 0) scale(0.96) rotate(-0.45deg); opacity: 1; }
+  100% { transform: translate3d(2360px, 845px, 0) scale(0.86) rotate(-0.9deg); opacity: 0.9; }
 }
 @keyframes monorailArcRTL {
-  0%   { transform: translate3d(2360px, 885px, 0) scale(0.86) rotate(-0.9deg); opacity: 0.9; }
-  25%  { transform: translate3d(1580px, 900px, 0) scale(0.96) rotate(-0.45deg); opacity: 1; }
-  50%  { transform: translate3d(960px, 909px, 0) scale(1.06) rotate(0deg); opacity: 1; }
-  75%  { transform: translate3d(340px, 900px, 0) scale(0.96) rotate(0.45deg); opacity: 1; }
-  100% { transform: translate3d(-440px, 885px, 0) scale(0.86) rotate(0.9deg); opacity: 0.9; }
+  0%   { transform: translate3d(2360px, 845px, 0) scale(0.86) rotate(-0.9deg); opacity: 0.9; }
+  25%  { transform: translate3d(1580px, 860px, 0) scale(0.96) rotate(-0.45deg); opacity: 1; }
+  50%  { transform: translate3d(960px, 869px, 0) scale(1.06) rotate(0deg); opacity: 1; }
+  75%  { transform: translate3d(340px, 860px, 0) scale(0.96) rotate(0.45deg); opacity: 1; }
+  100% { transform: translate3d(-440px, 845px, 0) scale(0.86) rotate(0.9deg); opacity: 0.9; }
 }
 
 /* 3D Converging Perspective Skyliner (EPCOT): distant left horizon -> huge foreground right */
@@ -51,24 +51,24 @@
   50%      { transform: rotate(2.2deg); }
 }
 
-/* 3D Diagonal Lagoon Approach (MK Ferry / EPCOT Friendship): distant shoreline -> right foreground */
+/* 3D Diagonal Foreground Lagoon Approach (MK Ferry / EPCOT Friendship): glides unobstructed below monorail beam */
 @keyframes boatDepthLTR {
-  0%   { transform: translate3d(340px, 840px, 0) scale(0.42); opacity: 0; }
-  10%  { transform: translate3d(500px, 856px, 0) scale(0.52); opacity: 0.94; }
-  40%  { transform: translate3d(920px, 902px, 0) scale(0.78); opacity: 1; }
-  72%  { transform: translate3d(1400px, 956px, 0) scale(1.08); opacity: 1; }
-  92%  { transform: translate3d(1760px, 996px, 0) scale(1.22); opacity: 0.95; }
-  100% { transform: translate3d(1980px, 1018px, 0) scale(1.30); opacity: 0; }
+  0%   { transform: translate3d(220px, 918px, 0) scale(0.56); opacity: 0; }
+  10%  { transform: translate3d(420px, 932px, 0) scale(0.66); opacity: 0.95; }
+  45%  { transform: translate3d(960px, 966px, 0) scale(0.90); opacity: 1; }
+  78%  { transform: translate3d(1500px, 998px, 0) scale(1.12); opacity: 1; }
+  93%  { transform: translate3d(1800px, 1018px, 0) scale(1.22); opacity: 0.92; }
+  100% { transform: translate3d(2020px, 1032px, 0) scale(1.28); opacity: 0; }
 }
 
-/* 3D Diagonal Lagoon Cruise RTL (HS Echo Lake / DL Mark Twain / DCA Paradise Bay) */
+/* 3D Diagonal Foreground Lagoon Cruise RTL (HS Echo Lake / DL Mark Twain / DCA Paradise Bay) */
 @keyframes boatDepthRTL {
-  0%   { transform: translate3d(1660px, 850px, 0) scale(0.44); opacity: 0; }
-  10%  { transform: translate3d(1500px, 868px, 0) scale(0.54); opacity: 0.95; }
-  45%  { transform: translate3d(960px, 922px, 0) scale(0.84); opacity: 1; }
-  78%  { transform: translate3d(420px, 972px, 0) scale(1.12); opacity: 1; }
-  93%  { transform: translate3d(110px, 1002px, 0) scale(1.24); opacity: 0.92; }
-  100% { transform: translate3d(-240px, 1024px, 0) scale(1.32); opacity: 0; }
+  0%   { transform: translate3d(1740px, 918px, 0) scale(0.56); opacity: 0; }
+  10%  { transform: translate3d(1540px, 934px, 0) scale(0.66); opacity: 0.95; }
+  45%  { transform: translate3d(960px, 970px, 0) scale(0.90); opacity: 1; }
+  78%  { transform: translate3d(380px, 1002px, 0) scale(1.12); opacity: 1; }
+  93%  { transform: translate3d(90px, 1020px, 0) scale(1.22); opacity: 0.92; }
+  100% { transform: translate3d(-240px, 1036px, 0) scale(1.28); opacity: 0; }
 }
 
 /* 3D Winding Sassagoula River Cruise (Port Orleans – Riverside):
