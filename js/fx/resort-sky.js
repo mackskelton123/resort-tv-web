@@ -4,16 +4,16 @@
  * Guardrails: Transparent canvas capped at 1280x720, pre-rendered sprites (ZERO per-frame
  * createRadialGradient), bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v25';
-import { getEl } from '../utils/dom.js?v=20261228v25';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v25';
-import { spawnMickeySparks } from './fireworks.js?v=20261228v25';
+import { appState } from '../state.js?v=20261228v26';
+import { getEl } from '../utils/dom.js?v=20261228v26';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v26';
+import { spawnMickeySparks } from './fireworks.js?v=20261228v26';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
   drawAtmosphericSkyWeather,
   getSeasonalFireworkPalette
-} from './sky-engine.js?v=20261228v25';
+} from './sky-engine.js?v=20261228v26';
 
 const FIREWORK_PALETTE = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 
