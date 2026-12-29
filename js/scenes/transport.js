@@ -104,14 +104,14 @@ export function buildMonorailUnit(stripe = '#dc2626', accent = '#991b1b', yTrack
           <stop offset="100%" stop-color="#091021" />
         </linearGradient>
         <linearGradient id="${uid}-pylon-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#475569" stop-opacity="0.92" />
-          <stop offset="55%" stop-color="#1e293b" stop-opacity="0.72" />
-          <stop offset="100%" stop-color="#071229" stop-opacity="0.12" />
+          <stop offset="0%" stop-color="#475569" stop-opacity="0.98" />
+          <stop offset="72%" stop-color="#1e293b" stop-opacity="0.96" />
+          <stop offset="100%" stop-color="#0b1630" stop-opacity="0.88" />
         </linearGradient>
         <linearGradient id="${uid}-pylon-side" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0f172a" stop-opacity="0.88" />
-          <stop offset="60%" stop-color="#091021" stop-opacity="0.62" />
-          <stop offset="100%" stop-color="#040814" stop-opacity="0.08" />
+          <stop offset="0%" stop-color="#0f172a" stop-opacity="0.98" />
+          <stop offset="75%" stop-color="#091021" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#040814" stop-opacity="0.85" />
         </linearGradient>
         <linearGradient id="${uid}-roof" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#ffffff" />
@@ -330,11 +330,12 @@ export function buildSkylinerUnit(idSuffix = 'ep', direction = 'in') {
 /* ========================================================================== */
 /* 3. 3D 3/4-VIEW SEVEN SEAS LAGOON FERRYBOAT (WITH EXPANDING V-WAKE)         */
 /* ========================================================================== */
-export function buildFerryUnit(rtl = false, idSuffix = 'mk') {
+export function buildFerryUnit(rtl = false, idSuffix = 'mk', animClass = null) {
   const uid = `ferry3d-${idSuffix}`;
+  const cls = animClass || (rtl ? 'anim-hs-boat' : 'anim-mk-boat');
   const flip = rtl ? 'transform="translate(268,0) scale(-1,1)"' : '';
   return `
-    <g class="${rtl ? 'anim-boat-depth-rtl' : 'anim-boat-depth-ltr'}">
+    <g class="${cls}">
       <defs>
         <linearGradient id="${uid}-hull-side" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#f8fafc" />
@@ -435,10 +436,10 @@ export function buildFerryUnit(rtl = false, idSuffix = 'mk') {
 /* ========================================================================== */
 /* 4. 3D DISNEYLAND MARK TWAIN PADDLEWHEEL STEAMBOAT (SPINNING PADDLEWHEEL!)  */
 /* ========================================================================== */
-export function buildMarkTwainUnit(idSuffix = 'dl') {
+export function buildMarkTwainUnit(idSuffix = 'dl', animClass = 'anim-dl-boat') {
   const uid = `mt3d-${idSuffix}`;
   return `
-    <g class="anim-boat-depth-rtl">
+    <g class="${animClass}">
       <defs>
         <linearGradient id="${uid}-hull" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#f8fafc" />
@@ -521,11 +522,12 @@ export function buildMarkTwainUnit(idSuffix = 'dl') {
 /* ========================================================================== */
 /* 5. 3D FRIENDSHIP WATER TAXI (EPCOT WORLD SHOWCASE / HS ECHO LAKE / DCA)    */
 /* ========================================================================== */
-export function buildFriendshipBoatUnit(rtl = false, idSuffix = 'ep') {
+export function buildFriendshipBoatUnit(rtl = false, idSuffix = 'ep', animClass = null) {
   const uid = `fr3d-${idSuffix}`;
+  const cls = animClass || (rtl ? 'anim-hs-boat' : 'anim-epcot-boat');
   const flip = rtl ? 'transform="translate(180,0) scale(-1,1)"' : '';
   return `
-    <g class="${rtl ? 'anim-boat-depth-rtl' : 'anim-boat-depth-ltr'}">
+    <g class="${cls}">
       <defs>
         <linearGradient id="${uid}-hull" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#f8fafc" />

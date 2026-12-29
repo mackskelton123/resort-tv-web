@@ -7,11 +7,11 @@
 }
 
 /* ====================================================================== */
-/* 3D PERSPECTIVE CURVED MOTION KEYFRAMES (100% GPU-COMPOSITED TRANSFORM) */
-/* Depth scaling + gentle banking + natural trajectories per park scene   */
+/* SCENE-MATCHED 3D PERSPECTIVE MOTION KEYFRAMES (100% GPU-COMPOSITED)    */
+/* Every trajectory is calibrated to each painting's true water/land/road */
 /* ====================================================================== */
 
-/* Curved 3D Arc Monorail: locked to elevated shoreline beamway (y=851 edges -> y=869 center) */
+/* Curved 3D Arc Monorail: elevated shoreline beamway (y=851 edges -> y=869 center) */
 @keyframes monorailArcLTR {
   0%   { transform: translate3d(-440px, 845px, 0) scale(0.86) rotate(0.9deg); opacity: 0.9; }
   25%  { transform: translate3d(340px, 860px, 0) scale(0.96) rotate(0.45deg); opacity: 1; }
@@ -27,7 +27,7 @@
   100% { transform: translate3d(-440px, 845px, 0) scale(0.86) rotate(0.9deg); opacity: 0.9; }
 }
 
-/* 3D Converging Perspective Skyliner (EPCOT): distant left horizon -> huge foreground right */
+/* 3D Converging Perspective Skyliner (EPCOT): distant left horizon -> foreground right */
 @keyframes skylinerDepthIn {
   0%   { transform: translate3d(-40px, 682px, 0) scale(0.42); opacity: 0.55; }
   15%  { transform: translate3d(260px, 650px, 0) scale(0.54); opacity: 0.92; }
@@ -36,7 +36,7 @@
   100% { transform: translate3d(1980px, 474px, 0) scale(1.26); opacity: 0.85; }
 }
 
-/* 3D Receding Perspective Skyliner (Hollywood Studios): foreground left -> distant right horizon */
+/* 3D Receding Perspective Skyliner (Hollywood Studios): foreground left -> distant right */
 @keyframes skylinerDepthOut {
   0%   { transform: translate3d(-60px, 496px, 0) scale(1.22); opacity: 0.85; }
   18%  { transform: translate3d(300px, 532px, 0) scale(1.06); opacity: 1; }
@@ -45,70 +45,102 @@
   100% { transform: translate3d(1980px, 688px, 0) scale(0.38); opacity: 0.5; }
 }
 
-/* Subtle natural pendulum sway on hanging Skyliner cabins */
 @keyframes cabinSway {
   0%, 100% { transform: rotate(-2.2deg); }
   50%      { transform: rotate(2.2deg); }
 }
 
-/* 3D Diagonal Foreground Lagoon Approach (MK Ferry / EPCOT Friendship): glides unobstructed below monorail beam */
-@keyframes boatDepthLTR {
-  0%   { transform: translate3d(220px, 918px, 0) scale(0.56); opacity: 0; }
-  10%  { transform: translate3d(420px, 932px, 0) scale(0.66); opacity: 0.95; }
-  45%  { transform: translate3d(960px, 966px, 0) scale(0.90); opacity: 1; }
-  78%  { transform: translate3d(1500px, 998px, 0) scale(1.12); opacity: 1; }
-  93%  { transform: translate3d(1800px, 1018px, 0) scale(1.22); opacity: 0.92; }
-  100% { transform: translate3d(2020px, 1032px, 0) scale(1.28); opacity: 0; }
+/* 1) MAGIC KINGDOM — Seven Seas Lagoon Ferryboat (100% open water y=950..1045, clear of Big Thunder rocks x<600) */
+@keyframes mkBoatPath {
+  0%   { transform: translate3d(640px, 954px, 0) scale(0.56); opacity: 0; }
+  10%  { transform: translate3d(760px, 962px, 0) scale(0.64); opacity: 0.96; }
+  45%  { transform: translate3d(1180px, 988px, 0) scale(0.84); opacity: 1; }
+  78%  { transform: translate3d(1620px, 1018px, 0) scale(1.02); opacity: 1; }
+  92%  { transform: translate3d(1850px, 1034px, 0) scale(1.10); opacity: 0.92; }
+  100% { transform: translate3d(2040px, 1044px, 0) scale(1.14); opacity: 0; }
 }
 
-/* 3D Diagonal Foreground Lagoon Cruise RTL (HS Echo Lake / DL Mark Twain / DCA Paradise Bay) */
-@keyframes boatDepthRTL {
-  0%   { transform: translate3d(1740px, 918px, 0) scale(0.56); opacity: 0; }
-  10%  { transform: translate3d(1540px, 934px, 0) scale(0.66); opacity: 0.95; }
-  45%  { transform: translate3d(960px, 970px, 0) scale(0.90); opacity: 1; }
-  78%  { transform: translate3d(380px, 1002px, 0) scale(1.12); opacity: 1; }
-  93%  { transform: translate3d(90px, 1020px, 0) scale(1.22); opacity: 0.92; }
-  100% { transform: translate3d(-240px, 1036px, 0) scale(1.28); opacity: 0; }
+/* 2) EPCOT — World Showcase Lagoon Friendship Boat (100% open water past Japan Torii x>660, y=926..1030) */
+@keyframes epcotBoatPath {
+  0%   { transform: translate3d(680px, 926px, 0) scale(0.56); opacity: 0; }
+  10%  { transform: translate3d(800px, 938px, 0) scale(0.64); opacity: 0.96; }
+  48%  { transform: translate3d(1220px, 974px, 0) scale(0.86); opacity: 1; }
+  82%  { transform: translate3d(1660px, 1012px, 0) scale(1.04); opacity: 1; }
+  93%  { transform: translate3d(1860px, 1028px, 0) scale(1.10); opacity: 0.9; }
+  100% { transform: translate3d(2020px, 1038px, 0) scale(1.14); opacity: 0; }
 }
 
-/* 3D Winding Sassagoula River Cruise (Port Orleans – Riverside):
-   Sails from distant bayou horizon right between Riverside Mill & Magnolia Bend toward the viewer! */
+/* 3) HOLLYWOOD STUDIOS — Echo Lake Friendship Boat (100% open Echo Lake water y=956..1032, well below seawall y=910) */
+@keyframes hsBoatPath {
+  0%   { transform: translate3d(1720px, 956px, 0) scale(0.62); opacity: 0; }
+  10%  { transform: translate3d(1540px, 966px, 0) scale(0.70); opacity: 0.96; }
+  50%  { transform: translate3d(960px, 996px, 0) scale(0.90); opacity: 1; }
+  86%  { transform: translate3d(320px, 1022px, 0) scale(1.04); opacity: 0.95; }
+  100% { transform: translate3d(40px, 1034px, 0) scale(1.10); opacity: 0; }
+}
+
+/* 4) ANIMAL KINGDOM — Discovery River Boat (strictly inside the winding river channel between Tree of Life island y=965 and foreground grass banks!) */
+@keyframes akBoatPath {
+  0%   { transform: translate3d(1540px, 956px, 0) scale(0.42); opacity: 0; }
+  14%  { transform: translate3d(1410px, 976px, 0) scale(0.56); opacity: 0.95; }
+  45%  { transform: translate3d(1140px, 1004px, 0) scale(0.74); opacity: 1; }
+  74%  { transform: translate3d(880px, 1016px, 0) scale(0.80); opacity: 1; }
+  90%  { transform: translate3d(680px, 1006px, 0) scale(0.70); opacity: 0.78; }
+  100% { transform: translate3d(540px, 992px, 0) scale(0.58); opacity: 0; }
+}
+
+/* 5) DISNEYLAND — Mark Twain Paddlewheel Steamboat (strictly inside castle moat water x=350..1540, y=998..1032) */
+@keyframes dlBoatPath {
+  0%   { transform: translate3d(1510px, 998px, 0) scale(0.52); opacity: 0; }
+  14%  { transform: translate3d(1360px, 1008px, 0) scale(0.62); opacity: 0.96; }
+  50%  { transform: translate3d(960px, 1024px, 0) scale(0.74); opacity: 1; }
+  84%  { transform: translate3d(540px, 1030px, 0) scale(0.78); opacity: 0.94; }
+  100% { transform: translate3d(340px, 1020px, 0) scale(0.66); opacity: 0; }
+}
+
+/* 6) CALIFORNIA ADVENTURE — Paradise Bay Boat (100% open bay water y=962..1036, below pier y=900 & left of rocks x<1680) */
+@keyframes dcaBoatPath {
+  0%   { transform: translate3d(1620px, 962px, 0) scale(0.54); opacity: 0; }
+  12%  { transform: translate3d(1440px, 974px, 0) scale(0.66); opacity: 0.96; }
+  50%  { transform: translate3d(880px, 1004px, 0) scale(0.88); opacity: 1; }
+  86%  { transform: translate3d(260px, 1028px, 0) scale(1.04); opacity: 0.95; }
+  100% { transform: translate3d(-100px, 1038px, 0) scale(1.10); opacity: 0; }
+}
+
+/* CALIFORNIA ADVENTURE — Red Car Trolley (strictly along Pixar Pier wooden boardwalk y=874, x=-180..1240, stops before right waterfall/rocks!) */
+@keyframes dcaTrolleyPath {
+  0%   { transform: translate3d(-160px, 876px, 0) scale(0.86); opacity: 0; }
+  10%  { transform: translate3d(40px, 875px, 0) scale(0.92); opacity: 1; }
+  50%  { transform: translate3d(580px, 872px, 0) scale(0.98); opacity: 1; }
+  84%  { transform: translate3d(1060px, 872px, 0) scale(0.90); opacity: 0.95; }
+  100% { transform: translate3d(1250px, 874px, 0) scale(0.82); opacity: 0; }
+}
+
+/* 7) PORT ORLEANS – RIVERSIDE — Winding Sassagoula River Cruise Approach (center bayou river channel!) */
 @keyframes sassagoulaRiverApproach {
   0%   { transform: translate3d(958px, 756px, 0) scale(0.20) rotate(0deg); opacity: 0; }
   10%  { transform: translate3d(946px, 774px, 0) scale(0.28) rotate(-2deg); opacity: 0.88; }
   30%  { transform: translate3d(914px, 816px, 0) scale(0.46) rotate(-4deg); opacity: 0.98; }
   52%  { transform: translate3d(942px, 872px, 0) scale(0.72) rotate(3deg); opacity: 1; }
-  74%  { transform: translate3d(1035px, 938px, 0) scale(1.02) rotate(5deg); opacity: 1; }
-  90%  { transform: translate3d(1175px, 1004px, 0) scale(1.26) rotate(4deg); opacity: 0.95; }
-  100% { transform: translate3d(1340px, 1068px, 0) scale(1.44) rotate(2deg); opacity: 0; }
+  74%  { transform: translate3d(1025px, 938px, 0) scale(1.00) rotate(5deg); opacity: 1; }
+  90%  { transform: translate3d(1135px, 1004px, 0) scale(1.22) rotate(3deg); opacity: 0.95; }
+  100% { transform: translate3d(1240px, 1066px, 0) scale(1.36) rotate(2deg); opacity: 0; }
 }
 
-/* 3D Winding Savanna Safari Trail (Animal Kingdom): curves forward past Tree of Life w/ gentle bounce */
-@keyframes safariCurvedRTL {
-  0%   { transform: translate3d(1980px, 838px, 0) scale(0.60) rotate(2deg); opacity: 0.85; }
-  20%  { transform: translate3d(1520px, 868px, 0) scale(0.80) rotate(1deg); opacity: 1; }
-  48%  { transform: translate3d(960px, 900px, 0) scale(1.04) rotate(0deg); opacity: 1; }
-  52%  { transform: translate3d(880px, 896px, 0) scale(1.04) rotate(-0.8deg); opacity: 1; }
-  76%  { transform: translate3d(360px, 874px, 0) scale(0.84) rotate(-1.6deg); opacity: 1; }
-  100% { transform: translate3d(-260px, 844px, 0) scale(0.64) rotate(-2.2deg); opacity: 0.85; }
-}
-
-/* 3D Perspective Boardwalk Trolley (DCA): curves forward along Pixar Pier boardwalk */
-@keyframes trolleyDepthLTR {
-  0%   { transform: translate3d(-240px, 812px, 0) scale(0.74) rotate(1.1deg); opacity: 0.88; }
-  25%  { transform: translate3d(340px, 826px, 0) scale(0.92) rotate(0.5deg); opacity: 1; }
-  50%  { transform: translate3d(920px, 836px, 0) scale(1.06) rotate(0deg); opacity: 1; }
-  75%  { transform: translate3d(1480px, 824px, 0) scale(0.90) rotate(-0.5deg); opacity: 1; }
-  100% { transform: translate3d(2080px, 808px, 0) scale(0.72) rotate(-1.1deg); opacity: 0.88; }
-}
-
-/* 3D Swooping Savanna Birds: distant peaks -> foreground soaring arc -> distant Pandora */
+/* ANIMAL KINGDOM — 3D Swooping Savanna Bird Flocks (two altitudes/arcs) */
 @keyframes birdsDepthSoar {
   0%   { transform: translate3d(1860px, 460px, 0) scale(0.42) rotate(-6deg); opacity: 0; }
   14%  { transform: translate3d(1540px, 412px, 0) scale(0.68) rotate(-3deg); opacity: 0.92; }
   50%  { transform: translate3d(880px, 345px, 0) scale(1.12) rotate(2deg); opacity: 1; }
   84%  { transform: translate3d(240px, 398px, 0) scale(0.64) rotate(5deg); opacity: 0.88; }
   100% { transform: translate3d(-160px, 445px, 0) scale(0.40) rotate(7deg); opacity: 0; }
+}
+@keyframes birdsHighArc {
+  0%   { transform: translate3d(-120px, 385px, 0) scale(0.38) rotate(5deg); opacity: 0; }
+  18%  { transform: translate3d(280px, 340px, 0) scale(0.62) rotate(2deg); opacity: 0.86; }
+  55%  { transform: translate3d(1020px, 295px, 0) scale(0.92) rotate(-2deg); opacity: 0.94; }
+  88%  { transform: translate3d(1680px, 355px, 0) scale(0.55) rotate(-5deg); opacity: 0.8; }
+  100% { transform: translate3d(1980px, 395px, 0) scale(0.36) rotate(-7deg); opacity: 0; }
 }
 
 @keyframes searchlightL {
@@ -145,12 +177,16 @@
   transform-origin: top center;
   animation: cabinSway 4.2s ease-in-out infinite;
 }
-.anim-boat-depth-ltr { animation: boatDepthLTR 34s linear infinite; }
-.anim-boat-depth-rtl { animation: boatDepthRTL 36s linear infinite; }
+.anim-mk-boat { animation: mkBoatPath 32s linear infinite; }
+.anim-epcot-boat { animation: epcotBoatPath 30s linear infinite; }
+.anim-hs-boat { animation: hsBoatPath 30s linear infinite; }
+.anim-ak-boat { animation: akBoatPath 28s linear infinite; }
+.anim-dl-boat { animation: dlBoatPath 30s linear infinite; }
+.anim-dca-boat { animation: dcaBoatPath 30s linear infinite; }
+.anim-dca-trolley { animation: dcaTrolleyPath 24s linear infinite; }
 .anim-sassagoula { animation: sassagoulaRiverApproach 32s linear infinite; }
-.anim-safari-curved { animation: safariCurvedRTL 28s linear infinite; }
-.anim-trolley-depth { animation: trolleyDepthLTR 25s linear infinite; }
 .anim-birds-depth { animation: birdsDepthSoar 24s linear infinite; }
+.anim-birds-high { animation: birdsHighArc 29s linear infinite; animation-delay: -11s; }
 .anim-search-l {
   transform-box: fill-box;
   transform-origin: bottom center;
