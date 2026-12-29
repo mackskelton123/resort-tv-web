@@ -2,19 +2,19 @@
  * RESORT Home Screen View — 6 Cross-Fading Scenic Park Layers, Dynamic Sky Sync,
  * Authentic Resort TV Ticker & Auto-Cycle
  */
-import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v24';
-import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v24';
-import { getHomeResort } from '../config/resorts.js?v=20261228v24';
-import { appState, isRidePinned, saveSettings } from '../state.js?v=20261228v24';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v24';
-import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v24';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v24';
-import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v24';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v24';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v24';
-import { checkWaitAlerts, showResortToast } from '../ui/alerts.js?v=20261228v24';
-import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v24';
-import { playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v24';
+import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v25';
+import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v25';
+import { getHomeResort } from '../config/resorts.js?v=20261228v25';
+import { appState, isRidePinned, saveSettings } from '../state.js?v=20261228v25';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v25';
+import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v25';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v25';
+import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v25';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v25';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v25';
+import { checkWaitAlerts, showResortToast } from '../ui/alerts.js?v=20261228v25';
+import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v25';
+import { playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v25';
 
 let resortCycleTimer = null;
 let tickerTimer = null;

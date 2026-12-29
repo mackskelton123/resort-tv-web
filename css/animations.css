@@ -107,29 +107,53 @@
   100% { transform: translate3d(-100px, 1038px, 0) scale(1.38); opacity: 0; }
 }
 
-/* 7) HOME RESORT DEDICATED BOAT PATHS — True Foreground Architectural Scale vs Docks, Doors & Canoes */
-@keyframes resortLagoonPath {
-  0%   { transform: translate3d(520px, 910px, 0) scale(1.12); opacity: 0; }
-  12%  { transform: translate3d(680px, 926px, 0) scale(1.26); opacity: 0.96; }
-  50%  { transform: translate3d(1180px, 964px, 0) scale(1.52); opacity: 1; }
-  85%  { transform: translate3d(1680px, 996px, 0) scale(1.74); opacity: 0.94; }
-  100% { transform: translate3d(1980px, 1012px, 0) scale(1.84); opacity: 0; }
+/* 7) HOME RESORT DEDICATED BOAT PATHS — Strictly Clipped & Calibrated to Each Resort's Open Water */
+@keyframes resortPolyPath {
+  0%   { transform: translate3d(420px, 922px, 0) scale(1.06); opacity: 0; }
+  12%  { transform: translate3d(560px, 932px, 0) scale(1.16); opacity: 0.96; }
+  50%  { transform: translate3d(990px, 956px, 0) scale(1.34); opacity: 1; }
+  84%  { transform: translate3d(1400px, 976px, 0) scale(1.46); opacity: 0.96; }
+  100% { transform: translate3d(1660px, 988px, 0) scale(1.52); opacity: 0; }
 }
 
-@keyframes resortBayPath {
-  0%   { transform: translate3d(580px, 926px, 0) scale(1.22); opacity: 0; }
-  12%  { transform: translate3d(760px, 940px, 0) scale(1.36); opacity: 0.96; }
-  50%  { transform: translate3d(1220px, 974px, 0) scale(1.64); opacity: 1; }
-  85%  { transform: translate3d(1680px, 1006px, 0) scale(1.84); opacity: 0.94; }
-  100% { transform: translate3d(1980px, 1024px, 0) scale(1.94); opacity: 0; }
+@keyframes resortPofqPath {
+  0%   { transform: translate3d(1340px, 842px, 0) scale(0.72); opacity: 0; }
+  14%  { transform: translate3d(1210px, 876px, 0) scale(0.86); opacity: 0.95; }
+  50%  { transform: translate3d(940px, 944px, 0) scale(1.12); opacity: 1; }
+  84%  { transform: translate3d(680px, 1004px, 0) scale(1.32); opacity: 0.94; }
+  100% { transform: translate3d(480px, 1044px, 0) scale(1.42); opacity: 0; }
 }
 
-@keyframes resortRiverPath {
-  0%   { transform: translate3d(1460px, 868px, 0) scale(0.88); opacity: 0; }
-  14%  { transform: translate3d(1320px, 898px, 0) scale(1.04); opacity: 0.95; }
-  50%  { transform: translate3d(1020px, 954px, 0) scale(1.30); opacity: 1; }
-  84%  { transform: translate3d(720px, 1004px, 0) scale(1.50); opacity: 0.92; }
-  100% { transform: translate3d(500px, 1032px, 0) scale(1.60); opacity: 0; }
+@keyframes resortGfPath {
+  0%   { transform: translate3d(120px, 920px, 0) scale(1.08); opacity: 0; }
+  12%  { transform: translate3d(380px, 932px, 0) scale(1.20); opacity: 0.96; }
+  50%  { transform: translate3d(1020px, 962px, 0) scale(1.42); opacity: 1; }
+  86%  { transform: translate3d(1680px, 990px, 0) scale(1.58); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1004px, 0) scale(1.66); opacity: 0; }
+}
+
+@keyframes resortContempPath {
+  0%   { transform: translate3d(440px, 926px, 0) scale(1.14); opacity: 0; }
+  12%  { transform: translate3d(660px, 940px, 0) scale(1.26); opacity: 0.96; }
+  50%  { transform: translate3d(1180px, 970px, 0) scale(1.48); opacity: 1; }
+  86%  { transform: translate3d(1720px, 998px, 0) scale(1.64); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1012px, 0) scale(1.70); opacity: 0; }
+}
+
+@keyframes resortWlPath {
+  0%   { transform: translate3d(580px, 928px, 0) scale(1.22); opacity: 0; }
+  14%  { transform: translate3d(820px, 942px, 0) scale(1.36); opacity: 0.96; }
+  52%  { transform: translate3d(1280px, 968px, 0) scale(1.54); opacity: 1; }
+  86%  { transform: translate3d(1740px, 994px, 0) scale(1.68); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1008px, 0) scale(1.74); opacity: 0; }
+}
+
+@keyframes resortBwPath {
+  0%   { transform: translate3d(620px, 916px, 0) scale(1.16); opacity: 0; }
+  14%  { transform: translate3d(840px, 932px, 0) scale(1.28); opacity: 0.96; }
+  52%  { transform: translate3d(1280px, 964px, 0) scale(1.48); opacity: 1; }
+  86%  { transform: translate3d(1740px, 994px, 0) scale(1.64); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1008px, 0) scale(1.70); opacity: 0; }
 }
 
 /* CALIFORNIA ADVENTURE — Red Car Trolley (strictly along Pixar Pier wooden boardwalk y=874, x=-180..1240, stops before right waterfall/rocks!) */
@@ -208,9 +232,12 @@
 .anim-ak-boat { animation: akBoatPath 28s linear infinite; }
 .anim-dl-boat { animation: dlBoatPath 30s linear infinite; }
 .anim-dca-boat { animation: dcaBoatPath 30s linear infinite; }
-.anim-resort-lagoon { animation: resortLagoonPath 32s linear infinite; }
-.anim-resort-bay { animation: resortBayPath 30s linear infinite; }
-.anim-resort-river { animation: resortRiverPath 28s linear infinite; }
+.anim-resort-poly { animation: resortPolyPath 30s linear infinite; }
+.anim-resort-pofq { animation: resortPofqPath 28s linear infinite; }
+.anim-resort-gf { animation: resortGfPath 34s linear infinite; }
+.anim-resort-contemp { animation: resortContempPath 32s linear infinite; }
+.anim-resort-wl { animation: resortWlPath 30s linear infinite; }
+.anim-resort-bw { animation: resortBwPath 30s linear infinite; }
 .anim-dca-trolley { animation: dcaTrolleyPath 24s linear infinite; }
 .anim-sassagoula { animation: sassagoulaRiverApproach 32s linear infinite; }
 .anim-birds-depth { animation: birdsDepthSoar 24s linear infinite; }

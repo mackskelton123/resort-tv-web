@@ -5,12 +5,12 @@
  * - Every other Home Resort renders its own Nano Banana 3 HD twilight artwork + custom animated
  *   Disney transportation & ambient glow (Boats, 3D Monorails, Character Skyliner, Savanna Birds, Tiki Glow).
  */
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v24';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v24';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v25';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v25';
 import {
   buildSkylinerUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v24';
+} from './transport.js?v=20261228v25';
 
 function buildSassagoulaBoat3D(uid = 'por3d') {
   return `
@@ -106,27 +106,56 @@ function buildSavannaBirds(animClass = 'anim-birds-depth', color = '#fde68a', op
   `;
 }
 
+function wrapWaterClip(clipId, points, innerSvg) {
+  return `
+    <defs>
+      <clipPath id="${clipId}">
+        <polygon points="${points}" />
+      </clipPath>
+    </defs>
+    <g clip-path="url(#${clipId})">
+      ${innerSvg}
+    </g>
+  `;
+}
+
 function buildResortForegroundSVG(sceneType) {
   switch (sceneType) {
     case 'pofq':
       return `
         ${buildWaterShimmerRipples(915)}
-        ${buildFriendshipBoatUnit(true, 'hr-pofq', 'anim-resort-river')}
+        ${wrapWaterClip(
+          'clip-water-pofq',
+          '1280,740 1600,720 1540,810 1330,840 1295,880 1285,990 1330,1035 1380,1080 415,1080 515,965 670,890 880,825 1120,795',
+          buildFriendshipBoatUnit(true, 'hr-pofq', 'anim-resort-pofq')
+        )}
       `;
     case 'poly':
       return `
         ${buildWaterShimmerRipples(905)}
-        ${buildFriendshipBoatUnit(false, 'hr-poly', 'anim-resort-lagoon')}
+        ${wrapWaterClip(
+          'clip-water-poly',
+          '260,880 460,895 720,865 1040,810 1560,810 1665,830 1660,910 1620,925 1575,905 1525,920 1500,975 1470,1010 1445,1080 390,1080 350,995 280,960',
+          buildFriendshipBoatUnit(false, 'hr-poly', 'anim-resort-poly')
+        )}
       `;
     case 'gf':
       return `
         ${buildWaterShimmerRipples(915)}
-        ${buildFriendshipBoatUnit(false, 'hr-gf', 'anim-resort-lagoon')}
+        ${wrapWaterClip(
+          'clip-water-gf',
+          '0,835 300,825 650,775 1180,735 1920,730 1920,1080 0,1080',
+          buildFriendshipBoatUnit(false, 'hr-gf', 'anim-resort-gf')
+        )}
       `;
     case 'contemp':
       return `
         ${buildWaterShimmerRipples(930)}
-        ${buildFriendshipBoatUnit(false, 'hr-contemp', 'anim-resort-bay')}
+        ${wrapWaterClip(
+          'clip-water-contemp',
+          '0,915 360,885 570,840 570,795 1920,825 1920,1080 0,1080',
+          buildFriendshipBoatUnit(false, 'hr-contemp', 'anim-resort-contemp')
+        )}
       `;
     case 'wl':
       return `
@@ -134,7 +163,11 @@ function buildResortForegroundSVG(sceneType) {
           <ellipse cx="685" cy="835" rx="64" ry="8" fill="#e0f2fe" opacity="0.45" />
           <ellipse cx="1220" cy="940" rx="88" ry="5" fill="#fde68a" opacity="0.30" />
         </g>
-        ${buildFriendshipBoatUnit(false, 'hr-wl', 'anim-resort-bay')}
+        ${wrapWaterClip(
+          'clip-water-wl',
+          '655,830 1070,815 1100,855 1295,845 1920,845 1920,1080 765,1080 680,1010 580,965 465,985 450,940 655,935',
+          buildFriendshipBoatUnit(false, 'hr-wl', 'anim-resort-wl')
+        )}
       `;
     case 'akl':
       return `
@@ -145,7 +178,11 @@ function buildResortForegroundSVG(sceneType) {
     case 'bw':
       return `
         ${buildWaterShimmerRipples(912)}
-        ${buildFriendshipBoatUnit(false, 'hr-bw', 'anim-resort-bay')}
+        ${wrapWaterClip(
+          'clip-water-bw',
+          '710,775 1920,765 1920,1080 755,1080 715,990 615,915 470,895 710,845',
+          buildFriendshipBoatUnit(false, 'hr-bw', 'anim-resort-bw')
+        )}
       `;
     case 'riv':
       return `

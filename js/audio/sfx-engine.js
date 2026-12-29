@@ -2,7 +2,7 @@
  * Ultra-Lightweight Web Audio Disney Resort UI Chimes & Distant Park Sound Easter Eggs
  * Zero audio file downloads, respects global mute & document.hidden automatically!
  */
-import { appState } from '../state.js?v=20261228v24';
+import { appState } from '../state.js?v=20261228v25';
 
 let sfxCtx = null;
 let easterEggTimer = null;
