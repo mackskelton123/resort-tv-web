@@ -1,27 +1,30 @@
 /**
- * Resort Home HD Sprite FX — Visible Time-of-Day Atmosphere, Live Weather FX
- * (Painterly Clouds, Florida Rain, Distant Lightning, Mist, Sunbeams),
- * Shooting Stars, Tinkerbell Pixie Dust & Top-of-the-Hour Fireworks Finale!
+ * Resort Home HD Sprite FX — Atmospheric Upper-Sky Time-of-Day Lighting (Zero Tint Over Park Icons!),
+ * Soft Glowing Sun & Feathered Sunbeams, Crescent Moon, Volumetric Drifting Clouds,
+ * Multi-Depth Florida Rain + Lagoon Ripples, Forked Upper-Sky Lightning,
+ * Shooting Stars, Hidden Mickey Constellation, Tinkerbell Pixie Dust & Fireworks Finale!
  * Guardrails: Transparent canvas capped at 1280x720, pre-rendered sprites (ZERO per-frame
  * createRadialGradient), bounded arrays, ZERO layout reads in render().
  */
-import { PARKS } from '../config/parks.js?v=20261228v13';
-import { appState } from '../state.js?v=20261228v13';
-import { getEl, setText } from '../utils/dom.js?v=20261228v13';
-import { getActiveWeatherKind } from '../services/weather.js?v=20261228v13';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v13';
-import { spawnMickeySparks } from './fireworks.js?v=20261228v13';
+import { PARKS } from '../config/parks.js?v=20261228v14';
+import { appState } from '../state.js?v=20261228v14';
+import { getEl, setText } from '../utils/dom.js?v=20261228v14';
+import { getActiveWeatherKind } from '../services/weather.js?v=20261228v14';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v14';
+import { spawnMickeySparks } from './fireworks.js?v=20261228v14';
 
 const FIREWORK_PALETTE = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 
+// Notice: tintCss stays strictly in the upper sky (0% -> 34%) so castles & park icons stay 100% crisp & untinted!
 const SKY_PHASES = {
   classic: {
     id: 'classic',
     label: '✨ WDW Midnight Blue',
     skyCss: 'linear-gradient(180deg, #040c24 0%, #091d52 46%, #113582 82%, #061233 100%)',
-    tintCss: 'linear-gradient(180deg, rgba(4,12,38,0.52) 0%, rgba(10,30,84,0.28) 44%, rgba(6,16,46,0.08) 70%, rgba(3,8,24,0.34) 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(4,12,38,0.44) 0%, rgba(10,28,78,0.18) 24%, rgba(6,16,46,0) 38%, rgba(3,8,24,0) 80%, rgba(3,8,24,0.34) 100%)',
     starAlpha: 0.92,
-    sunbeams: false,
+    moonAlpha: 0.85,
+    sunStyle: null,
     cloudStyle: 'light',
     fireworks: true
   },
@@ -29,19 +32,21 @@ const SKY_PHASES = {
     id: 'dawn',
     label: '🌅 Sunrise',
     skyCss: 'linear-gradient(180deg, #27225e 0%, #7d477e 44%, #e58e70 80%, #fcd396 100%)',
-    tintCss: 'linear-gradient(180deg, rgba(48,34,98,0.44) 0%, rgba(214,108,118,0.44) 38%, rgba(252,188,118,0.34) 58%, rgba(24,18,46,0.12) 82%, rgba(12,10,28,0.28) 100%)',
-    starAlpha: 0.22,
-    sunbeams: true,
+    tintCss: 'linear-gradient(180deg, rgba(214,112,118,0.22) 0%, rgba(252,188,120,0.10) 16%, rgba(252,188,120,0) 28%, rgba(10,12,28,0) 82%, rgba(8,10,26,0.28) 100%)',
+    starAlpha: 0.18,
+    moonAlpha: 0,
+    sunStyle: 'dawn',
     cloudStyle: 'warm',
     fireworks: false
   },
   day: {
     id: 'day',
     label: '☀️ Florida Day',
-    skyCss: 'linear-gradient(180deg, #1266d6 0%, #3b96f6 48%, #85c5ff 86%, #2a6cc2 100%)',
-    tintCss: 'linear-gradient(180deg, rgba(28,128,240,0.58) 0%, rgba(92,178,255,0.42) 38%, rgba(168,218,255,0.18) 58%, rgba(12,42,96,0.04) 76%, rgba(8,22,52,0.20) 100%)',
+    skyCss: 'linear-gradient(180deg, #1b74e4 0%, #52a9ff 48%, #9cd4ff 86%, #2a6cc2 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(46,144,248,0.20) 0%, rgba(112,188,255,0.08) 14%, rgba(142,208,255,0) 24%, rgba(6,14,34,0) 82%, rgba(4,10,26,0.28) 100%)',
     starAlpha: 0.0,
-    sunbeams: true,
+    moonAlpha: 0,
+    sunStyle: 'day',
     cloudStyle: 'light',
     fireworks: false
   },
@@ -49,9 +54,10 @@ const SKY_PHASES = {
     id: 'golden',
     label: '🌇 Golden Hour',
     skyCss: 'linear-gradient(180deg, #1b2260 0%, #7d3c6f 42%, #e06d4f 78%, #f7b052 100%)',
-    tintCss: 'linear-gradient(180deg, rgba(32,26,88,0.42) 0%, rgba(196,74,82,0.42) 38%, rgba(248,156,66,0.38) 58%, rgba(24,16,44,0.10) 80%, rgba(10,12,32,0.26) 100%)',
-    starAlpha: 0.35,
-    sunbeams: true,
+    tintCss: 'linear-gradient(180deg, rgba(208,86,84,0.22) 0%, rgba(248,162,74,0.11) 16%, rgba(248,162,74,0) 28%, rgba(8,10,28,0) 82%, rgba(6,10,26,0.30) 100%)',
+    starAlpha: 0.30,
+    moonAlpha: 0,
+    sunStyle: 'golden',
     cloudStyle: 'warm',
     fireworks: true
   },
@@ -59,9 +65,10 @@ const SKY_PHASES = {
     id: 'twilight',
     label: '🌆 Twilight',
     skyCss: 'linear-gradient(180deg, #070e33 0%, #1d1e66 45%, #4a2e82 78%, #0d1947 100%)',
-    tintCss: 'linear-gradient(180deg, rgba(8,14,52,0.56) 0%, rgba(56,34,114,0.34) 44%, rgba(20,24,68,0.10) 70%, rgba(4,10,28,0.32) 100%)',
-    starAlpha: 0.85,
-    sunbeams: false,
+    tintCss: 'linear-gradient(180deg, rgba(10,16,56,0.44) 0%, rgba(58,34,118,0.22) 22%, rgba(20,24,68,0) 36%, rgba(4,10,28,0) 80%, rgba(4,10,28,0.34) 100%)',
+    starAlpha: 0.84,
+    moonAlpha: 0.72,
+    sunStyle: null,
     cloudStyle: 'light',
     fireworks: true
   },
@@ -69,9 +76,10 @@ const SKY_PHASES = {
     id: 'night',
     label: '🌙 Enchanted Night',
     skyCss: 'linear-gradient(180deg, #03091f 0%, #081845 48%, #0f2c6e 84%, #040d26 100%)',
-    tintCss: 'linear-gradient(180deg, rgba(3,9,32,0.68) 0%, rgba(8,22,64,0.42) 46%, rgba(4,12,36,0.14) 72%, rgba(2,6,20,0.42) 100%)',
+    tintCss: 'linear-gradient(180deg, rgba(3,9,32,0.52) 0%, rgba(8,22,64,0.22) 24%, rgba(4,12,36,0) 38%, rgba(2,6,20,0) 80%, rgba(2,6,20,0.40) 100%)',
     starAlpha: 1.0,
-    sunbeams: false,
+    moonAlpha: 0.92,
+    sunStyle: null,
     cloudStyle: 'light',
     fireworks: true
   },
@@ -79,9 +87,10 @@ const SKY_PHASES = {
     id: 'storm',
     label: '⛈️ Florida Storm',
     skyCss: 'linear-gradient(180deg, #0a1024 0%, #1a243e 48%, #283552 84%, #0b1326 100%)',
-    tintCss: 'linear-gradient(180deg, rgba(10,16,36,0.72) 0%, rgba(24,36,64,0.52) 48%, rgba(16,26,48,0.24) 74%, rgba(6,10,24,0.45) 100%)',
-    starAlpha: 0.05,
-    sunbeams: false,
+    tintCss: 'linear-gradient(180deg, rgba(8,14,32,0.62) 0%, rgba(20,30,54,0.34) 24%, rgba(16,24,46,0) 40%, rgba(6,10,24,0) 78%, rgba(6,10,24,0.42) 100%)',
+    starAlpha: 0.0,
+    moonAlpha: 0,
+    sunStyle: null,
     cloudStyle: 'storm',
     fireworks: false
   }
@@ -153,9 +162,30 @@ const HIDDEN_MICKEY_STARS = (() => {
 export function triggerHiddenMickeySky(durationMs = 8500) {
   hiddenMickeyPos = {
     x: 0.22 + Math.random() * 0.56,
-    y: 0.17 + Math.random() * 0.13
+    y: 0.14 + Math.random() * 0.11
   };
   hiddenMickeyUntilMs = Date.now() + durationMs;
+}
+
+function buildLightningBolt(startX, startY, endY) {
+  const segs = [];
+  let x = startX;
+  let y = startY;
+  const steps = 6;
+  const dy = (endY - startY) / steps;
+  for (let i = 0; i < steps; i++) {
+    const nx = x + (Math.random() - 0.5) * 34;
+    const ny = y + dy;
+    segs.push({ x1: x, y1: y, x2: nx, y2: ny, main: true });
+    if (i === 2 || i === 3) {
+      const bx = nx + (Math.random() < 0.5 ? -1 : 1) * (18 + Math.random() * 24);
+      const by = ny + dy * 0.9;
+      segs.push({ x1: nx, y1: ny, x2: bx, y2: by, main: false });
+    }
+    x = nx;
+    y = ny;
+  }
+  return segs;
 }
 
 export function createResortFxRenderer() {
@@ -170,31 +200,47 @@ export function createResortFxRenderer() {
   let activeWeather = 'clear';
   let cachedPhaseKey = '';
   let lastPhaseCheckMs = 0;
-  let lightningAlpha = 0;
-  let nextLightning = 95;
+
+  let lightning = null;
+  let nextLightning = 85;
   let nextShootingStar = 160;
   let shootingStar = null;
   let nextAutoMickey = 3800;
 
-  const stars = Array.from({ length: 38 }, () => ({
+  const stars = Array.from({ length: 34 }, () => ({
     x: Math.random(),
-    y: 0.03 + Math.random() * 0.44,
+    y: 0.03 + Math.random() * 0.28,
     sz: 5 + Math.random() * 6,
     ph: Math.random() * 6.28
   }));
 
+  // Upper-sky volumetric clouds (strictly y: 0.06 - 0.19 so they glide ABOVE the castles & park icons!)
   const clouds = Array.from({ length: 6 }, (_, i) => ({
-    x: i * 0.22 - 0.1,
-    y: 0.05 + (i % 3) * 0.09,
-    sc: 0.78 + (i % 3) * 0.34,
-    sp: 0.00024 + (i % 4) * 0.00009
+    x: i * 0.21 - 0.08,
+    y: 0.06 + (i % 3) * 0.055,
+    sc: 0.72 + (i % 3) * 0.26,
+    sp: 0.00018 + (i % 4) * 0.00007
   }));
 
-  const raindrops = Array.from({ length: 65 }, () => ({
+  const mistWisps = Array.from({ length: 5 }, (_, i) => ({
+    x: i * 0.26 - 0.1,
+    y: 0.70 + (i % 2) * 0.08,
+    sc: 0.95 + (i % 3) * 0.28,
+    sp: 0.00022 + (i % 3) * 0.00008
+  }));
+
+  const raindrops = Array.from({ length: 72 }, (_, i) => ({
     x: Math.random(),
     y: Math.random(),
-    len: 10 + Math.random() * 14,
-    sp: 0.022 + Math.random() * 0.014
+    far: i % 2 === 0,
+    len: i % 2 === 0 ? 8 + Math.random() * 7 : 13 + Math.random() * 11,
+    sp: i % 2 === 0 ? 0.017 + Math.random() * 0.008 : 0.025 + Math.random() * 0.012
+  }));
+
+  const ripples = Array.from({ length: 10 }, () => ({
+    x: 0.08 + Math.random() * 0.84,
+    y: 0.80 + Math.random() * 0.14,
+    p: Math.random()
   }));
 
   const dust = [];
@@ -256,64 +302,116 @@ export function createResortFxRenderer() {
     const isStorming = activeWeather === 'storm' || activePhase.id === 'storm';
     const isCloudy = isRaining || activeWeather === 'cloudy' || activePhase.id === 'day' || activePhase.id === 'golden' || activePhase.id === 'dawn';
 
-    // 1. Subtle Warm Diagonal Sunbeams during Sunrise / Florida Day / Golden Hour (when not raining)
-    if (activePhase.sunbeams && !isRaining) {
-      ctx.save();
-      ctx.fillStyle = activePhase.id === 'day' ? '#e0f2fe' : '#fde68a';
-      ctx.globalAlpha = 0.065 + Math.sin(t * 0.4) * 0.015;
-      for (let b = 0; b < 3; b++) {
-        const bx = w * (0.14 + b * 0.28);
-        ctx.beginPath();
-        ctx.moveTo(bx, 0);
-        ctx.lineTo(bx + w * 0.11, 0);
-        ctx.lineTo(bx + w * 0.25, h * 0.62);
-        ctx.lineTo(bx + w * 0.06, h * 0.62);
-        ctx.closePath();
-        ctx.fill();
+    // 1. Soft Luminous Sun + Gossamer Feathered Light Rays (ZERO blocky triangles!)
+    if (activePhase.sunStyle && !isRaining) {
+      const isWarm = activePhase.sunStyle === 'dawn' || activePhase.sunStyle === 'golden';
+      const sunX = activePhase.sunStyle === 'golden' ? w * 0.16 : w * 0.84;
+      const sunY = activePhase.sunStyle === 'day' ? h * 0.10 : h * 0.15;
+      const sunImg = isWarm ? atlas.sunWarm : atlas.sunDay;
+      const rayImg = isWarm ? atlas.sunRayWarm : atlas.sunRayDay;
+      const cloudDamp = activeWeather === 'cloudy' ? 0.65 : 1.0;
+
+      // Soft feathered rays radiating gently from the sun orb
+      const rayAngles = activePhase.sunStyle === 'golden'
+        ? [-0.58, -0.34, -0.10, 0.14]
+        : [-0.14, 0.12, 0.38, 0.62];
+      for (let i = 0; i < rayAngles.length; i++) {
+        const ang = rayAngles[i] + Math.sin(t * 0.35 + i * 1.4) * 0.03;
+        const pulse = (0.14 + 0.06 * Math.sin(t * 0.65 + i * 1.7)) * cloudDamp;
+        const rw = 115 + (i % 2) * 35;
+        const rh = h * (0.28 + (i % 2) * 0.08);
+        ctx.save();
+        ctx.translate(sunX, sunY);
+        ctx.rotate(ang);
+        ctx.globalAlpha = pulse;
+        ctx.drawImage(rayImg, -rw * 0.5, -10, rw, rh);
+        ctx.restore();
       }
-      ctx.restore();
+
+      // Soft glowing sun corona orb
+      const orbSz = (isWarm ? 230 : 210) + Math.sin(t * 0.8) * 6;
+      ctx.globalAlpha = 0.72 * cloudDamp;
+      ctx.drawImage(sunImg, sunX - orbSz * 0.5, sunY - orbSz * 0.5, orbSz, orbSz);
     }
 
-    // 2. Soft Painterly Drifting Clouds (Pre-rendered cloud sprites, ZERO per-frame gradients!)
+    // 2. Delicate Pearlescent Crescent Moon on Clear Nights & Twilight
+    if (activePhase.moonAlpha > 0.05 && !isRaining && activeWeather !== 'cloudy') {
+      const mx = w * 0.15;
+      const my = h * 0.13;
+      const msz = 126;
+      ctx.globalAlpha = activePhase.moonAlpha * (0.92 + 0.08 * Math.sin(t * 0.7));
+      ctx.drawImage(atlas.moonGlow, mx - msz * 0.5, my - msz * 0.5, msz, msz);
+    }
+
+    // 3. Distant Upper-Sky Forked Lightning + Soft Storm-Cloud Illumination (behind clouds!)
+    if (isStorming) {
+      if (!lightning && --nextLightning <= 0) {
+        const lx = w * (0.16 + Math.random() * 0.68);
+        lightning = {
+          x: lx,
+          y: h * 0.08,
+          a: 0.95,
+          segs: buildLightningBolt(lx, h * 0.02, h * (0.22 + Math.random() * 0.10))
+        };
+        nextLightning = 90 + Math.random() * 145;
+      }
+      if (lightning) {
+        // Soft radial cloud glow instead of a full-screen white rectangle
+        ctx.globalAlpha = lightning.a * 0.72;
+        ctx.drawImage(atlas.lightningGlow, lightning.x - 190, lightning.y - 95, 380, 190);
+
+        // Delicate forked lightning bolt in the upper sky
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#e0f2fe';
+        for (let i = 0; i < lightning.segs.length; i++) {
+          const s = lightning.segs[i];
+          ctx.lineWidth = s.main ? 2.0 : 1.1;
+          ctx.globalAlpha = lightning.a * (s.main ? 0.92 : 0.62);
+          ctx.beginPath();
+          ctx.moveTo(s.x1, s.y1);
+          ctx.lineTo(s.x2, s.y2);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        lightning.a *= 0.78;
+        if (lightning.a < 0.04) lightning = null;
+      }
+    }
+
+    // 4. Volumetric Painterly Drifting Clouds (Strictly Upper Sky — Zero Park Icon Overlap!)
     if (isCloudy) {
       const cloudImg =
         activePhase.cloudStyle === 'storm' || isRaining ? atlas.cloudStorm
         : activePhase.cloudStyle === 'warm' ? atlas.cloudWarm
         : atlas.cloudLight;
-      const baseAlpha = isRaining ? 0.72 : activeWeather === 'cloudy' ? 0.56 : 0.34;
+      const baseAlpha = isRaining ? 0.76 : activeWeather === 'cloudy' ? 0.62 : 0.42;
       for (let i = 0; i < clouds.length; i++) {
         const c = clouds[i];
-        c.x += c.sp * (isStorming ? 1.8 : 1);
-        if (c.x > 1.25) c.x = -0.25;
-        const cw = 260 * c.sc;
-        const ch = 92 * c.sc;
+        c.x += c.sp * (isStorming ? 1.85 : 1);
+        if (c.x > 1.24) c.x = -0.24;
+        const cw = 300 * c.sc;
+        const ch = 104 * c.sc;
         ctx.globalAlpha = baseAlpha;
         ctx.drawImage(cloudImg, c.x * w - cw * 0.5, c.y * h - ch * 0.5, cw, ch);
       }
     }
 
-    // 3. Misty / Fog Lagoon Band
+    // 5. Soft Feathered Drifting Mist Wisps (Fog weather — replaces flat rectangle)
     if (activeWeather === 'fog') {
-      ctx.globalAlpha = 0.22;
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(0, h * 0.68, w, h * 0.18);
-    }
-
-    // 4. Occasional Distant Florida Heat-Lightning Glow (Thunderstorms)
-    if (isStorming) {
-      if (--nextLightning <= 0) {
-        lightningAlpha = 0.36 + Math.random() * 0.24;
-        nextLightning = 95 + Math.random() * 140;
-      }
-      if (lightningAlpha > 0.01) {
-        ctx.globalAlpha = lightningAlpha;
-        ctx.fillStyle = '#dbeafe';
-        ctx.fillRect(0, 0, w, h * 0.52);
-        lightningAlpha *= 0.80;
+      for (let i = 0; i < mistWisps.length; i++) {
+        const m = mistWisps[i];
+        m.x += m.sp;
+        if (m.x > 1.25) m.x = -0.25;
+        const mw = 360 * m.sc;
+        const mh = 96 * m.sc;
+        ctx.globalAlpha = 0.42;
+        ctx.drawImage(atlas.mistBand, m.x * w - mw * 0.5, m.y * h - mh * 0.5, mw, mh);
       }
     }
 
-    // 5. Crisp Twinkling Stars & Occasional Shooting / Wishing Star
+    // 6. Crisp Twinkling Stars & Occasional Shooting / Wishing Star
     const starVis = isRaining ? 0 : activePhase.starAlpha;
     if (starVis > 0.05) {
       for (let i = 0; i < stars.length; i++) {
@@ -322,13 +420,12 @@ export function createResortFxRenderer() {
         ctx.drawImage(atlas.whiteStar, s.x * w - s.sz * 0.5, s.y * h - s.sz * 0.5, s.sz, s.sz);
       }
 
-      // Delicate Shooting / Wishing Star across upper sky
       if (!shootingStar && --nextShootingStar <= 0) {
         shootingStar = {
-          x: w * (0.15 + Math.random() * 0.55),
-          y: h * (0.05 + Math.random() * 0.16),
+          x: w * (0.18 + Math.random() * 0.52),
+          y: h * (0.05 + Math.random() * 0.14),
           vx: 9.5 + Math.random() * 4.5,
-          vy: 2.6 + Math.random() * 1.6,
+          vy: 2.4 + Math.random() * 1.5,
           a: 1
         };
         nextShootingStar = 180 + Math.random() * 200;
@@ -358,7 +455,7 @@ export function createResortFxRenderer() {
       }
     }
 
-    // 5b. Shimmering Hidden Mickey Constellation (visible whenever triggered!)
+    // 6b. Shimmering Hidden Mickey Constellation (visible whenever triggered!)
     const nowMs = Date.now();
     if (nowMs < hiddenMickeyUntilMs) {
       const rem = (hiddenMickeyUntilMs - nowMs) / 1000;
@@ -376,28 +473,59 @@ export function createResortFxRenderer() {
       }
     }
 
-    // 6. Live Florida Rain Streaks & Lagoon Ripple Glints
+    // 7. Realistic Multi-Depth Rain Streaks + Gentle Lagoon Ripple Rings
     if (isRaining) {
+      const windTilt = isStorming ? -6.2 : -3.4;
       ctx.strokeStyle = '#bae6fd';
-      ctx.lineWidth = 1.25;
-      ctx.globalAlpha = isStorming ? 0.52 : 0.38;
+      ctx.lineWidth = 1.0;
+      ctx.globalAlpha = isStorming ? 0.34 : 0.24;
       ctx.beginPath();
-      const windTilt = isStorming ? -6.5 : -3.5;
       for (let i = 0; i < raindrops.length; i++) {
         const d = raindrops[i];
-        d.y += d.sp * (isStorming ? 1.25 : 1);
-        d.x += windTilt * 0.0005;
+        d.y += d.sp * (isStorming ? 1.2 : 1);
+        d.x += windTilt * 0.00048;
         if (d.y > 1) {
-          d.y = -0.05;
+          d.y = -0.04;
           d.x = Math.random();
         }
         if (d.x < 0) d.x += 1;
+        if (!d.far) continue;
+        const rx = d.x * w;
+        const ry = d.y * h;
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx + windTilt * 0.7, ry + d.len);
+      }
+      ctx.stroke();
+
+      ctx.lineWidth = 1.35;
+      ctx.globalAlpha = isStorming ? 0.52 : 0.36;
+      ctx.beginPath();
+      for (let i = 0; i < raindrops.length; i++) {
+        const d = raindrops[i];
+        if (d.far) continue;
         const rx = d.x * w;
         const ry = d.y * h;
         ctx.moveTo(rx, ry);
         ctx.lineTo(rx + windTilt, ry + d.len);
       }
       ctx.stroke();
+
+      // Delicate water ripples along the lower lagoon
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 1.0;
+      for (let i = 0; i < ripples.length; i++) {
+        const rp = ripples[i];
+        rp.p += 0.028;
+        if (rp.p >= 1) {
+          rp.p = 0;
+          rp.x = 0.08 + Math.random() * 0.84;
+          rp.y = 0.80 + Math.random() * 0.14;
+        }
+        ctx.globalAlpha = (1 - rp.p) * 0.28;
+        ctx.beginPath();
+        ctx.ellipse(rp.x * w, rp.y * h, 4 + rp.p * 16, 1.5 + rp.p * 4.5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     }
 
     if (appState.settings.fxIntensity === 'off') {
@@ -405,9 +533,9 @@ export function createResortFxRenderer() {
       return;
     }
 
-    // 7. Silky Tinkerbell Golden Pixie Dust Trail
+    // 8. Silky Tinkerbell Golden Pixie Dust Trail
     const tx = w * 0.5 + Math.sin(t * 0.78) * (w * 0.36) + Math.cos(t * 1.5) * (w * 0.06);
-    const ty = h * 0.22 + Math.sin(t * 1.55) * (h * 0.12);
+    const ty = h * 0.20 + Math.sin(t * 1.55) * (h * 0.10);
     const emit = appState.settings.fxIntensity === 'high' ? 3 : 2;
     for (let i = 0; i < emit && dust.length < 48; i++) {
       dust.push({
@@ -442,7 +570,7 @@ export function createResortFxRenderer() {
     ctx.globalAlpha = 0.98;
     ctx.drawImage(atlas.goldStar, tx - coreSz * 0.5, ty - coreSz * 0.5, coreSz, coreSz);
 
-    // 8. Nightly Fireworks + Top-of-the-Hour / Manual 15s Fireworks Finale Barrage!
+    // 9. Nightly Fireworks + Top-of-the-Hour / Manual 15s Fireworks Finale Barrage!
     const isFinale = Date.now() < appState.finaleUntilMs;
     const showFireworks = isFinale || (!isRaining && (activePhase.fireworks || appState.settings.fxIntensity === 'high'));
     const maxRockets = isFinale ? 5 : 2;
@@ -452,7 +580,7 @@ export function createResortFxRenderer() {
       rockets.push({
         x: w * (0.14 + Math.random() * 0.72),
         y: h * 0.72,
-        targetY: h * (0.10 + Math.random() * 0.28),
+        targetY: h * (0.10 + Math.random() * 0.26),
         vy: -(7.2 + Math.random() * 2.8),
         col: FIREWORK_PALETTE[Math.floor(Math.random() * FIREWORK_PALETTE.length)]
       });

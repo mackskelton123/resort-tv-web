@@ -1,6 +1,6 @@
 /**
  * Pre-Rendered Offscreen Sprite Atlas (ZERO Per-Frame Gradient Allocations)
- * Eliminates canvas pixelation & blocky fillRect squares while staying 100% GPU-fast on Google TV.
+ * Eliminates canvas pixelation, blocky triangles & flat rectangles while staying 100% GPU-fast on Google TV.
  */
 const FIREWORK_COLORS = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff', '#F5C542'];
 
@@ -53,35 +53,150 @@ function makeStarSparkleSprite(size, coreColor, rayColor, glowRgba) {
   return c;
 }
 
-function makeCloudSprite(r, g, b) {
-  // Soft painterly multi-puff cloud baked ONCE at boot (zero per-frame gradient allocations!)
-  const w = 260;
-  const h = 92;
+function makeSunGlowSprite(size, coreRgba, midRgba, outerRgba) {
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const half = size / 2;
+  const g = ctx.createRadialGradient(half, half, 0, half, half, half);
+  g.addColorStop(0, coreRgba);
+  g.addColorStop(0.14, coreRgba);
+  g.addColorStop(0.34, midRgba);
+  g.addColorStop(0.66, outerRgba);
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  return c;
+}
+
+function makeFeatheredSunRaySprite(r, g, b) {
+  // Gossamer feathered light beam: soft horizontal Gaussian + smooth vertical fade to 0
+  const w = 140;
+  const h = 300;
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
   const ctx = c.getContext('2d');
-  const puffs = [
-    { x: 64, y: 56, rx: 56, ry: 24, a: 0.28 },
-    { x: 112, y: 42, rx: 68, ry: 32, a: 0.36 },
-    { x: 162, y: 48, rx: 62, ry: 28, a: 0.32 },
-    { x: 204, y: 58, rx: 48, ry: 22, a: 0.24 },
-    { x: 130, y: 58, rx: 94, ry: 22, a: 0.22 }
-  ];
-  puffs.forEach((p) => {
+
+  // Horizontal soft bell glow
+  const hg = ctx.createLinearGradient(0, 0, w, 0);
+  hg.addColorStop(0, `rgba(${r},${g},${b},0)`);
+  hg.addColorStop(0.28, `rgba(${r},${g},${b},0.16)`);
+  hg.addColorStop(0.5, `rgba(${r},${g},${b},0.42)`);
+  hg.addColorStop(0.72, `rgba(${r},${g},${b},0.16)`);
+  hg.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  ctx.fillStyle = hg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Taper & feather vertically to 0 at both top tip and bottom tail
+  ctx.globalCompositeOperation = 'destination-in';
+  const vg = ctx.createLinearGradient(0, 0, 0, h);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(0.14, 'rgba(0,0,0,0.95)');
+  vg.addColorStop(0.55, 'rgba(0,0,0,0.45)');
+  vg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = 'source-over';
+  return c;
+}
+
+function makeCrescentMoonSprite(size = 140) {
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const half = size / 2;
+
+  // Soft silver-blue moonlight halo
+  const halo = ctx.createRadialGradient(half, half, 6, half, half, half);
+  halo.addColorStop(0, 'rgba(224,242,254,0.34)');
+  halo.addColorStop(0.38, 'rgba(186,230,253,0.14)');
+  halo.addColorStop(1, 'rgba(186,230,253,0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, size, size);
+
+  // Crisp crescent carved on a temp canvas so halo stays smooth behind it
+  const mc = document.createElement('canvas');
+  mc.width = size;
+  mc.height = size;
+  const mctx = mc.getContext('2d');
+  const rad = size * 0.16;
+  const mg = mctx.createRadialGradient(half - 4, half - 4, 2, half, half, rad);
+  mg.addColorStop(0, '#fffdf2');
+  mg.addColorStop(0.75, '#fef3c7');
+  mg.addColorStop(1, '#bae6fd');
+  mctx.fillStyle = mg;
+  mctx.beginPath();
+  mctx.arc(half, half, rad, 0, Math.PI * 2);
+  mctx.fill();
+
+  mctx.globalCompositeOperation = 'destination-out';
+  mctx.beginPath();
+  mctx.arc(half + rad * 0.46, half - rad * 0.22, rad * 0.88, 0, Math.PI * 2);
+  mctx.fill();
+
+  ctx.drawImage(mc, 0, 0);
+  return c;
+}
+
+function makeCloudSprite(topRgb, botRgb) {
+  // Volumetric two-tone painterly cumulus cloud (sunlit crown + softly shaded base)
+  const w = 340;
+  const h = 120;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+
+  const drawPuff = (x, y, rx, ry, rgb, a) => {
     ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.scale(1, p.ry / p.rx);
-    const grad = ctx.createRadialGradient(0, 0, p.rx * 0.1, 0, 0, p.rx);
-    grad.addColorStop(0, `rgba(${r},${g},${b},${p.a})`);
-    grad.addColorStop(0.55, `rgba(${r},${g},${b},${p.a * 0.48})`);
-    grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    ctx.translate(x, y);
+    ctx.scale(1, ry / rx);
+    const grad = ctx.createRadialGradient(0, -rx * 0.15, rx * 0.08, 0, 0, rx);
+    grad.addColorStop(0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`);
+    grad.addColorStop(0.52, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a * 0.48})`);
+    grad.addColorStop(1, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.arc(0, 0, p.rx, 0, Math.PI * 2);
+    ctx.arc(0, 0, rx, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-  });
+  };
+
+  // Soft shadowed base puffs
+  drawPuff(105, 76, 86, 26, botRgb, 0.34);
+  drawPuff(180, 78, 96, 28, botRgb, 0.38);
+  drawPuff(248, 76, 72, 24, botRgb, 0.30);
+
+  // Billowing sunlit upper crown puffs
+  drawPuff(88, 62, 60, 30, topRgb, 0.38);
+  drawPuff(145, 46, 76, 38, topRgb, 0.48);
+  drawPuff(208, 52, 70, 34, topRgb, 0.44);
+  drawPuff(258, 66, 52, 24, topRgb, 0.32);
+  return c;
+}
+
+function makeMistBandSprite() {
+  const w = 360;
+  const h = 96;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.save();
+  ctx.translate(w / 2, h / 2);
+  ctx.scale(1, h / w);
+  const g = ctx.createRadialGradient(0, 0, 10, 0, 0, w / 2);
+  g.addColorStop(0, 'rgba(203, 213, 225, 0.34)');
+  g.addColorStop(0.55, 'rgba(203, 213, 225, 0.14)');
+  g.addColorStop(1, 'rgba(203, 213, 225, 0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(0, 0, w / 2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
   return c;
 }
 
@@ -106,9 +221,16 @@ export function getFxAtlas() {
     whiteStar: makeStarSparkleSprite(40, '#ffffff', '#e0f2fe', 'rgba(186, 230, 253, 0.45)'),
     tinkHalo: makeOrbSprite(72, '#ffffff', '#fef08a', 'rgba(245, 197, 66, 0.38)'),
     firefly: makeOrbSprite(40, '#fffbeb', '#fde047', 'rgba(245, 158, 11, 0.36)'),
-    cloudLight: makeCloudSprite(235, 244, 255),
-    cloudWarm: makeCloudSprite(255, 206, 168),
-    cloudStorm: makeCloudSprite(88, 106, 146)
+    sunDay: makeSunGlowSprite(256, 'rgba(255,253,240,0.95)', 'rgba(254,240,178,0.42)', 'rgba(186,230,253,0.14)'),
+    sunWarm: makeSunGlowSprite(256, 'rgba(255,244,214,0.94)', 'rgba(251,180,104,0.44)', 'rgba(244,114,126,0.14)'),
+    sunRayDay: makeFeatheredSunRaySprite(255, 250, 220),
+    sunRayWarm: makeFeatheredSunRaySprite(255, 214, 148),
+    moonGlow: makeCrescentMoonSprite(140),
+    cloudLight: makeCloudSprite([248, 252, 255], [164, 198, 238]),
+    cloudWarm: makeCloudSprite([255, 228, 196], [198, 128, 138]),
+    cloudStorm: makeCloudSprite([118, 134, 168], [38, 48, 76]),
+    lightningGlow: makeOrbSprite(260, 'rgba(239,246,255,0.88)', 'rgba(147,197,253,0.38)', 'rgba(96,165,250,0.08)'),
+    mistBand: makeMistBandSprite()
   };
   return atlas;
 }

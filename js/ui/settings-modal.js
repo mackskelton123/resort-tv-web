@@ -1,14 +1,14 @@
 /**
  * Customize Resort TV Settings Modal
  */
-import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v13';
-import { getEl, setText } from '../utils/dom.js?v=20261228v13';
-import { updateClocks } from './clocks.js?v=20261228v13';
-import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v13';
-import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v13';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v13';
-import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v13';
-import { replayMonorailSplash } from './splash.js?v=20261228v13';
+import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v14';
+import { getEl, setText } from '../utils/dom.js?v=20261228v14';
+import { updateClocks } from './clocks.js?v=20261228v14';
+import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v14';
+import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v14';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v14';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v14';
+import { replayMonorailSplash } from './splash.js?v=20261228v14';
 
 export function applySettingsUI() {
   const activeTheme = appState.settings.theme || 'wdw-navy';
