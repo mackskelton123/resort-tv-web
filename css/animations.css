@@ -116,15 +116,15 @@
   100% { transform: translate3d(1250px, 874px, 0) scale(0.82); opacity: 0; }
 }
 
-/* 7) PORT ORLEANS – RIVERSIDE — Winding Sassagoula River Cruise Approach (center bayou river channel!) */
+/* 7) PORT ORLEANS – RIVERSIDE — Winding Sassagoula River Cruise Approach (dead-center on water from distant bend to foreground!) */
 @keyframes sassagoulaRiverApproach {
-  0%   { transform: translate3d(958px, 756px, 0) scale(0.20) rotate(0deg); opacity: 0; }
-  10%  { transform: translate3d(946px, 774px, 0) scale(0.28) rotate(-2deg); opacity: 0.88; }
-  30%  { transform: translate3d(914px, 816px, 0) scale(0.46) rotate(-4deg); opacity: 0.98; }
-  52%  { transform: translate3d(942px, 872px, 0) scale(0.72) rotate(3deg); opacity: 1; }
-  74%  { transform: translate3d(1025px, 938px, 0) scale(1.00) rotate(5deg); opacity: 1; }
-  90%  { transform: translate3d(1135px, 1004px, 0) scale(1.22) rotate(3deg); opacity: 0.95; }
-  100% { transform: translate3d(1240px, 1066px, 0) scale(1.36) rotate(2deg); opacity: 0; }
+  0%   { transform: translate3d(980px, 806px, 0) scale(0.22) rotate(0deg); opacity: 0; }
+  12%  { transform: translate3d(974px, 824px, 0) scale(0.32) rotate(-1.5deg); opacity: 0.90; }
+  32%  { transform: translate3d(966px, 854px, 0) scale(0.50) rotate(-1deg); opacity: 0.98; }
+  54%  { transform: translate3d(988px, 898px, 0) scale(0.76) rotate(2.5deg); opacity: 1; }
+  74%  { transform: translate3d(1048px, 954px, 0) scale(1.02) rotate(4deg); opacity: 1; }
+  90%  { transform: translate3d(1138px, 1012px, 0) scale(1.22) rotate(3deg); opacity: 0.95; }
+  100% { transform: translate3d(1228px, 1068px, 0) scale(1.36) rotate(2deg); opacity: 0; }
 }
 
 /* ANIMAL KINGDOM — 3D Swooping Savanna Bird Flocks (two altitudes/arcs) */
