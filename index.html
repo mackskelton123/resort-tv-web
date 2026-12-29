@@ -57,11 +57,11 @@
   <!-- ====================================================================== -->
   <header class="resort-header relative z-40 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4 shrink-0 shadow-xl">
     <!-- Left: Personalized Welcome (Click for Hidden Mickey Star Constellation Easter Egg!) -->
-    <div class="min-w-0 shrink">
+    <div class="min-w-0 shrink-0 max-w-[180px] sm:max-w-[230px]">
       <div class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-200/75 leading-tight">
         WELCOME
       </div>
-      <div id="headerFamilyName" class="text-sm sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight leading-tight truncate cursor-pointer hover:text-[#F5C542] transition-colors" title="Click for a Hidden Mickey sky surprise!">
+      <div id="headerFamilyName" class="text-sm sm:text-lg lg:text-xl font-extrabold text-white tracking-tight leading-tight truncate cursor-pointer hover:text-[#F5C542] transition-colors" title="Click for a Hidden Mickey sky surprise!">
         Kenzie &amp; Nik
       </div>
     </div>
@@ -71,12 +71,12 @@
       <button
         id="hdrWeatherBtn"
         type="button"
-        class="tv-focusable flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 hover:border-[#F5C542]/45 shrink-0 cursor-pointer transition-all"
+        class="tv-focusable flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 hover:border-[#F5C542]/45 shrink-0 cursor-pointer transition-all"
         title="Click for 5-Day Park Weather Forecast & Packing Tips"
       >
         <span id="hdrWeatherIcon" class="text-lg leading-none">⛅</span>
         <span id="hdrWeatherTemp" class="text-sm font-extrabold text-white tabular-nums">74°F</span>
-        <span id="hdrWeatherCond" class="text-xs text-blue-100/85 hidden lg:inline">Partly Cloudy</span>
+        <span id="hdrWeatherCond" class="text-xs text-blue-100/85 hidden xl:inline">Partly Cloudy</span>
         <span id="hdrWeatherLoc" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/25 text-blue-200">ORL</span>
       </button>
       <button
