@@ -3,9 +3,9 @@
  * Exposes structured `conditionKind` ('clear' | 'cloudy' | 'fog' | 'rain' | 'storm')
  * so the Resort Sky FX and Ambient Auto-Rain react live to real park weather!
  */
-import { PARKS } from '../config/parks.js?v=20261228v14';
-import { appState } from '../state.js?v=20261228v14';
-import { setText } from '../utils/dom.js?v=20261228v14';
+import { PARKS } from '../config/parks.js?v=20261228v15';
+import { appState } from '../state.js?v=20261228v15';
+import { setText } from '../utils/dom.js?v=20261228v15';
 
 function buildFallbackDaily(baseHi, baseLo, baseRain, baseCode) {
   const days = [];
@@ -80,7 +80,9 @@ export function getActiveWeatherKind() {
   const ov = appState.settings.skyOverride || 'auto';
   if (ov === 'rain') return 'rain';
   if (ov === 'storm') return 'storm';
-  if (ov === 'day' || ov === 'dawn' || ov === 'golden') return 'clear';
+  if (ov === 'dawn' || ov === 'morning' || ov === 'afternoon' || ov === 'dusk' || ov === 'night' || ov === 'day' || ov === 'golden' || ov === 'twilight') {
+    return 'clear';
+  }
   const park = PARKS[appState.resortParkIdx] || PARKS[0];
   return (weatherCache[park.region] || weatherCache.orl).conditionKind || 'clear';
 }

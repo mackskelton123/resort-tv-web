@@ -2,18 +2,19 @@
  * PARKS 2.0 View — Live Wait Times, Wait-Time Trends, Lightning Lane Badges,
  * Pinned Favorites (★), Low-Wait Alert Thresholds (🔔) & Live Showtimes
  */
-import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v14';
+import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v15';
 import {
   appState,
   isRidePinned,
   togglePinnedRide,
   getRideAlertThreshold,
   cycleRideAlertThreshold
-} from '../state.js?v=20261228v14';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v14';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v14';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v14';
-import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v14';
+} from '../state.js?v=20261228v15';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v15';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v15';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v15';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v15';
+import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v15';
 
 export function renderParksTabBar() {
   const bar = getEl('parksTabBar');
@@ -93,6 +94,7 @@ export async function loadParksDashboard(force = false) {
     hero.className = `relative overflow-hidden rounded-2xl px-4 sm:px-6 py-4 border shadow-2xl shrink-0 bg-gradient-to-r ${PARK_THEMES[park.key] || PARK_THEMES.mk}`;
   }
   updateWeatherDisplays();
+  refreshResortSky(false);
 
   const grid = getEl('parksWaitGrid');
   if (!grid) return;

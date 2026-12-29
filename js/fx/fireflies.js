@@ -1,19 +1,27 @@
 /**
- * Port Orleans – Riverside HD Soft-Glowing Golden Fireflies Canvas
+ * Port Orleans – Riverside HD Sky, Live Weather & Soft-Glowing Golden Fireflies Canvas
  * Guardrails: Transparent native-res canvas (capped at 1280x720), pre-rendered sprite atlas,
  * bounded firefly count, ZERO per-frame gradients, ZERO layout reads in render().
  */
-import { getEl } from '../utils/dom.js?v=20261228v14';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v14';
+import { getEl } from '../utils/dom.js?v=20261228v15';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v15';
+import {
+  applyGlobalSkyAtmosphere,
+  createSkyWeatherState,
+  drawAtmosphericSkyWeather
+} from './sky-engine.js?v=20261228v15';
 
 export function createRiversideFxRenderer() {
   const canvas = getEl('riversideFxCanvas');
   if (!canvas) return null;
   const ctx = canvas.getContext('2d', { alpha: true });
   const atlas = getFxAtlas();
+  const skyState = createSkyWeatherState('full');
   let w = 0;
   let h = 0;
   let t = 0;
+  let cur = applyGlobalSkyAtmosphere(false);
+  let lastSyncMs = 0;
 
   const fireflies = Array.from({ length: 28 }, () => ({
     x: Math.random(),
@@ -24,6 +32,10 @@ export function createRiversideFxRenderer() {
     sz: 12 + Math.random() * 12
   }));
 
+  function refreshSkyPhase(force = false) {
+    cur = applyGlobalSkyAtmosphere(force);
+  }
+
   function resize() {
     const cw = canvas.clientWidth || window.innerWidth;
     const ch = canvas.clientHeight || window.innerHeight;
@@ -31,28 +43,44 @@ export function createRiversideFxRenderer() {
     const dim = computeSharpCanvasSize(cw, ch);
     w = canvas.width = dim.w;
     h = canvas.height = dim.h;
+    refreshSkyPhase(true);
   }
 
-  function render() {
+  function render(now) {
     if (!w || !h) return;
-    t += 0.04;
+    t += 0.032;
+
+    if (now - lastSyncMs > 12000) {
+      lastSyncMs = now;
+      cur = applyGlobalSkyAtmosphere(false);
+    }
 
     ctx.clearRect(0, 0, w, h);
 
-    for (let i = 0; i < fireflies.length; i++) {
-      const f = fireflies[i];
-      f.x = (f.x + f.vx + 1) % 1;
-      f.y = Math.max(0.32, Math.min(0.94, f.y + f.vy + Math.sin(t + f.ph) * 0.00035));
-      const glow = 0.22 + 0.78 * (0.5 + 0.5 * Math.sin(t * 1.7 + f.ph));
-      const fx = f.x * w;
-      const fy = f.y * h;
-      const sz = f.sz * (0.8 + 0.25 * glow);
-      ctx.globalAlpha = glow * 0.92;
-      ctx.drawImage(atlas.firefly, fx - sz * 0.5, fy - sz * 0.5, sz, sz);
+    // 1. Live Orlando 5-Phase Sky & Weather over Port Orleans Bayou (with river ripples when raining!)
+    drawAtmosphericSkyWeather(ctx, w, h, t * 0.8, cur.phase, cur.weatherKind, atlas, skyState, {
+      waterRipples: true,
+      alphaScale: 0.92
+    });
+
+    // 2. Glowing Bayou Fireflies (brightest at Dusk & Night Time, subtle during Dawn/Day)
+    const flyVis = typeof cur.phase.fireflyAlpha === 'number' ? cur.phase.fireflyAlpha : 0.85;
+    if (flyVis > 0.05) {
+      for (let i = 0; i < fireflies.length; i++) {
+        const f = fireflies[i];
+        f.x = (f.x + f.vx + 1) % 1;
+        f.y = Math.max(0.32, Math.min(0.94, f.y + f.vy + Math.sin(t + f.ph) * 0.00035));
+        const glow = 0.22 + 0.78 * (0.5 + 0.5 * Math.sin(t * 1.7 + f.ph));
+        const fx = f.x * w;
+        const fy = f.y * h;
+        const sz = f.sz * (0.8 + 0.25 * glow);
+        ctx.globalAlpha = glow * 0.92 * flyVis;
+        ctx.drawImage(atlas.firefly, fx - sz * 0.5, fy - sz * 0.5, sz, sz);
+      }
     }
     ctx.globalAlpha = 1;
   }
 
   resize();
-  return { viewName: 'riverside', resize, render };
+  return { viewName: 'riverside', resize, render, refreshSkyPhase };
 }

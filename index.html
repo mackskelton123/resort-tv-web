@@ -20,9 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v9" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v9" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v9" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v15" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v15" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v15" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -314,9 +314,9 @@
     <section id="view-riverside" class="view-panel hidden absolute inset-0 flex flex-col justify-between overflow-hidden bg-[#191432]">
       <!-- LAYER 1: HD Port Orleans – Riverside Bayou Vista + Animated Sassagoula Cruise Boat -->
       <div id="riversideSceneStage" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden"></div>
-      <!-- LAYER 2: Gentle Top Readability Scrim (Zero backdrop-blur) -->
-      <div class="absolute inset-0 w-full h-full pointer-events-none z-[15]" style="background: linear-gradient(180deg, rgba(16,12,34,0.52) 0%, rgba(16,12,34,0.14) 45%, rgba(10,10,24,0.22) 100%);"></div>
-      <!-- LAYER 3: Transparent HD Golden Fireflies Sprite Canvas -->
+      <!-- LAYER 2: Live Time-of-Day Upper-Sky Tint + Gentle Top Readability Scrim (Zero backdrop-blur) -->
+      <div id="riversideSkyTint" class="absolute inset-0 w-full h-full pointer-events-none z-[15]"></div>
+      <!-- LAYER 3: Transparent HD Sky, Weather & Golden Fireflies Sprite Canvas -->
       <canvas id="riversideFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
 
       <div style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-30 flex-1 overflow-y-auto custom-scroll px-4 sm:px-8 pt-3 sm:pt-4 pb-28 sm:pb-44 flex flex-col gap-3">
@@ -451,6 +451,7 @@
           </button>
           <div id="terraceAmbientStage" class="absolute inset-0 flex flex-col justify-end cursor-crosshair" title="Tap anywhere in the sky to launch fireworks!">
             <img src="./assets/scenes/terrace.jpg" alt="Seven Seas Lagoon & Cinderella Castle at Midnight" class="scene-artwork" style="object-position: center 72%;" decoding="async" />
+            <div id="terraceSkyTint" class="absolute inset-0 w-full h-full pointer-events-none z-[5]"></div>
             <canvas id="terraceCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none"></canvas>
             <div class="relative z-20 px-5 pb-4 pt-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none flex flex-wrap items-end justify-between gap-2">
               <div>
@@ -493,7 +494,8 @@
     <!-- Guardrail: overflow-y-auto lg:overflow-hidden & touch-action: pan-y  -->
     <!-- ==================================================================== -->
     <section id="view-parks" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="view-panel hidden absolute inset-0 night-sky-bg flex flex-col p-3 sm:p-6 gap-3 overflow-y-auto lg:overflow-hidden custom-scroll">
-      <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <canvas id="parksSkyCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div id="parksTabBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 max-w-full"></div>
         <div class="flex items-center gap-1.5 sm:gap-2 ml-auto flex-wrap">
           <div class="flex items-center gap-1 bg-[#081633]/90 border border-white/15 rounded-xl p-1">
@@ -559,11 +561,11 @@
         </div>
       </div>
 
-      <div id="parksGridScroll" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scroll pr-1">
+      <div id="parksGridScroll" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-10 lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scroll pr-1">
         <div id="parksWaitGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 pb-4"></div>
       </div>
 
-      <div class="text-right text-[11px] text-blue-200/60 shrink-0 pb-2 lg:pb-0">
+      <div class="relative z-10 text-right text-[11px] text-blue-200/60 shrink-0 pb-2 lg:pb-0">
         Powered by <a href="https://themeparks.wiki" target="_blank" rel="noopener noreferrer" class="text-[#F5C542] hover:underline">ThemeParks.wiki</a> • Weather by Open-Meteo
       </div>
     </section>
@@ -662,8 +664,9 @@
     <!-- VIEW 6: VIP (MAGICAL MOOD SOUNDTRACKS + AMBIENT + MIXER + MULTIVIEW) -->
     <!-- ==================================================================== -->
     <section id="view-vip" class="view-panel hidden absolute inset-0 night-sky-bg flex flex-col p-4 sm:p-6 gap-4 overflow-y-auto custom-scroll">
+      <canvas id="vipSkyCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
       <!-- Magical Lyria Studio Resort Mood Soundtracks (Port Orleans Riverside stays untouched) -->
-      <div class="bg-[#081633]/92 border border-[#F5C542]/40 rounded-2xl p-4 sm:p-5 shrink-0 space-y-3.5 shadow-xl">
+      <div class="relative z-10 bg-[#081633]/92 border border-[#F5C542]/40 rounded-2xl p-4 sm:p-5 shrink-0 space-y-3.5 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#F5C542]">Lyria Studio Soundtracks</div>
@@ -681,7 +684,7 @@
         <div id="vipMoodGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-2.5"></div>
       </div>
 
-      <div class="bg-[#081633]/90 border border-amber-300/30 rounded-2xl p-4 sm:p-5 shrink-0 space-y-4">
+      <div class="relative z-10 bg-[#081633]/90 border border-amber-300/30 rounded-2xl p-4 sm:p-5 shrink-0 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#F5C542]">VIP Resort Lounge</div>
@@ -743,7 +746,7 @@
       </div>
 
       <!-- Cozy Layered Ambient Soundscapes + Quick Theme / Sky Preview / Monorail Replay -->
-      <div class="bg-[#081633]/90 border border-sky-300/25 rounded-2xl p-4 sm:p-5 shrink-0 space-y-3.5">
+      <div class="relative z-10 bg-[#081633]/90 border border-sky-300/25 rounded-2xl p-4 sm:p-5 shrink-0 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-300">Atmosphere &amp; Magic</div>
@@ -784,13 +787,13 @@
             <label for="vipSkyPreviewSelect" class="text-[11px] font-bold text-blue-200 mb-1.5">🌤️ Sky &amp; Weather Preview</label>
             <select id="vipSkyPreviewSelect" class="tv-focusable w-full px-2.5 py-1.5 rounded-lg bg-[#050e24] border border-white/20 text-white text-xs font-bold cursor-pointer">
               <option value="auto">Live Real-Time (Auto)</option>
-              <option value="dawn">🌅 Sunrise</option>
-              <option value="day">☀️ Florida Day</option>
-              <option value="golden">🌇 Golden Hour</option>
-              <option value="twilight">🌆 Twilight</option>
-              <option value="night">🌙 Enchanted Night</option>
-              <option value="rain">🌧️ Florida Rain</option>
-              <option value="storm">⛈️ Florida Storm</option>
+              <option value="dawn">🌅 Dawn</option>
+              <option value="morning">☀️ Morning</option>
+              <option value="afternoon">🌤️ Afternoon</option>
+              <option value="dusk">🌇 Dusk</option>
+              <option value="night">🌙 Night Time</option>
+              <option value="rain">🌧️ Rain Showers</option>
+              <option value="storm">⛈️ Thunderstorm</option>
             </select>
           </div>
         </div>
@@ -810,7 +813,7 @@
         </div>
       </div>
 
-      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[240px]">
+      <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[240px]">
         <div class="bg-[#081633]/85 border border-white/15 rounded-2xl p-5 flex flex-col">
           <h3 class="text-lg font-extrabold text-[#F5C542] mb-3 flex items-center gap-2"><span>🕒</span> Today's Resort Park Hours</h3>
           <div id="vipHoursList" class="space-y-2 flex-1"></div>
@@ -938,13 +941,13 @@
             <label for="setSkyOverride" class="block text-sm font-semibold text-blue-100 mb-1">Sky &amp; Weather Preview</label>
             <select id="setSkyOverride" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
               <option value="auto">Live Real-Time (Auto)</option>
-              <option value="dawn">🌅 Sunrise</option>
-              <option value="day">☀️ Florida Day</option>
-              <option value="golden">🌇 Golden Hour</option>
-              <option value="twilight">🌆 Twilight</option>
-              <option value="night">🌙 Enchanted Night</option>
-              <option value="rain">🌧️ Florida Rain</option>
-              <option value="storm">⛈️ Florida Storm</option>
+              <option value="dawn">🌅 Dawn (5:00–7:30 AM)</option>
+              <option value="morning">☀️ Morning (7:30 AM–12:00 PM)</option>
+              <option value="afternoon">🌤️ Afternoon (12:00–5:00 PM)</option>
+              <option value="dusk">🌇 Dusk (5:00–8:00 PM)</option>
+              <option value="night">🌙 Night Time (8:00 PM–5:00 AM)</option>
+              <option value="rain">🌧️ Rain Showers</option>
+              <option value="storm">⛈️ Thunderstorm</option>
             </select>
           </div>
           <div>
@@ -1075,6 +1078,6 @@
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v14"></script>
+  <script type="module" src="./js/main.js?v=20261228v15"></script>
 </body>
 </html>

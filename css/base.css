@@ -84,7 +84,8 @@ html, body {
 }
 
 .night-sky-bg {
-  background: var(--night-sky);
+  background: var(--page-sky, var(--night-sky));
+  transition: background 0.9s ease;
 }
 
 /* Smooth Park Cross-Fade Layers + Crisp HD Illustrated Artwork */

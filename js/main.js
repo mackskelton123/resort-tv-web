@@ -1,28 +1,29 @@
 /**
  * Disney Resort TV Channel — Main Entry & Independent Startup Orchestrator
  */
-import { appState } from './state.js?v=20261228v14';
-import { getEl } from './utils/dom.js?v=20261228v14';
-import { initMonorailSplash } from './ui/splash.js?v=20261228v14';
-import { updateClocks } from './ui/clocks.js?v=20261228v14';
-import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v14';
-import { initWeatherModal } from './ui/weather-modal.js?v=20261228v14';
-import { initShareModal } from './ui/share-modal.js?v=20261228v14';
-import { showResortToast } from './ui/alerts.js?v=20261228v14';
-import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v14';
-import { initChannelMode } from './ui/channel-mode.js?v=20261228v14';
-import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v14';
-import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v14';
-import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v14';
-import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v14';
-import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v14';
-import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v14';
-import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v14';
-import { initRiversideView } from './views/riverside-view.js?v=20261228v14';
-import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v14';
-import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v14';
-import { initVacationView } from './views/vacation-view.js?v=20261228v14';
-import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v14';
+import { appState } from './state.js?v=20261228v15';
+import { getEl } from './utils/dom.js?v=20261228v15';
+import { initMonorailSplash } from './ui/splash.js?v=20261228v15';
+import { updateClocks } from './ui/clocks.js?v=20261228v15';
+import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v15';
+import { initWeatherModal } from './ui/weather-modal.js?v=20261228v15';
+import { initShareModal } from './ui/share-modal.js?v=20261228v15';
+import { showResortToast } from './ui/alerts.js?v=20261228v15';
+import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v15';
+import { initChannelMode } from './ui/channel-mode.js?v=20261228v15';
+import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v15';
+import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v15';
+import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v15';
+import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v15';
+import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v15';
+import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v15';
+import { createPageSkyRenderer } from './fx/sky-engine.js?v=20261228v15';
+import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v15';
+import { initRiversideView } from './views/riverside-view.js?v=20261228v15';
+import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v15';
+import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v15';
+import { initVacationView } from './views/vacation-view.js?v=20261228v15';
+import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v15';
 
 export function switchView(viewName) {
   if (appState.currentView === 'terrace' && viewName !== 'terrace') {
@@ -47,9 +48,9 @@ export function switchView(viewName) {
 
   updateWeatherDisplays();
   syncActiveAudio();
+  refreshResortSky(false);
 
   if (viewName === 'resort') {
-    refreshResortSky(false);
     renderResortTicker(false);
   } else if (viewName === 'parks') {
     renderParksTabBar();
@@ -104,12 +105,14 @@ function bootstrap() {
     });
   } catch (e) { console.warn('View bindings init error:', e); }
 
-  // 3. Centralized Crash-Proof Canvas FX Director (single ~28fps rAF loop, SCALE = 0.45)
+  // 3. Centralized Crash-Proof Canvas FX Director (single ~30fps rAF loop, renders ONLY active view)
   try {
     registerFxRenderer(createResortFxRenderer());
     registerFxRenderer(createRiversideFxRenderer());
     registerFxRenderer(createFireworksRenderer('terraceCanvas', 'terrace', true));
     registerFxRenderer(createFireworksRenderer('vacationFireworksCanvas', 'vacation', false));
+    registerFxRenderer(createPageSkyRenderer('parksSkyCanvas', 'parks'));
+    registerFxRenderer(createPageSkyRenderer('vipSkyCanvas', 'vip'));
     startFxDirector();
   } catch (e) { console.warn('FX director init error:', e); }
 

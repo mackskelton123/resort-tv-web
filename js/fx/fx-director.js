@@ -4,7 +4,7 @@
  * - Auto-pauses when tab/WebView is hidden (visibilitychange)
  * - Zero DOM layout reads inside the animation loop; resizes only on window resize or view switch
  */
-import { appState } from '../state.js?v=20261228v14';
+import { appState } from '../state.js?v=20261228v15';
 
 const MIN_FRAME_MS = 33; // ~30 fps cap
 
@@ -24,10 +24,11 @@ export function resizeAllCanvases() {
 }
 
 export function refreshResortSky(force = false) {
-  const resortRenderer = renderers.get('resort');
-  if (resortRenderer && typeof resortRenderer.refreshSkyPhase === 'function') {
-    resortRenderer.refreshSkyPhase(force);
-  }
+  renderers.forEach((r) => {
+    if (typeof r.refreshSkyPhase === 'function') {
+      try { r.refreshSkyPhase(force); } catch {}
+    }
+  });
 }
 
 function tick(now) {

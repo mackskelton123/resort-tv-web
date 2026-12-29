@@ -1,14 +1,15 @@
 /**
  * Customize Resort TV Settings Modal
  */
-import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v14';
-import { getEl, setText } from '../utils/dom.js?v=20261228v14';
-import { updateClocks } from './clocks.js?v=20261228v14';
-import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v14';
-import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v14';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v14';
-import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v14';
-import { replayMonorailSplash } from './splash.js?v=20261228v14';
+import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v15';
+import { getEl, setText } from '../utils/dom.js?v=20261228v15';
+import { updateClocks } from './clocks.js?v=20261228v15';
+import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v15';
+import { restartResortCycleTimer } from '../views/resort-view.js?v=20261228v15';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v15';
+import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v15';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v15';
+import { replayMonorailSplash } from './splash.js?v=20261228v15';
 
 export function applySettingsUI() {
   const activeTheme = appState.settings.theme || 'wdw-navy';
@@ -17,7 +18,7 @@ export function applySettingsUI() {
   const vipTheme = getEl('vipThemeSelect');
   if (vipTheme) vipTheme.value = activeTheme;
   const vipSky = getEl('vipSkyPreviewSelect');
-  if (vipSky) vipSky.value = appState.settings.skyOverride || 'auto';
+  if (vipSky) vipSky.value = normalizeSkyOverride(appState.settings.skyOverride);
 
   setText('headerFamilyName', appState.settings.familyName);
   setText('vacTitle', appState.settings.vacTitle);
@@ -38,7 +39,7 @@ export function openSettings() {
   const cs = getEl('setCycleSpeed'); if (cs) cs.value = String(appState.settings.cycleSpeed);
   const fx = getEl('setFxIntensity'); if (fx) fx.value = appState.settings.fxIntensity;
   const sm = getEl('setSkyMode'); if (sm) sm.value = appState.settings.skyMode || 'realtime';
-  const so = getEl('setSkyOverride'); if (so) so.value = appState.settings.skyOverride || 'auto';
+  const so = getEl('setSkyOverride'); if (so) so.value = normalizeSkyOverride(appState.settings.skyOverride);
   const th = getEl('setTheme'); if (th) th.value = appState.settings.theme || 'wdw-navy';
   const mm = getEl('setMusicMood'); if (mm) mm.value = appState.settings.musicMood || 'auto';
   const cm = getEl('setChannelMode'); if (cm) cm.value = appState.settings.channelMode ? 'on' : 'off';

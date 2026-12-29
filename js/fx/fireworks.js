@@ -3,9 +3,14 @@
  * Zero pixelation: crisp native-res transparent canvas (capped at 1280x720),
  * pre-rendered glow sprites stamped via drawImage, bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v14';
-import { getEl } from '../utils/dom.js?v=20261228v14';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v14';
+import { appState } from '../state.js?v=20261228v15';
+import { getEl } from '../utils/dom.js?v=20261228v15';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v15';
+import {
+  applyGlobalSkyAtmosphere,
+  createSkyWeatherState,
+  drawAtmosphericSkyWeather
+} from './sky-engine.js?v=20261228v15';
 
 const PALETTE = ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 const interactiveLaunchers = new Map();
@@ -40,8 +45,12 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
   if (!canvas) return null;
   const ctx = canvas.getContext('2d', { alpha: true });
   const atlas = getFxAtlas();
+  const skyState = createSkyWeatherState(viewName === 'terrace' ? 'full' : 'subtle');
   let w = 0;
   let h = 0;
+  let t = 0;
+  let cur = applyGlobalSkyAtmosphere(false);
+  let lastSyncMs = 0;
   let timer = 14;
   const rockets = [];
   const sparks = [];
@@ -63,6 +72,10 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
     }
   });
 
+  function refreshSkyPhase(force = false) {
+    cur = applyGlobalSkyAtmosphere(force);
+  }
+
   function resize() {
     const cw = canvas.clientWidth || window.innerWidth;
     const ch = canvas.clientHeight || window.innerHeight;
@@ -70,17 +83,30 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
     const dim = computeSharpCanvasSize(cw, ch);
     w = canvas.width = dim.w;
     h = canvas.height = dim.h;
+    refreshSkyPhase(true);
   }
 
-  function render() {
+  function render(now) {
     if (!w || !h) return;
     if (viewName === 'terrace' && appState.terraceVideoActive) return;
-    if (appState.settings.fxIntensity === 'off') {
-      ctx.clearRect(0, 0, w, h);
-      return;
+
+    t += 0.025;
+    if (now - lastSyncMs > 12000) {
+      lastSyncMs = now;
+      cur = applyGlobalSkyAtmosphere(false);
     }
 
     ctx.clearRect(0, 0, w, h);
+
+    // Live 5-Phase Sky & Weather behind Terrace & Vacation fireworks
+    drawAtmosphericSkyWeather(ctx, w, h, t, cur.phase, cur.weatherKind, atlas, skyState, {
+      waterRipples: withWaterReflections,
+      alphaScale: viewName === 'terrace' ? 0.90 : 0.72
+    });
+
+    if (appState.settings.fxIntensity === 'off') {
+      return;
+    }
 
     const isFinale = Date.now() < appState.finaleUntilMs;
     const maxRockets = isFinale ? 5 : 2;
@@ -158,5 +184,5 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
   }
 
   resize();
-  return { viewName, resize, render };
+  return { viewName, resize, render, refreshSkyPhase };
 }
