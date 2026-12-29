@@ -633,6 +633,11 @@ export function buildFriendshipBoatUnit(rtl = false, idSuffix = 'ep', animClass 
           <stop offset="55%" stop-color="#93c5fd" stop-opacity="0.22" />
           <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
         </linearGradient>
+        <linearGradient id="${uid}-beam" x1="0" y1="0.5" x2="1" y2="0.5">
+          <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.72" />
+          <stop offset="45%" stop-color="#fde68a" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+        </linearGradient>
       </defs>
       <g transform="translate(-90, -34)">
         <g ${flip}>
@@ -664,8 +669,9 @@ export function buildFriendshipBoatUnit(rtl = false, idSuffix = 'ep', animClass 
           <path d="M164,40 L180,34 L185,19 L175,21 Z" fill="#0d2542" stroke="#081426" stroke-width="0.8" />
           <path d="M5,23 L183,21" stroke="#d97706" stroke-width="2" />
           <path d="M10,36 L167,36 L181,32" stroke="#cbd5e1" stroke-width="1.2" opacity="0.42" fill="none" />
-          <!-- Soft Warm Bow Headlamp -->
-          <circle cx="181" cy="21" r="2.6" fill="#fffbeb" />
+          <!-- Soft Warm Bow Headlamp & Forward Light Cone (makes heading direction unmistakable!) -->
+          <polygon points="181,18 242,4 242,36 181,24" fill="url(#${uid}-beam)" />
+          <circle cx="181" cy="21" r="2.8" fill="#fffbeb" />
         </g>
       </g>
     </g>

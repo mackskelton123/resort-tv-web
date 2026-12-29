@@ -1,30 +1,30 @@
 /**
  * Disney Resort TV Channel — Main Entry & Independent Startup Orchestrator
  */
-import { appState } from './state.js?v=20261228v27';
-import { getEl } from './utils/dom.js?v=20261228v27';
-import { initMonorailSplash } from './ui/splash.js?v=20261228v27';
-import { updateClocks } from './ui/clocks.js?v=20261228v27';
-import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v27';
-import { initWeatherModal } from './ui/weather-modal.js?v=20261228v27';
-import { initShareModal } from './ui/share-modal.js?v=20261228v27';
-import { showResortToast } from './ui/alerts.js?v=20261228v27';
-import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v27';
-import { initChannelMode } from './ui/channel-mode.js?v=20261228v27';
-import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v27';
-import { startAmbientSoundEasterEggs, playHarpGlissando } from './audio/sfx-engine.js?v=20261228v27';
-import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v27';
-import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v27';
-import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v27';
-import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v27';
-import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v27';
-import { createPageSkyRenderer } from './fx/sky-engine.js?v=20261228v27';
-import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v27';
-import { initRiversideView } from './views/riverside-view.js?v=20261228v27';
-import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v27';
-import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v27';
-import { initVacationView } from './views/vacation-view.js?v=20261228v27';
-import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v27';
+import { appState } from './state.js?v=20261228v28';
+import { getEl } from './utils/dom.js?v=20261228v28';
+import { initMonorailSplash } from './ui/splash.js?v=20261228v28';
+import { updateClocks } from './ui/clocks.js?v=20261228v28';
+import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v28';
+import { initWeatherModal } from './ui/weather-modal.js?v=20261228v28';
+import { initShareModal } from './ui/share-modal.js?v=20261228v28';
+import { showResortToast } from './ui/alerts.js?v=20261228v28';
+import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v28';
+import { initChannelMode } from './ui/channel-mode.js?v=20261228v28';
+import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v28';
+import { startAmbientSoundEasterEggs, playHarpGlissando } from './audio/sfx-engine.js?v=20261228v28';
+import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v28';
+import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v28';
+import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v28';
+import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v28';
+import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v28';
+import { createPageSkyRenderer } from './fx/sky-engine.js?v=20261228v28';
+import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v28';
+import { initRiversideView } from './views/riverside-view.js?v=20261228v28';
+import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v28';
+import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v28';
+import { initVacationView } from './views/vacation-view.js?v=20261228v28';
+import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v28';
 
 export function switchView(viewName) {
   if (appState.currentView === 'terrace' && viewName !== 'terrace') {

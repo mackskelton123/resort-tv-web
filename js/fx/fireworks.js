@@ -3,15 +3,15 @@
  * Zero pixelation: crisp native-res transparent canvas (capped at 1280x720),
  * pre-rendered glow sprites stamped via drawImage, bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v27';
-import { getEl } from '../utils/dom.js?v=20261228v27';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v27';
+import { appState } from '../state.js?v=20261228v28';
+import { getEl } from '../utils/dom.js?v=20261228v28';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v28';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
   drawAtmosphericSkyWeather,
   getSeasonalFireworkPalette
-} from './sky-engine.js?v=20261228v27';
+} from './sky-engine.js?v=20261228v28';
 
 const PALETTE = ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 const interactiveLaunchers = new Map();
