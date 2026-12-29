@@ -3,9 +3,9 @@
  * Zero pixelation: crisp native-res transparent canvas (capped at 1280x720),
  * pre-rendered glow sprites stamped via drawImage, bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v8';
-import { getEl } from '../utils/dom.js?v=20261228v8';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v8';
+import { appState } from '../state.js?v=20261228v9';
+import { getEl } from '../utils/dom.js?v=20261228v9';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v9';
 
 const PALETTE = ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 

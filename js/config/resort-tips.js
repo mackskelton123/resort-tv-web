@@ -1,9 +1,9 @@
 /**
  * Classic Disney Resort TV Ticker Messages, WDW Trivia & Personalized Countdown Callouts
  */
-import { PARKS, SAMPLE_RIDES } from './parks.js?v=20261228v8';
-import { appState, isRidePinned, getDefaultDateStr } from '../state.js?v=20261228v8';
-import { weatherCache } from '../services/weather.js?v=20261228v8';
+import { PARKS, SAMPLE_RIDES } from './parks.js?v=20261228v9';
+import { appState, isRidePinned, getDefaultDateStr } from '../state.js?v=20261228v9';
+import { weatherCache } from '../services/weather.js?v=20261228v9';
 
 const STATIC_RESORT_TIPS = [
   { tag: 'TRANSPORT', text: 'Walt Disney World Monorail Resort Loop operates from 30 min before Early Entry until 1 hr after park close.' },

@@ -1,12 +1,12 @@
 /**
  * VACATION View — Persistent IndexedDB Photo Slideshow (Dual-Layer Cross-Fade)
  */
-import { getEl, setText } from '../utils/dom.js?v=20261228v8';
+import { getEl, setText } from '../utils/dom.js?v=20261228v9';
 import {
   saveVacationPhotosToDB,
   loadVacationPhotosFromDB,
   clearVacationPhotosFromDB
-} from '../services/storage.js?v=20261228v8';
+} from '../services/storage.js?v=20261228v9';
 
 let vacPhotos = [];
 let vacPhotoIdx = 0;

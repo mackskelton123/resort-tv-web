@@ -3,16 +3,16 @@
  * Port Orleans MP3/IDB/Bayou Synth, Monorail Welcome Announcement,
  * Cozy Layered Ambient Soundscapes & Global Mute
  */
-import { appState, saveSettings } from '../state.js?v=20261228v8';
-import { getEl, setText } from '../utils/dom.js?v=20261228v8';
-import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v8';
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v8';
-import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v8';
-import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v8';
+import { appState, saveSettings } from '../state.js?v=20261228v9';
+import { getEl, setText } from '../utils/dom.js?v=20261228v9';
+import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v9';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v9';
+import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v9';
+import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v9';
 
 const POR_LOCAL_MP3_URL = './port-orleans.mp3';
 const MONORAIL_CUSTOM_MP3_URL = './monorail-welcome.mp3';
-const MONORAIL_DEFAULT_WAV_URL = './assets/audio/monorail-welcome.wav';
+const MONORAIL_DEFAULT_WAV_URL = './assets/audio/monorail-welcome.wav?v=20261228v9';
 
 let porLocalMp3Available = false;
 let porMp3ObjectUrl = null;

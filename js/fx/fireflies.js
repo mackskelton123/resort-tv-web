@@ -3,8 +3,8 @@
  * Guardrails: Transparent native-res canvas (capped at 1280x720), pre-rendered sprite atlas,
  * bounded firefly count, ZERO per-frame gradients, ZERO layout reads in render().
  */
-import { getEl } from '../utils/dom.js?v=20261228v8';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v8';
+import { getEl } from '../utils/dom.js?v=20261228v9';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v9';
 
 export function createRiversideFxRenderer() {
   const canvas = getEl('riversideFxCanvas');

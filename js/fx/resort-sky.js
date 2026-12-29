@@ -5,12 +5,12 @@
  * Guardrails: Transparent canvas capped at 1280x720, pre-rendered sprites (ZERO per-frame
  * createRadialGradient), bounded arrays, ZERO layout reads in render().
  */
-import { PARKS } from '../config/parks.js?v=20261228v8';
-import { appState } from '../state.js?v=20261228v8';
-import { getEl, setText } from '../utils/dom.js?v=20261228v8';
-import { getActiveWeatherKind } from '../services/weather.js?v=20261228v8';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v8';
-import { spawnMickeySparks } from './fireworks.js?v=20261228v8';
+import { PARKS } from '../config/parks.js?v=20261228v9';
+import { appState } from '../state.js?v=20261228v9';
+import { getEl, setText } from '../utils/dom.js?v=20261228v9';
+import { getActiveWeatherKind } from '../services/weather.js?v=20261228v9';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v9';
+import { spawnMickeySparks } from './fireworks.js?v=20261228v9';
 
 const FIREWORK_PALETTE = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 
