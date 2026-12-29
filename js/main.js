@@ -14,8 +14,8 @@ import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirecto
 import { createResortFxRenderer } from './fx/resort-sky.js';
 import { createRiversideFxRenderer } from './fx/fireflies.js';
 import { createFireworksRenderer } from './fx/fireworks.js';
-import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v3';
-import { initRiversideView } from './views/riverside-view.js?v=20261228v3';
+import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v4';
+import { initRiversideView } from './views/riverside-view.js?v=20261228v4';
 import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js';
 import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js';
 import { initVacationView } from './views/vacation-view.js';

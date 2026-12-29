@@ -7,85 +7,150 @@
 }
 
 /* ====================================================================== */
-/* CONTINUOUS TRANSPORTATION & SCENIC CSS ANIMATIONS (1920x1080 SVG)      */
+/* 3D PERSPECTIVE CURVED MOTION KEYFRAMES (100% GPU-COMPOSITED TRANSFORM) */
+/* Depth scaling + gentle banking + natural trajectories per park scene   */
 /* ====================================================================== */
-@keyframes monorailLTR {
-  0% { transform: translateX(-820px); }
-  100% { transform: translateX(2120px); }
+
+/* Curved 3D Arc Monorail: locked to arched beamway (y=891 edges -> y=909 center), approaches viewer & banks */
+@keyframes monorailArcLTR {
+  0%   { transform: translate3d(-440px, 885px, 0) scale(0.86) rotate(0.9deg); opacity: 0.9; }
+  25%  { transform: translate3d(340px, 900px, 0) scale(0.96) rotate(0.45deg); opacity: 1; }
+  50%  { transform: translate3d(960px, 909px, 0) scale(1.06) rotate(0deg); opacity: 1; }
+  75%  { transform: translate3d(1580px, 900px, 0) scale(0.96) rotate(-0.45deg); opacity: 1; }
+  100% { transform: translate3d(2360px, 885px, 0) scale(0.86) rotate(-0.9deg); opacity: 0.9; }
 }
-@keyframes monorailRTL {
-  0% { transform: translateX(2120px); }
-  100% { transform: translateX(-820px); }
+@keyframes monorailArcRTL {
+  0%   { transform: translate3d(2360px, 885px, 0) scale(0.86) rotate(-0.9deg); opacity: 0.9; }
+  25%  { transform: translate3d(1580px, 900px, 0) scale(0.96) rotate(-0.45deg); opacity: 1; }
+  50%  { transform: translate3d(960px, 909px, 0) scale(1.06) rotate(0deg); opacity: 1; }
+  75%  { transform: translate3d(340px, 900px, 0) scale(0.96) rotate(0.45deg); opacity: 1; }
+  100% { transform: translate3d(-440px, 885px, 0) scale(0.86) rotate(0.9deg); opacity: 0.9; }
 }
-@keyframes boatLTR {
-  0% { transform: translateX(-380px) translateY(0px); }
-  25% { transform: translateX(280px) translateY(-3px); }
-  50% { transform: translateX(920px) translateY(2px); }
-  75% { transform: translateX(1540px) translateY(-2.5px); }
-  100% { transform: translateX(2140px) translateY(0px); }
+
+/* 3D Converging Perspective Skyliner (EPCOT): distant left horizon -> huge foreground right */
+@keyframes skylinerDepthIn {
+  0%   { transform: translate3d(-40px, 682px, 0) scale(0.42); opacity: 0.55; }
+  15%  { transform: translate3d(260px, 650px, 0) scale(0.54); opacity: 0.92; }
+  50%  { transform: translate3d(960px, 578px, 0) scale(0.84); opacity: 1; }
+  85%  { transform: translate3d(1660px, 506px, 0) scale(1.14); opacity: 1; }
+  100% { transform: translate3d(1980px, 474px, 0) scale(1.26); opacity: 0.85; }
 }
-@keyframes boatRTL {
-  0% { transform: translateX(2140px) translateY(0px); }
-  50% { transform: translateX(920px) translateY(-3px); }
-  100% { transform: translateX(-380px) translateY(0px); }
+
+/* 3D Receding Perspective Skyliner (Hollywood Studios): foreground left -> distant right horizon */
+@keyframes skylinerDepthOut {
+  0%   { transform: translate3d(-60px, 496px, 0) scale(1.22); opacity: 0.85; }
+  18%  { transform: translate3d(300px, 532px, 0) scale(1.06); opacity: 1; }
+  50%  { transform: translate3d(960px, 594px, 0) scale(0.78); opacity: 1; }
+  85%  { transform: translate3d(1650px, 658px, 0) scale(0.50); opacity: 0.9; }
+  100% { transform: translate3d(1980px, 688px, 0) scale(0.38); opacity: 0.5; }
 }
-@keyframes skylinerGlide {
-  0% { transform: translate(-80px, 680px); }
-  100% { transform: translate(2000px, 510px); }
+
+/* Subtle natural pendulum sway on hanging Skyliner cabins */
+@keyframes cabinSway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50%      { transform: rotate(2.2deg); }
 }
-@keyframes birdsSoar {
-  0% { transform: translate(-180px, 0px); }
-  50% { transform: translate(960px, -32px); }
-  100% { transform: translate(2100px, -8px); }
+
+/* 3D Diagonal Lagoon Approach (MK Ferry / EPCOT Friendship): distant shoreline -> right foreground */
+@keyframes boatDepthLTR {
+  0%   { transform: translate3d(340px, 840px, 0) scale(0.42); opacity: 0; }
+  10%  { transform: translate3d(500px, 856px, 0) scale(0.52); opacity: 0.94; }
+  40%  { transform: translate3d(920px, 902px, 0) scale(0.78); opacity: 1; }
+  72%  { transform: translate3d(1400px, 956px, 0) scale(1.08); opacity: 1; }
+  92%  { transform: translate3d(1760px, 996px, 0) scale(1.22); opacity: 0.95; }
+  100% { transform: translate3d(1980px, 1018px, 0) scale(1.30); opacity: 0; }
 }
-@keyframes safariTruckRTL {
-  0% { transform: translateX(2060px); }
-  100% { transform: translateX(-260px); }
+
+/* 3D Diagonal Lagoon Cruise RTL (HS Echo Lake / DL Mark Twain / DCA Paradise Bay) */
+@keyframes boatDepthRTL {
+  0%   { transform: translate3d(1660px, 850px, 0) scale(0.44); opacity: 0; }
+  10%  { transform: translate3d(1500px, 868px, 0) scale(0.54); opacity: 0.95; }
+  45%  { transform: translate3d(960px, 922px, 0) scale(0.84); opacity: 1; }
+  78%  { transform: translate3d(420px, 972px, 0) scale(1.12); opacity: 1; }
+  93%  { transform: translate3d(110px, 1002px, 0) scale(1.24); opacity: 0.92; }
+  100% { transform: translate3d(-240px, 1024px, 0) scale(1.32); opacity: 0; }
 }
-@keyframes trolleyLTR {
-  0% { transform: translateX(-240px); }
-  100% { transform: translateX(2080px); }
+
+/* 3D Winding Sassagoula River Cruise (Port Orleans – Riverside):
+   Sails from distant bayou horizon right between Riverside Mill & Magnolia Bend toward the viewer! */
+@keyframes sassagoulaRiverApproach {
+  0%   { transform: translate3d(958px, 756px, 0) scale(0.20) rotate(0deg); opacity: 0; }
+  10%  { transform: translate3d(946px, 774px, 0) scale(0.28) rotate(-2deg); opacity: 0.88; }
+  30%  { transform: translate3d(914px, 816px, 0) scale(0.46) rotate(-4deg); opacity: 0.98; }
+  52%  { transform: translate3d(942px, 872px, 0) scale(0.72) rotate(3deg); opacity: 1; }
+  74%  { transform: translate3d(1035px, 938px, 0) scale(1.02) rotate(5deg); opacity: 1; }
+  90%  { transform: translate3d(1175px, 1004px, 0) scale(1.26) rotate(4deg); opacity: 0.95; }
+  100% { transform: translate3d(1340px, 1068px, 0) scale(1.44) rotate(2deg); opacity: 0; }
 }
-@keyframes ferrisRotate {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+
+/* 3D Winding Savanna Safari Trail (Animal Kingdom): curves forward past Tree of Life w/ gentle bounce */
+@keyframes safariCurvedRTL {
+  0%   { transform: translate3d(1980px, 838px, 0) scale(0.60) rotate(2deg); opacity: 0.85; }
+  20%  { transform: translate3d(1520px, 868px, 0) scale(0.80) rotate(1deg); opacity: 1; }
+  48%  { transform: translate3d(960px, 900px, 0) scale(1.04) rotate(0deg); opacity: 1; }
+  52%  { transform: translate3d(880px, 896px, 0) scale(1.04) rotate(-0.8deg); opacity: 1; }
+  76%  { transform: translate3d(360px, 874px, 0) scale(0.84) rotate(-1.6deg); opacity: 1; }
+  100% { transform: translate3d(-260px, 844px, 0) scale(0.64) rotate(-2.2deg); opacity: 0.85; }
 }
+
+/* 3D Perspective Boardwalk Trolley (DCA): curves forward along Pixar Pier boardwalk */
+@keyframes trolleyDepthLTR {
+  0%   { transform: translate3d(-240px, 812px, 0) scale(0.74) rotate(1.1deg); opacity: 0.88; }
+  25%  { transform: translate3d(340px, 826px, 0) scale(0.92) rotate(0.5deg); opacity: 1; }
+  50%  { transform: translate3d(920px, 836px, 0) scale(1.06) rotate(0deg); opacity: 1; }
+  75%  { transform: translate3d(1480px, 824px, 0) scale(0.90) rotate(-0.5deg); opacity: 1; }
+  100% { transform: translate3d(2080px, 808px, 0) scale(0.72) rotate(-1.1deg); opacity: 0.88; }
+}
+
+/* 3D Swooping Savanna Birds: distant peaks -> foreground soaring arc -> distant Pandora */
+@keyframes birdsDepthSoar {
+  0%   { transform: translate3d(1860px, 460px, 0) scale(0.42) rotate(-6deg); opacity: 0; }
+  14%  { transform: translate3d(1540px, 412px, 0) scale(0.68) rotate(-3deg); opacity: 0.92; }
+  50%  { transform: translate3d(880px, 345px, 0) scale(1.12) rotate(2deg); opacity: 1; }
+  84%  { transform: translate3d(240px, 398px, 0) scale(0.64) rotate(5deg); opacity: 0.88; }
+  100% { transform: translate3d(-160px, 445px, 0) scale(0.40) rotate(7deg); opacity: 0; }
+}
+
 @keyframes searchlightL {
-  0%, 100% { transform: rotate(-20deg); }
-  50% { transform: rotate(16deg); }
+  0%, 100% { transform: rotate(-22deg); }
+  50%      { transform: rotate(16deg); }
 }
 @keyframes searchlightR {
-  0%, 100% { transform: rotate(18deg); }
-  50% { transform: rotate(-18deg); }
+  0%, 100% { transform: rotate(20deg); }
+  50%      { transform: rotate(-18deg); }
 }
 @keyframes neonPulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.65; }
-}
-@keyframes mossSway {
-  0%, 100% { transform: rotate(-2.5deg); }
-  50% { transform: rotate(2.5deg); }
+  50%      { opacity: 0.45; }
 }
 @keyframes waterWheelSpin {
-  0% { transform: rotate(0deg); }
+  0%   { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
-
-.anim-monorail-ltr { animation: monorailLTR 20s linear infinite; }
-.anim-monorail-rtl { animation: monorailRTL 22s linear infinite; }
-.anim-boat-ltr { animation: boatLTR 36s linear infinite; }
-.anim-boat-rtl { animation: boatRTL 38s linear infinite; }
-.anim-skyliner-1 { animation: skylinerGlide 24s linear infinite; }
-.anim-skyliner-2 { animation: skylinerGlide 24s linear infinite; animation-delay: -8s; }
-.anim-skyliner-3 { animation: skylinerGlide 24s linear infinite; animation-delay: -16s; }
-.anim-birds { animation: birdsSoar 22s linear infinite; }
-.anim-safari { animation: safariTruckRTL 26s linear infinite; }
-.anim-trolley { animation: trolleyLTR 23s linear infinite; }
-.anim-ferris {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ferrisRotate 36s linear infinite;
+@keyframes rippleShimmer {
+  0%, 100% { opacity: 0.35; transform: scaleX(0.94); }
+  50%      { opacity: 0.72; transform: scaleX(1.06); }
 }
+
+.anim-monorail-ltr { animation: monorailArcLTR 22s linear infinite; }
+.anim-monorail-rtl { animation: monorailArcRTL 24s linear infinite; }
+.anim-skyliner-in-1 { animation: skylinerDepthIn 26s linear infinite; }
+.anim-skyliner-in-2 { animation: skylinerDepthIn 26s linear infinite; animation-delay: -8.6s; }
+.anim-skyliner-in-3 { animation: skylinerDepthIn 26s linear infinite; animation-delay: -17.3s; }
+.anim-skyliner-out-1 { animation: skylinerDepthOut 26s linear infinite; }
+.anim-skyliner-out-2 { animation: skylinerDepthOut 26s linear infinite; animation-delay: -8.6s; }
+.anim-skyliner-out-3 { animation: skylinerDepthOut 26s linear infinite; animation-delay: -17.3s; }
+.anim-cabin-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: cabinSway 4.2s ease-in-out infinite;
+}
+.anim-boat-depth-ltr { animation: boatDepthLTR 34s linear infinite; }
+.anim-boat-depth-rtl { animation: boatDepthRTL 36s linear infinite; }
+.anim-sassagoula { animation: sassagoulaRiverApproach 32s linear infinite; }
+.anim-safari-curved { animation: safariCurvedRTL 28s linear infinite; }
+.anim-trolley-depth { animation: trolleyDepthLTR 25s linear infinite; }
+.anim-birds-depth { animation: birdsDepthSoar 24s linear infinite; }
 .anim-search-l {
   transform-box: fill-box;
   transform-origin: bottom center;
@@ -97,13 +162,13 @@
   animation: searchlightR 11s ease-in-out infinite;
 }
 .anim-neon { animation: neonPulse 2.4s ease-in-out infinite; }
-.anim-moss {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: mossSway 5.5s ease-in-out infinite;
-}
-.anim-waterwheel {
+.anim-paddlewheel {
   transform-box: fill-box;
   transform-origin: center;
-  animation: waterWheelSpin 18s linear infinite;
+  animation: waterWheelSpin 5s linear infinite;
+}
+.anim-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rippleShimmer 3.2s ease-in-out infinite;
 }

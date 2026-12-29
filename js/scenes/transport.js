@@ -1,353 +1,571 @@
 /**
- * Realistic Concept-Art Vector Resort Transportation Builders (1920x1080)
- * Pure GPU-accelerated CSS transform motion — ZERO CSS filters, ZERO backdrop-blur.
- * Includes:
- *  - 6-car articulated Mark VI Monorail with sculpted beam, headlight beam, cabin glow & reflections
- *  - Dual-cable Disney Skyliner with steel lattice towers, sheave assemblies & curved glowing cabins
- *  - Double-decker Seven Seas Lagoon Ferryboat with pilothouse, smokestacks, wake & water reflections
+ * 3D Perspective Concept-Art Resort Transportation Builders (1920x1080)
+ * True 3/4 oblique 3D geometry (angled roof planes, sculpted noses/bows, recessed windows,
+ * cast shadows & shimmering water reflections) moving along natural curved perspective paths!
+ * Pure GPU CSS transform motion — ZERO heavy CSS filters.
  */
 
+/* ========================================================================== */
+/* 1. 3D CURVED PERSPECTIVE MARK VI MONORAIL + ARCHED CONCRETE BEAMWAY        */
+/* ========================================================================== */
 export function buildMonorailUnit(stripe = '#dc2626', accent = '#991b1b', yTrack = 892, rtl = false, idSuffix = 'mk') {
-  const uid = `mono-${idSuffix}`;
-  // 5-car articulated sleek train (~660px long)
-  const carXs = [92, 198, 304, 410, 516];
-  const carBody = carXs
+  const uid = `mono3d-${idSuffix}`;
+
+  // Curved perspective guideway pylons (taller/closer in foreground center, receding on edges)
+  const pylonXs = [130, 345, 570, 815, 1085, 1340, 1575, 1795];
+  const pylons = pylonXs
+    .map((px) => {
+      const norm = (px - 960) / 960; // -1..1
+      const depth = 1 - Math.abs(norm) * 0.24; // 0.76 at edges -> 1.0 at center
+      const yTop = yTrack + 4 + (1 - norm * norm) * 14;
+      const w = 22 * depth;
+      const sideW = 8 * depth;
+      return `
+        <g opacity="${(0.68 + depth * 0.28).toFixed(2)}">
+          <!-- 3D Pylon Capital (front + shaded side face) -->
+          <polygon points="${px - w * 0.6},${yTop + 8} ${px + w * 0.6},${yTop + 8} ${px + w * 0.42},${yTop + 20} ${px - w * 0.42},${yTop + 20}" fill="url(#${uid}-pylon-front)" />
+          <polygon points="${px + w * 0.6},${yTop + 8} ${px + w * 0.6 + sideW},${yTop + 5} ${px + w * 0.42 + sideW},${yTop + 17} ${px + w * 0.42},${yTop + 20}" fill="#0f172a" opacity="0.72" />
+          <!-- 3D Tapered Concrete Column (front face + shaded 3D right depth face) -->
+          <polygon points="${px - w * 0.4},${yTop + 20} ${px + w * 0.4},${yTop + 20} ${px + w * 0.34},${yTop + 190} ${px - w * 0.34},${yTop + 190}" fill="url(#${uid}-pylon-front)" />
+          <polygon points="${px + w * 0.4},${yTop + 20} ${px + w * 0.4 + sideW * 0.85},${yTop + 17} ${px + w * 0.34 + sideW * 0.75},${yTop + 188} ${px + w * 0.34},${yTop + 190}" fill="url(#${uid}-pylon-side)" />
+          <!-- Sun/Moon Rim Highlight -->
+          <line x1="${px - w * 0.38}" y1="${yTop + 20}" x2="${px - w * 0.32}" y2="${yTop + 160}" stroke="#e2e8f0" stroke-width="1.2" opacity="0.28" />
+        </g>
+      `;
+    })
+    .join('');
+
+  // 5 Articulated 3D Passenger Cars (showing angled 3D roof plane + curved fuselage + recessed skirt)
+  const carXs = [98, 204, 310, 416, 522];
+  const cars = carXs
     .map(
       (cx) => `
-      <!-- Car section -->
-      <rect x="${cx}" y="5" width="98" height="31" rx="2" fill="url(#${uid}-shell)" />
-      <!-- Roof metallic highlight -->
-      <rect x="${cx + 2}" y="6" width="94" height="3" rx="1.5" fill="#ffffff" opacity="0.72" />
-      <!-- Resort Line stripe -->
-      <rect x="${cx}" y="21" width="98" height="6.5" fill="url(#${uid}-stripe)" />
-      <rect x="${cx}" y="20" width="98" height="1" fill="#0f172a" opacity="0.45" />
-      <rect x="${cx}" y="27.5" width="98" height="1" fill="#0f172a" opacity="0.35" />
-      <!-- Shaded skirt wrapping beam -->
-      <rect x="${cx}" y="28.5" width="98" height="7.5" fill="#334155" opacity="0.88" />
-      <!-- Warm illuminated cabin windows with mullions -->
-      <g fill="url(#${uid}-win)">
-        <rect x="${cx + 7}" y="10.5" width="17" height="8" rx="1.5" />
-        <rect x="${cx + 28}" y="10.5" width="18" height="8" rx="1.5" />
-        <rect x="${cx + 50}" y="10.5" width="18" height="8" rx="1.5" />
-        <rect x="${cx + 72}" y="10.5" width="18" height="8" rx="1.5" />
+      <!-- 3D Inter-car Recessed Bellows Joint -->
+      <path d="M${cx - 8},3 L${cx},3 L${cx},35 L${cx - 8},35 Z" fill="#0f172a" />
+      <polygon points="${cx - 8},3 ${cx - 3},-2 ${cx + 5},-2 ${cx},3" fill="#1e293b" />
+      <line x1="${cx - 5}" y1="4" x2="${cx - 5}" y2="34" stroke="#475569" stroke-width="1" />
+      <line x1="${cx - 2}" y1="4" x2="${cx - 2}" y2="34" stroke="#334155" stroke-width="1" />
+
+      <!-- 3D Roof Top Plane (Oblique Perspective Depth) -->
+      <polygon points="${cx},4 ${cx + 6},-3 ${cx + 104},-3 ${cx + 98},4" fill="url(#${uid}-roof)" />
+      <!-- Roof HVAC Pods in 3D -->
+      <polygon points="${cx + 28},-1 ${cx + 31},-4 ${cx + 72},-4 ${cx + 69},-1" fill="#cbd5e1" opacity="0.85" />
+
+      <!-- Main Curved 3D Side Fuselage -->
+      <rect x="${cx}" y="4" width="98" height="33" rx="1.5" fill="url(#${uid}-shell)" />
+      <!-- Glossy Upper Bevel Edge -->
+      <rect x="${cx}" y="4" width="98" height="2.4" fill="#ffffff" opacity="0.72" />
+      <!-- Bold Resort Livery Stripe with 3D Bevel -->
+      <rect x="${cx}" y="21" width="98" height="6.8" fill="url(#${uid}-stripe)" />
+      <line x1="${cx}" y1="21" x2="${cx + 98}" y2="21" stroke="#ffffff" stroke-width="0.7" opacity="0.45" />
+      <line x1="${cx}" y1="28" x2="${cx + 98}" y2="28" stroke="#020617" stroke-width="1" opacity="0.5" />
+      <!-- Shaded Lower Bogie Skirt Straddling Concrete Beam -->
+      <rect x="${cx}" y="28.5" width="98" height="8.5" fill="url(#${uid}-skirt)" />
+
+      <!-- Recessed Illuminated 3D Passenger Windows (Dark Frame + Warm Cabin Interior) -->
+      <g>
+        <rect x="${cx + 6}" y="9" width="18" height="9.5" rx="1.5" fill="#0f172a" />
+        <rect x="${cx + 7.2}" y="10" width="15.6" height="7.5" rx="1" fill="url(#${uid}-win)" />
+        <rect x="${cx + 28}" y="9" width="18" height="9.5" rx="1.5" fill="#0f172a" />
+        <rect x="${cx + 29.2}" y="10" width="15.6" height="7.5" rx="1" fill="url(#${uid}-win)" />
+        <rect x="${cx + 50}" y="9" width="18" height="9.5" rx="1.5" fill="#0f172a" />
+        <rect x="${cx + 51.2}" y="10" width="15.6" height="7.5" rx="1" fill="url(#${uid}-win)" />
+        <rect x="${cx + 72}" y="9" width="18" height="9.5" rx="1.5" fill="#0f172a" />
+        <rect x="${cx + 73.2}" y="10" width="15.6" height="7.5" rx="1" fill="url(#${uid}-win)" />
       </g>
-      <!-- Articulation bellows joint -->
-      <rect x="${cx - 8}" y="7" width="8" height="27" fill="#1e293b" />
-      <line x1="${cx - 5.5}" y1="8" x2="${cx - 5.5}" y2="33" stroke="#475569" stroke-width="1" />
-      <line x1="${cx - 2.5}" y1="8" x2="${cx - 2.5}" y2="33" stroke="#475569" stroke-width="1" />
     `
     )
     .join('');
 
-  // Headlight shines in direction of travel (right for LTR, left for RTL)
-  const headlight = rtl
+  const lights = rtl
     ? `
-      <!-- Forward Headlight Cone (Left) -->
-      <polygon points="8,24 -130,6 -130,42" fill="url(#${uid}-beam-l)" opacity="0.75" />
-      <circle cx="8" cy="24" r="3.2" fill="#fffbeb" />
-      <!-- Rear Taillight (Right) -->
-      <circle cx="696" cy="24" r="2.6" fill="#ef4444" />
+      <!-- Volumetric 3D Dual Headlight Beam (Traveling Left) -->
+      <polygon points="8,24 -155,2 -155,46" fill="url(#${uid}-beam-l)" opacity="0.82" />
+      <ellipse cx="9" cy="24" rx="3.8" ry="2.6" fill="#fffbeb" />
+      <ellipse cx="705" cy="24" rx="2.8" ry="2.2" fill="#ef4444" />
     `
     : `
-      <!-- Forward Headlight Cone (Right) -->
-      <polygon points="696,24 834,6 834,42" fill="url(#${uid}-beam-r)" opacity="0.75" />
-      <circle cx="696" cy="24" r="3.2" fill="#fffbeb" />
-      <!-- Rear Taillight (Left) -->
-      <circle cx="8" cy="24" r="2.6" fill="#ef4444" />
+      <!-- Volumetric 3D Dual Headlight Beam (Traveling Right) -->
+      <polygon points="706,24 868,2 868,46" fill="url(#${uid}-beam-r)" opacity="0.82" />
+      <ellipse cx="705" cy="24" rx="3.8" ry="2.6" fill="#fffbeb" />
+      <ellipse cx="9" cy="24" rx="2.8" ry="2.2" fill="#ef4444" />
     `;
-
-  const pylons = Array.from({ length: 10 }, (_, i) => {
-    const px = 110 + i * 195;
-    return `
-      <g>
-        <!-- Pylon Capital -->
-        <path d="M${px - 10},${yTrack + 12} L${px + 28},${yTrack + 12} L${px + 21},${yTrack + 24} L${px - 3},${yTrack + 24} Z" fill="url(#${uid}-pylon)" />
-        <!-- Tapered Concrete Column -->
-        <path d="M${px - 2},${yTrack + 24} L${px + 20},${yTrack + 24} L${px + 17},${yTrack + 195} L${px + 1},${yTrack + 195} Z" fill="url(#${uid}-pylon)" />
-        <!-- Column Highlight Edge -->
-        <line x1="${px + 1}" y1="${yTrack + 24}" x2="${px + 3}" y2="${yTrack + 185}" stroke="#cbd5e1" stroke-width="1.2" opacity="0.22" />
-      </g>
-    `;
-  }).join('');
 
   return `
     <g>
       <defs>
-        <linearGradient id="${uid}-beam" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#94a3b8" />
-          <stop offset="28%" stop-color="#475569" />
-          <stop offset="72%" stop-color="#1e293b" />
-          <stop offset="100%" stop-color="#0f172a" />
+        <linearGradient id="${uid}-beam-top" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#cbd5e1" />
+          <stop offset="100%" stop-color="#64748b" />
         </linearGradient>
-        <linearGradient id="${uid}-pylon" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#334155" stop-opacity="0.92" />
+        <linearGradient id="${uid}-beam-face" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#475569" />
+          <stop offset="55%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#091021" />
+        </linearGradient>
+        <linearGradient id="${uid}-pylon-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#475569" stop-opacity="0.92" />
           <stop offset="55%" stop-color="#1e293b" stop-opacity="0.72" />
-          <stop offset="100%" stop-color="#091533" stop-opacity="0.15" />
+          <stop offset="100%" stop-color="#071229" stop-opacity="0.12" />
+        </linearGradient>
+        <linearGradient id="${uid}-pylon-side" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0f172a" stop-opacity="0.88" />
+          <stop offset="60%" stop-color="#091021" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="#040814" stop-opacity="0.08" />
+        </linearGradient>
+        <linearGradient id="${uid}-roof" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="100%" stop-color="#cbd5e1" />
         </linearGradient>
         <linearGradient id="${uid}-shell" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f8fafc" />
-          <stop offset="48%" stop-color="#e2e8f0" />
-          <stop offset="82%" stop-color="#94a3b8" />
-          <stop offset="100%" stop-color="#475569" />
+          <stop offset="0%" stop-color="#f1f5f9" />
+          <stop offset="46%" stop-color="#cbd5e1" />
+          <stop offset="82%" stop-color="#64748b" />
+          <stop offset="100%" stop-color="#334155" />
+        </linearGradient>
+        <linearGradient id="${uid}-skirt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="100%" stop-color="#0f172a" />
         </linearGradient>
         <linearGradient id="${uid}-stripe" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="${stripe}" />
           <stop offset="100%" stop-color="${accent}" />
         </linearGradient>
         <linearGradient id="${uid}-win" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fef9c3" />
-          <stop offset="55%" stop-color="#fde047" />
-          <stop offset="100%" stop-color="#f59e0b" />
+          <stop offset="0%" stop-color="#fffbeb" />
+          <stop offset="50%" stop-color="#fde047" />
+          <stop offset="100%" stop-color="#d97706" />
         </linearGradient>
         <linearGradient id="${uid}-cockpit" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55" />
-          <stop offset="45%" stop-color="#0f172a" />
+          <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.6" />
+          <stop offset="42%" stop-color="#0f172a" />
           <stop offset="100%" stop-color="#020617" />
         </linearGradient>
         <linearGradient id="${uid}-beam-r" x1="0" y1="0.5" x2="1" y2="0.5">
-          <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.78" />
-          <stop offset="45%" stop-color="#fde68a" stop-opacity="0.22" />
+          <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.82" />
+          <stop offset="45%" stop-color="#fde68a" stop-opacity="0.24" />
           <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="${uid}-beam-l" x1="1" y1="0.5" x2="0" y2="0.5">
-          <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.78" />
-          <stop offset="45%" stop-color="#fde68a" stop-opacity="0.22" />
+          <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.82" />
+          <stop offset="45%" stop-color="#fde68a" stop-opacity="0.24" />
           <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="${uid}-underglow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fde047" stop-opacity="0.32" />
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.38" />
           <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
         </linearGradient>
       </defs>
 
-      <!-- Tapered Concrete Pylons -->
+      <!-- 3D Tapered Concrete Pylons -->
       ${pylons}
 
-      <!-- Sculpted Concrete Monorail Guideway Beam -->
-      <rect x="0" y="${yTrack}" width="1920" height="13" fill="url(#${uid}-beam)" />
-      <rect x="0" y="${yTrack}" width="1920" height="2" fill="#e2e8f0" opacity="0.55" />
-      <rect x="0" y="${yTrack + 12}" width="1920" height="2" fill="#020617" opacity="0.7" />
+      <!-- 3D Gently Curved Perspective Concrete Guideway Beam (Top Running Plane + Shaded Side Face) -->
+      <path d="M0,${yTrack - 1} Q960,${yTrack + 17} 1920,${yTrack - 1} L1920,${yTrack + 4} Q960,${yTrack + 22} 0,${yTrack + 4} Z" fill="url(#${uid}-beam-top)" />
+      <path d="M0,${yTrack + 4} Q960,${yTrack + 22} 1920,${yTrack + 4} L1920,${yTrack + 17} Q960,${yTrack + 36} 0,${yTrack + 17} Z" fill="url(#${uid}-beam-face)" />
+      <path d="M0,${yTrack - 1} Q960,${yTrack + 17} 1920,${yTrack - 1}" stroke="#f1f5f9" stroke-width="1.3" fill="none" opacity="0.52" />
 
-      <!-- Moving 6-Car Articulated Mark VI Monorail -->
+      <!-- 3D 6-Car Articulated Mark VI Monorail Following Curved Perspective Arc -->
       <g class="${rtl ? 'anim-monorail-rtl' : 'anim-monorail-ltr'}">
-        <g transform="translate(0, ${yTrack - 33})">
-          <!-- Warm Cabin Glow Cast onto Beam Top -->
-          <rect x="28" y="33" width="648" height="10" rx="5" fill="url(#${uid}-underglow)" />
+        <g transform="translate(-356, -33)">
+          <!-- Warm Cabin Underglow & Cast Shadow on Beam -->
+          <ellipse cx="357" cy="40" rx="335" ry="7" fill="url(#${uid}-underglow)" />
+          <rect x="18" y="36" width="678" height="4" rx="2" fill="#020617" opacity="0.45" />
 
-          <!-- Left Aerodynamic Bullet Nose Car -->
-          <path d="M84,5 L46,5 C24,5 7,16 3,26 C1,31 5,36 14,36 L84,36 Z" fill="url(#${uid}-shell)" />
-          <path d="M84,6 L47,6 C30,6 18,12 12,18" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.7" />
-          <path d="M84,21 L10,21 C7,23 6,25.5 7,27.5 L84,27.5 Z" fill="url(#${uid}-stripe)" />
-          <path d="M84,28.5 L8,28.5 C9,33 12,36 16,36 L84,36 Z" fill="#334155" opacity="0.9" />
-          <!-- Left Panoramic Cockpit Windshield -->
-          <path d="M52,9 L28,9 C19,11 13,15 11,19 L49,19 Z" fill="url(#${uid}-cockpit)" />
-          <rect x="57" y="10.5" width="20" height="8" rx="1.5" fill="url(#${uid}-win)" />
+          <!-- Left 3D Bullet Nose Car (Roof Plane + Sculpted Nose + Panoramic Cockpit) -->
+          <polygon points="90,4 96,-3 55,-3 44,4" fill="url(#${uid}-roof)" />
+          <path d="M90,4 L46,4 C24,4 7,15 3,26 C1,32 6,37 16,37 L90,37 Z" fill="url(#${uid}-shell)" />
+          <path d="M90,5 L46,5 C28,5 16,12 10,18" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.78" />
+          <path d="M90,21 L9,21 C6,23.5 5.5,26 7,28 L90,28 Z" fill="url(#${uid}-stripe)" />
+          <path d="M90,28.5 L7,28.5 C9,34 13,37 18,37 L90,37 Z" fill="url(#${uid}-skirt)" />
+          <!-- 3D Wrapped Cockpit Glass -->
+          <path d="M54,8 L29,8 C19,10 13,15 11,19 L51,19 Z" fill="url(#${uid}-cockpit)" />
+          <path d="M36,9 L26,18" stroke="#bae6fd" stroke-width="1.6" opacity="0.45" />
+          <rect x="59" y="9" width="23" height="9.5" rx="1.5" fill="#0f172a" />
+          <rect x="60.2" y="10" width="20.6" height="7.5" rx="1" fill="url(#${uid}-win)" />
 
-          <!-- 5 Articulated Middle Passenger Cars -->
-          ${carBody}
+          <!-- 5 Articulated 3D Middle Cars -->
+          ${cars}
 
-          <!-- Right Articulated Joint & Aerodynamic Bullet Nose Car -->
-          <rect x="614" y="7" width="8" height="27" fill="#1e293b" />
-          <path d="M622,5 L658,5 C680,5 697,16 701,26 C703,31 699,36 690,36 L622,36 Z" fill="url(#${uid}-shell)" />
-          <path d="M622,6 L657,6 C674,6 686,12 692,18" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.7" />
-          <path d="M622,21 L694,21 C697,23 698,25.5 697,27.5 L622,27.5 Z" fill="url(#${uid}-stripe)" />
-          <path d="M622,28.5 L696,28.5 C695,33 692,36 688,36 L622,36 Z" fill="#334155" opacity="0.9" />
-          <!-- Right Panoramic Cockpit Windshield -->
-          <path d="M652,9 L676,9 C685,11 691,15 693,19 L655,19 Z" fill="url(#${uid}-cockpit)" />
-          <rect x="627" y="10.5" width="20" height="8" rx="1.5" fill="url(#${uid}-win)" />
+          <!-- Right 3D Articulated Joint & Sculpted Bullet Nose Car -->
+          <rect x="620" y="3" width="8" height="32" fill="#0f172a" />
+          <polygon points="620,3 625,-2 633,-2 628,3" fill="#1e293b" />
+          <polygon points="628,4 634,-3 674,-3 668,4" fill="url(#${uid}-roof)" />
+          <path d="M628,4 L668,4 C690,4 707,15 711,26 C713,32 708,37 698,37 L628,37 Z" fill="url(#${uid}-shell)" />
+          <path d="M628,5 L668,5 C686,5 698,12 704,18" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.78" />
+          <path d="M628,21 L705,21 C708,23.5 708.5,26 707,28 L628,28 Z" fill="url(#${uid}-stripe)" />
+          <path d="M628,28.5 L707,28.5 C705,34 701,37 696,37 L628,37 Z" fill="url(#${uid}-skirt)" />
+          <path d="M660,8 L685,8 C695,10 701,15 703,19 L663,19 Z" fill="url(#${uid}-cockpit)" />
+          <path d="M678,9 L688,18" stroke="#bae6fd" stroke-width="1.6" opacity="0.45" />
+          <rect x="633" y="9" width="23" height="9.5" rx="1.5" fill="#0f172a" />
+          <rect x="634.2" y="10" width="20.6" height="7.5" rx="1" fill="url(#${uid}-win)" />
 
-          ${headlight}
+          ${lights}
         </g>
       </g>
     </g>
   `;
 }
 
-function buildSkylinerCabin(baseUid, colorKey, bodyTop, bodyBottom, stripeColor, animClass) {
+/* ========================================================================== */
+/* 2. 3D CONVERGING-PERSPECTIVE DISNEY SKYLINER (DEPTH SCALING + SWAY)        */
+/* ========================================================================== */
+function build3DSkylinerCabin(baseUid, colorKey, sideShade, trimColor, animClass) {
   return `
     <g class="${animClass}">
-      <!-- Cable Grip Clamp -->
-      <rect x="-8" y="-3" width="16" height="6" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1" />
-      <!-- Curved Steel Hanger Arm -->
-      <path d="M0,3 L0,16 Q0,23 -4,27 L0,30" stroke="#334155" stroke-width="3.2" fill="none" stroke-linecap="round" />
-      <rect x="-12" y="28" width="24" height="4" rx="2" fill="#475569" />
-      <!-- Modern Curved Doppelmayr Gondola Shell -->
-      <path d="M-24,33 Q-24,29 -16,29 L16,29 Q24,29 24,33 L27,54 Q27,65 16,66 L-16,66 Q-27,65 -27,54 Z" fill="url(#${baseUid}-${colorKey}-body)" stroke="#0f172a" stroke-width="1.6" />
-      <!-- Roof Ventilation Trim -->
-      <rect x="-15" y="29" width="30" height="3.5" rx="1.5" fill="#f8fafc" opacity="0.65" />
-      <!-- Wrap-around Tinted Panoramic Glass with Warm Evening Cabin Glow -->
-      <path d="M-21,35 L21,35 L23,49 L-23,49 Z" fill="url(#${baseUid}-glass)" />
-      <!-- Window Mullion Dividers -->
-      <line x1="-8" y1="35" x2="-9" y2="49" stroke="#1e293b" stroke-width="1.6" />
-      <line x1="8" y1="35" x2="9" y2="49" stroke="#1e293b" stroke-width="1.6" />
-      <!-- Glass Diagonal Specular Reflection -->
-      <polygon points="-18,36 -11,36 -16,48 -20,48" fill="#ffffff" opacity="0.28" />
-      <!-- Lower Cabin Paint Band & Accent Stripe -->
-      <path d="M-24,50 L24,50 L25,57 Q24,64 15,65 L-15,65 Q-24,64 -25,57 Z" fill="${bodyBottom}" />
-      <rect x="-24" y="49.5" width="48" height="2.4" fill="${stripeColor}" />
-      <!-- Subtle Lower Highlight -->
-      <line x1="-14" y1="62" x2="14" y2="62" stroke="${bodyTop}" stroke-width="1.2" opacity="0.45" />
+      <g class="anim-cabin-sway">
+        <!-- 3D Grip Clamp on Haul Cable -->
+        <rect x="-9" y="-3.5" width="18" height="7" rx="2" fill="#1e293b" stroke="#94a3b8" stroke-width="1" />
+        <!-- Curved 3D Steel Hanger Arm -->
+        <path d="M0,3 L0,17 Q0,24 -4,28 L0,31" stroke="#334155" stroke-width="3.6" fill="none" stroke-linecap="round" />
+        <path d="M1.5,3 L1.5,17 Q1.5,24 -2.5,28" stroke="#94a3b8" stroke-width="1" fill="none" opacity="0.55" />
+        <!-- 3D Roof Pod & Ventilation Housing -->
+        <polygon points="-15,28 -11,24 15,24 19,28" fill="#e2e8f0" stroke="#334155" stroke-width="1" />
+
+        <!-- 3D Shaded Right Depth Facet (Gives true volumetric thickness!) -->
+        <path d="M17,29 L26,26 Q32,27 32,33 L34,54 Q33,63 24,65 L17,67 Z" fill="${sideShade}" stroke="#0f172a" stroke-width="1.2" />
+        <!-- Right 3D Side Glass Panel (Angled Depth Window) -->
+        <polygon points="21,34 30,32 31,47 22,49" fill="url(#${baseUid}-glass-side)" />
+
+        <!-- Main Front-Left Curved 3D Cabin Shell -->
+        <path d="M-24,33 Q-24,28 -16,28 L16,28 Q22,28 22,33 L24,55 Q24,66 14,67 L-16,67 Q-26,66 -26,55 Z" fill="url(#${baseUid}-${colorKey}-body)" stroke="#0f172a" stroke-width="1.5" />
+
+        <!-- Recessed Warm Illuminated Panoramic Front-Side Windows -->
+        <path d="M-21,34 L18,34 L20,49 L-22,49 Z" fill="url(#${baseUid}-glass)" />
+        <line x1="-8" y1="34" x2="-9" y2="49" stroke="#1e293b" stroke-width="1.8" />
+        <line x1="6" y1="34" x2="7" y2="49" stroke="#1e293b" stroke-width="1.8" />
+        <!-- Diagonal Glass Specular Reflection -->
+        <polygon points="-18,35 -10,35 -15,48 -20,48" fill="#ffffff" opacity="0.32" />
+
+        <!-- Lower Cabin Trim & Bottom 3D Under-Bevel -->
+        <rect x="-23" y="49.5" width="45" height="2.5" fill="${trimColor}" />
+        <path d="M-20,62 L18,62 L14,67 L-16,67 Z" fill="#0f172a" opacity="0.32" />
+      </g>
     </g>
   `;
 }
 
-export function buildSkylinerUnit(idSuffix = 'ep') {
-  const uid = `sky-${idSuffix}`;
+export function buildSkylinerUnit(idSuffix = 'ep', direction = 'in') {
+  const uid = `sky3d-${idSuffix}`;
+  const isIn = direction === 'in';
+  // Converging perspective tower coordinates (small distant tower on horizon, large detailed foreground tower)
+  const leftTower = isIn
+    ? { x: 240, yTop: 650, yBot: 850, s: 0.56 }
+    : { x: 280, yTop: 525, yBot: 910, s: 1.08 };
+  const rightTower = isIn
+    ? { x: 1640, yTop: 505, yBot: 910, s: 1.08 }
+    : { x: 1640, yTop: 654, yBot: 855, s: 0.56 };
+
+  const renderTower = (tw) => {
+    const w = 16 * tw.s;
+    const arm = 42 * tw.s;
+    return `
+      <g opacity="${tw.s > 0.8 ? 0.9 : 0.65}">
+        <!-- 3D Lattice Tower Front & Shaded Depth Side -->
+        <polygon points="${tw.x - w},${tw.yBot} ${tw.x - w * 0.45},${tw.yTop} ${tw.x + w * 0.45},${tw.yTop} ${tw.x + w},${tw.yBot}" fill="url(#${uid}-tower)" />
+        <polygon points="${tw.x + w * 0.45},${tw.yTop} ${tw.x + w * 0.85},${tw.yTop + 3} ${tw.x + w * 1.45},${tw.yBot} ${tw.x + w},${tw.yBot}" fill="#091021" opacity="0.72" />
+        <!-- Structural Cross-Arm & Sheave Pulley Assembly -->
+        <rect x="${tw.x - arm}" y="${tw.yTop}" width="${arm * 2}" height="${7 * tw.s}" rx="3" fill="#334155" />
+        <circle cx="${tw.x - arm * 0.78}" cy="${tw.yTop + 3.5 * tw.s}" r="${4.5 * tw.s}" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3" />
+        <circle cx="${tw.x + arm * 0.78}" cy="${tw.yTop + 3.5 * tw.s}" r="${4.5 * tw.s}" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3" />
+        <!-- Pulsing Red Aviation Beacon -->
+        <circle cx="${tw.x}" cy="${tw.yTop - 5 * tw.s}" r="${2.8 * tw.s}" fill="#ef4444" class="anim-neon" />
+      </g>
+    `;
+  };
+
+  const cableY1 = isIn ? 682 : 496;
+  const cableY2 = isIn ? 474 : 688;
+  const c1 = isIn ? 'anim-skyliner-in-1' : 'anim-skyliner-out-1';
+  const c2 = isIn ? 'anim-skyliner-in-2' : 'anim-skyliner-out-2';
+  const c3 = isIn ? 'anim-skyliner-in-3' : 'anim-skyliner-out-3';
+
   return `
     <g>
       <defs>
         <linearGradient id="${uid}-tower" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#334155" />
-          <stop offset="50%" stop-color="#1e293b" />
+          <stop offset="0%" stop-color="#475569" />
+          <stop offset="55%" stop-color="#1e293b" />
           <stop offset="100%" stop-color="#0f172a" />
         </linearGradient>
         <linearGradient id="${uid}-glass" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fef08a" stop-opacity="0.88" />
-          <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.72" />
-          <stop offset="100%" stop-color="#78350f" stop-opacity="0.82" />
+          <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.9" />
+          <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.74" />
+          <stop offset="100%" stop-color="#78350f" stop-opacity="0.86" />
+        </linearGradient>
+        <linearGradient id="${uid}-glass-side" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="#451a03" stop-opacity="0.78" />
         </linearGradient>
         <linearGradient id="${uid}-gold-body" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#fde047" />
-          <stop offset="100%" stop-color="#d97706" />
+          <stop offset="100%" stop-color="#b45309" />
         </linearGradient>
         <linearGradient id="${uid}-blue-body" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#38bdf8" />
-          <stop offset="100%" stop-color="#1d4ed8" />
+          <stop offset="100%" stop-color="#1e40af" />
         </linearGradient>
         <linearGradient id="${uid}-red-body" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#fb7185" />
-          <stop offset="100%" stop-color="#be123c" />
+          <stop offset="100%" stop-color="#9f1239" />
         </linearGradient>
       </defs>
 
-      <!-- Realistic Tapered Steel Lattice Support Towers with Cross-Arms & Aviation Beacons -->
-      <g opacity="0.88">
-        <!-- Left Support Tower -->
-        <polygon points="286,900 302,642 318,642 334,900" fill="url(#${uid}-tower)" />
-        <g stroke="#475569" stroke-width="2" opacity="0.6">
-          <line x1="296" y1="710" x2="324" y2="710" />
-          <line x1="292" y1="780" x2="328" y2="780" />
-          <line x1="298" y1="710" x2="326" y2="780" />
-          <line x1="322" y1="710" x2="294" y2="780" />
-        </g>
-        <!-- Left Tower Cross-Arm & Sheave Pulley Battery -->
-        <rect x="274" y="644" width="72" height="7" rx="3" fill="#334155" />
-        <circle cx="284" cy="648" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
-        <circle cx="336" cy="648" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
-        <circle cx="310" cy="637" r="2.8" fill="#ef4444" class="anim-neon" />
+      ${renderTower(leftTower)}
+      ${renderTower(rightTower)}
 
-        <!-- Right Support Tower -->
-        <polygon points="1566,900 1582,542 1598,542 1614,900" fill="url(#${uid}-tower)" />
-        <g stroke="#475569" stroke-width="2" opacity="0.6">
-          <line x1="1576" y1="620" x2="1604" y2="620" />
-          <line x1="1572" y1="700" x2="1608" y2="700" />
-          <line x1="1578" y1="620" x2="1606" y2="700" />
-          <line x1="1602" y1="620" x2="1574" y2="700" />
-        </g>
-        <!-- Right Tower Cross-Arm & Sheave Pulley Battery -->
-        <rect x="1554" y="544" width="72" height="7" rx="3" fill="#334155" />
-        <circle cx="1564" cy="548" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
-        <circle cx="1616" cy="548" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
-        <circle cx="1590" cy="537" r="2.8" fill="#ef4444" class="anim-neon" />
-      </g>
+      <!-- Converging 3D Haul & Return Cables -->
+      <line x1="-60" y1="${cableY1}" x2="1980" y2="${cableY2}" stroke="#0f172a" stroke-width="3" opacity="0.82" />
+      <line x1="-60" y1="${cableY1 - 1}" x2="1980" y2="${cableY2 - 1}" stroke="#e2e8f0" stroke-width="0.8" opacity="0.32" />
+      <line x1="-60" y1="${cableY1 + (isIn ? 4 : 11)}" x2="1980" y2="${cableY2 + (isIn ? 11 : 4)}" stroke="#0f172a" stroke-width="1.5" opacity="0.4" />
 
-      <!-- Dual Parallel Steel Haul Cables -->
-      <line x1="-80" y1="680" x2="2000" y2="510" stroke="#0f172a" stroke-width="3.2" opacity="0.88" />
-      <line x1="-80" y1="679" x2="2000" y2="509" stroke="#cbd5e1" stroke-width="0.9" opacity="0.35" />
-      <line x1="-80" y1="687" x2="2000" y2="517" stroke="#0f172a" stroke-width="1.6" opacity="0.42" />
-
-      <!-- 3 Detailed Illuminated Disney Skyliner Gondolas -->
-      ${buildSkylinerCabin(uid, 'gold', '#fef08a', '#b45309', '#fef08a', 'anim-skyliner-1')}
-      ${buildSkylinerCabin(uid, 'blue', '#bae6fd', '#1e40af', '#7dd3fc', 'anim-skyliner-2')}
-      ${buildSkylinerCabin(uid, 'red', '#fecdd3', '#9f1239', '#fda4af', 'anim-skyliner-3')}
+      <!-- 3 Volumetric 3D Skyliner Cabins Scaling Through Perspective Depth -->
+      ${build3DSkylinerCabin(uid, 'gold', '#78350f', '#fef08a', c1)}
+      ${build3DSkylinerCabin(uid, 'blue', '#1e3a8a', '#bae6fd', c2)}
+      ${build3DSkylinerCabin(uid, 'red', '#881337', '#fecdd3', c3)}
     </g>
   `;
 }
 
-export function buildFerryUnit(yWater = 948, rtl = false, idSuffix = 'mk') {
-  const uid = `ferry-${idSuffix}`;
-  const flip = rtl ? 'transform="translate(260,0) scale(-1,1)"' : '';
+/* ========================================================================== */
+/* 3. 3D 3/4-VIEW SEVEN SEAS LAGOON FERRYBOAT (WITH EXPANDING V-WAKE)         */
+/* ========================================================================== */
+export function buildFerryUnit(rtl = false, idSuffix = 'mk') {
+  const uid = `ferry3d-${idSuffix}`;
+  const flip = rtl ? 'transform="translate(268,0) scale(-1,1)"' : '';
   return `
-    <g class="${rtl ? 'anim-boat-rtl' : 'anim-boat-ltr'}">
+    <g class="${rtl ? 'anim-boat-depth-rtl' : 'anim-boat-depth-ltr'}">
       <defs>
-        <linearGradient id="${uid}-hull" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="${uid}-hull-side" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#f8fafc" />
-          <stop offset="55%" stop-color="#cbd5e1" />
+          <stop offset="52%" stop-color="#cbd5e1" />
           <stop offset="100%" stop-color="#1e3a5f" />
+        </linearGradient>
+        <linearGradient id="${uid}-hull-bow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e2e8f0" />
+          <stop offset="60%" stop-color="#64748b" />
+          <stop offset="100%" stop-color="#0f172a" />
         </linearGradient>
         <linearGradient id="${uid}-deck" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#fffbeb" />
-          <stop offset="100%" stop-color="#d6d3d1" />
+          <stop offset="100%" stop-color="#cbd5e1" />
         </linearGradient>
         <linearGradient id="${uid}-refl" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fde047" stop-opacity="0.36" />
-          <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.42" />
+          <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="${uid}-wake" x1="1" y1="0.5" x2="0" y2="0.5">
-          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.65" />
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.68" />
           <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.28" />
           <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <g transform="translate(0, ${yWater})">
+      <g transform="translate(-134, -48)">
         <g ${flip}>
-          <!-- Soft Warm Shimmering Water Reflection Beneath Ferry -->
-          <ellipse cx="130" cy="64" rx="112" ry="12" fill="url(#${uid}-refl)" />
+          <!-- Shimmering 3D Water Reflection Gliding Underneath -->
+          <ellipse class="anim-ripple" cx="132" cy="64" rx="118" ry="14" fill="url(#${uid}-refl)" />
 
-          <!-- Foaming Bow Wave & Layered Trailing V-Wake -->
-          <path d="M-110,55 L245,55" stroke="url(#${uid}-wake)" stroke-width="4" stroke-linecap="round" />
-          <path d="M-75,62 L222,58" stroke="url(#${uid}-wake)" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M238,53 Q252,48 260,55" stroke="#e0f2fe" stroke-width="2.5" fill="none" opacity="0.65" />
+          <!-- Expanding 3D Perspective V-Wake & Bow Foam -->
+          <polygon points="248,54 -130,44 -145,67 242,58" fill="url(#${uid}-wake)" opacity="0.32" />
+          <path d="M-125,52 L248,54" stroke="url(#${uid}-wake)" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M-95,63 L236,57" stroke="url(#${uid}-wake)" stroke-width="2" stroke-linecap="round" />
 
-          <!-- Twin Classic Smokestacks with Gold Bands -->
-          <rect x="92" y="-32" width="11" height="22" rx="1.5" fill="#1e293b" />
-          <rect x="92" y="-26" width="11" height="3.5" fill="#F5C542" />
-          <rect x="155" y="-32" width="11" height="22" rx="1.5" fill="#1e293b" />
-          <rect x="155" y="-26" width="11" height="3.5" fill="#F5C542" />
+          <!-- Twin 3D Cylindrical Smokestacks with Gold Collar & Shaded Side -->
+          <rect x="92" y="-33" width="12" height="23" rx="2" fill="#334155" />
+          <rect x="99" y="-33" width="5" height="23" rx="1" fill="#0f172a" />
+          <rect x="92" y="-26" width="12" height="3.5" fill="#F5C542" />
+          <rect x="150" y="-33" width="12" height="23" rx="2" fill="#334155" />
+          <rect x="157" y="-33" width="5" height="23" rx="1" fill="#0f172a" />
+          <rect x="150" y="-26" width="12" height="3.5" fill="#F5C542" />
 
-          <!-- Central Pilothouse / Captain's Bridge -->
-          <rect x="108" y="-28" width="42" height="18" rx="3" fill="url(#${uid}-deck)" stroke="#475569" stroke-width="1.2" />
-          <rect x="104" y="-31" width="50" height="4" rx="1.5" fill="#7c2d12" />
-          <rect x="114" y="-23" width="30" height="8" rx="1" fill="#fde047" opacity="0.92" />
+          <!-- 3D Pilothouse / Captain's Bridge (Side + Angled Front Face + Roof Plane) -->
+          <polygon points="104,-29 112,-35 154,-35 148,-29" fill="#9a3412" />
+          <rect x="108" y="-29" width="38" height="19" fill="url(#${uid}-deck)" />
+          <polygon points="146,-29 156,-25 156,-10 146,-10" fill="#94a3b8" />
+          <rect x="113" y="-24" width="28" height="8" rx="1" fill="#fde047" />
+          <polygon points="147,-24 154,-22 154,-15 147,-16" fill="#fbbf24" opacity="0.88" />
 
-          <!-- Upper Passenger Deck Cabin & Warm Glowing Arch Windows -->
-          <rect x="44" y="-11" width="170" height="22" rx="3" fill="url(#${uid}-deck)" stroke="#64748b" stroke-width="1" />
-          <rect x="36" y="-13" width="186" height="4" rx="1.5" fill="#1e3a5f" />
+          <!-- Upper Deck 3D Roof Plane, Side Cabin & Angled Forward Facade -->
+          <polygon points="36,-13 50,-20 218,-20 208,-13" fill="#1e3a5f" />
+          <rect x="44" y="-13" width="160" height="23" fill="url(#${uid}-deck)" />
+          <polygon points="204,-13 220,-8 220,10 204,10" fill="#94a3b8" />
           <g fill="#fde047" opacity="0.95">
-            <rect x="54" y="-6" width="16" height="10" rx="2" />
-            <rect x="78" y="-6" width="16" height="10" rx="2" />
-            <rect x="102" y="-6" width="16" height="10" rx="2" />
-            <rect x="126" y="-6" width="16" height="10" rx="2" />
-            <rect x="150" y="-6" width="16" height="10" rx="2" />
-            <rect x="174" y="-6" width="16" height="10" rx="2" />
-            <rect x="196" y="-6" width="12" height="10" rx="2" />
+            <rect x="52" y="-7" width="16" height="10" rx="2" />
+            <rect x="76" y="-7" width="16" height="10" rx="2" />
+            <rect x="100" y="-7" width="16" height="10" rx="2" />
+            <rect x="124" y="-7" width="16" height="10" rx="2" />
+            <rect x="148" y="-7" width="16" height="10" rx="2" />
+            <rect x="172" y="-7" width="16" height="10" rx="2" />
+            <polygon points="206,-7 217,-4 217,4 206,3" fill="#fbbf24" />
           </g>
 
-          <!-- Main Lower Deck Structure, Railings & Warm Promenade String Lights -->
-          <rect x="20" y="11" width="218" height="21" rx="2" fill="#f1f5f9" />
+          <!-- Main Lower Deck 3D Structure + Warm Promenade Bulbs -->
+          <rect x="20" y="10" width="206" height="22" fill="#f1f5f9" />
+          <polygon points="226,10 244,14 244,32 226,32" fill="#64748b" />
           <g fill="#fbbf24" opacity="0.95">
-            <rect x="30" y="15" width="18" height="11" rx="1.5" />
-            <rect x="56" y="15" width="18" height="11" rx="1.5" />
-            <rect x="82" y="15" width="18" height="11" rx="1.5" />
-            <rect x="108" y="15" width="18" height="11" rx="1.5" />
-            <rect x="134" y="15" width="18" height="11" rx="1.5" />
-            <rect x="160" y="15" width="18" height="11" rx="1.5" />
-            <rect x="186" y="15" width="18" height="11" rx="1.5" />
-            <rect x="212" y="15" width="16" height="11" rx="1.5" />
+            <rect x="28" y="14" width="18" height="11" rx="1.5" />
+            <rect x="54" y="14" width="18" height="11" rx="1.5" />
+            <rect x="80" y="14" width="18" height="11" rx="1.5" />
+            <rect x="106" y="14" width="18" height="11" rx="1.5" />
+            <rect x="132" y="14" width="18" height="11" rx="1.5" />
+            <rect x="158" y="14" width="18" height="11" rx="1.5" />
+            <rect x="184" y="14" width="18" height="11" rx="1.5" />
+            <polygon points="228,15 241,17 241,26 228,25" fill="#f59e0b" />
           </g>
-          <!-- Warm Decorative Deck Fairy Bulbs -->
-          <g fill="#fef9c3">
-            <circle cx="28" cy="11" r="1.6" /><circle cx="52" cy="11" r="1.6" /><circle cx="76" cy="11" r="1.6" />
-            <circle cx="100" cy="11" r="1.6" /><circle cx="124" cy="11" r="1.6" /><circle cx="148" cy="11" r="1.6" />
-            <circle cx="172" cy="11" r="1.6" /><circle cx="196" cy="11" r="1.6" /><circle cx="220" cy="11" r="1.6" />
+          <g fill="#fffbeb">
+            <circle cx="28" cy="10" r="1.6" /><circle cx="56" cy="10" r="1.6" /><circle cx="84" cy="10" r="1.6" />
+            <circle cx="112" cy="10" r="1.6" /><circle cx="140" cy="10" r="1.6" /><circle cx="168" cy="10" r="1.6" />
+            <circle cx="196" cy="10" r="1.6" /><circle cx="222" cy="10" r="1.6" />
           </g>
 
-          <!-- Sculpted Flared Ferryboat Hull & Navy Waterline -->
-          <path d="M14,54 L242,54 L260,31 L0,31 Z" fill="url(#${uid}-hull)" />
-          <path d="M8,36 L252,36" stroke="#1e3a8a" stroke-width="3" />
-          <path d="M12,48 L246,48" stroke="#991b1b" stroke-width="2.5" opacity="0.8" />
-          <!-- Warm Bow Navigation Light -->
-          <circle cx="252" cy="33" r="3" fill="#fef08a" />
+          <!-- Sculpted 3D Double-Ended Hull (Side Hull + Angled 3D Prow) -->
+          <path d="M14,54 L230,54 L242,32 L2,32 Z" fill="url(#${uid}-hull-side)" />
+          <path d="M230,54 L256,47 L264,29 L242,32 Z" fill="url(#${uid}-hull-bow)" />
+          <path d="M6,37 L240,37 L261,33" stroke="#1e3a8a" stroke-width="2.8" fill="none" />
+          <path d="M11,48 L234,48 L257,43" stroke="#991b1b" stroke-width="2.4" fill="none" opacity="0.85" />
+          <!-- Warm Bow Navigation Lamp -->
+          <circle cx="258" cy="31" r="3.2" fill="#fffbeb" />
+        </g>
+      </g>
+    </g>
+  `;
+}
+
+/* ========================================================================== */
+/* 4. 3D DISNEYLAND MARK TWAIN PADDLEWHEEL STEAMBOAT (SPINNING PADDLEWHEEL!)  */
+/* ========================================================================== */
+export function buildMarkTwainUnit(idSuffix = 'dl') {
+  const uid = `mt3d-${idSuffix}`;
+  return `
+    <g class="anim-boat-depth-rtl">
+      <defs>
+        <linearGradient id="${uid}-hull" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8fafc" />
+          <stop offset="65%" stop-color="#cbd5e1" />
+          <stop offset="100%" stop-color="#1e293b" />
+        </linearGradient>
+        <linearGradient id="${uid}-refl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="${uid}-wake" x1="0" y1="0.5" x2="1" y2="0.5">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(-130, -56)">
+        <!-- Shimmering Golden Reflection & Trailing Paddlewheel Wake -->
+        <ellipse class="anim-ripple" cx="128" cy="68" rx="115" ry="13" fill="url(#${uid}-refl)" />
+        <path d="M22,58 L345,58" stroke="url(#${uid}-wake)" stroke-width="3.6" stroke-linecap="round" />
+        <path d="M40,65 L315,62" stroke="url(#${uid}-wake)" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Tall Twin Fluted Black Smokestacks Forward (Left-Facing) -->
+        <rect x="64" y="-52" width="9" height="44" fill="#1e293b" />
+        <rect x="62" y="-54" width="13" height="5" fill="#F5C542" />
+        <rect x="82" y="-52" width="9" height="44" fill="#0f172a" />
+        <rect x="80" y="-54" width="13" height="5" fill="#F5C542" />
+
+        <!-- 3D Ornate Texas Deck & Pilothouse -->
+        <polygon points="96,-34 104,-40 152,-40 146,-34" fill="#7c2d12" />
+        <rect x="102" y="-34" width="44" height="17" fill="#fffbeb" />
+        <rect x="108" y="-29" width="32" height="8" rx="1.5" fill="#fde047" />
+
+        <!-- 3D Upper Promenade Deck -->
+        <polygon points="48,-17 58,-22 204,-22 196,-17" fill="#cbd5e1" />
+        <rect x="52" y="-17" width="144" height="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.9" />
+        <g fill="#fbbf24">
+          <rect x="62" y="-12" width="16" height="11" rx="2" />
+          <rect x="86" y="-12" width="16" height="11" rx="2" />
+          <rect x="110" y="-12" width="16" height="11" rx="2" />
+          <rect x="134" y="-12" width="16" height="11" rx="2" />
+          <rect x="158" y="-12" width="16" height="11" rx="2" />
+        </g>
+
+        <!-- 3D Main Salon Deck -->
+        <rect x="30" y="5" width="184" height="23" fill="#fffbeb" stroke="#cbd5e1" stroke-width="0.9" />
+        <g fill="#fde047">
+          <rect x="42" y="9" width="18" height="12" rx="2" />
+          <rect x="68" y="9" width="18" height="12" rx="2" />
+          <rect x="94" y="9" width="18" height="12" rx="2" />
+          <rect x="120" y="9" width="18" height="12" rx="2" />
+          <rect x="146" y="9" width="18" height="12" rx="2" />
+          <rect x="172" y="9" width="18" height="12" rx="2" />
+        </g>
+
+        <!-- Spinning Crimson Stern Paddlewheel (Right Rear) -->
+        <g transform="translate(226, 36)">
+          <g class="anim-paddlewheel">
+            <circle cx="0" cy="0" r="22" fill="none" stroke="#dc2626" stroke-width="4" />
+            <g stroke="#ef4444" stroke-width="3">
+              <line x1="-22" y1="0" x2="22" y2="0" />
+              <line x1="0" y1="-22" x2="0" y2="22" />
+              <line x1="-15" y1="-15" x2="15" y2="15" />
+              <line x1="15" y1="-15" x2="-15" y2="15" />
+            </g>
+            <circle cx="0" cy="0" r="5" fill="#F5C542" />
+          </g>
+          <ellipse cx="0" cy="20" rx="24" ry="4" fill="#e0f2fe" opacity="0.6" />
+        </g>
+
+        <!-- 3D Steamboat Hull & Angled Bow -->
+        <path d="M18,56 L216,56 L220,28 L28,28 Z" fill="url(#${uid}-hull)" />
+        <path d="M18,56 L2,46 L10,28 L28,28 Z" fill="#94a3b8" />
+        <line x1="12" y1="34" x2="218" y2="34" stroke="#b91c1c" stroke-width="2.5" />
+        <circle cx="10" cy="28" r="3.2" fill="#fffbeb" />
+      </g>
+    </g>
+  `;
+}
+
+/* ========================================================================== */
+/* 5. 3D FRIENDSHIP WATER TAXI (EPCOT WORLD SHOWCASE / HS ECHO LAKE / DCA)    */
+/* ========================================================================== */
+export function buildFriendshipBoatUnit(rtl = false, idSuffix = 'ep') {
+  const uid = `fr3d-${idSuffix}`;
+  const flip = rtl ? 'transform="translate(180,0) scale(-1,1)"' : '';
+  return `
+    <g class="${rtl ? 'anim-boat-depth-rtl' : 'anim-boat-depth-ltr'}">
+      <defs>
+        <linearGradient id="${uid}-hull" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8fafc" />
+          <stop offset="55%" stop-color="#0284c7" />
+          <stop offset="100%" stop-color="#0c4a6e" />
+        </linearGradient>
+        <linearGradient id="${uid}-refl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="${uid}-wake" x1="1" y1="0.5" x2="0" y2="0.5">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(-90, -34)">
+        <g ${flip}>
+          <ellipse class="anim-ripple" cx="92" cy="48" rx="86" ry="10" fill="url(#${uid}-refl)" />
+          <path d="M-85,40 L178,40" stroke="url(#${uid}-wake)" stroke-width="3" stroke-linecap="round" />
+          <path d="M-60,46 L165,43" stroke="url(#${uid}-wake)" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- 3D Rounded Cabin Roof Plane -->
+          <polygon points="20,4 32,-3 148,-3 140,4" fill="#f8fafc" />
+          <rect x="24" y="4" width="116" height="17" fill="#e2e8f0" />
+          <polygon points="140,4 156,8 156,21 140,21" fill="#64748b" />
+          <!-- Warm Glowing Panoramic Launch Windows -->
+          <g fill="#fde047" opacity="0.94">
+            <rect x="30" y="7" width="18" height="9" rx="1.5" />
+            <rect x="54" y="7" width="18" height="9" rx="1.5" />
+            <rect x="78" y="7" width="18" height="9" rx="1.5" />
+            <rect x="102" y="7" width="18" height="9" rx="1.5" />
+            <rect x="124" y="7" width="12" height="9" rx="1.5" />
+            <polygon points="142,8 153,10 153,17 142,16" fill="#fbbf24" />
+          </g>
+
+          <!-- Sculpted 3D Blue & White Friendship Hull -->
+          <path d="M12,40 L164,40 L174,21 L4,21 Z" fill="url(#${uid}-hull)" />
+          <path d="M164,40 L180,34 L184,19 L174,21 Z" fill="#075985" />
+          <path d="M6,23 L182,21" stroke="#F5C542" stroke-width="2" />
+          <circle cx="180" cy="21" r="2.8" fill="#fffbeb" />
         </g>
       </g>
     </g>
