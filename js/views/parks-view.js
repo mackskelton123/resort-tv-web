@@ -2,18 +2,18 @@
  * PARKS 2.0 View — Live Wait Times, Wait-Time Trends, Lightning Lane Badges,
  * Pinned Favorites (★), Low-Wait Alert Thresholds (🔔) & Live Showtimes
  */
-import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v12';
+import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v13';
 import {
   appState,
   isRidePinned,
   togglePinnedRide,
   getRideAlertThreshold,
   cycleRideAlertThreshold
-} from '../state.js?v=20261228v12';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v12';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v12';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v12';
-import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v12';
+} from '../state.js?v=20261228v13';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v13';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v13';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v13';
+import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v13';
 
 export function renderParksTabBar() {
   const bar = getEl('parksTabBar');

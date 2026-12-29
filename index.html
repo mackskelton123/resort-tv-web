@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Disney Resort TV Channel</title>
+  <!-- Installable PWA Manifest & Mobile Home-Screen App Icons -->
+  <link rel="manifest" href="./manifest.json?v=20261228v13" />
+  <meta name="theme-color" content="#040a1d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Resort TV" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Playfair Display -->
@@ -114,6 +122,17 @@
           <div id="globalMuteStatus" class="text-[9px] sm:text-xs font-extrabold uppercase tracking-wider">SOUND ON</div>
           <div id="globalTrackLabel" class="hidden sm:block text-[10px] text-white/80 max-w-[135px] truncate">Trolley Down the Avenue</div>
         </div>
+      </button>
+
+      <button
+        id="headerShareBtn"
+        type="button"
+        class="tv-focusable hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs tracking-wider uppercase cursor-pointer"
+        title="Share Resort TV or Install on Phone / Tablet"
+        aria-label="Share or Install Resort TV"
+      >
+        <span>📲</span>
+        <span>Share</span>
       </button>
 
       <button
@@ -943,13 +962,18 @@
             <option value="on">On (Auto-Rotate Tabs)</option>
           </select>
         </div>
-        <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
-          <button id="replayMonorailSettingsBtn" type="button" class="tv-focusable px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-[#F5C542]/45 text-[#F5C542] font-bold text-xs sm:text-sm cursor-pointer">
-            🚝 Replay Monorail Doors
-          </button>
-          <div class="flex items-center gap-3 ml-auto">
-            <button id="cancelSettingsBtn" type="button" class="tv-focusable px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold cursor-pointer">Cancel</button>
-            <button type="submit" class="tv-focusable px-6 py-2.5 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#081633] font-extrabold cursor-pointer">Save Changes</button>
+        <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="replayMonorailSettingsBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-[#F5C542]/45 text-[#F5C542] font-bold text-xs sm:text-sm cursor-pointer">
+              🚝 Monorail Doors
+            </button>
+            <button id="shareFromSettingsBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-300/45 text-sky-100 font-bold text-xs sm:text-sm cursor-pointer">
+              📲 Share / Install
+            </button>
+          </div>
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button id="cancelSettingsBtn" type="button" class="tv-focusable px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm cursor-pointer">Cancel</button>
+            <button type="submit" class="tv-focusable px-5 py-2 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#081633] font-extrabold text-sm cursor-pointer">Save</button>
           </div>
         </div>
       </form>
@@ -994,10 +1018,63 @@
     </div>
   </div>
 
+  <!-- ====================================================================== -->
+  <!-- 6. SHARE & INSTALL APP (PWA + SCANNABLE TV QR CODE) MODAL              -->
+  <!-- ====================================================================== -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4" role="dialog" aria-modal="true" aria-label="Share and Install Resort TV">
+    <div class="bg-[#071330] border border-[#F5C542]/45 rounded-2xl w-full max-w-xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto custom-scroll space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+        <div class="flex items-center gap-3">
+          <img src="./assets/icons/icon-192.png" alt="Resort TV Icon" class="w-11 h-11 rounded-2xl border border-[#F5C542]/50 shadow-lg shrink-0" />
+          <div>
+            <div class="text-[10px] font-black uppercase tracking-[0.2em] text-[#F5C542]">Share &amp; Install Free App</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white leading-tight">Resort TV Channel</h3>
+          </div>
+        </div>
+        <button id="closeShareX" type="button" class="tv-focusable p-2 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close Share">✕</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4 bg-white/5 border border-white/12 rounded-2xl p-4">
+        <div class="bg-white p-2.5 rounded-2xl shadow-xl shrink-0">
+          <img src="./assets/icons/share-qr.svg" alt="Scan QR Code to Open Resort TV" class="w-36 h-36 sm:w-40 sm:h-40 block" />
+        </div>
+        <div class="flex-1 space-y-2.5 text-center sm:text-left min-w-0">
+          <div class="text-sm sm:text-base font-extrabold text-white">Point any phone camera at this QR code!</div>
+          <p id="shareInstallStatus" class="text-xs text-blue-200/85 leading-relaxed">
+            Works full-screen on Android, iPhone, iPad &amp; tablets — each friend can personalize their own name &amp; trip date in ⚙️ Customize.
+          </p>
+          <input id="shareUrlDisplay" type="text" readonly value="https://mackskelton123.github.io/resort-tv-web/" class="w-full px-3 py-1.5 rounded-lg bg-[#040b1d] border border-white/15 text-[11px] font-mono text-blue-100 select-all" />
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-0.5">
+            <button id="shareInstallBtn" type="button" class="hidden tv-focusable px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#040a1d] font-extrabold text-xs cursor-pointer">
+              📲 Install App Now
+            </button>
+            <button id="shareCopyBtn" type="button" class="tv-focusable px-4 py-2 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#050d24] font-extrabold text-xs cursor-pointer">
+              📋 Copy Share Link
+            </button>
+            <button id="shareNativeBtn" type="button" class="hidden tv-focusable px-4 py-2 rounded-xl bg-white/12 hover:bg-white/22 border border-white/25 text-white font-bold text-xs cursor-pointer">
+              📤 Send to Friend
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3 space-y-1">
+          <div class="font-extrabold text-[#F5C542]">🤖 Android Phone / Tablet</div>
+          <p class="text-blue-100/85 leading-relaxed">Open the link in <strong>Chrome</strong> → tap <strong>⋮ Menu → Install App</strong> (or tap the green Install button above) for a full-screen home screen icon.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3 space-y-1">
+          <div class="font-extrabold text-sky-300">🍎 iPhone / iPad</div>
+          <p class="text-blue-100/85 leading-relaxed">Open the link in <strong>Safari</strong> → tap the <strong>Share (↑)</strong> button → tap <strong>Add to Home Screen</strong> for full-screen app mode.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden HTML5 Audio Elements: Riverside MP3 (untouched) & Resort Mood MP3 -->
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v12"></script>
+  <script type="module" src="./js/main.js?v=20261228v13"></script>
 </body>
 </html>

@@ -1,27 +1,28 @@
 /**
  * Disney Resort TV Channel — Main Entry & Independent Startup Orchestrator
  */
-import { appState } from './state.js?v=20261228v12';
-import { getEl } from './utils/dom.js?v=20261228v12';
-import { initMonorailSplash } from './ui/splash.js?v=20261228v12';
-import { updateClocks } from './ui/clocks.js?v=20261228v12';
-import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v12';
-import { initWeatherModal } from './ui/weather-modal.js?v=20261228v12';
-import { showResortToast } from './ui/alerts.js?v=20261228v12';
-import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v12';
-import { initChannelMode } from './ui/channel-mode.js?v=20261228v12';
-import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v12';
-import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v12';
-import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v12';
-import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v12';
-import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v12';
-import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v12';
-import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v12';
-import { initRiversideView } from './views/riverside-view.js?v=20261228v12';
-import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v12';
-import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v12';
-import { initVacationView } from './views/vacation-view.js?v=20261228v12';
-import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v12';
+import { appState } from './state.js?v=20261228v13';
+import { getEl } from './utils/dom.js?v=20261228v13';
+import { initMonorailSplash } from './ui/splash.js?v=20261228v13';
+import { updateClocks } from './ui/clocks.js?v=20261228v13';
+import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v13';
+import { initWeatherModal } from './ui/weather-modal.js?v=20261228v13';
+import { initShareModal } from './ui/share-modal.js?v=20261228v13';
+import { showResortToast } from './ui/alerts.js?v=20261228v13';
+import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v13';
+import { initChannelMode } from './ui/channel-mode.js?v=20261228v13';
+import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v13';
+import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v13';
+import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v13';
+import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v13';
+import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v13';
+import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v13';
+import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v13';
+import { initRiversideView } from './views/riverside-view.js?v=20261228v13';
+import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode } from './views/terrace-view.js?v=20261228v13';
+import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v13';
+import { initVacationView } from './views/vacation-view.js?v=20261228v13';
+import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v13';
 
 export function switchView(viewName) {
   if (appState.currentView === 'terrace' && viewName !== 'terrace') {
@@ -86,6 +87,7 @@ function bootstrap() {
     initNavigationButtons();
     initSettingsModal();
     initWeatherModal();
+    initShareModal();
     initResortView();
     initRiversideView();
     initTerraceView();
