@@ -216,6 +216,156 @@ export const HOME_RESORTS = [
       { icon: '🍽️', label: "Goofy's Kitchen & Palm Breeze", hours: '7:00 AM – 10:00 PM' }
     ]
   },
+  // =========================================================================
+  // WAVE 1 EXPANSION (RESORTS 11–17 OF 31)
+  // =========================================================================
+  {
+    id: 'yc',
+    name: "Disney's Yacht Club Resort",
+    shortTab: 'YACHT CLUB',
+    eyebrow: "Disney's Yacht Club Resort",
+    badge: '⚓ Crescent Lake Lighthouse & Stormalong Bay',
+    greeting: 'WELCOME ABOARD • YACHT CLUB RESORT',
+    tip: 'Yacht Club Insider: Stroll right past the red-and-white lighthouse to EPCOT’s International Gateway in 5 minutes—or grab a booth at Yachtsman Steakhouse!',
+    region: 'orl',
+    bgColor: '#0e1936',
+    image: './assets/scenes/resorts/yc.jpg?v=20261228v32',
+    audioUrl: './assets/audio/resorts/yc.mp3?v=20261228v32',
+    audioTitle: 'Crescent Harbor Twilight Strings',
+    sceneType: 'yc',
+    highlights: [
+      { icon: '⚓', label: 'Stormalong Bay Sand-Bottom Pool', hours: '10:00 AM – 10:00 PM' },
+      { icon: '🥩', label: 'Yachtsman Steakhouse & Crew’s Cup', hours: '4:00 PM – 10:00 PM' },
+      { icon: '🚢', label: 'Friendship Boats (EPCOT & HS)', hours: '30m Early – 1hr Close' },
+      { icon: '🍸', label: 'Ale & Compass Lounge', hours: '12:00 PM – 11:00 PM' }
+    ]
+  },
+  {
+    id: 'bc',
+    name: "Disney's Beach Club Resort",
+    shortTab: 'BEACH CLUB',
+    eyebrow: "Disney's Beach Club Resort",
+    badge: '🏖️ Cape May Verandas & Stormalong Bay',
+    greeting: 'WELCOME HOME • BEACH CLUB RESORT',
+    tip: 'Beach Club Insider: Order the legendary Kitchen Sink sundae at Beaches & Cream Soda Shop—or walk straight into EPCOT’s France Pavilion in 4 minutes!',
+    region: 'orl',
+    bgColor: '#121d3a',
+    image: './assets/scenes/resorts/bc.jpg?v=20261228v32',
+    audioUrl: './assets/audio/resorts/bc.mp3?v=20261228v32',
+    audioTitle: 'Cape May Breezy Seaside Acoustic',
+    sceneType: 'bc',
+    highlights: [
+      { icon: '🍨', label: 'Beaches & Cream Soda Shop', hours: '11:00 AM – 11:00 PM' },
+      { icon: '🏖️', label: 'Stormalong Bay Lazy River', hours: '10:00 AM – 10:00 PM' },
+      { icon: '🦀', label: 'Cape May Cafe (Minnie’s & Clambake)', hours: '7:30 AM – 9:00 PM' },
+      { icon: '🌐', label: 'Walk to EPCOT Intl. Gateway', hours: '4-Min Lakeside Walk' }
+    ]
+  },
+  {
+    id: 'cbr',
+    name: "Disney's Caribbean Beach Resort",
+    shortTab: 'CARIBBEAN',
+    eyebrow: "Disney's Caribbean Beach Resort",
+    badge: '🏝️ Barefoot Bay & Skyliner Hub',
+    greeting: 'ISLAND WELCOME • CARIBBEAN BEACH',
+    tip: 'Caribbean Beach Insider: You’re right at the central Disney Skyliner Hub—enjoy direct non-stop gondola flights to both EPCOT and Hollywood Studios!',
+    region: 'orl',
+    bgColor: '#0f1c38',
+    image: './assets/scenes/resorts/cbr.jpg?v=20261228v32',
+    audioUrl: './assets/audio/resorts/cbr.mp3?v=20261228v32',
+    audioTitle: 'Barefoot Bay Sunset Steel Pan',
+    sceneType: 'cbr',
+    highlights: [
+      { icon: '🚡', label: 'Disney Skyliner Central Hub', hours: 'Direct to EPCOT & HS' },
+      { icon: '🍹', label: 'Banana Cabana Poolside Lounge', hours: '11:00 AM – 11:00 PM' },
+      { icon: '🏰', label: 'Fuentes del Morro Fortress Pool', hours: '10:00 AM – 10:00 PM' },
+      { icon: '🍽️', label: "Sebastian's Bistro (Family Feast)", hours: '5:00 PM – 9:30 PM' }
+    ]
+  },
+  {
+    id: 'csr',
+    name: "Disney's Coronado Springs Resort",
+    shortTab: 'CORONADO',
+    eyebrow: "Disney's Coronado Springs Resort",
+    badge: '🌅 Gran Destino Tower & Lago Dorado',
+    greeting: 'BIENVENIDOS • CORONADO SPRINGS',
+    tip: 'Coronado Insider: Grab sunset sangria and warm guac at Three Bridges Bar & Grill right in the middle of Lago Dorado, or head up to Dahlia Lounge!',
+    region: 'orl',
+    bgColor: '#1a1430',
+    image: './assets/scenes/resorts/csr.jpg?v=20261228v32',
+    audioUrl: './assets/audio/resorts/csr.mp3?v=20261228v32',
+    audioTitle: 'Lago Dorado Spanish Twilight Guitar',
+    sceneType: 'csr',
+    highlights: [
+      { icon: '🍸', label: 'Dahlia Lounge (Rooftop Views)', hours: '5:00 PM – 12:00 AM' },
+      { icon: '🌉', label: 'Three Bridges Bar & Grill', hours: '4:30 PM – 12:00 AM' },
+      { icon: '🍽️', label: 'Toledo – Tapas, Steak & Seafood', hours: '5:00 PM – 10:00 PM' },
+      { icon: '🏊', label: 'The Dig Site Mayan Pyramid Pool', hours: '10:00 AM – 10:00 PM' }
+    ]
+  },
+  {
+    id: 'okw',
+    name: "Disney's Old Key West Resort",
+    shortTab: 'OLD KEY WEST',
+    eyebrow: "Disney's Old Key West Resort",
+    badge: '🌴 Conch Flats & Sassagoula Waterway',
+    greeting: 'WELCOME HOME • OLD KEY WEST',
+    tip: 'Old Key West Insider: Order the legendary Conch Fritters & Banana Bread Pudding at Olivia’s Cafe, then catch the Sassagoula boat to Disney Springs!',
+    region: 'orl',
+    bgColor: '#101d35',
+    image: './assets/scenes/resorts/okw.jpg?v=20261228v32',
+    audioUrl: './assets/audio/resorts/okw.mp3?v=20261228v32',
+    audioTitle: 'Conch Flats Porch Guitar & Steel Drum',
+    sceneType: 'okw',
+    highlights: [
+      { icon: '🍽️', label: "Olivia's Cafe (Home-Style Brunch)", hours: '7:30 AM – 9:30 PM' },
+      { icon: '🚢', label: 'Sassagoula Boat to Disney Springs', hours: '10:00 AM – 11:00 PM' },
+      { icon: '🍹', label: 'Gurgling Suitcase Libations', hours: '11:30 AM – 11:00 PM' },
+      { icon: '🏊', label: 'Sandcastle Pool & Lighthouse Sauna', hours: '10:00 AM – 10:00 PM' }
+    ]
+  },
+  {
+    id: 'ssr',
+    name: "Disney's Saratoga Springs Resort",
+    shortTab: 'SARATOGA',
+    eyebrow: "Disney's Saratoga Springs Resort & Spa",
+    badge: '🐎 Lake Buena Vista & Disney Springs',
+    greeting: 'WELCOME HOME • SARATOGA SPRINGS',
+    tip: 'Saratoga Springs Insider: Take the scenic lantern-lit lakeside walkway or water taxi straight across the water into Disney Springs for dinner!',
+    region: 'orl',
+    bgColor: '#131a34',
+    image: './assets/scenes/resorts/ssr.jpg?v=20261228v32',
+    audioUrl: './assets/audio/resorts/ssr.mp3?v=20261228v32',
+    audioTitle: 'Saratoga Veranda Twilight Violin',
+    sceneType: 'ssr',
+    highlights: [
+      { icon: '🚶', label: 'Walkway & Boat to Disney Springs', hours: '10-Min Lakeside Stroll' },
+      { icon: '⛳', label: 'Lake Buena Vista Golf Course', hours: '7:00 AM – Sunset' },
+      { icon: '🍽️', label: 'The Turf Club Bar & Grill', hours: '5:00 PM – 9:30 PM' },
+      { icon: '🏊', label: 'High Rock Spring & Paddock Pools', hours: '10:00 AM – 10:00 PM' }
+    ]
+  },
+  {
+    id: 'gch',
+    name: "Disney's Grand Californian Hotel",
+    shortTab: 'GRAND CAL',
+    eyebrow: 'Disneyland Resort • Anaheim, CA',
+    badge: '🌲 Craftsman Great Hall & DCA Entrance',
+    greeting: 'WELCOME HOME • GRAND CALIFORNIAN',
+    tip: 'Grand Californian Insider: Use the hotel’s private direct entrance straight into Disney California Adventure right by Grizzly Peak!',
+    region: 'ana',
+    bgColor: '#171324',
+    image: './assets/scenes/resorts/gch.jpg?v=20261228v32',
+    audioUrl: './assets/audio/resorts/gch.mp3?v=20261228v32',
+    audioTitle: 'Redwood Great Hall Hearth Piano',
+    sceneType: 'gch',
+    highlights: [
+      { icon: '🚪', label: 'Private Entrance to CA Adventure', hours: 'Resort Guests Direct Gate' },
+      { icon: '🔥', label: 'Great Hall Fireplace & Live Piano', hours: 'Afternoons & Evenings' },
+      { icon: '🍸', label: 'Hearthstone Lounge & Napa Rose', hours: '11:30 AM – 11:30 PM' },
+      { icon: '🏊', label: 'Redwood Slide & Fountain Pools', hours: '9:00 AM – 10:00 PM' }
+    ]
+  },
   {
     id: 'none',
     name: 'Classic Welcome (No Resort)',

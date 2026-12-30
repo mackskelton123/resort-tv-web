@@ -3,17 +3,17 @@
  * the User Selects (Art, Animated 3D Transport, Regional Weather, Highlights, Nav Label & Music!)
  * Port Orleans – Riverside remains 100% untouched as the classic default.
  */
-import { appState, saveSettings, markMickeyFound } from '../state.js?v=20261228v31';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v31';
-import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v31';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v31';
-import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v31';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v31';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v31';
-import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v31';
-import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v31';
-import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v31';
-import { playPixieSparkle, playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v31';
+import { appState, saveSettings, markMickeyFound } from '../state.js?v=20261228v32';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v32';
+import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v32';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v32';
+import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v32';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v32';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v32';
+import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v32';
+import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v32';
+import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v32';
+import { playPixieSparkle, playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v32';
 import {
   handlePorMp3File,
   clearPorMp3,
@@ -21,7 +21,7 @@ import {
   setRiversideVolume,
   updateRiversidePlayerUI,
   syncActiveAudio
-} from '../audio/audio-manager.js?v=20261228v31';
+} from '../audio/audio-manager.js?v=20261228v32';
 
 let mountedResortId = null;
 

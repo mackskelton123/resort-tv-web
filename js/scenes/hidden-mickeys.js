@@ -3,7 +3,7 @@
  * All 6 Theme Parks & All 10 Disney Home Resorts!
  * Zero CSS drop-shadow filters — pure lightweight SVG circles that softly glow gold once found!
  */
-import { isMickeyFound } from '../state.js?v=20261228v31';
+import { isMickeyFound } from '../state.js?v=20261228v32';
 
 export const HIDDEN_MICKEYS = [
   // 6 Theme Parks
@@ -24,7 +24,15 @@ export const HIDDEN_MICKEYS = [
   { id: 'akl', label: 'Animal Kingdom Lodge', type: 'resort', x: 726, y: 662, r: 9, rot: -12, col: '#fcd34d', clue: 'Check the carved stone fire-pit veranda overlooking the watering hole!' },
   { id: 'bw', label: 'BoardWalk Inn', type: 'resort', x: 776, y: 678, r: 8.5, rot: 8, col: '#fef3c7', clue: 'Tucked under the glowing festival bulbs along the center boardwalk façade!' },
   { id: 'riv', label: 'Disney’s Riviera Resort', type: 'resort', x: 678, y: 684, r: 9, rot: -10, col: '#fef08a', clue: 'Look near the cream Mediterranean arches on the main Riviera staircase!' },
-  { id: 'dlh', label: 'Disneyland Hotel', type: 'resort', x: 648, y: 654, r: 9, rot: 12, col: '#bae6fd', clue: 'Spotted right above the glowing turquoise lobby entrance under the palms!' }
+  { id: 'dlh', label: 'Disneyland Hotel', type: 'resort', x: 648, y: 654, r: 9, rot: 12, col: '#bae6fd', clue: 'Spotted right above the glowing turquoise lobby entrance under the palms!' },
+  // Wave 1 Expansion Resorts (11–17)
+  { id: 'yc', label: 'Yacht Club Resort', type: 'resort', x: 1124, y: 696, r: 9, rot: -8, col: '#fef3c7', clue: 'Check near the glowing nautical lighthouse pier overlooking Crescent Lake!' },
+  { id: 'bc', label: 'Beach Club Resort', type: 'resort', x: 742, y: 682, r: 9, rot: 10, col: '#e0f2fe', clue: 'Look along the breezy white Victorian seaside veranda railing!' },
+  { id: 'cbr', label: 'Caribbean Beach Resort', type: 'resort', x: 692, y: 674, r: 9, rot: -12, col: '#fde68a', clue: 'Hidden near the glowing island village porches overlooking Barefoot Bay!' },
+  { id: 'csr', label: 'Coronado Springs Resort', type: 'resort', x: 964, y: 658, r: 9, rot: 8, col: '#fde047', clue: 'Look closely along the illuminated over-water pavilion arches on Lago Dorado!' },
+  { id: 'okw', label: 'Old Key West Resort', type: 'resort', x: 846, y: 702, r: 9, rot: -6, col: '#fef9c3', clue: 'Spot it tucked on the pastel gingerbread porch trim by the harbor lighthouse!' },
+  { id: 'ssr', label: 'Saratoga Springs Resort', type: 'resort', x: 760, y: 686, r: 9, rot: 12, col: '#fde68a', clue: 'Check the lantern-lit stone waterfront promenade along Lake Buena Vista!' },
+  { id: 'gch', label: 'Grand Californian Hotel', type: 'resort', x: 952, y: 672, r: 9, rot: -10, col: '#fcd34d', clue: 'Hidden among the warm glowing amber timber gables & Craftsman stonework!' }
 ];
 
 export function getHiddenMickeyInfo(sceneId) {

@@ -2,11 +2,11 @@
  * Pinned Ride "Low Wait Alert" Toast, Top-of-the-Hour Automatic Fireworks Finale,
  * Interactive 5-Minute Live Orlando Fireworks Showtime Alert & Character Speech Bubbles
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v31';
-import { appState, isRidePinned, getRideAlertThreshold } from '../state.js?v=20261228v31';
-import { getEl, setText } from '../utils/dom.js?v=20261228v31';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v31';
-import { playHarpGlissando, playPixieSparkle } from '../audio/sfx-engine.js?v=20261228v31';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v32';
+import { appState, isRidePinned, getRideAlertThreshold } from '../state.js?v=20261228v32';
+import { getEl, setText } from '../utils/dom.js?v=20261228v32';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v32';
+import { playHarpGlissando, playPixieSparkle } from '../audio/sfx-engine.js?v=20261228v32';
 
 const lastAlertSent = new Map();
 const showtimeAlertsSent = new Set();

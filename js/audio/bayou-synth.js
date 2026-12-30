@@ -1,7 +1,7 @@
 /**
  * Bayou Dixieland Jazz Engine (Port Orleans – Riverside Fallback Synth)
  */
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v31';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v32';
 
 export class BayouJazzAudioEngine {
   constructor() {
