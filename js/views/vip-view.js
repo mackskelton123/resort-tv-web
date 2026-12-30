@@ -2,14 +2,14 @@
  * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
  * Riverside Audio Level & 2-Screen Multiview
  */
-import { PARKS, TERRACE_SHOWS } from '../config/parks.js?v=20261228v30';
-import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v30';
-import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v30';
-import { DISNEY_TRIVIA } from '../config/trivia.js?v=20261228v30';
-import { MUST_DO_DISNEY } from '../config/must-dos.js?v=20261228v30';
-import { HIDDEN_MICKEYS } from '../scenes/hidden-mickeys.js?v=20261228v30';
-import { appState, saveSettings, isMickeyFound } from '../state.js?v=20261228v30';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v30';
+import { PARKS, TERRACE_SHOWS } from '../config/parks.js?v=20261228v31';
+import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v31';
+import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v31';
+import { DISNEY_TRIVIA } from '../config/trivia.js?v=20261228v31';
+import { MUST_DO_DISNEY } from '../config/must-dos.js?v=20261228v31';
+import { HIDDEN_MICKEYS } from '../scenes/hidden-mickeys.js?v=20261228v31';
+import { appState, saveSettings, isMickeyFound } from '../state.js?v=20261228v31';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v31';
 import {
   mainStreetEngine,
   getMasterVolume,
@@ -20,21 +20,21 @@ import {
   setMusicMood,
   setSleepTimer,
   updateSleepTimerUI
-} from '../audio/audio-manager.js?v=20261228v30';
+} from '../audio/audio-manager.js?v=20261228v31';
 import {
   playHarpGlissando,
   playSteamWhistle,
   playFerryHorn,
   playTrolleyBell
-} from '../audio/sfx-engine.js?v=20261228v30';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v30';
-import { restartResortCycleTimer } from './resort-view.js?v=20261228v30';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v30';
-import { normalizeSkyOverride, getSeasonLabel, resolveActiveSeason } from '../fx/sky-engine.js?v=20261228v30';
-import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v30';
-import { replayMonorailSplash } from '../ui/splash.js?v=20261228v30';
-import { showResortToast, showShowtimeAlert } from '../ui/alerts.js?v=20261228v30';
-import { updateWakeupHeaderUI } from '../ui/wakeup-call.js?v=20261228v30';
+} from '../audio/sfx-engine.js?v=20261228v31';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v31';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v31';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v31';
+import { normalizeSkyOverride, getSeasonLabel, resolveActiveSeason } from '../fx/sky-engine.js?v=20261228v31';
+import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v31';
+import { replayMonorailSplash } from '../ui/splash.js?v=20261228v31';
+import { showResortToast, showShowtimeAlert } from '../ui/alerts.js?v=20261228v31';
+import { updateWakeupHeaderUI } from '../ui/wakeup-call.js?v=20261228v31';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },

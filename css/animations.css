@@ -319,36 +319,63 @@
 }
 
 /* ====================================================================== */
-/* INTERACTIVE WDW TRANSIT MAP LIVE DOT ANIMATIONS (PAUSED WHEN HIDDEN!)  */
+/* ILLUSTRATED WDW TRANSIT MAP LIVE VEHICLE ANIMATIONS (1600x900 SPACE)   */
+/* 100% GPU translate3d, auto-paused when #transitMapModal is hidden!     */
 /* ====================================================================== */
 #transitMapModal.hidden * {
   animation-play-state: paused !important;
 }
 
 @keyframes mapMonoLoop {
-  0%   { transform: translate3d(250px, 78px, 0); }
-  25%  { transform: translate3d(370px, 118px, 0); }
-  50%  { transform: translate3d(260px, 190px, 0); }
-  75%  { transform: translate3d(140px, 128px, 0); }
-  100% { transform: translate3d(250px, 78px, 0); }
+  0%   { transform: translate3d(540px, 232px, 0); }
+  22%  { transform: translate3d(846px, 235px, 0); }
+  40%  { transform: translate3d(840px, 368px, 0); }
+  62%  { transform: translate3d(680px, 412px, 0); }
+  82%  { transform: translate3d(432px, 355px, 0); }
+  100% { transform: translate3d(540px, 232px, 0); }
 }
 @keyframes mapMonoEpcot {
-  0%   { transform: translate3d(260px, 190px, 0); }
-  50%  { transform: translate3d(440px, 290px, 0); }
-  100% { transform: translate3d(260px, 190px, 0); }
+  0%   { transform: translate3d(840px, 368px, 0); }
+  22%  { transform: translate3d(886px, 336px, 0); }
+  50%  { transform: translate3d(906px, 434px, 0); }
+  78%  { transform: translate3d(886px, 336px, 0); }
+  100% { transform: translate3d(840px, 368px, 0); }
 }
 @keyframes mapSkylinerRun {
-  0%   { transform: translate3d(440px, 290px, 0); }
-  45%  { transform: translate3d(525px, 345px, 0); }
-  100% { transform: translate3d(375px, 388px, 0); }
+  0%   { transform: translate3d(958px, 616px, 0); }
+  48%  { transform: translate3d(1196px, 668px, 0); }
+  100% { transform: translate3d(964px, 744px, 0); }
 }
 @keyframes mapSassagoulaRun {
-  0%   { transform: translate3d(625px, 232px, 0); }
-  50%  { transform: translate3d(655px, 295px, 0); }
-  100% { transform: translate3d(625px, 232px, 0); }
+  0%   { transform: translate3d(1358px, 344px, 0); }
+  22%  { transform: translate3d(1284px, 416px, 0); }
+  46%  { transform: translate3d(1366px, 486px, 0); }
+  72%  { transform: translate3d(1418px, 560px, 0); }
+  100% { transform: translate3d(1482px, 682px, 0); }
+}
+@keyframes mapLagoonFerry {
+  0%   { transform: translate3d(565px, 266px, 0); }
+  33%  { transform: translate3d(705px, 366px, 0); }
+  66%  { transform: translate3d(482px, 326px, 0); }
+  100% { transform: translate3d(565px, 266px, 0); }
+}
+@keyframes mapBayLakeBoat {
+  0%   { transform: translate3d(936px, 262px, 0); }
+  50%  { transform: translate3d(1118px, 294px, 0); }
+  100% { transform: translate3d(936px, 262px, 0); }
+}
+@keyframes mapCrescentBoat {
+  0%   { transform: translate3d(722px, 594px, 0); }
+  50%  { transform: translate3d(800px, 624px, 0); }
+  100% { transform: translate3d(722px, 594px, 0); }
 }
 
-.anim-map-mono-loop { animation: mapMonoLoop 14s linear infinite; }
-.anim-map-mono-epcot { animation: mapMonoEpcot 12s linear infinite; }
-.anim-map-skyliner { animation: mapSkylinerRun 10s ease-in-out infinite alternate; }
-.anim-map-sassagoula { animation: mapSassagoulaRun 12s ease-in-out infinite; }
+.anim-map-mono-loop { animation: mapMonoLoop 18s linear infinite; }
+.anim-map-mono-epcot { animation: mapMonoEpcot 14s linear infinite; }
+.anim-map-skyliner-1 { animation: mapSkylinerRun 11s ease-in-out infinite alternate; }
+.anim-map-skyliner-2 { animation: mapSkylinerRun 11s ease-in-out infinite alternate; animation-delay: -3.6s; }
+.anim-map-skyliner-3 { animation: mapSkylinerRun 11s ease-in-out infinite alternate; animation-delay: -7.2s; }
+.anim-map-sassagoula { animation: mapSassagoulaRun 16s ease-in-out infinite alternate; }
+.anim-map-lagoon-ferry { animation: mapLagoonFerry 16s linear infinite; }
+.anim-map-bay-boat { animation: mapBayLakeBoat 12s ease-in-out infinite; }
+.anim-map-crescent-boat { animation: mapCrescentBoat 10s ease-in-out infinite; }
