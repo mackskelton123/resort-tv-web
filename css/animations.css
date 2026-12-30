@@ -45,6 +45,15 @@
   100% { transform: translate3d(1980px, 688px, 0) scale(0.38); opacity: 0.5; }
 }
 
+/* 3D Elevated Resort Sky Skyliner (Riviera, Caribbean Beach, Pop Century, Art of Animation) — glides purely in open sky above ALL rooftops! */
+@keyframes skylinerResortSky {
+  0%   { transform: translate3d(-60px, 295px, 0) scale(0.46); opacity: 0.45; }
+  14%  { transform: translate3d(240px, 279px, 0) scale(0.54); opacity: 0.92; }
+  50%  { transform: translate3d(960px, 240px, 0) scale(0.68); opacity: 1; }
+  86%  { transform: translate3d(1680px, 201px, 0) scale(0.84); opacity: 1; }
+  100% { transform: translate3d(1980px, 185px, 0) scale(0.90); opacity: 0.72; }
+}
+
 @keyframes cabinSway {
   0%, 100% { transform: rotate(-2.2deg); }
   50%      { transform: rotate(2.2deg); }
@@ -79,23 +88,22 @@
   100% { transform: translate3d(40px, 1034px, 0) scale(1.42); opacity: 0; }
 }
 
-/* 4) ANIMAL KINGDOM — Discovery River Boat (true scale inside winding river channel) */
+/* 4) ANIMAL KINGDOM — Discovery River Boat (strictly inside open central river channel, clear of both grassy banks) */
 @keyframes akBoatPath {
-  0%   { transform: translate3d(1540px, 956px, 0) scale(0.58); opacity: 0; }
-  14%  { transform: translate3d(1410px, 976px, 0) scale(0.74); opacity: 0.95; }
-  45%  { transform: translate3d(1140px, 1004px, 0) scale(0.96); opacity: 1; }
-  74%  { transform: translate3d(880px, 1016px, 0) scale(1.04); opacity: 1; }
-  90%  { transform: translate3d(680px, 1006px, 0) scale(0.90); opacity: 0.78; }
-  100% { transform: translate3d(540px, 992px, 0) scale(0.76); opacity: 0; }
+  0%   { transform: translate3d(1400px, 986px, 0) scale(0.54); opacity: 0; }
+  15%  { transform: translate3d(1310px, 998px, 0) scale(0.66); opacity: 0.95; }
+  50%  { transform: translate3d(1060px, 1018px, 0) scale(0.84); opacity: 1; }
+  82%  { transform: translate3d(820px, 1020px, 0) scale(0.82); opacity: 0.92; }
+  100% { transform: translate3d(680px, 1012px, 0) scale(0.68); opacity: 0; }
 }
 
-/* 5) DISNEYLAND — Mark Twain Paddlewheel Steamboat (true 3-deck scale in castle moat) */
+/* 5) DISNEYLAND — Mark Twain Paddlewheel Steamboat (strictly in open castle moat, clear of left shore grass) */
 @keyframes dlBoatPath {
-  0%   { transform: translate3d(1510px, 998px, 0) scale(0.64); opacity: 0; }
-  14%  { transform: translate3d(1360px, 1008px, 0) scale(0.78); opacity: 0.96; }
-  50%  { transform: translate3d(960px, 1024px, 0) scale(0.96); opacity: 1; }
-  84%  { transform: translate3d(540px, 1030px, 0) scale(1.04); opacity: 0.94; }
-  100% { transform: translate3d(340px, 1020px, 0) scale(0.88); opacity: 0; }
+  0%   { transform: translate3d(1480px, 1004px, 0) scale(0.62); opacity: 0; }
+  14%  { transform: translate3d(1340px, 1012px, 0) scale(0.74); opacity: 0.96; }
+  50%  { transform: translate3d(960px, 1026px, 0) scale(0.90); opacity: 1; }
+  84%  { transform: translate3d(620px, 1030px, 0) scale(0.92); opacity: 0.92; }
+  100% { transform: translate3d(490px, 1026px, 0) scale(0.82); opacity: 0; }
 }
 
 /* 6) CALIFORNIA ADVENTURE — Paradise Bay Boat (true scale vs Pixar Pier & Red Car Trolley) */
@@ -107,62 +115,130 @@
   100% { transform: translate3d(-100px, 1038px, 0) scale(1.38); opacity: 0; }
 }
 
-/* 7) HOME RESORT DEDICATED BOAT PATHS — Natural Open-Water Routes (Zero Land/Foliage Overlap, Zero Clip Walls) */
-/* POLYNESIAN — Leg 1: Steady FULL SIZE cruise past bungalows & off right edge; Leg 2: Returns in distance, bow & headlight angled straight toward Cinderella Castle! */
+/* 7) HOME RESORT DEDICATED BOAT PATHS — Pixel-Calibrated Open-Water Routes & True Architectural Proportions */
+/* Every single resort has its own verified open-water lane clear of ALL docks, boardwalks, shorelines, rocks & trees! */
+
+/* POLYNESIAN — Leg 1: Steady true-proportion cruise across open lagoon, curves cleanly into channel BEFORE right palm/torches; Leg 2: Appears in open distant lagoon left of palms & sails bow-first toward Cinderella Castle! */
 @keyframes resortPolyPath {
-  0%   { transform: translate3d(440px, 974px, 0) scale(1.26, 1.26); opacity: 0; }
-  9%   { transform: translate3d(660px, 966px, 0) scale(1.25, 1.25); opacity: 0.96; }
-  26%  { transform: translate3d(1060px, 938px, 0) scale(1.22, 1.22); opacity: 1; }
-  42%  { transform: translate3d(1460px, 868px, 0) scale(1.16, 1.16); opacity: 1; }
-  53%  { transform: translate3d(1820px, 738px, 0) scale(1.08, 1.08); opacity: 1; }
-  60%  { transform: translate3d(2160px, 718px, 0) scale(1.04, 1.04); opacity: 0.95; }
-  61%  { transform: translate3d(2200px, 714px, 0) scale(1.04, 1.04); opacity: 0; }
-  67%  { transform: translate3d(2060px, 588px, 0) rotate(8deg) scale(-0.54, 0.54); opacity: 0; }
-  71%  { transform: translate3d(1910px, 570px, 0) rotate(8deg) scale(-0.50, 0.50); opacity: 0.96; }
-  81%  { transform: translate3d(1720px, 532px, 0) rotate(7deg) scale(-0.38, 0.38); opacity: 0.96; }
-  90%  { transform: translate3d(1568px, 495px, 0) rotate(6deg) scale(-0.26, 0.26); opacity: 0.90; }
-  96%  { transform: translate3d(1492px, 474px, 0) rotate(5deg) scale(-0.18, 0.18); opacity: 0.58; }
-  100% { transform: translate3d(1460px, 466px, 0) rotate(4deg) scale(-0.13, 0.13); opacity: 0; }
+  0%   { transform: translate3d(560px, 970px, 0) scale(0.94, 0.94); opacity: 0; }
+  10%  { transform: translate3d(720px, 962px, 0) scale(0.94, 0.94); opacity: 0.96; }
+  28%  { transform: translate3d(1080px, 934px, 0) scale(0.92, 0.92); opacity: 1; }
+  44%  { transform: translate3d(1410px, 862px, 0) scale(0.88, 0.88); opacity: 1; }
+  54%  { transform: translate3d(1590px, 782px, 0) scale(0.82, 0.82); opacity: 0.92; }
+  61%  { transform: translate3d(1665px, 756px, 0) scale(0.78, 0.78); opacity: 0; }
+  67%  { transform: translate3d(1705px, 558px, 0) rotate(8deg) scale(-0.34, 0.34); opacity: 0; }
+  72%  { transform: translate3d(1668px, 542px, 0) rotate(8deg) scale(-0.32, 0.32); opacity: 0.95; }
+  82%  { transform: translate3d(1595px, 512px, 0) rotate(7deg) scale(-0.26, 0.26); opacity: 0.94; }
+  92%  { transform: translate3d(1515px, 484px, 0) rotate(5deg) scale(-0.18, 0.18); opacity: 0.78; }
+  100% { transform: translate3d(1468px, 468px, 0) rotate(4deg) scale(-0.13, 0.13); opacity: 0; }
 }
 
+/* PORT ORLEANS FRENCH QUARTER — Centered in Sassagoula canal, matched to moored boats */
 @keyframes resortPofqPath {
-  0%   { transform: translate3d(1235px, 852px, 0) scale(0.68); opacity: 0; }
-  14%  { transform: translate3d(1130px, 886px, 0) scale(0.82); opacity: 0.95; }
-  50%  { transform: translate3d(920px, 962px, 0) scale(1.08); opacity: 1; }
-  84%  { transform: translate3d(740px, 1044px, 0) scale(1.26); opacity: 0.94; }
-  100% { transform: translate3d(640px, 1110px, 0) scale(1.36); opacity: 0; }
+  0%   { transform: translate3d(1230px, 845px, 0) scale(0.56); opacity: 0; }
+  14%  { transform: translate3d(1140px, 882px, 0) scale(0.66); opacity: 0.95; }
+  50%  { transform: translate3d(930px, 958px, 0) scale(0.80); opacity: 1; }
+  84%  { transform: translate3d(740px, 1025px, 0) scale(0.90); opacity: 0.92; }
+  100% { transform: translate3d(650px, 1055px, 0) scale(0.94); opacity: 0; }
 }
 
+/* GRAND FLORIDIAN — Starts strictly clear of left rocky shore (x>=540), true Seven Seas proportion */
 @keyframes resortGfPath {
-  0%   { transform: translate3d(120px, 926px, 0) scale(1.08); opacity: 0; }
-  12%  { transform: translate3d(380px, 938px, 0) scale(1.20); opacity: 0.96; }
-  50%  { transform: translate3d(1020px, 966px, 0) scale(1.42); opacity: 1; }
-  86%  { transform: translate3d(1680px, 992px, 0) scale(1.58); opacity: 0.94; }
-  100% { transform: translate3d(2040px, 1006px, 0) scale(1.66); opacity: 0; }
+  0%   { transform: translate3d(540px, 945px, 0) scale(0.82); opacity: 0; }
+  14%  { transform: translate3d(700px, 954px, 0) scale(0.88); opacity: 0.96; }
+  52%  { transform: translate3d(1220px, 976px, 0) scale(0.96); opacity: 1; }
+  86%  { transform: translate3d(1720px, 996px, 0) scale(1.04); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1006px, 0) scale(1.08); opacity: 0; }
 }
 
+/* CONTEMPORARY — Starts clear of left seawall (x>=680), matched to painted Bay Lake cabin cruisers */
 @keyframes resortContempPath {
-  0%   { transform: translate3d(680px, 942px, 0) scale(1.18); opacity: 0; }
-  14%  { transform: translate3d(840px, 952px, 0) scale(1.28); opacity: 0.96; }
-  52%  { transform: translate3d(1280px, 976px, 0) scale(1.48); opacity: 1; }
-  86%  { transform: translate3d(1740px, 1000px, 0) scale(1.64); opacity: 0.94; }
-  100% { transform: translate3d(2040px, 1014px, 0) scale(1.70); opacity: 0; }
+  0%   { transform: translate3d(680px, 945px, 0) scale(0.80); opacity: 0; }
+  14%  { transform: translate3d(840px, 954px, 0) scale(0.86); opacity: 0.96; }
+  52%  { transform: translate3d(1280px, 978px, 0) scale(0.96); opacity: 1; }
+  86%  { transform: translate3d(1740px, 1000px, 0) scale(1.04); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1010px, 0) scale(1.08); opacity: 0; }
 }
 
+/* WILDERNESS LODGE — Starts strictly clear of left dock & boulder (x>=860), matched to pier scale */
 @keyframes resortWlPath {
-  0%   { transform: translate3d(840px, 948px, 0) scale(1.24); opacity: 0; }
-  14%  { transform: translate3d(980px, 956px, 0) scale(1.34); opacity: 0.96; }
-  52%  { transform: translate3d(1380px, 978px, 0) scale(1.52); opacity: 1; }
-  86%  { transform: translate3d(1780px, 998px, 0) scale(1.66); opacity: 0.94; }
-  100% { transform: translate3d(2040px, 1012px, 0) scale(1.72); opacity: 0; }
+  0%   { transform: translate3d(860px, 950px, 0) scale(0.82); opacity: 0; }
+  14%  { transform: translate3d(1000px, 958px, 0) scale(0.88); opacity: 0.96; }
+  52%  { transform: translate3d(1390px, 980px, 0) scale(0.96); opacity: 1; }
+  86%  { transform: translate3d(1780px, 1000px, 0) scale(1.04); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1010px, 0) scale(1.08); opacity: 0; }
 }
 
+/* BOARDWALK INN — Starts clear of left shoreline reeds (x>=880), matched to boardwalk & rowboat */
 @keyframes resortBwPath {
-  0%   { transform: translate3d(880px, 938px, 0) scale(1.20); opacity: 0; }
-  14%  { transform: translate3d(1020px, 948px, 0) scale(1.30); opacity: 0.96; }
-  52%  { transform: translate3d(1400px, 974px, 0) scale(1.48); opacity: 1; }
-  86%  { transform: translate3d(1780px, 998px, 0) scale(1.62); opacity: 0.94; }
-  100% { transform: translate3d(2040px, 1012px, 0) scale(1.68); opacity: 0; }
+  0%   { transform: translate3d(880px, 945px, 0) scale(0.82); opacity: 0; }
+  14%  { transform: translate3d(1020px, 954px, 0) scale(0.88); opacity: 0.96; }
+  52%  { transform: translate3d(1400px, 976px, 0) scale(0.96); opacity: 1; }
+  86%  { transform: translate3d(1780px, 998px, 0) scale(1.04); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1008px, 0) scale(1.08); opacity: 0; }
+}
+
+/* YACHT CLUB — Starts clear of left grass shore (x>=580), matched to moored yachts & lighthouse pier */
+@keyframes resortYcPath {
+  0%   { transform: translate3d(580px, 948px, 0) scale(0.82); opacity: 0; }
+  14%  { transform: translate3d(740px, 956px, 0) scale(0.88); opacity: 0.96; }
+  52%  { transform: translate3d(1240px, 978px, 0) scale(0.96); opacity: 1; }
+  86%  { transform: translate3d(1740px, 998px, 0) scale(1.04); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1008px, 0) scale(1.08); opacity: 0; }
+}
+
+/* BEACH CLUB — Wide open Crescent Lake foreground below sandy beach (x>=340), true cabana proportion */
+@keyframes resortBcPath {
+  0%   { transform: translate3d(340px, 942px, 0) scale(0.78); opacity: 0; }
+  14%  { transform: translate3d(540px, 950px, 0) scale(0.84); opacity: 0.96; }
+  52%  { transform: translate3d(1140px, 974px, 0) scale(0.94); opacity: 1; }
+  86%  { transform: translate3d(1720px, 994px, 0) scale(1.02); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1004px, 0) scale(1.06); opacity: 0; }
+}
+
+/* OLD KEY WEST — Starts strictly right of Conch Flats lighthouse rocks & pier (x>=980), matched to harbor skiffs */
+@keyframes resortOkwPath {
+  0%   { transform: translate3d(980px, 958px, 0) scale(0.74); opacity: 0; }
+  15%  { transform: translate3d(1110px, 966px, 0) scale(0.80); opacity: 0.96; }
+  54%  { transform: translate3d(1460px, 984px, 0) scale(0.88); opacity: 1; }
+  86%  { transform: translate3d(1790px, 1000px, 0) scale(0.96); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1008px, 0) scale(1.00); opacity: 0; }
+}
+
+/* SARATOGA SPRINGS — Starts strictly clear of left rocky shoreline (x>=600), cruising Lake Buena Vista */
+@keyframes resortSsrPath {
+  0%   { transform: translate3d(600px, 950px, 0) scale(0.78); opacity: 0; }
+  14%  { transform: translate3d(760px, 958px, 0) scale(0.84); opacity: 0.96; }
+  52%  { transform: translate3d(1250px, 978px, 0) scale(0.92); opacity: 1; }
+  86%  { transform: translate3d(1740px, 996px, 0) scale(1.00); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1006px, 0) scale(1.04); opacity: 0; }
+}
+
+/* FORT WILDERNESS — Starts strictly right of wooden boat dock (x>=1080), matched to canoes & Bay Lake */
+@keyframes resortFwPath {
+  0%   { transform: translate3d(1080px, 958px, 0) scale(0.78); opacity: 0; }
+  16%  { transform: translate3d(1200px, 966px, 0) scale(0.84); opacity: 0.96; }
+  55%  { transform: translate3d(1520px, 984px, 0) scale(0.92); opacity: 1; }
+  86%  { transform: translate3d(1820px, 998px, 0) scale(0.98); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1006px, 0) scale(1.02); opacity: 0; }
+}
+
+/* WDW SWAN HOTEL — Starts strictly clear of left palm trees & curved boardwalk (x>=780) */
+@keyframes resortSwanPath {
+  0%   { transform: translate3d(780px, 962px, 0) scale(0.78); opacity: 0; }
+  15%  { transform: translate3d(930px, 968px, 0) scale(0.84); opacity: 0.96; }
+  54%  { transform: translate3d(1360px, 986px, 0) scale(0.92); opacity: 1; }
+  86%  { transform: translate3d(1780px, 1002px, 0) scale(1.00); opacity: 0.94; }
+  100% { transform: translate3d(2020px, 1010px, 0) scale(1.04); opacity: 0; }
+}
+
+/* WDW DOLPHIN HOTEL — Stays strictly inside open central Crescent Lake bowl (x=820..1700), clear of BOTH left bushes & right dock! */
+@keyframes resortDolphinPath {
+  0%   { transform: translate3d(820px, 960px, 0) scale(0.74); opacity: 0; }
+  16%  { transform: translate3d(940px, 968px, 0) scale(0.80); opacity: 0.96; }
+  52%  { transform: translate3d(1280px, 984px, 0) scale(0.88); opacity: 1; }
+  84%  { transform: translate3d(1580px, 996px, 0) scale(0.94); opacity: 0.92; }
+  100% { transform: translate3d(1710px, 1000px, 0) scale(0.96); opacity: 0; }
 }
 
 /* CALIFORNIA ADVENTURE — Red Car Trolley (strictly along Pixar Pier wooden boardwalk y=874, x=-180..1240, stops before right waterfall/rocks!) */
@@ -230,6 +306,9 @@
 .anim-skyliner-out-1 { animation: skylinerDepthOut 26s linear infinite; }
 .anim-skyliner-out-2 { animation: skylinerDepthOut 26s linear infinite; animation-delay: -8.6s; }
 .anim-skyliner-out-3 { animation: skylinerDepthOut 26s linear infinite; animation-delay: -17.3s; }
+.anim-skyliner-sky-1 { animation: skylinerResortSky 28s linear infinite; }
+.anim-skyliner-sky-2 { animation: skylinerResortSky 28s linear infinite; animation-delay: -9.3s; }
+.anim-skyliner-sky-3 { animation: skylinerResortSky 28s linear infinite; animation-delay: -18.6s; }
 .anim-cabin-sway {
   transform-box: fill-box;
   transform-origin: top center;
@@ -247,6 +326,13 @@
 .anim-resort-contemp { animation: resortContempPath 32s linear infinite; }
 .anim-resort-wl { animation: resortWlPath 30s linear infinite; }
 .anim-resort-bw { animation: resortBwPath 30s linear infinite; }
+.anim-resort-yc { animation: resortYcPath 32s linear infinite; }
+.anim-resort-bc { animation: resortBcPath 34s linear infinite; }
+.anim-resort-okw { animation: resortOkwPath 30s linear infinite; }
+.anim-resort-ssr { animation: resortSsrPath 32s linear infinite; }
+.anim-resort-fw { animation: resortFwPath 30s linear infinite; }
+.anim-resort-swan { animation: resortSwanPath 30s linear infinite; }
+.anim-resort-dolphin { animation: resortDolphinPath 28s linear infinite; }
 .anim-dca-trolley { animation: dcaTrolleyPath 24s linear infinite; }
 .anim-sassagoula { animation: sassagoulaRiverApproach 32s linear infinite; }
 .anim-birds-depth { animation: birdsDepthSoar 24s linear infinite; }

@@ -6,8 +6,8 @@
  *   - Virtual Terrace
  * Zero per-frame createRadialGradient, zero extra rAF loops — draws right inside existing FX renderers!
  */
-import { appState } from '../state.js?v=20261228v33';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v33';
+import { appState } from '../state.js?v=20261228v34';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v34';
 
 const LAGOON_RESORTS = new Set(['poly', 'gf', 'contemp', 'wl', 'fw']);
 

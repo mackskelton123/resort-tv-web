@@ -332,6 +332,7 @@ function build3DSkylinerCabin(baseUid, colorKey, sideShade, trimColor, animClass
 
 export function buildSkylinerUnit(idSuffix = 'ep', direction = 'in') {
   const uid = `sky3d-${idSuffix}`;
+  const isResortSky = direction === 'resort-sky';
   const isIn = direction === 'in';
   // Converging perspective tower coordinates (small distant tower on horizon, large detailed foreground tower)
   const leftTower = isIn
@@ -359,11 +360,12 @@ export function buildSkylinerUnit(idSuffix = 'ep', direction = 'in') {
     `;
   };
 
-  const cableY1 = isIn ? 682 : 496;
-  const cableY2 = isIn ? 474 : 688;
-  const c1 = isIn ? 'anim-skyliner-in-1' : 'anim-skyliner-out-1';
-  const c2 = isIn ? 'anim-skyliner-in-2' : 'anim-skyliner-out-2';
-  const c3 = isIn ? 'anim-skyliner-in-3' : 'anim-skyliner-out-3';
+  const cableY1 = isResortSky ? 295 : isIn ? 682 : 496;
+  const cableY2 = isResortSky ? 185 : isIn ? 474 : 688;
+  const c1 = isResortSky ? 'anim-skyliner-sky-1' : isIn ? 'anim-skyliner-in-1' : 'anim-skyliner-out-1';
+  const c2 = isResortSky ? 'anim-skyliner-sky-2' : isIn ? 'anim-skyliner-in-2' : 'anim-skyliner-out-2';
+  const c3 = isResortSky ? 'anim-skyliner-sky-3' : isIn ? 'anim-skyliner-in-3' : 'anim-skyliner-out-3';
+  const towersMarkup = isResortSky ? '' : `${renderTower(leftTower)}${renderTower(rightTower)}`;
 
   return `
     <g>
@@ -396,13 +398,12 @@ export function buildSkylinerUnit(idSuffix = 'ep', direction = 'in') {
         </linearGradient>
       </defs>
 
-      ${renderTower(leftTower)}
-      ${renderTower(rightTower)}
+      ${towersMarkup}
 
       <!-- Converging 3D Haul & Return Cables -->
-      <line x1="-60" y1="${cableY1}" x2="1980" y2="${cableY2}" stroke="#0f172a" stroke-width="3" opacity="0.82" />
+      <line x1="-60" y1="${cableY1}" x2="1980" y2="${cableY2}" stroke="#0f172a" stroke-width="${isResortSky ? 2.2 : 3}" opacity="${isResortSky ? 0.65 : 0.82}" />
       <line x1="-60" y1="${cableY1 - 1}" x2="1980" y2="${cableY2 - 1}" stroke="#e2e8f0" stroke-width="0.8" opacity="0.32" />
-      <line x1="-60" y1="${cableY1 + (isIn ? 4 : 11)}" x2="1980" y2="${cableY2 + (isIn ? 11 : 4)}" stroke="#0f172a" stroke-width="1.5" opacity="0.4" />
+      <line x1="-60" y1="${cableY1 + (isIn || isResortSky ? 4 : 11)}" x2="1980" y2="${cableY2 + (isIn || isResortSky ? 11 : 4)}" stroke="#0f172a" stroke-width="1.4" opacity="0.36" />
 
       <!-- 3 Volumetric Character-Wrapped Disney Skyliner Cabins Scaling Through Depth -->
       ${build3DSkylinerCabin(uid, 'gold', '#78350f', '#fef08a', c1, 'goofy')}

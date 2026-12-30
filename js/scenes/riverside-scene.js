@@ -5,13 +5,13 @@
  * - Every other Home Resort renders its own Nano Banana 3 HD twilight artwork + custom animated
  *   Disney transportation & ambient glow (Boats, 3D Monorails, Character Skyliner, Savanna Birds, Tiki Glow).
  */
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v33';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v33';
-import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v33';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v34';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v34';
+import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v34';
 import {
   buildSkylinerUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v33';
+} from './transport.js?v=20261228v34';
 
 function buildSassagoulaBoat3D(uid = 'por3d') {
   return `
@@ -151,7 +151,7 @@ function buildResortForegroundSVG(sceneType) {
     case 'riv':
       return `
         ${buildWaterShimmerRipples(932)}
-        ${buildSkylinerUnit('hr-riv', 'in')}
+        ${buildSkylinerUnit('hr-riv', 'resort-sky')}
       `;
     case 'dlh':
       return `
@@ -164,18 +164,18 @@ function buildResortForegroundSVG(sceneType) {
       `;
     case 'yc':
       return `
-        ${buildWaterShimmerRipples(915)}
-        ${buildFriendshipBoatUnit(false, 'hr-yc', 'anim-resort-gf')}
+        ${buildWaterShimmerRipples(925)}
+        ${buildFriendshipBoatUnit(false, 'hr-yc', 'anim-resort-yc')}
       `;
     case 'bc':
       return `
-        ${buildWaterShimmerRipples(915)}
-        ${buildFriendshipBoatUnit(false, 'hr-bc', 'anim-resort-gf')}
+        ${buildWaterShimmerRipples(925)}
+        ${buildFriendshipBoatUnit(false, 'hr-bc', 'anim-resort-bc')}
       `;
     case 'cbr':
       return `
-        ${buildWaterShimmerRipples(920)}
-        ${buildSkylinerUnit('hr-cbr', 'in')}
+        ${buildWaterShimmerRipples(925)}
+        ${buildSkylinerUnit('hr-cbr', 'resort-sky')}
       `;
     case 'csr':
       return `
@@ -184,13 +184,13 @@ function buildResortForegroundSVG(sceneType) {
       `;
     case 'okw':
       return `
-        ${buildWaterShimmerRipples(925)}
-        ${buildFriendshipBoatUnit(false, 'hr-okw', 'anim-resort-contemp')}
+        ${buildWaterShimmerRipples(930)}
+        ${buildFriendshipBoatUnit(false, 'hr-okw', 'anim-resort-okw')}
       `;
     case 'ssr':
       return `
-        ${buildWaterShimmerRipples(920)}
-        ${buildFriendshipBoatUnit(false, 'hr-ssr', 'anim-resort-gf')}
+        ${buildWaterShimmerRipples(925)}
+        ${buildFriendshipBoatUnit(false, 'hr-ssr', 'anim-resort-ssr')}
       `;
     case 'gch':
       return `
@@ -204,17 +204,17 @@ function buildResortForegroundSVG(sceneType) {
     case 'pop':
       return `
         ${buildWaterShimmerRipples(925)}
-        ${buildSkylinerUnit('hr-pop', 'in')}
+        ${buildSkylinerUnit('hr-pop', 'resort-sky')}
       `;
     case 'aoa':
       return `
         ${buildWaterShimmerRipples(925)}
-        ${buildSkylinerUnit('hr-aoa', 'in')}
+        ${buildSkylinerUnit('hr-aoa', 'resort-sky')}
       `;
     case 'fw':
       return `
-        ${buildWaterShimmerRipples(930)}
-        ${buildFriendshipBoatUnit(false, 'hr-fw', 'anim-resort-contemp')}
+        ${buildWaterShimmerRipples(935)}
+        ${buildFriendshipBoatUnit(false, 'hr-fw', 'anim-resort-fw')}
       `;
     case 'asm':
     case 'asmu':
@@ -231,8 +231,8 @@ function buildResortForegroundSVG(sceneType) {
       `;
     case 'swan':
       return `
-        ${buildWaterShimmerRipples(915)}
-        ${buildFriendshipBoatUnit(false, 'hr-swan', 'anim-resort-gf')}
+        ${buildWaterShimmerRipples(930)}
+        ${buildFriendshipBoatUnit(false, 'hr-swan', 'anim-resort-swan')}
       `;
     case 'dolphin':
       return `
@@ -240,7 +240,7 @@ function buildResortForegroundSVG(sceneType) {
           <ellipse cx="1095" cy="795" rx="74" ry="8" fill="#e0f2fe" opacity="0.46" />
           <ellipse cx="960" cy="940" rx="94" ry="6" fill="#fde68a" opacity="0.30" />
         </g>
-        ${buildFriendshipBoatUnit(false, 'hr-dolphin', 'anim-resort-gf')}
+        ${buildFriendshipBoatUnit(false, 'hr-dolphin', 'anim-resort-dolphin')}
       `;
     case 'ftw':
       return `
