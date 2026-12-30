@@ -9,9 +9,9 @@ import {
   buildFerryUnit,
   buildMarkTwainUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v34';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v34';
-import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v34';
+} from './transport.js?v=20261228v35';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v35';
+import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v35';
 
 const SCENE_ASSETS = {
   mk: { img: './assets/scenes/mk.jpg', alt: 'Magic Kingdom Twilight Vista' },

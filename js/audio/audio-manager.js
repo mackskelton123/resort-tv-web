@@ -3,20 +3,21 @@
  * Port Orleans MP3/IDB/Bayou Synth, Monorail Welcome Announcement,
  * Cozy Layered Ambient Soundscapes & Global Mute
  */
-import { appState, saveSettings } from '../state.js?v=20261228v34';
-import { getEl, setText } from '../utils/dom.js?v=20261228v34';
-import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v34';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v34';
-import { showResortToast } from '../ui/alerts.js?v=20261228v34';
-import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v34';
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v34';
-import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v34';
-import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v34';
-import { suspendSfxContext } from './sfx-engine.js?v=20261228v34';
+import { appState, saveSettings } from '../state.js?v=20261228v35';
+import { getEl, setText } from '../utils/dom.js?v=20261228v35';
+import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v35';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v35';
+import { showResortToast } from '../ui/alerts.js?v=20261228v35';
+import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v35';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v35';
+import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v35';
+import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v35';
+import { suspendSfxContext } from './sfx-engine.js?v=20261228v35';
 
 const POR_LOCAL_MP3_URL = './port-orleans.mp3';
 const MONORAIL_CUSTOM_MP3_URL = './monorail-welcome.mp3';
 const MONORAIL_DEFAULT_WAV_URL = './assets/audio/monorail-welcome.wav?v=20261228v9';
+const WELCOME_HOME_AUDIO_URL = './assets/audio/welcome-home.mp3?v=20261228v35';
 
 let porLocalMp3Available = false;
 let porMp3ObjectUrl = null;
@@ -28,6 +29,9 @@ let moodFadeTimer = null;
 let activeMoodUrl = '';
 let monorailAudioEl = null;
 let monorailPendingOnUnlock = false;
+let welcomeHomeAudioEl = null;
+let welcomeHomeDuckTimer = null;
+let lastWelcomeHomeAtMs = 0;
 let isAppBackgrounded = false;
 let blurSuspendTimer = null;
 let sleepEndsAtMs = 0;
@@ -110,6 +114,52 @@ export async function playMonorailAnnouncement() {
   } catch {
     // Browser blocked autoplay before user interaction — queue once for first tap/OK press!
     monorailPendingOnUnlock = true;
+    return false;
+  }
+}
+
+function restoreAfterWelcomeHomeDuck() {
+  if (welcomeHomeDuckTimer) {
+    clearTimeout(welcomeHomeDuckTimer);
+    welcomeHomeDuckTimer = null;
+  }
+  if (appState.settings.isMuted || document.hidden || isAppBackgrounded) return;
+  const rEl = getRiversideAudioEl();
+  if (rEl && !rEl.paused) rampHtmlAudioVolume(rEl, getRiversideVolume(), 380);
+  const mEl = getMoodAudioEl();
+  if (mEl && !mEl.paused) rampMoodVolume(mEl, getMasterVolume(), 380);
+}
+
+export async function playWelcomeHomeGreeting() {
+  if (appState.settings.isMuted || document.hidden || isAppBackgrounded) return false;
+  // Don't talk over the Monorail doors startup announcement
+  if (monorailAudioEl && !monorailAudioEl.paused) return false;
+  const now = Date.now();
+  if (now - lastWelcomeHomeAtMs < 1800) return false;
+  lastWelcomeHomeAtMs = now;
+
+  try {
+    if (!welcomeHomeAudioEl) {
+      welcomeHomeAudioEl = new Audio(WELCOME_HOME_AUDIO_URL);
+      welcomeHomeAudioEl.preload = 'auto';
+      welcomeHomeAudioEl.addEventListener('ended', restoreAfterWelcomeHomeDuck);
+    }
+
+    // Gently duck active background soundtrack while the voice greets you
+    const rEl = getRiversideAudioEl();
+    if (rEl && !rEl.paused) rEl.volume = Math.min(rEl.volume, getRiversideVolume() * 0.42);
+    const mEl = getMoodAudioEl();
+    if (mEl && !mEl.paused) mEl.volume = Math.min(mEl.volume, getMasterVolume() * 0.42);
+
+    welcomeHomeAudioEl.currentTime = 0;
+    welcomeHomeAudioEl.volume = 0.96;
+    await welcomeHomeAudioEl.play();
+
+    if (welcomeHomeDuckTimer) clearTimeout(welcomeHomeDuckTimer);
+    welcomeHomeDuckTimer = setTimeout(restoreAfterWelcomeHomeDuck, 2200);
+    return true;
+  } catch {
+    restoreAfterWelcomeHomeDuck();
     return false;
   }
 }
@@ -402,6 +452,13 @@ export function suspendAudioForBackground() {
   if (monorailAudioEl && !monorailAudioEl.paused) {
     monorailAudioEl.pause();
   }
+  if (welcomeHomeDuckTimer) {
+    clearTimeout(welcomeHomeDuckTimer);
+    welcomeHomeDuckTimer = null;
+  }
+  if (welcomeHomeAudioEl && !welcomeHomeAudioEl.paused) {
+    welcomeHomeAudioEl.pause();
+  }
 }
 
 export function resumeAudioFromBackground() {
@@ -642,6 +699,9 @@ export async function syncActiveAudio() {
 
 export function toggleGlobalMute() {
   saveSettings({ isMuted: !appState.settings.isMuted });
+  if (appState.settings.isMuted && welcomeHomeAudioEl && !welcomeHomeAudioEl.paused) {
+    welcomeHomeAudioEl.pause();
+  }
   syncActiveAudio();
 }
 
