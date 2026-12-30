@@ -1,31 +1,32 @@
 /**
  * Disney Resort TV Channel — Main Entry & Independent Startup Orchestrator
  */
-import { appState } from './state.js?v=20261228v29';
-import { getEl } from './utils/dom.js?v=20261228v29';
-import { initMonorailSplash } from './ui/splash.js?v=20261228v29';
-import { updateClocks } from './ui/clocks.js?v=20261228v29';
-import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v29';
-import { initWeatherModal } from './ui/weather-modal.js?v=20261228v29';
-import { initShareModal } from './ui/share-modal.js?v=20261228v29';
-import { showResortToast, initShowtimeAlert } from './ui/alerts.js?v=20261228v29';
-import { initWakeupCall } from './ui/wakeup-call.js?v=20261228v29';
-import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v29';
-import { initChannelMode } from './ui/channel-mode.js?v=20261228v29';
-import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v29';
-import { startAmbientSoundEasterEggs, playHarpGlissando } from './audio/sfx-engine.js?v=20261228v29';
-import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v29';
-import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v29';
-import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v29';
-import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v29';
-import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v29';
-import { createPageSkyRenderer } from './fx/sky-engine.js?v=20261228v29';
-import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v29';
-import { initRiversideView } from './views/riverside-view.js?v=20261228v29';
-import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode, playTerraceVideo } from './views/terrace-view.js?v=20261228v29';
-import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v29';
-import { initVacationView } from './views/vacation-view.js?v=20261228v29';
-import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v29';
+import { appState } from './state.js?v=20261228v30';
+import { getEl } from './utils/dom.js?v=20261228v30';
+import { initMonorailSplash } from './ui/splash.js?v=20261228v30';
+import { updateClocks } from './ui/clocks.js?v=20261228v30';
+import { initSettingsModal, applySettingsUI } from './ui/settings-modal.js?v=20261228v30';
+import { initWeatherModal } from './ui/weather-modal.js?v=20261228v30';
+import { initShareModal } from './ui/share-modal.js?v=20261228v30';
+import { showResortToast, initShowtimeAlert } from './ui/alerts.js?v=20261228v30';
+import { initWakeupCall } from './ui/wakeup-call.js?v=20261228v30';
+import { initTransitMap } from './ui/transit-map.js?v=20261228v30';
+import { initTvRemoteNavigation, setTvFocus } from './ui/tv-nav.js?v=20261228v30';
+import { initChannelMode } from './ui/channel-mode.js?v=20261228v30';
+import { initAudioControls, initRiversideAudioSources, syncActiveAudio } from './audio/audio-manager.js?v=20261228v30';
+import { startAmbientSoundEasterEggs, playHarpGlissando } from './audio/sfx-engine.js?v=20261228v30';
+import { fetchAllWeather, updateWeatherDisplays } from './services/weather.js?v=20261228v30';
+import { registerFxRenderer, resizeAllCanvases, refreshResortSky, startFxDirector } from './fx/fx-director.js?v=20261228v30';
+import { createResortFxRenderer, triggerHiddenMickeySky } from './fx/resort-sky.js?v=20261228v30';
+import { createRiversideFxRenderer } from './fx/fireflies.js?v=20261228v30';
+import { createFireworksRenderer } from './fx/fireworks.js?v=20261228v30';
+import { createPageSkyRenderer } from './fx/sky-engine.js?v=20261228v30';
+import { initResortView, mountAllParkScenes, showResortPark, renderResortTicker } from './views/resort-view.js?v=20261228v30';
+import { initRiversideView } from './views/riverside-view.js?v=20261228v30';
+import { initTerraceView, stopTerraceVideo, setTerraceCinemaMode, playTerraceVideo } from './views/terrace-view.js?v=20261228v30';
+import { initParksView, renderParksTabBar, loadParksDashboard } from './views/parks-view.js?v=20261228v30';
+import { initVacationView } from './views/vacation-view.js?v=20261228v30';
+import { initVipView, renderVipMultiview } from './views/vip-view.js?v=20261228v30';
 
 export function switchView(viewName) {
   if (appState.currentView === 'terrace' && viewName !== 'terrace') {
@@ -96,10 +97,11 @@ function bootstrap() {
     initTerraceView();
     initParksView();
     initVacationView();
-    initVipView();
+    initVipView(switchView);
     initChannelMode(switchView);
     initWakeupCall(switchView);
     initShowtimeAlert(switchView, playTerraceVideo);
+    initTransitMap(switchView);
 
     // Fun Easter Egg: Click Welcome Family Name to summon a Hidden Mickey Constellation in the sky!
     getEl('headerFamilyName')?.addEventListener('click', () => {

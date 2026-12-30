@@ -2,8 +2,9 @@
  * PARKS 2.0 View — Live Wait Times, Wait-Time Trends, Lightning Lane Badges,
  * Pinned Favorites (★), Low-Wait Alert Thresholds (🔔) & Live Showtimes
  */
-import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v29';
-import { PARK_DINING } from '../config/dining.js?v=20261228v29';
+import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v30';
+import { PARK_DINING } from '../config/dining.js?v=20261228v30';
+import { isIndoorRide, RAINY_DAY_LOUNGES } from '../config/indoor-rides.js?v=20261228v30';
 import {
   appState,
   isRidePinned,
@@ -12,13 +13,13 @@ import {
   toggleSavedSnack,
   getRideAlertThreshold,
   cycleRideAlertThreshold
-} from '../state.js?v=20261228v29';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v29';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v29';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v29';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v29';
-import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v29';
-import { playPinChime } from '../audio/sfx-engine.js?v=20261228v29';
+} from '../state.js?v=20261228v30';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v30';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v30';
+import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v30';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v30';
+import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v30';
+import { playPinChime } from '../audio/sfx-engine.js?v=20261228v30';
 
 export function renderParksTabBar() {
   const bar = getEl('parksTabBar');
@@ -48,6 +49,66 @@ function updateSubTabButtons() {
     btn.className = active
       ? 'parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-extrabold bg-[#F5C542] text-[#081633] cursor-pointer'
       : 'parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-blue-100 cursor-pointer';
+  });
+}
+
+function renderGamePlanGrid(grid, park, data) {
+  grid.innerHTML = '';
+  const open = (data.rides || [])
+    .filter((r) => r.status === 'OPERATING' && typeof r.wait === 'number')
+    .sort((a, b) => a.wait - b.wait);
+
+  const rideNow = open[0] || null;
+  const rideSecond = open[1] || null;
+  const peakRide = open.length ? open[open.length - 1] : null;
+  const snacks = PARK_DINING[park.key] || [];
+  const favSnack = snacks.find((s) => isSnackSaved(s.id)) || snacks[0] || null;
+  const nextShow = (data.shows || [])[0] || null;
+
+  setText('parksRideCount', `Live Smart Strategy for ${park.short}`);
+
+  const cards = [
+    {
+      border: 'border-l-emerald-400',
+      tag: '⚡ RIDE RIGHT NOW',
+      tagCls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+      title: rideNow ? `${rideNow.name} (${rideNow.wait} min)` : 'Check Open Attractions',
+      detail: rideSecond
+        ? `Best low-wait value right now! Follow it up with ${rideSecond.name} (${rideSecond.wait} min) for a smooth back-to-back run.`
+        : 'Great time to knock out short-line classics while crowds are elsewhere.'
+    },
+    {
+      border: 'border-l-rose-400',
+      tag: '⏳ SAVE FOR LATER',
+      tagCls: 'bg-rose-500/20 text-rose-300 border-rose-400/40',
+      title: peakRide ? `${peakRide.name} (${peakRide.wait} min)` : 'Headline Attraction',
+      detail: 'Currently at peak standby wait—revisit during the parade, fireworks, or final 45 minutes before park close for a much shorter queue!'
+    },
+    {
+      border: 'border-l-[#F5C542]',
+      tag: '🥨 MUST-TRY SNACK BREAK',
+      tagCls: 'bg-[#F5C542]/20 text-[#F5C542] border-[#F5C542]/45',
+      title: favSnack ? favSnack.name : 'Iconic Park Treat',
+      detail: favSnack ? `📍 ${favSnack.loc} — ${favSnack.desc}` : 'Take a cozy shaded snack break and hydrate!'
+    },
+    {
+      border: 'border-l-sky-400',
+      tag: '🎭 NEXT SHOW & EVENING',
+      tagCls: 'bg-sky-500/20 text-sky-200 border-sky-400/40',
+      title: nextShow ? `${nextShow.name} (${nextShow.times?.[0] || 'Today'})` : park.specialEvent,
+      detail: `Tonight’s featured spectacular: ${park.specialEvent}. Grab a viewing spot 25–30 minutes early for the best view!`
+    }
+  ];
+
+  cards.forEach((c) => {
+    const el = document.createElement('div');
+    el.className = `rounded-2xl p-4 bg-gradient-to-br from-[#0e1a42]/95 to-[#060f29]/95 border border-white/15 border-l-4 ${c.border} shadow-lg space-y-2`;
+    el.innerHTML = `
+      <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${c.tagCls}">${c.tag}</span>
+      <div class="text-base sm:text-lg font-extrabold text-white leading-snug">${escapeHtml(c.title)}</div>
+      <p class="text-xs sm:text-sm text-blue-100/85 leading-relaxed">${escapeHtml(c.detail)}</p>
+    `;
+    grid.appendChild(el);
   });
 }
 
@@ -193,12 +254,25 @@ export async function loadParksDashboard(force = false) {
     setText('parksStatHigh', '--');
   }
 
+  const w = weatherCache[park.region] || weatherCache.orl;
+  const ov = appState.settings.skyOverride || 'auto';
+  const isRainyNow = ov === 'rain' || ov === 'storm' || w.conditionKind === 'rain' || w.conditionKind === 'storm' || w.rain >= 45;
+  const rainyAlert = getEl('parksRainyAlertBtn');
+  if (rainyAlert) {
+    rainyAlert.classList.toggle('hidden', !isRainyNow || appState.parksSubTab === 'rainy');
+  }
+
   const q = (getEl('parksSearchInput')?.value || '').trim().toLowerCase();
   const pinnedCount = data.rides.filter((r) => isRidePinned(park.id, r.name)).length;
   const savedSnacksCount = (PARK_DINING[park.key] || []).filter((s) => isSnackSaved(s.id)).length;
   setText('parksPinnedCount', pinnedCount ? `★ Pinned (${pinnedCount})` : '★ Pinned');
   setText('parksShowsCount', `🎭 Shows (${(data.shows || []).length})`);
   setText('parksDiningCount', savedSnacksCount ? `🥨 Dining (${savedSnacksCount}★)` : '🥨 Dining');
+
+  if (appState.parksSubTab === 'plan') {
+    renderGamePlanGrid(grid, park, data);
+    return;
+  }
 
   if (appState.parksSubTab === 'dining') {
     renderDiningGrid(grid, park, q);
@@ -216,6 +290,14 @@ export async function loadParksDashboard(force = false) {
   let list = data.rides.filter((r) => !q || r.name.toLowerCase().includes(q));
   if (appState.parksSubTab === 'pinned') {
     list = list.filter((r) => isRidePinned(park.id, r.name));
+  } else if (appState.parksSubTab === 'rainy') {
+    list = list
+      .filter((r) => isIndoorRide(park.key, r.name))
+      .sort((a, b) => {
+        const aw = a.status === 'OPERATING' && typeof a.wait === 'number' ? a.wait : 9999;
+        const bw = b.status === 'OPERATING' && typeof b.wait === 'number' ? b.wait : 9999;
+        return aw - bw;
+      });
   } else if (appState.parksSubTab === 'best') {
     list = list
       .filter((r) => r.status === 'OPERATING' && typeof r.wait === 'number')
@@ -232,7 +314,7 @@ export async function loadParksDashboard(force = false) {
       .slice(0, 6);
   }
 
-  if (appState.parksSubTab !== 'best') {
+  if (appState.parksSubTab !== 'best' && appState.parksSubTab !== 'rainy') {
     list.sort((a, b) => {
       const ap = isRidePinned(park.id, a.name) ? 1 : 0;
       const bp = isRidePinned(park.id, b.name) ? 1 : 0;
@@ -250,10 +332,18 @@ export async function loadParksDashboard(force = false) {
     'parksRideCount',
     appState.parksSubTab === 'best'
       ? `Top ${list.length} Must-Do Low Waits Right Now`
-      : `${data.rides.filter((r) => r.status === 'OPERATING').length} of ${data.rides.length} Open`
+      : appState.parksSubTab === 'rainy'
+        ? `☂️ ${list.length} Indoor / Covered Attractions (Shortest First)`
+        : `${data.rides.filter((r) => r.status === 'OPERATING').length} of ${data.rides.length} Open`
   );
 
   grid.innerHTML = '';
+  if (appState.parksSubTab === 'rainy') {
+    const tipBanner = document.createElement('div');
+    tipBanner.className = 'col-span-full rounded-xl px-4 py-3 bg-sky-500/15 border border-sky-400/40 text-xs sm:text-sm font-semibold text-sky-100 flex items-center gap-2';
+    tipBanner.innerHTML = `<span class="text-lg">☂️</span><span>${escapeHtml(RAINY_DAY_LOUNGES[park.key] || 'Enjoy 100% indoor & covered attractions while the Florida shower passes!')}</span>`;
+    grid.appendChild(tipBanner);
+  }
   if (!list.length) {
     grid.innerHTML = `
       <div class="col-span-full text-center py-10 text-blue-200/75 text-sm bg-[#081633]/60 rounded-2xl border border-white/10">
@@ -376,6 +466,10 @@ export function initParksView() {
   getEl('parksSearchInput')?.addEventListener('input', () => loadParksDashboard(false));
   getEl('parksSortSelect')?.addEventListener('change', () => loadParksDashboard(false));
   getEl('parksRefreshBtn')?.addEventListener('click', () => loadParksDashboard(true));
+  getEl('parksRainyAlertBtn')?.addEventListener('click', () => {
+    appState.parksSubTab = 'rainy';
+    loadParksDashboard(false);
+  });
   document.querySelectorAll('.parks-subtab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       appState.parksSubTab = btn.dataset.subtab || 'rides';

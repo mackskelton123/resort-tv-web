@@ -3,19 +3,38 @@
  * Zero pixelation: crisp native-res transparent canvas (capped at 1280x720),
  * pre-rendered glow sprites stamped via drawImage, bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v29';
-import { getEl } from '../utils/dom.js?v=20261228v29';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v29';
+import { appState } from '../state.js?v=20261228v30';
+import { getEl } from '../utils/dom.js?v=20261228v30';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v30';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
   drawAtmosphericSkyWeather,
   getSeasonalFireworkPalette
-} from './sky-engine.js?v=20261228v29';
-import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v29';
+} from './sky-engine.js?v=20261228v30';
+import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v30';
 
 const PALETTE = ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
+const CUSTOM_SHOW_PALETTES = {
+  gold: ['#F5C542', '#fde047', '#ffffff'],
+  princess: ['#f472b6', '#a78bfa', '#38bdf8', '#ffffff'],
+  villains: ['#a78bfa', '#34d399', '#f97316', '#f472b6'],
+  galactic: ['#38bdf8', '#a78bfa', '#34d399', '#ffffff'],
+  patriotic: ['#ef4444', '#ffffff', '#38bdf8', '#F5C542']
+};
+const customShow = {
+  untilMs: 0,
+  palette: PALETTE,
+  style: 'mix' // 'mix' | 'all-mickey' | 'barrage'
+};
 const interactiveLaunchers = new Map();
+
+export function startCustomTerraceShow({ paletteId = 'gold', styleId = 'mix', durationMs = 25000 } = {}) {
+  customShow.palette = CUSTOM_SHOW_PALETTES[paletteId] || PALETTE;
+  customShow.style = styleId || 'mix';
+  customShow.untilMs = Date.now() + durationMs;
+  appState.finaleUntilMs = Math.max(appState.finaleUntilMs, customShow.untilMs);
+}
 
 export function launchInteractiveFirework(viewName, normX = 0.5, normY = 0.25) {
   const fn = interactiveLaunchers.get(viewName);
@@ -115,20 +134,24 @@ export function createFireworksRenderer(canvasId, viewName, withWaterReflections
       return;
     }
 
-    const isFinale = Date.now() < appState.finaleUntilMs;
-    const maxRockets = isFinale ? 5 : 2;
-    const maxSparks = isFinale ? 140 : 75;
+    const nowMs = Date.now();
+    const isCustom = viewName === 'terrace' && nowMs < customShow.untilMs;
+    const isFinale = nowMs < appState.finaleUntilMs || isCustom;
+    const isBarrage = isCustom && customShow.style === 'barrage';
+    const maxRockets = isBarrage ? 6 : isFinale ? 5 : 2;
+    const maxSparks = isBarrage ? 170 : isFinale ? 140 : 75;
 
     if (--timer <= 0 && rockets.length < maxRockets) {
-      const pal = getSeasonalFireworkPalette(PALETTE);
+      const pal = isCustom ? customShow.palette : getSeasonalFireworkPalette(PALETTE);
       rockets.push({
         x: w * (0.14 + Math.random() * 0.72),
         y: h * 0.78,
         targetY: h * (0.10 + Math.random() * 0.30),
         vy: -(7.2 + Math.random() * 2.8),
-        col: pal[Math.floor(Math.random() * pal.length)]
+        col: pal[Math.floor(Math.random() * pal.length)],
+        forceMickey: isCustom && customShow.style === 'all-mickey'
       });
-      timer = isFinale ? 8 + Math.random() * 10 : 20 + Math.random() * 24;
+      timer = isBarrage ? 5 + Math.random() * 6 : isFinale ? 8 + Math.random() * 10 : 20 + Math.random() * 24;
     }
 
     for (let i = rockets.length - 1; i >= 0; i--) {

@@ -1,0 +1,61 @@
+/**
+ * Hidden Mickey Scavenger Hunt — 16 Subtle, Scene-Blended Hidden Mickeys Across
+ * All 6 Theme Parks & All 10 Disney Home Resorts!
+ * Zero CSS drop-shadow filters — pure lightweight SVG circles that softly glow gold once found!
+ */
+import { isMickeyFound } from '../state.js?v=20261228v30';
+
+export const HIDDEN_MICKEYS = [
+  // 6 Theme Parks
+  { id: 'mk', label: 'Magic Kingdom', type: 'park', x: 960, y: 768, r: 9, rot: -10, col: '#e2e8f0', clue: 'Look closely along the lower castle courtyard stone wall near center!' },
+  { id: 'epcot', label: 'EPCOT', type: 'park', x: 1032, y: 694, r: 9, rot: 14, col: '#cbd5e1', clue: 'Check the lower-right base curve of Spaceship Earth’s glowing sphere!' },
+  { id: 'hs', label: 'Hollywood Studios', type: 'park', x: 1018, y: 766, r: 8.5, rot: -8, col: '#fde68a', clue: 'Peek near the warm golden entrance arch of the Chinese Theatre!' },
+  { id: 'ak', label: 'Animal Kingdom', type: 'park', x: 954, y: 742, r: 9, rot: 12, col: '#d6c29f', clue: 'Hidden right among the sculpted bark carvings of the Tree of Life trunk!' },
+  { id: 'dl', label: 'Disneyland Park', type: 'park', x: 958, y: 785, r: 8.5, rot: -6, col: '#e2e8f0', clue: 'Look right near the stone archway of Sleeping Beauty Castle’s drawbridge!' },
+  { id: 'dca', label: 'California Adventure', type: 'park', x: 642, y: 716, r: 9, rot: 15, col: '#fef08a', clue: 'Spot the classic three circles tucked near Pixar Pal-A-Round’s glowing rim!' },
+
+  // 10 Home Resorts
+  { id: 'por', label: 'Port Orleans – Riverside', type: 'resort', x: 706, y: 774, r: 9, rot: -12, col: '#fde68a', clue: 'Check near the turning wooden spokes of the Riverside Mill water wheel!' },
+  { id: 'pofq', label: 'Port Orleans – French Quarter', type: 'resort', x: 542, y: 748, r: 9, rot: 10, col: '#fef3c7', clue: 'Hidden in the wrought-iron balcony scrollwork on the left Creole facades!' },
+  { id: 'poly', label: 'Polynesian Village Resort', type: 'resort', x: 658, y: 618, r: 9, rot: -8, col: '#fde68a', clue: 'Look under the glowing golden peak of the Great Ceremonial House roof!' },
+  { id: 'gf', label: 'Grand Floridian Resort', type: 'resort', x: 562, y: 706, r: 8.5, rot: 6, col: '#fef9c3', clue: 'Spot it tucked on the white gingerbread trim of the lakeside gazebo!' },
+  { id: 'contemp', label: 'Contemporary Resort', type: 'resort', x: 972, y: 668, r: 9, rot: -14, col: '#fef08a', clue: 'Look inside the glowing golden A-Frame concourse right by the monorail beam!' },
+  { id: 'wl', label: 'Wilderness Lodge', type: 'resort', x: 1120, y: 640, r: 9, rot: 10, col: '#fde68a', clue: 'Hidden in the warm timber beams above the grand hearthside lobby windows!' },
+  { id: 'akl', label: 'Animal Kingdom Lodge', type: 'resort', x: 726, y: 662, r: 9, rot: -12, col: '#fcd34d', clue: 'Check the carved stone fire-pit veranda overlooking the watering hole!' },
+  { id: 'bw', label: 'BoardWalk Inn', type: 'resort', x: 776, y: 678, r: 8.5, rot: 8, col: '#fef3c7', clue: 'Tucked under the glowing festival bulbs along the center boardwalk façade!' },
+  { id: 'riv', label: 'Disney’s Riviera Resort', type: 'resort', x: 678, y: 684, r: 9, rot: -10, col: '#fef08a', clue: 'Look near the cream Mediterranean arches on the main Riviera staircase!' },
+  { id: 'dlh', label: 'Disneyland Hotel', type: 'resort', x: 648, y: 654, r: 9, rot: 12, col: '#bae6fd', clue: 'Spotted right above the glowing turquoise lobby entrance under the palms!' }
+];
+
+export function getHiddenMickeyInfo(sceneId) {
+  return HIDDEN_MICKEYS.find((m) => m.id === sceneId) || null;
+}
+
+export function buildHiddenMickeySVG(sceneId) {
+  const m = getHiddenMickeyInfo(sceneId);
+  if (!m) return '';
+  const found = isMickeyFound(sceneId);
+  const r = m.r || 9;
+  const er = r * 0.62;
+  const ex = r * 0.86;
+  const ey = -r * 0.84;
+  const fill = found ? '#F5C542' : m.col;
+  const op = found ? '0.92' : '0.32';
+  const stroke = found ? 'stroke="#fffbeb" stroke-width="1.4"' : '';
+
+  return `
+    <g
+      class="hidden-mickey-spot"
+      data-hidden-mickey="${m.id}"
+      transform="translate(${m.x}, ${m.y}) rotate(${m.rot || 0})"
+      style="pointer-events:auto;cursor:pointer;"
+    >
+      <circle cx="0" cy="-4" r="34" fill="transparent" />
+      <g opacity="${op}" fill="${fill}" ${stroke}>
+        <circle cx="0" cy="0" r="${r}" />
+        <circle cx="${-ex}" cy="${ey}" r="${er}" />
+        <circle cx="${ex}" cy="${ey}" r="${er}" />
+      </g>
+    </g>
+  `;
+}

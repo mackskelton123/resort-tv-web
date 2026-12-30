@@ -2,12 +2,14 @@
  * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
  * Riverside Audio Level & 2-Screen Multiview
  */
-import { PARKS, TERRACE_SHOWS } from '../config/parks.js?v=20261228v29';
-import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v29';
-import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v29';
-import { DISNEY_TRIVIA } from '../config/trivia.js?v=20261228v29';
-import { appState, saveSettings } from '../state.js?v=20261228v29';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v29';
+import { PARKS, TERRACE_SHOWS } from '../config/parks.js?v=20261228v30';
+import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v30';
+import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v30';
+import { DISNEY_TRIVIA } from '../config/trivia.js?v=20261228v30';
+import { MUST_DO_DISNEY } from '../config/must-dos.js?v=20261228v30';
+import { HIDDEN_MICKEYS } from '../scenes/hidden-mickeys.js?v=20261228v30';
+import { appState, saveSettings, isMickeyFound } from '../state.js?v=20261228v30';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v30';
 import {
   mainStreetEngine,
   getMasterVolume,
@@ -18,21 +20,21 @@ import {
   setMusicMood,
   setSleepTimer,
   updateSleepTimerUI
-} from '../audio/audio-manager.js?v=20261228v29';
+} from '../audio/audio-manager.js?v=20261228v30';
 import {
   playHarpGlissando,
   playSteamWhistle,
   playFerryHorn,
   playTrolleyBell
-} from '../audio/sfx-engine.js?v=20261228v29';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v29';
-import { restartResortCycleTimer } from './resort-view.js?v=20261228v29';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v29';
-import { normalizeSkyOverride, getSeasonLabel, resolveActiveSeason } from '../fx/sky-engine.js?v=20261228v29';
-import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v29';
-import { replayMonorailSplash } from '../ui/splash.js?v=20261228v29';
-import { showResortToast, showShowtimeAlert } from '../ui/alerts.js?v=20261228v29';
-import { updateWakeupHeaderUI } from '../ui/wakeup-call.js?v=20261228v29';
+} from '../audio/sfx-engine.js?v=20261228v30';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v30';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v30';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v30';
+import { normalizeSkyOverride, getSeasonLabel, resolveActiveSeason } from '../fx/sky-engine.js?v=20261228v30';
+import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v30';
+import { replayMonorailSplash } from '../ui/splash.js?v=20261228v30';
+import { showResortToast, showShowtimeAlert } from '../ui/alerts.js?v=20261228v30';
+import { updateWakeupHeaderUI } from '../ui/wakeup-call.js?v=20261228v30';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },
@@ -145,7 +147,7 @@ export async function renderVipMultiview() {
   }
 }
 
-export function initVipView() {
+export function initVipView(switchViewFn = null) {
   // Restore persisted mixer settings into sliders
   applyMixerValues(appState.settings.mixer, false);
   renderVipMoodGrid();
@@ -491,4 +493,74 @@ export function initVipView() {
   shuffleTriviaPool();
   updateTriviaStats();
   renderTriviaQuestion();
+
+  // 📺 Classic "Must-Do Disney!" Top-7 Rotating Loop
+  let mustDoIdx = 0;
+  const renderMustDo = () => {
+    const item = MUST_DO_DISNEY[mustDoIdx % MUST_DO_DISNEY.length];
+    if (!item) return;
+    setText('mustDoRank', `#${item.rank} OF ${MUST_DO_DISNEY.length}`);
+    setText('mustDoIcon', item.icon);
+    setText('mustDoBadge', `${item.badge} • ${item.parkName}`);
+    setText('mustDoTitle', item.title);
+    setText('mustDoTagline', item.tagline);
+  };
+  renderMustDo();
+  getEl('mustDoPrevBtn')?.addEventListener('click', () => {
+    mustDoIdx = (mustDoIdx - 1 + MUST_DO_DISNEY.length) % MUST_DO_DISNEY.length;
+    renderMustDo();
+  });
+  getEl('mustDoNextBtn')?.addEventListener('click', () => {
+    mustDoIdx = (mustDoIdx + 1) % MUST_DO_DISNEY.length;
+    renderMustDo();
+  });
+  getEl('mustDoJumpBtn')?.addEventListener('click', () => {
+    const item = MUST_DO_DISNEY[mustDoIdx % MUST_DO_DISNEY.length];
+    if (item && typeof item.parkIdx === 'number') {
+      appState.parksTabIdx = item.parkIdx;
+      appState.parksSubTab = 'rides';
+      if (switchViewFn) switchViewFn('parks');
+    }
+  });
+  setInterval(() => {
+    if (appState.currentView === 'vip' && !appState.isModalOpen) {
+      mustDoIdx = (mustDoIdx + 1) % MUST_DO_DISNEY.length;
+      renderMustDo();
+    }
+  }, 9000);
+
+  // 🔎 Hidden Mickey Scavenger Hunt Tracker (All 6 Parks + All 10 Home Resorts)
+  const renderMickeyHunt = () => {
+    const found = (appState.settings.foundMickeys || []).length;
+    const total = HIDDEN_MICKEYS.length;
+    setText('mickeyHuntCount', `${found} / ${total} Found`);
+    const badge = getEl('mickeyHuntBadge');
+    if (badge) {
+      badge.classList.toggle('hidden', found < total);
+    }
+    const grid = getEl('mickeyHuntGrid');
+    if (grid) {
+      grid.innerHTML = HIDDEN_MICKEYS.map((m) => {
+        const ok = isMickeyFound(m.id);
+        return `
+          <div class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold flex items-center justify-between gap-1.5 ${
+            ok
+              ? 'bg-[#F5C542]/20 border-[#F5C542]/60 text-[#F5C542]'
+              : 'bg-white/5 border-white/10 text-blue-200/70'
+          }">
+            <span class="truncate">${escapeHtml(m.label)}</span>
+            <span class="shrink-0">${ok ? '✓' : '○'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+  };
+  renderMickeyHunt();
+  window.addEventListener('resort:mickeys-updated', renderMickeyHunt);
+
+  getEl('mickeyClueBtn')?.addEventListener('click', () => {
+    const nextUnfound = HIDDEN_MICKEYS.find((m) => !isMickeyFound(m.id)) || HIDDEN_MICKEYS[0];
+    setText('mickeyClueText', `💡 Clue (${nextUnfound.label}): ${nextUnfound.clue}`);
+    getEl('mickeyClueText')?.classList.remove('hidden');
+  });
 }

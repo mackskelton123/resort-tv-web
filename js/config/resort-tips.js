@@ -1,11 +1,12 @@
 /**
  * Classic Disney Resort TV Ticker Messages, WDW Trivia & Personalized Countdown Callouts
  */
-import { PARKS, SAMPLE_RIDES } from './parks.js?v=20261228v29';
-import { getHomeResort } from './resorts.js?v=20261228v29';
-import { DISNEY_TRIVIA } from './trivia.js?v=20261228v29';
-import { appState, isRidePinned, getDefaultDateStr } from '../state.js?v=20261228v29';
-import { weatherCache } from '../services/weather.js?v=20261228v29';
+import { PARKS, SAMPLE_RIDES } from './parks.js?v=20261228v30';
+import { getHomeResort } from './resorts.js?v=20261228v30';
+import { DISNEY_TRIVIA } from './trivia.js?v=20261228v30';
+import { MUST_DO_DISNEY } from './must-dos.js?v=20261228v30';
+import { appState, isRidePinned, getDefaultDateStr } from '../state.js?v=20261228v30';
+import { weatherCache } from '../services/weather.js?v=20261228v30';
 
 const STATIC_RESORT_TIPS = [
   { tag: 'TRANSPORT', text: 'Walt Disney World Monorail Resort Loop operates from 30 min before Early Entry until 1 hr after park close.' },
@@ -83,6 +84,14 @@ export function buildResortTickerItems() {
     items.push({
       tag: '🧠 TRIVIA',
       text: `${triviaPick.q} — Answer: ${triviaPick.choices[triviaPick.answer]}! (Play more in VIP)`
+    });
+  }
+
+  const mustDoPick = MUST_DO_DISNEY[(appState.resortParkIdx + new Date().getHours()) % MUST_DO_DISNEY.length];
+  if (mustDoPick) {
+    items.push({
+      tag: '📺 MUST-DO #' + mustDoPick.rank,
+      text: `${mustDoPick.icon} ${mustDoPick.title} (${mustDoPick.parkName}) — ${mustDoPick.tagline}`
     });
   }
 

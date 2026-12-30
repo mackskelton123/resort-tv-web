@@ -9,8 +9,9 @@ import {
   buildFerryUnit,
   buildMarkTwainUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v29';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v29';
+} from './transport.js?v=20261228v30';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v30';
+import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v30';
 
 const SCENE_ASSETS = {
   mk: { img: './assets/scenes/mk.jpg', alt: 'Magic Kingdom Twilight Vista' },
@@ -115,6 +116,7 @@ function buildTransportOverlaySVG(key) {
     // Ferryboat & Sensational Six rendered BEFORE Monorail so they sit naturally BEHIND the Monorail pillars!
     return `
       <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="scene-transport-svg" opacity="0.96">
+        ${buildHiddenMickeySVG('mk')}
         ${buildParkCharactersSVG('mk')}
         ${buildFerryUnit(false, 'mk', 'anim-mk-boat')}
         ${buildMonorailUnit('#dc2626', '#991b1b', 852, false, 'mk')}
@@ -127,6 +129,7 @@ function buildTransportOverlaySVG(key) {
     return `
       <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="scene-transport-svg" opacity="0.96">
         ${buildSkylinerUnit('ep', 'in')}
+        ${buildHiddenMickeySVG('epcot')}
         ${buildParkCharactersSVG('epcot')}
         ${buildFriendshipBoatUnit(false, 'ep', 'anim-epcot-boat')}
         ${buildMonorailUnit('#0284c7', '#1e3a8a', 852, true, 'ep')}
@@ -149,6 +152,7 @@ function buildTransportOverlaySVG(key) {
           <polygon class="anim-search-r" points="1340,890 1375,90 1505,90" fill="url(#hs-beam-grad)" />
         </g>
         ${buildSkylinerUnit('hs', 'out')}
+        ${buildHiddenMickeySVG('hs')}
         ${buildParkCharactersSVG('hs')}
         ${buildFriendshipBoatUnit(true, 'hs', 'anim-hs-boat')}
       </svg>
@@ -170,6 +174,7 @@ function buildTransportOverlaySVG(key) {
           <path d="M24,-18 Q33,-28 42,-19 Q51,-28 60,-18" />
           <path d="M12,16 Q20,8 28,15 Q36,8 44,16" />
         </g>
+        ${buildHiddenMickeySVG('ak')}
         ${buildFriendshipBoatUnit(true, 'ak', 'anim-ak-boat')}
         ${buildParkCharactersSVG('ak')}
       </svg>
@@ -180,6 +185,7 @@ function buildTransportOverlaySVG(key) {
     // Mark Twain Paddlewheel Steamboat & Sensational Six rendered BEFORE Monorail so they sit BEHIND the Monorail pillars!
     return `
       <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="scene-transport-svg" opacity="0.96">
+        ${buildHiddenMickeySVG('dl')}
         ${buildParkCharactersSVG('dl')}
         ${buildMarkTwainUnit('dl', 'anim-dl-boat')}
         ${buildMonorailUnit('#16a34a', '#14532d', 852, false, 'dl')}
@@ -190,6 +196,7 @@ function buildTransportOverlaySVG(key) {
   // DCA — Red Car Trolley on Pixar Pier boardwalk + Sensational Six + Paradise Bay launch
   return `
     <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="scene-transport-svg" opacity="0.96">
+      ${buildHiddenMickeySVG('dca')}
       ${build3DRedCarTrolleyUnit()}
       ${buildParkCharactersSVG('dca')}
       ${buildFriendshipBoatUnit(true, 'dca', 'anim-dca-boat')}

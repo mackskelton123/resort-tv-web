@@ -20,9 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v29" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v29" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v29" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v30" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v30" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v30" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -299,6 +299,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="resortMapBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-full bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-300/55 text-[11px] sm:text-xs font-extrabold tracking-wider text-indigo-100 flex items-center gap-1 cursor-pointer" title="Open Interactive Walt Disney World Transit & Resort Map">
+              <span>🗺️</span>
+              <span>MAP</span>
+            </button>
             <button id="resortPageantBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-300/55 text-[11px] sm:text-xs font-extrabold tracking-wider text-cyan-200 flex items-center gap-1 cursor-pointer" title="Launch the Electrical Water Pageant on Seven Seas Lagoon">
               <span>🌊</span>
               <span>PAGEANT</span>
@@ -540,6 +544,9 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="terraceDesignToggleBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/35 border border-pink-300/50 text-pink-100 font-extrabold text-xs sm:text-sm cursor-pointer" title="Choreograph Your Own Custom Fireworks Show">
+            🎨 Design Show
+          </button>
           <button id="terracePageantBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-300/50 text-cyan-100 font-extrabold text-xs sm:text-sm cursor-pointer" title="Launch Electrical Water Pageant on Seven Seas Lagoon">
             🌊 Pageant
           </button>
@@ -559,6 +566,42 @@
             Split Clock: ON
           </button>
         </div>
+      </div>
+
+      <!-- 🎨 Choreograph Your Own Custom Fireworks Show Designer (Collapsible) -->
+      <div id="terraceDesignPanel" class="hidden bg-[#081633]/90 border-2 border-[#F5C542]/50 rounded-2xl p-3.5 sm:p-4 shrink-0 flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3 flex-1">
+          <div>
+            <label for="terraceShowPalette" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#F5C542] mb-1">🎨 Color Palette</label>
+            <select id="terraceShowPalette" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#050e24] border border-white/20 text-white text-xs font-bold cursor-pointer">
+              <option value="gold">✨ Classic Castle Gold</option>
+              <option value="princess">👑 Princess Pastel Pink &amp; Violet</option>
+              <option value="villains">😈 Villains Purple &amp; Emerald</option>
+              <option value="galactic">🌌 Galactic Cyan &amp; Neon</option>
+              <option value="patriotic">🇺🇸 Patriotic Red, White &amp; Blue</option>
+            </select>
+          </div>
+          <div>
+            <label for="terraceShowStyle" class="block text-[10px] font-extrabold uppercase tracking-wider text-sky-300 mb-1">💥 Burst Style</label>
+            <select id="terraceShowStyle" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#050e24] border border-white/20 text-white text-xs font-bold cursor-pointer">
+              <option value="mix">✨ Classic Mix (Bursts + Mickeys)</option>
+              <option value="all-mickey">🐭 All Hidden Mickey Bursts!</option>
+              <option value="barrage">🔥 Rapid Grand Finale Barrage</option>
+            </select>
+          </div>
+          <div>
+            <label for="terraceShowMood" class="block text-[10px] font-extrabold uppercase tracking-wider text-purple-200 mb-1">🎵 Soundtrack</label>
+            <select id="terraceShowMood" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#050e24] border border-white/20 text-white text-xs font-bold cursor-pointer">
+              <option value="castle-dreams">🏰 Castle Dreams Orchestra</option>
+              <option value="seven-seas-sunset">🌅 Seven Seas Sunset</option>
+              <option value="starlight-lullaby">🌙 Starlight Lullaby</option>
+              <option value="keep">Keep Current Music</option>
+            </select>
+          </div>
+        </div>
+        <button id="terraceLaunchCustomBtn" type="button" class="tv-focusable px-5 py-2.5 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#050d24] font-black text-xs sm:text-sm cursor-pointer shadow-[0_0_20px_rgba(245,197,66,0.4)]">
+          ▶️ Launch 25s Custom Show!
+        </button>
       </div>
 
       <form id="terraceUrlForm" class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
@@ -625,12 +668,14 @@
       <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div id="parksTabBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 max-w-full"></div>
         <div class="flex items-center gap-1.5 sm:gap-2 ml-auto flex-wrap">
-          <div class="flex items-center gap-1 bg-[#081633]/90 border border-white/15 rounded-xl p-1">
-            <button type="button" data-subtab="rides" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-extrabold bg-[#F5C542] text-[#081633] cursor-pointer">🎢 Rides</button>
-            <button type="button" data-subtab="best" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">✨ Best Now</button>
-            <button type="button" data-subtab="shows" id="parksShowsCount" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">🎭 Shows</button>
-            <button type="button" data-subtab="dining" id="parksDiningCount" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">🥨 Dining</button>
-            <button type="button" data-subtab="pinned" id="parksPinnedCount" class="parks-subtab-btn tv-focusable px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">★ Pinned</button>
+          <div class="flex items-center gap-1 bg-[#081633]/90 border border-white/15 rounded-xl p-1 flex-wrap">
+            <button type="button" data-subtab="rides" class="parks-subtab-btn tv-focusable px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#F5C542] text-[#081633] cursor-pointer">🎢 Rides</button>
+            <button type="button" data-subtab="plan" class="parks-subtab-btn tv-focusable px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">📋 Plan</button>
+            <button type="button" data-subtab="best" class="parks-subtab-btn tv-focusable px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">✨ Best</button>
+            <button type="button" data-subtab="rainy" class="parks-subtab-btn tv-focusable px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">☂️ Indoor</button>
+            <button type="button" data-subtab="shows" id="parksShowsCount" class="parks-subtab-btn tv-focusable px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">🎭 Shows</button>
+            <button type="button" data-subtab="dining" id="parksDiningCount" class="parks-subtab-btn tv-focusable px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">🥨 Dining</button>
+            <button type="button" data-subtab="pinned" id="parksPinnedCount" class="parks-subtab-btn tv-focusable px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-blue-100 cursor-pointer">★ Pinned</button>
           </div>
           <input id="parksSearchInput" type="text" placeholder="Filter..." class="tv-focusable w-28 sm:w-40 px-3 py-1.5 rounded-xl bg-[#081633]/90 border border-white/20 text-white text-xs sm:text-sm placeholder-blue-200/50" />
           <select id="parksSortSelect" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-[#081633]/90 border border-white/20 text-white text-xs sm:text-sm cursor-pointer">
@@ -688,6 +733,12 @@
           </div>
         </div>
       </div>
+
+      <!-- Auto Florida Rainy Day Backup Pill (Shown Automatically When Rain/Storm Detected!) -->
+      <button id="parksRainyAlertBtn" type="button" class="hidden relative z-10 tv-focusable w-full sm:w-auto self-start px-4 py-2 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 border border-sky-300/60 text-sky-100 font-extrabold text-xs sm:text-sm cursor-pointer flex items-center gap-2 shrink-0">
+        <span>☂️</span>
+        <span>Rain / Showers Detected — Tap for Best Indoor &amp; Covered Rides Right Now!</span>
+      </button>
 
       <div id="parksGridScroll" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;" class="relative z-10 lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scroll pr-1">
         <div id="parksWaitGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 pb-4"></div>
@@ -963,6 +1014,9 @@
             <button id="vipTestShowAlertBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#F5C542]/15 hover:bg-[#F5C542]/30 border border-[#F5C542]/45 text-[#F5C542] font-bold text-xs cursor-pointer">
               🎆 Preview Show Alert
             </button>
+            <button id="vipOpenMapBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-300/50 text-indigo-100 font-extrabold text-xs cursor-pointer">
+              🗺️ WDW Transit Map
+            </button>
           </div>
         </div>
 
@@ -977,6 +1031,61 @@
           <button id="vipTestWakeupBtn" type="button" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/55 text-amber-200 font-extrabold text-xs cursor-pointer">
             ☀️ Test Morning Wake-Up Call
           </button>
+        </div>
+      </div>
+
+      <!-- 📺 Classic "Must-Do Disney!" Top-7 Loop + 🔎 Hidden Mickey Scavenger Hunt -->
+      <div class="relative z-10 grid grid-cols-1 xl:grid-cols-2 gap-4 shrink-0">
+        <!-- Must-Do Disney Top 7 -->
+        <div class="bg-[#081633]/90 border border-[#F5C542]/45 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F5C542]">Retro Hotel Channel</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white">📺 Must-Do Disney! Top 7</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="mustDoRank" class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-[#F5C542] text-[#050d24]">#1 OF 7</span>
+              <button id="mustDoPrevBtn" type="button" class="tv-focusable w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs cursor-pointer" aria-label="Previous Must-Do">◀</button>
+              <button id="mustDoNextBtn" type="button" class="tv-focusable w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs cursor-pointer" aria-label="Next Must-Do">▶</button>
+            </div>
+          </div>
+
+          <div class="bg-[#050e24]/90 border border-white/15 rounded-2xl p-4 flex items-start gap-3.5">
+            <div id="mustDoIcon" class="w-14 h-14 rounded-2xl bg-[#F5C542]/15 border border-[#F5C542]/45 flex items-center justify-center text-3xl shrink-0">🌌</div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div id="mustDoBadge" class="text-[10px] font-black uppercase tracking-wider text-[#F5C542]">🎢 #1 THRILL PICK • EPCOT</div>
+              <div id="mustDoTitle" class="text-base sm:text-lg font-extrabold text-white leading-snug">Guardians of the Galaxy: Cosmic Rewind</div>
+              <p id="mustDoTagline" class="text-xs sm:text-sm text-blue-100/85 leading-relaxed">Reverse-launch indoor omnicoaster with a surprise classic rock anthem every single ride!</p>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="mustDoJumpBtn" type="button" class="tv-focusable px-4 py-2 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#050d24] font-black text-xs sm:text-sm cursor-pointer">
+              🎢 Check Live Wait →
+            </button>
+          </div>
+        </div>
+
+        <!-- Hidden Mickey Scavenger Hunt -->
+        <div class="bg-[#081633]/90 border border-amber-300/40 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Park &amp; Resort Mini-Game</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white">🔎 Hidden Mickey Scavenger Hunt</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="mickeyHuntBadge" class="hidden text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-emerald-400 text-[#050d24]">🏆 Master Imagineer</span>
+              <span id="mickeyHuntCount" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F5C542]/20 border border-[#F5C542]/50 text-[#F5C542]">0 / 16 Found</span>
+            </div>
+          </div>
+          <p class="text-xs text-blue-100/80">Spot and tap the subtle 3-circle Hidden Mickey tucked inside all 6 parks &amp; all 10 Home Resorts!</p>
+          <div id="mickeyHuntGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div id="mickeyClueText" class="hidden text-xs font-semibold text-amber-200 flex-1"></div>
+            <button id="mickeyClueBtn" type="button" class="tv-focusable ml-auto px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-amber-200 font-bold text-xs cursor-pointer">
+              💡 Get Next Clue
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1391,10 +1500,115 @@
     </div>
   </div>
 
+  <!-- ====================================================================== -->
+  <!-- 8. INTERACTIVE ANIMATED WDW TRANSIT & RESORT MAP MODAL                 -->
+  <!-- ====================================================================== -->
+  <div id="transitMapModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-5" role="dialog" aria-modal="true" aria-label="Interactive Walt Disney World Transit and Resort Map">
+    <div class="bg-[#06112b] border-2 border-[#F5C542]/55 rounded-3xl w-full max-w-4xl p-4 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto custom-scroll space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
+        <div>
+          <div class="text-[10px] font-black uppercase tracking-[0.22em] text-[#F5C542]">Live Resort Transit Tracker</div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-white">🗺️ Walt Disney World Resort &amp; Transit Map</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline text-[11px] font-bold text-blue-200/80">Tap any park or resort pin to jump right there!</span>
+          <button id="closeTransitMapX" type="button" class="tv-focusable p-2 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close Transit Map">✕</button>
+        </div>
+      </div>
+
+      <!-- Stylized Twilight WDW Transit SVG with Animated Monorail, Skyliner & Sassagoula Dots -->
+      <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-br from-[#071538] via-[#0a1e4d] to-[#050d24]">
+        <svg viewBox="0 0 760 440" class="w-full h-auto block">
+          <!-- Stylized Lakes & Waterways -->
+          <ellipse cx="255" cy="140" rx="108" ry="52" fill="#0f3460" opacity="0.82" />
+          <text x="255" y="144" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700" opacity="0.7">Seven Seas Lagoon</text>
+          <ellipse cx="445" cy="130" rx="68" ry="44" fill="#0e2f59" opacity="0.75" />
+          <text x="445" y="134" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" opacity="0.65">Bay Lake</text>
+          <ellipse cx="442" cy="308" rx="46" ry="26" fill="#0f3460" opacity="0.78" />
+          <path d="M615,215 Q645,260 660,315" stroke="#1e4d7b" stroke-width="18" stroke-linecap="round" fill="none" opacity="0.8" />
+          <text x="678" y="274" fill="#fde68a" font-size="9.5" font-weight="700" opacity="0.75">Sassagoula River</text>
+
+          <!-- Monorail Resort Loop (Red) -->
+          <path d="M250,78 C345,78 395,112 370,152 C345,188 285,195 260,190 C185,190 125,162 140,124 C155,90 195,78 250,78 Z" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-dasharray="6 4" opacity="0.85" />
+          <!-- Monorail EPCOT Beam (Sky Blue) -->
+          <line x1="260" y1="190" x2="440" y2="290" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 4" opacity="0.85" />
+          <!-- Disney Skyliner Line (Gold) -->
+          <polyline points="440,290 525,345 375,388" fill="none" stroke="#F5C542" stroke-width="3.5" stroke-dasharray="5 4" opacity="0.9" />
+          <!-- Sassagoula River Cruise Route (Emerald) -->
+          <path d="M625,232 Q644,264 655,295" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="4 4" opacity="0.9" />
+
+          <!-- Animated Live Transit Dots (GPU transform, auto-paused when modal hidden) -->
+          <g class="anim-map-mono-loop"><circle cx="0" cy="0" r="6.5" fill="#ef4444" stroke="#ffffff" stroke-width="2" /></g>
+          <g class="anim-map-mono-epcot"><circle cx="0" cy="0" r="6" fill="#38bdf8" stroke="#ffffff" stroke-width="2" /></g>
+          <g class="anim-map-skyliner"><circle cx="0" cy="0" r="6" fill="#F5C542" stroke="#050d24" stroke-width="1.8" /></g>
+          <g class="anim-map-sassagoula"><circle cx="0" cy="0" r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="1.8" /></g>
+
+          <!-- Static Map Labels for Geography -->
+          <g font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#ffffff" text-anchor="middle">
+            <circle cx="250" cy="78" r="7" fill="#F5C542" /><text x="250" y="64" fill="#F5C542">🏰 Magic Kingdom</text>
+            <circle cx="370" cy="118" r="5.5" fill="#93c5fd" /><text x="392" y="106">🚝 Contemporary</text>
+            <circle cx="485" cy="158" r="5.5" fill="#86efac" /><text x="512" y="176">🌲 Wilderness Lodge</text>
+            <circle cx="148" cy="118" r="5.5" fill="#fca5a5" /><text x="108" y="106">👑 Grand Floridian</text>
+            <circle cx="210" cy="186" r="5.5" fill="#fde047" /><text x="170" y="210">🌺 Polynesian</text>
+
+            <circle cx="440" cy="290" r="7" fill="#38bdf8" /><text x="440" y="274" fill="#38bdf8">🌐 EPCOT</text>
+            <circle cx="372" cy="318" r="5.5" fill="#fcd34d" /><text x="318" y="322">🎡 BoardWalk</text>
+            <circle cx="525" cy="345" r="5.5" fill="#f9a8d4" /><text x="568" y="350">🚡 Riviera</text>
+            <circle cx="375" cy="388" r="7" fill="#c084fc" /><text x="375" y="410" fill="#c084fc">🎬 Hollywood Studios</text>
+
+            <circle cx="112" cy="345" r="7" fill="#34d399" /><text x="112" y="368" fill="#34d399">🌳 Animal Kingdom</text>
+            <circle cx="76" cy="396" r="5.5" fill="#fdba74" /><text x="112" y="415">🦒 AK Lodge</text>
+
+            <circle cx="625" cy="232" r="5.5" fill="#fde047" /><text x="615" y="218">🎺 Port Orleans Riverside</text>
+            <circle cx="655" cy="295" r="5.5" fill="#fbbf24" /><text x="652" y="316">🎷 French Quarter</text>
+          </g>
+        </svg>
+
+        <!-- Compact Legend -->
+        <div class="flex flex-wrap items-center justify-center gap-4 px-4 py-2 bg-[#040b1d]/90 border-t border-white/10 text-[11px] font-bold">
+          <span class="text-rose-300">● Monorail Resort Loop</span>
+          <span class="text-sky-300">● Monorail EPCOT Line</span>
+          <span class="text-[#F5C542]">● Disney Skyliner</span>
+          <span class="text-emerald-300">● Sassagoula River Cruise</span>
+        </div>
+      </div>
+
+      <!-- Clickable Quick-Jump Pins (TV Remote D-Pad Friendly!) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2">
+          <div class="text-[10px] font-black uppercase tracking-widest text-[#F5C542]">🎢 Jump to Live Park Scene</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-map-park="0" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-xs cursor-pointer">🏰 Magic Kingdom</button>
+            <button type="button" data-map-park="1" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-xs cursor-pointer">🌐 EPCOT</button>
+            <button type="button" data-map-park="2" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-xs cursor-pointer">🎬 Hollywood Studios</button>
+            <button type="button" data-map-park="3" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-xs cursor-pointer">🌳 Animal Kingdom</button>
+            <button type="button" data-map-park="4" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-xs cursor-pointer">✨ Disneyland (CA)</button>
+            <button type="button" data-map-park="5" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-xs cursor-pointer">🎡 CA Adventure</button>
+          </div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2">
+          <div class="text-[10px] font-black uppercase tracking-widest text-amber-300">🏨 Visit Disney Home Resort</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-map-resort="por" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">🎺 Riverside</button>
+            <button type="button" data-map-resort="pofq" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">🎷 French Qtr</button>
+            <button type="button" data-map-resort="poly" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">🌺 Polynesian</button>
+            <button type="button" data-map-resort="gf" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">👑 Grand Floridian</button>
+            <button type="button" data-map-resort="contemp" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">🚝 Contemporary</button>
+            <button type="button" data-map-resort="wl" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">🌲 Wilderness</button>
+            <button type="button" data-map-resort="akl" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">🦒 AK Lodge</button>
+            <button type="button" data-map-resort="bw" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">🎡 BoardWalk</button>
+            <button type="button" data-map-resort="riv" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">🚡 Riviera</button>
+            <button type="button" data-map-resort="dlh" class="tv-focusable px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-xs cursor-pointer">🌴 DL Hotel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden HTML5 Audio Elements: Riverside MP3 (untouched) & Resort Mood MP3 -->
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v29"></script>
+  <script type="module" src="./js/main.js?v=20261228v30"></script>
 </body>
 </html>

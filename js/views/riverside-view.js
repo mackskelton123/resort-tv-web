@@ -3,16 +3,17 @@
  * the User Selects (Art, Animated 3D Transport, Regional Weather, Highlights, Nav Label & Music!)
  * Port Orleans – Riverside remains 100% untouched as the classic default.
  */
-import { appState, saveSettings } from '../state.js?v=20261228v29';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v29';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v29';
-import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v29';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v29';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v29';
-import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v29';
-import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v29';
-import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v29';
-import { playPixieSparkle, playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v29';
+import { appState, saveSettings, markMickeyFound } from '../state.js?v=20261228v30';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v30';
+import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v30';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v30';
+import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v30';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v30';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v30';
+import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v30';
+import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v30';
+import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v30';
+import { playPixieSparkle, playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v30';
 import {
   handlePorMp3File,
   clearPorMp3,
@@ -20,7 +21,7 @@ import {
   setRiversideVolume,
   updateRiversidePlayerUI,
   syncActiveAudio
-} from '../audio/audio-manager.js?v=20261228v29';
+} from '../audio/audio-manager.js?v=20261228v30';
 
 let mountedResortId = null;
 
@@ -139,15 +140,40 @@ export function initRiversideView() {
       spawnPixieBurst('riverside', (e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
     }
     const hits = document.elementsFromPoint ? document.elementsFromPoint(e.clientX, e.clientY) : [];
+    let mickeyEl = null;
     let charEl = null;
     for (const h of hits) {
-      const c = h.closest?.('[data-char]');
-      if (c && c.closest('#riversideSceneStage')) {
-        charEl = c;
-        break;
+      if (!mickeyEl) {
+        const hm = h.closest?.('[data-hidden-mickey]');
+        if (hm && hm.closest('#riversideSceneStage')) mickeyEl = hm;
+      }
+      if (!charEl) {
+        const c = h.closest?.('[data-char]');
+        if (c && c.closest('#riversideSceneStage')) charEl = c;
       }
     }
-    if (charEl) {
+    if (mickeyEl) {
+      const mId = mickeyEl.getAttribute('data-hidden-mickey');
+      const isNew = markMickeyFound(mId);
+      const inner = mickeyEl.querySelector('g');
+      if (inner) {
+        inner.setAttribute('fill', '#F5C542');
+        inner.setAttribute('opacity', '0.95');
+      }
+      const totalFound = (appState.settings.foundMickeys || []).length;
+      const info = getHiddenMickeyInfo(mId);
+      playHarpGlissando();
+      window.dispatchEvent(new CustomEvent('resort:mickeys-updated'));
+      if (totalFound >= HIDDEN_MICKEYS.length) {
+        showResortToast('🏆 MASTER IMAGINEER!', `You found ALL ${HIDDEN_MICKEYS.length} Hidden Mickeys across every park & resort!`, 8000);
+      } else {
+        showResortToast(
+          isNew ? '🔎 HIDDEN MICKEY FOUND!' : '✨ HIDDEN MICKEY!',
+          `${info?.label || 'Resort'} Hidden Mickey discovered! (${totalFound} / ${HIDDEN_MICKEYS.length} found)`,
+          5500
+        );
+      }
+    } else if (charEl) {
       showCharacterBubble(charEl.getAttribute('data-char'), e.clientX, e.clientY);
     } else {
       playPixieSparkle();

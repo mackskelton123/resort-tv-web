@@ -57,6 +57,7 @@ export const DEFAULT_SETTINGS = {
   isMuted: false,
   pinnedRides: [],
   savedSnacks: [],
+  foundMickeys: [],
   waitAlerts: {},      // { "parkId::rideName": thresholdMinutes }
   tripChecklist: DEFAULT_CHECKLIST.map((i) => ({ ...i })),
   mixer: { ...DEFAULT_MIXER },
@@ -71,6 +72,7 @@ function loadInitialSettings() {
       ...raw,
       pinnedRides: Array.isArray(raw.pinnedRides) ? raw.pinnedRides : [],
       savedSnacks: Array.isArray(raw.savedSnacks) ? raw.savedSnacks : [],
+      foundMickeys: Array.isArray(raw.foundMickeys) ? raw.foundMickeys : [],
       waitAlerts: raw.waitAlerts && typeof raw.waitAlerts === 'object' ? raw.waitAlerts : {},
       tripChecklist: Array.isArray(raw.tripChecklist) && raw.tripChecklist.length
         ? raw.tripChecklist
@@ -187,4 +189,16 @@ export function toggleSavedSnack(snackId) {
   else list.push(snackId);
   saveSettings({ savedSnacks: list });
   return idx < 0;
+}
+
+export function isMickeyFound(sceneId) {
+  return Array.isArray(appState.settings.foundMickeys) && appState.settings.foundMickeys.includes(sceneId);
+}
+
+export function markMickeyFound(sceneId) {
+  const list = Array.isArray(appState.settings.foundMickeys) ? [...appState.settings.foundMickeys] : [];
+  if (list.includes(sceneId)) return false;
+  list.push(sceneId);
+  saveSettings({ foundMickeys: list });
+  return true;
 }

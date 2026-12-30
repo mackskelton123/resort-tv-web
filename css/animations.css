@@ -317,3 +317,38 @@
 .hide-park-characters .sensational-six-layer {
   display: none !important;
 }
+
+/* ====================================================================== */
+/* INTERACTIVE WDW TRANSIT MAP LIVE DOT ANIMATIONS (PAUSED WHEN HIDDEN!)  */
+/* ====================================================================== */
+#transitMapModal.hidden * {
+  animation-play-state: paused !important;
+}
+
+@keyframes mapMonoLoop {
+  0%   { transform: translate3d(250px, 78px, 0); }
+  25%  { transform: translate3d(370px, 118px, 0); }
+  50%  { transform: translate3d(260px, 190px, 0); }
+  75%  { transform: translate3d(140px, 128px, 0); }
+  100% { transform: translate3d(250px, 78px, 0); }
+}
+@keyframes mapMonoEpcot {
+  0%   { transform: translate3d(260px, 190px, 0); }
+  50%  { transform: translate3d(440px, 290px, 0); }
+  100% { transform: translate3d(260px, 190px, 0); }
+}
+@keyframes mapSkylinerRun {
+  0%   { transform: translate3d(440px, 290px, 0); }
+  45%  { transform: translate3d(525px, 345px, 0); }
+  100% { transform: translate3d(375px, 388px, 0); }
+}
+@keyframes mapSassagoulaRun {
+  0%   { transform: translate3d(625px, 232px, 0); }
+  50%  { transform: translate3d(655px, 295px, 0); }
+  100% { transform: translate3d(625px, 232px, 0); }
+}
+
+.anim-map-mono-loop { animation: mapMonoLoop 14s linear infinite; }
+.anim-map-mono-epcot { animation: mapMonoEpcot 12s linear infinite; }
+.anim-map-skyliner { animation: mapSkylinerRun 10s ease-in-out infinite alternate; }
+.anim-map-sassagoula { animation: mapSassagoulaRun 12s ease-in-out infinite; }
