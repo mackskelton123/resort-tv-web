@@ -3,25 +3,26 @@
  * the User Selects (Art, Animated 3D Transport, Regional Weather, Highlights, Nav Label & Music!)
  * Port Orleans – Riverside remains 100% untouched as the classic default.
  */
-import { appState, saveSettings, markMickeyFound } from '../state.js?v=20261228v35';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v35';
-import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v35';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v35';
-import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v35';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v35';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v35';
-import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v35';
-import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v35';
-import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v35';
-import { playPixieSparkle, playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v35';
+import { appState, saveSettings, markMickeyFound } from '../state.js?v=20261228v36';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v36';
+import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v36';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v36';
+import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v36';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v36';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v36';
+import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v36';
+import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v36';
+import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v36';
+import { playPixieSparkle, playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v36';
 import {
   handlePorMp3File,
   clearPorMp3,
   getRiversideVolume,
   setRiversideVolume,
   updateRiversidePlayerUI,
-  syncActiveAudio
-} from '../audio/audio-manager.js?v=20261228v35';
+  syncActiveAudio,
+  playWelcomeHomeGreeting
+} from '../audio/audio-manager.js?v=20261228v36';
 
 let mountedResortId = null;
 
@@ -54,7 +55,7 @@ export function renderHomeResortView(forceScene = false) {
 
   const pageantBtn = getEl('homeResortPageantBtn');
   if (pageantBtn) {
-    const lagoonResort = ['poly', 'gf', 'contemp', 'wl'].includes(resort.id);
+    const lagoonResort = ['poly', 'gf', 'contemp', 'wl', 'fw'].includes(resort.id);
     pageantBtn.classList.toggle('hidden', !lagoonResort);
   }
 
@@ -101,6 +102,7 @@ export function initRiversideView() {
     setText('headerWelcomeLabel', resort.greeting);
     renderHomeResortView(false);
     syncActiveAudio();
+    playWelcomeHomeGreeting(resort.id, true);
     showResortToast('🏨 HOME RESORT UPDATED', `Welcome home to ${resort.name}!`, 4500);
   });
 

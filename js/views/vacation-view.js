@@ -1,14 +1,14 @@
 /**
  * VACATION View — Persistent IndexedDB Photo Slideshow (Dual-Layer Cross-Fade)
  */
-import { appState, toggleChecklistItem, addChecklistItem, removeChecklistItem } from '../state.js?v=20261228v35';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v35';
-import { showResortToast } from '../ui/alerts.js?v=20261228v35';
+import { appState, toggleChecklistItem, addChecklistItem, removeChecklistItem } from '../state.js?v=20261228v36';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v36';
+import { showResortToast } from '../ui/alerts.js?v=20261228v36';
 import {
   saveVacationPhotosToDB,
   loadVacationPhotosFromDB,
   clearVacationPhotosFromDB
-} from '../services/storage.js?v=20261228v35';
+} from '../services/storage.js?v=20261228v36';
 
 const WALT_QUOTES = [
   '“All our dreams can come true, if we have the courage to pursue them.” — Walt Disney',
