@@ -3,7 +3,7 @@
  * All 6 Theme Parks & All 10 Disney Home Resorts!
  * Zero CSS drop-shadow filters — pure lightweight SVG circles that softly glow gold once found!
  */
-import { isMickeyFound } from '../state.js?v=20261228v32';
+import { isMickeyFound } from '../state.js?v=20261228v33';
 
 export const HIDDEN_MICKEYS = [
   // 6 Theme Parks
@@ -32,7 +32,23 @@ export const HIDDEN_MICKEYS = [
   { id: 'csr', label: 'Coronado Springs Resort', type: 'resort', x: 964, y: 658, r: 9, rot: 8, col: '#fde047', clue: 'Look closely along the illuminated over-water pavilion arches on Lago Dorado!' },
   { id: 'okw', label: 'Old Key West Resort', type: 'resort', x: 846, y: 702, r: 9, rot: -6, col: '#fef9c3', clue: 'Spot it tucked on the pastel gingerbread porch trim by the harbor lighthouse!' },
   { id: 'ssr', label: 'Saratoga Springs Resort', type: 'resort', x: 760, y: 686, r: 9, rot: 12, col: '#fde68a', clue: 'Check the lantern-lit stone waterfront promenade along Lake Buena Vista!' },
-  { id: 'gch', label: 'Grand Californian Hotel', type: 'resort', x: 952, y: 672, r: 9, rot: -10, col: '#fcd34d', clue: 'Hidden among the warm glowing amber timber gables & Craftsman stonework!' }
+  { id: 'gch', label: 'Grand Californian Hotel', type: 'resort', x: 952, y: 672, r: 9, rot: -10, col: '#fcd34d', clue: 'Hidden among the warm glowing amber timber gables & Craftsman stonework!' },
+  // Wave 2 Expansion Resorts (18–24)
+  { id: 'pop', label: 'Pop Century Resort', type: 'resort', x: 1126, y: 510, r: 9, rot: 12, col: '#fde047', clue: 'Look right near the giant colorful retro geometric cube above the lobby!' },
+  { id: 'aoa', label: 'Art of Animation Resort', type: 'resort', x: 1185, y: 492, r: 9, rot: -10, col: '#fcd34d', clue: 'Hidden along the sunlit red-rock desert arch towering over the bridge!' },
+  { id: 'fw', label: 'Fort Wilderness Resort', type: 'resort', x: 1412, y: 562, r: 9, rot: 8, col: '#fde68a', clue: 'Spot it tucked on the warm glowing timber porch of the frontier lodge!' },
+  { id: 'asm', label: 'All-Star Movies Resort', type: 'resort', x: 1266, y: 552, r: 9, rot: -14, col: '#fef08a', clue: 'Check among the golden stars on the giant Sorcerer’s Hat fountain!' },
+  { id: 'asmu', label: 'All-Star Music Resort', type: 'resort', x: 1295, y: 520, r: 9, rot: 10, col: '#fde68a', clue: 'Look right near the sound hole of the giant glowing acoustic guitar!' },
+  { id: 'assp', label: 'All-Star Sports Resort', type: 'resort', x: 748, y: 590, r: 9, rot: -8, col: '#bae6fd', clue: 'Hidden along the towering turquoise-and-gold Surfboard Bay fin!' },
+  { id: 'pph', label: 'Pixar Place Hotel', type: 'resort', x: 1264, y: 372, r: 9, rot: 14, col: '#fde047', clue: 'Peek right beside the glowing yellow-and-blue Pixar Star Ball on the roof!' },
+  // Wave 3 Grand Finale Resorts (25–31 — Completing All 31!)
+  { id: 'swan', label: 'WDW Swan Hotel', type: 'resort', x: 758, y: 295, r: 9, rot: -10, col: '#f8fafc', clue: 'Look right near the sculpted left rooftop Swan overlooking Crescent Lake!' },
+  { id: 'dolphin', label: 'WDW Dolphin Hotel', type: 'resort', x: 1030, y: 458, r: 9, rot: 8, col: '#fde68a', clue: 'Hidden near the glowing tiered pyramid arches above the waterfall!' },
+  { id: 'swanres', label: 'WDW Swan Reserve', type: 'resort', x: 1126, y: 540, r: 9, rot: -12, col: '#fef3c7', clue: 'Check the illuminated glass atrium overlooking the glowing fire bowls!' },
+  { id: 'ftw', label: 'Treehouse Villas', type: 'resort', x: 938, y: 585, r: 9, rot: 10, col: '#fde68a', clue: 'Spot it tucked on the warm glowing lantern deck of the center treehouse!' },
+  { id: 'aulani', label: 'Aulani, A Disney Resort', type: 'resort', x: 1018, y: 716, r: 9, rot: -8, col: '#bae6fd', clue: 'Look closely by the arched Waikolohe footbridge right above the waterfalls!' },
+  { id: 'hhi', label: 'Hilton Head Island Resort', type: 'resort', x: 1682, y: 572, r: 9, rot: 12, col: '#fde68a', clue: 'Hidden beneath the glowing twilight marsh gazebo on Broad Creek!' },
+  { id: 'vero', label: 'Vero Beach Resort', type: 'resort', x: 1015, y: 546, r: 9, rot: -6, col: '#fef9c3', clue: 'Check the crisp white center gable of the historic oceanfront inn!' }
 ];
 
 export function getHiddenMickeyInfo(sceneId) {

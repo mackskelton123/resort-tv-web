@@ -3,10 +3,10 @@
  * Exposes structured `conditionKind` ('clear' | 'cloudy' | 'fog' | 'rain' | 'storm')
  * so the Resort Sky FX and Ambient Auto-Rain react live to real park weather!
  */
-import { PARKS } from '../config/parks.js?v=20261228v32';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v32';
-import { appState } from '../state.js?v=20261228v32';
-import { setText } from '../utils/dom.js?v=20261228v32';
+import { PARKS } from '../config/parks.js?v=20261228v33';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v33';
+import { appState } from '../state.js?v=20261228v33';
+import { setText } from '../utils/dom.js?v=20261228v33';
 
 function buildFallbackDaily(baseHi, baseLo, baseRain, baseCode) {
   const days = [];
@@ -42,11 +42,32 @@ export const weatherCache = {
     wmoCode: 0, conditionKind: 'clear',
     icon: '☀️', cond: 'Sunny', loc: 'Anaheim, CA', shortLoc: 'ANA', isLive: false,
     daily: []
+  },
+  hi: {
+    temp: 81, hi: 84, lo: 72, hum: 66, wind: 11, rain: 15,
+    wmoCode: 1, conditionKind: 'clear',
+    icon: '☀️', cond: 'Tropical Sun', loc: 'Ko Olina, Oʻahu, HI', shortLoc: 'HI', isLive: false,
+    daily: []
+  },
+  sc: {
+    temp: 67, hi: 71, lo: 54, hum: 64, wind: 9, rain: 10,
+    wmoCode: 2, conditionKind: 'cloudy',
+    icon: '⛅', cond: 'Coastal Breeze', loc: 'Hilton Head Island, SC', shortLoc: 'HHI', isLive: false,
+    daily: []
+  },
+  vb: {
+    temp: 75, hi: 79, lo: 65, hum: 68, wind: 10, rain: 15,
+    wmoCode: 1, conditionKind: 'clear',
+    icon: '☀️', cond: 'Ocean Breeze', loc: 'Vero Beach, FL', shortLoc: 'VB', isLive: false,
+    daily: []
   }
 };
 
 weatherCache.orl.daily = buildFallbackDaily(79, 61, 15, 1);
 weatherCache.ana.daily = buildFallbackDaily(72, 55, 5, 0);
+weatherCache.hi.daily = buildFallbackDaily(84, 72, 15, 1);
+weatherCache.sc.daily = buildFallbackDaily(71, 54, 10, 2);
+weatherCache.vb.daily = buildFallbackDaily(79, 65, 15, 1);
 
 export function getParkPackingTip(w) {
   if (!w) return '✨ Enjoy a magical day in the parks!';
@@ -101,6 +122,24 @@ export async function fetchAllWeather() {
       loc: 'Anaheim, CA',
       shortLoc: 'ANA',
       url: 'https://api.open-meteo.com/v1/forecast?latitude=33.8121&longitude=-117.9190&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
+    },
+    {
+      key: 'hi',
+      loc: 'Ko Olina, Oʻahu, HI',
+      shortLoc: 'HI',
+      url: 'https://api.open-meteo.com/v1/forecast?latitude=21.3396&longitude=-158.1257&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
+    },
+    {
+      key: 'sc',
+      loc: 'Hilton Head Island, SC',
+      shortLoc: 'HHI',
+      url: 'https://api.open-meteo.com/v1/forecast?latitude=32.2163&longitude=-80.7526&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
+    },
+    {
+      key: 'vb',
+      loc: 'Vero Beach, FL',
+      shortLoc: 'VB',
+      url: 'https://api.open-meteo.com/v1/forecast?latitude=27.7689&longitude=-80.4024&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
     }
   ];
 

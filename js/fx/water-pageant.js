@@ -6,10 +6,10 @@
  *   - Virtual Terrace
  * Zero per-frame createRadialGradient, zero extra rAF loops — draws right inside existing FX renderers!
  */
-import { appState } from '../state.js?v=20261228v32';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v32';
+import { appState } from '../state.js?v=20261228v33';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v33';
 
-const LAGOON_RESORTS = new Set(['poly', 'gf', 'contemp', 'wl']);
+const LAGOON_RESORTS = new Set(['poly', 'gf', 'contemp', 'wl', 'fw']);
 
 // Illuminated pixel-light barge patterns (normalized offsets inside each barge screen)
 const BARGES = [

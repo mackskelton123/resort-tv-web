@@ -20,9 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v32" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v32" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v32" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v33" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v33" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v33" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -469,10 +469,30 @@
                 <option value="riv">🚡 Disney's Riviera Resort</option>
                 <option value="okw">🌴 Old Key West Resort</option>
                 <option value="ssr">🐎 Saratoga Springs Resort</option>
+                <option value="ftw">🌿 Treehouse Villas</option>
+              </optgroup>
+              <optgroup label="Value Resorts &amp; Campground">
+                <option value="pop">🛼 Pop Century Resort</option>
+                <option value="aoa">🎨 Art of Animation Resort</option>
+                <option value="asm">🎬 All-Star Movies Resort</option>
+                <option value="asmu">🎸 All-Star Music Resort</option>
+                <option value="assp">🏄 All-Star Sports Resort</option>
+                <option value="fw">🏕️ Fort Wilderness Resort</option>
+              </optgroup>
+              <optgroup label="WDW Swan &amp; Dolphin">
+                <option value="swan">🦢 WDW Swan Hotel</option>
+                <option value="dolphin">🐬 WDW Dolphin Hotel</option>
+                <option value="swanres">✨ WDW Swan Reserve</option>
               </optgroup>
               <optgroup label="Disneyland Resort (CA)">
                 <option value="dlh">🌴 Disneyland Hotel (CA)</option>
                 <option value="gch">🌲 Grand Californian Hotel (CA)</option>
+                <option value="pph">⭐ Pixar Place Hotel (CA)</option>
+              </optgroup>
+              <optgroup label="Disney Beach &amp; Island Resorts">
+                <option value="aulani">🌺 Aulani (Ko Olina, HI)</option>
+                <option value="hhi">🦀 Hilton Head Island (SC)</option>
+                <option value="vero">🌊 Vero Beach Resort (FL)</option>
               </optgroup>
             </select>
           </div>
@@ -1265,10 +1285,30 @@
                 <option value="riv">Disney's Riviera Resort</option>
                 <option value="okw">Old Key West Resort</option>
                 <option value="ssr">Saratoga Springs Resort</option>
+                <option value="ftw">Treehouse Villas at Saratoga Springs</option>
+              </optgroup>
+              <optgroup label="Value Resorts &amp; Campground">
+                <option value="pop">Pop Century Resort</option>
+                <option value="aoa">Art of Animation Resort</option>
+                <option value="asm">All-Star Movies Resort</option>
+                <option value="asmu">All-Star Music Resort</option>
+                <option value="assp">All-Star Sports Resort</option>
+                <option value="fw">Fort Wilderness Resort</option>
+              </optgroup>
+              <optgroup label="WDW Swan &amp; Dolphin">
+                <option value="swan">WDW Swan Hotel</option>
+                <option value="dolphin">WDW Dolphin Hotel</option>
+                <option value="swanres">WDW Swan Reserve</option>
               </optgroup>
               <optgroup label="Disneyland Resort (CA)">
                 <option value="dlh">Disneyland Hotel (CA)</option>
                 <option value="gch">Grand Californian Hotel (CA)</option>
+                <option value="pph">Pixar Place Hotel (CA)</option>
+              </optgroup>
+              <optgroup label="Disney Beach &amp; Island Resorts">
+                <option value="aulani">Aulani, A Disney Resort &amp; Spa (HI)</option>
+                <option value="hhi">Disney's Hilton Head Island Resort (SC)</option>
+                <option value="vero">Disney's Vero Beach Resort (FL)</option>
               </optgroup>
               <optgroup label="Classic">
                 <option value="none">Classic Welcome (No Resort)</option>
@@ -1627,6 +1667,7 @@
           <button type="button" data-map-park="5" class="tv-focusable px-2.5 py-1 rounded-lg bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-[11px] cursor-pointer">🎡 CA Adventure</button>
           <button type="button" data-map-resort="dlh" class="tv-focusable px-2.5 py-1 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[11px] cursor-pointer">🌴 DL Hotel</button>
           <button type="button" data-map-resort="gch" class="tv-focusable px-2.5 py-1 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[11px] cursor-pointer">🌲 Grand Cal</button>
+          <button type="button" data-map-resort="pph" class="tv-focusable px-2.5 py-1 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[11px] cursor-pointer">⭐ Pixar Place</button>
         </div>
       </div>
     </div>
@@ -1636,6 +1677,6 @@
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v32"></script>
+  <script type="module" src="./js/main.js?v=20261228v33"></script>
 </body>
 </html>

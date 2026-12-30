@@ -5,13 +5,13 @@
  * - Every other Home Resort renders its own Nano Banana 3 HD twilight artwork + custom animated
  *   Disney transportation & ambient glow (Boats, 3D Monorails, Character Skyliner, Savanna Birds, Tiki Glow).
  */
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v32';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v32';
-import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v32';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v33';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v33';
+import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v33';
 import {
   buildSkylinerUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v32';
+} from './transport.js?v=20261228v33';
 
 function buildSassagoulaBoat3D(uid = 'por3d') {
   return `
@@ -200,6 +200,67 @@ function buildResortForegroundSVG(sceneType) {
           <ellipse cx="1420" cy="918" rx="64" ry="7" fill="#bae6fd" opacity="0.38" />
         </g>
         ${buildSavannaBirds('anim-birds-high', '#fde68a', 0.68)}
+      `;
+    case 'pop':
+      return `
+        ${buildWaterShimmerRipples(925)}
+        ${buildSkylinerUnit('hr-pop', 'in')}
+      `;
+    case 'aoa':
+      return `
+        ${buildWaterShimmerRipples(925)}
+        ${buildSkylinerUnit('hr-aoa', 'in')}
+      `;
+    case 'fw':
+      return `
+        ${buildWaterShimmerRipples(930)}
+        ${buildFriendshipBoatUnit(false, 'hr-fw', 'anim-resort-contemp')}
+      `;
+    case 'asm':
+    case 'asmu':
+    case 'assp':
+    case 'pph':
+    case 'swanres':
+      return `
+        <g class="anim-ripple" opacity="0.52">
+          <ellipse cx="540" cy="935" rx="74" ry="7" fill="#bae6fd" opacity="0.38" />
+          <ellipse cx="960" cy="952" rx="92" ry="8" fill="#fde68a" opacity="0.30" />
+          <ellipse cx="1390" cy="932" rx="68" ry="7" fill="#bae6fd" opacity="0.36" />
+        </g>
+        ${buildSavannaBirds('anim-birds-high', '#fde68a', 0.65)}
+      `;
+    case 'swan':
+      return `
+        ${buildWaterShimmerRipples(915)}
+        ${buildFriendshipBoatUnit(false, 'hr-swan', 'anim-resort-gf')}
+      `;
+    case 'dolphin':
+      return `
+        <g class="anim-ripple" opacity="0.55">
+          <ellipse cx="1095" cy="795" rx="74" ry="8" fill="#e0f2fe" opacity="0.46" />
+          <ellipse cx="960" cy="940" rx="94" ry="6" fill="#fde68a" opacity="0.30" />
+        </g>
+        ${buildFriendshipBoatUnit(false, 'hr-dolphin', 'anim-resort-gf')}
+      `;
+    case 'ftw':
+      return `
+        ${buildWaterShimmerRipples(935)}
+        ${buildSavannaBirds('anim-birds-high', '#fde68a', 0.60)}
+      `;
+    case 'aulani':
+      return `
+        <g class="anim-ripple" opacity="0.56">
+          <ellipse cx="785" cy="870" rx="54" ry="7" fill="#e0f2fe" opacity="0.46" />
+          <ellipse cx="1065" cy="875" rx="78" ry="8" fill="#e0f2fe" opacity="0.48" />
+          <ellipse cx="960" cy="968" rx="108" ry="7" fill="#fde68a" opacity="0.32" />
+        </g>
+        ${buildSavannaBirds('anim-birds-high', '#fde68a', 0.72)}
+      `;
+    case 'hhi':
+    case 'vero':
+      return `
+        ${buildWaterShimmerRipples(935)}
+        ${buildSavannaBirds('anim-birds-depth', '#fde68a', 0.74)}
       `;
     case 'por':
     default:

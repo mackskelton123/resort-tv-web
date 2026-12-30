@@ -3,15 +3,15 @@
  * Guardrails: Transparent native-res canvas (capped at 1280x720), pre-rendered sprite atlas,
  * bounded firefly count, ZERO per-frame gradients, ZERO layout reads in render().
  */
-import { getEl } from '../utils/dom.js?v=20261228v32';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v32';
+import { getEl } from '../utils/dom.js?v=20261228v33';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v33';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
   drawAtmosphericSkyWeather
-} from './sky-engine.js?v=20261228v32';
-import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v32';
-import { drawPixieBursts } from './pixie-burst.js?v=20261228v32';
+} from './sky-engine.js?v=20261228v33';
+import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v33';
+import { drawPixieBursts } from './pixie-burst.js?v=20261228v33';
 
 export function createRiversideFxRenderer() {
   const canvas = getEl('riversideFxCanvas');
