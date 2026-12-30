@@ -2,12 +2,15 @@
  * Live Clocks (Local + Orlando ET), Vacation Countdown, Disney Trip Milestones,
  * and Live Orlando Nighttime Spectacular Countdown
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v28';
-import { appState, getDefaultDateStr } from '../state.js?v=20261228v28';
-import { getEl, setText } from '../utils/dom.js?v=20261228v28';
-import { checkTopOfHourFinale } from './alerts.js?v=20261228v28';
-import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v28';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v28';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v29';
+import { appState, getDefaultDateStr } from '../state.js?v=20261228v29';
+import { getEl, setText } from '../utils/dom.js?v=20261228v29';
+import { checkTopOfHourFinale, checkShowtimeAlerts, showResortToast } from './alerts.js?v=20261228v29';
+import { checkWakeupAlarm } from './wakeup-call.js?v=20261228v29';
+import { checkNightlyWaterPageant } from '../fx/water-pageant.js?v=20261228v29';
+import { playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v29';
+import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v29';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v29';
 
 function formatShortDate(dateObj) {
   return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -128,10 +131,16 @@ export function updateClocks() {
   setText('terraceSideClock', orlTimeStr);
   updateTerraceNextShow(now);
   checkTopOfHourFinale();
+  checkWakeupAlarm(now);
   tickSleepTimer();
   if (now.getSeconds() === 0) {
     checkAutoMoodTransition();
     refreshResortSky(false);
+    checkShowtimeAlerts(now);
+    if (checkNightlyWaterPageant(now)) {
+      playPageantFanfare();
+      showResortToast('🌊 ELECTRICAL WATER PAGEANT', 'The nightly Electrical Water Pageant is gliding across Seven Seas Lagoon!', 7500);
+    }
   }
 
   const p = (appState.settings.vacDate || getDefaultDateStr()).split('-');

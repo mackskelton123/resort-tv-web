@@ -3,13 +3,15 @@
  * Guardrails: Transparent native-res canvas (capped at 1280x720), pre-rendered sprite atlas,
  * bounded firefly count, ZERO per-frame gradients, ZERO layout reads in render().
  */
-import { getEl } from '../utils/dom.js?v=20261228v28';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v28';
+import { getEl } from '../utils/dom.js?v=20261228v29';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v29';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
   drawAtmosphericSkyWeather
-} from './sky-engine.js?v=20261228v28';
+} from './sky-engine.js?v=20261228v29';
+import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v29';
+import { drawPixieBursts } from './pixie-burst.js?v=20261228v29';
 
 export function createRiversideFxRenderer() {
   const canvas = getEl('riversideFxCanvas');
@@ -57,11 +59,16 @@ export function createRiversideFxRenderer() {
 
     ctx.clearRect(0, 0, w, h);
 
-    // 1. Live Orlando 5-Phase Sky & Weather over Port Orleans Bayou (with river ripples when raining!)
+    // 1. Live 5-Phase Sky & Weather over Home Resort (with ripples when raining!)
     drawAtmosphericSkyWeather(ctx, w, h, t * 0.8, cur.phase, cur.weatherKind, atlas, skyState, {
       waterRipples: true,
       alphaScale: 0.92
     });
+
+    // Electrical Water Pageant on Seven Seas Lagoon / Bay Lake resorts (Polynesian, GF, Contemporary, Wilderness)
+    drawElectricalWaterPageant(ctx, w, h, t, atlas, 'riverside');
+    // Interactive tap-anywhere golden pixie dust bursts
+    drawPixieBursts(ctx, w, h, atlas, 'riverside');
 
     // 2. Glowing Bayou Fireflies (brightest at Dusk & Night Time, subtle during Dawn/Day)
     const flyVis = typeof cur.phase.fireflyAlpha === 'number' ? cur.phase.fireflyAlpha : 0.85;

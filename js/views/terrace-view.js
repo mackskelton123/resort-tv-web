@@ -2,15 +2,17 @@
  * TERRACE View — Virtual Terrace Ambient Fireworks, Data-Driven Nighttime Spectaculars,
  * Live Orlando Countdown & Cinema Fullscreen Mode
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v28';
-import { appState } from '../state.js?v=20261228v28';
-import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v28';
-import { pauseAllBackgroundAudio, syncActiveAudio, setMusicMood } from '../audio/audio-manager.js?v=20261228v28';
-import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v28';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v28';
-import { launchInteractiveFirework } from '../fx/fireworks.js?v=20261228v28';
-import { buildParkCharactersSVG } from '../scenes/characters.js?v=20261228v28';
-import { showResortToast } from '../ui/alerts.js?v=20261228v28';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v29';
+import { appState } from '../state.js?v=20261228v29';
+import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v29';
+import { pauseAllBackgroundAudio, syncActiveAudio, setMusicMood } from '../audio/audio-manager.js?v=20261228v29';
+import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v29';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v29';
+import { launchInteractiveFirework } from '../fx/fireworks.js?v=20261228v29';
+import { buildParkCharactersSVG } from '../scenes/characters.js?v=20261228v29';
+import { showResortToast } from '../ui/alerts.js?v=20261228v29';
+import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v29';
+import { playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v29';
 
 function renderTerraceShowList() {
   const list = getEl('terraceShowList');
@@ -130,6 +132,13 @@ export function initTerraceView() {
     setMusicMood('castle-dreams', false);
     triggerFireworksFinale(30000);
     showResortToast('🌌 WISHES SHOWTIME', 'Synced Castle Dreams Symphony + 30s Lagoon Fireworks Finale!', 6500);
+  });
+
+  getEl('terracePageantBtn')?.addEventListener('click', () => {
+    if (appState.terraceVideoActive) stopTerraceVideo(true);
+    triggerWaterPageant(42000);
+    playPageantFanfare();
+    showResortToast('🌊 ELECTRICAL WATER PAGEANT', 'Watch the illuminated barges glide across Seven Seas Lagoon!', 6000);
   });
 
   // Interactive Tap-to-Launch Fireworks anywhere in the Terrace Sky!

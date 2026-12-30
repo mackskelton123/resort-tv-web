@@ -76,7 +76,8 @@ function softGroundShadow(id, rx = 16) {
 function drawMickey(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
   return `
-    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
+    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group" data-char="mickey" style="pointer-events:auto;cursor:pointer;">
+      <rect x="-24" y="-66" width="48" height="72" fill="transparent" />
       ${softGroundShadow(id, 15)}
       <g class="anim-char-sway">
         <!-- Tail -->
@@ -118,7 +119,8 @@ function drawMickey(id, x, y, scale = 0.5, flip = false, backView = false) {
 function drawMinnie(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
   return `
-    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
+    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group" data-char="minnie" style="pointer-events:auto;cursor:pointer;">
+      <rect x="-24" y="-66" width="48" height="72" fill="transparent" />
       ${softGroundShadow(id, 15)}
       <g class="anim-char-sway-alt">
         <!-- Golden Shoes -->
@@ -162,7 +164,8 @@ function drawMinnie(id, x, y, scale = 0.5, flip = false, backView = false) {
 function drawDonald(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
   return `
-    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
+    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group" data-char="donald" style="pointer-events:auto;cursor:pointer;">
+      <rect x="-22" y="-60" width="44" height="66" fill="transparent" />
       ${softGroundShadow(id, 14)}
       <g class="anim-char-sway">
         <!-- Feet -->
@@ -199,7 +202,8 @@ function drawDonald(id, x, y, scale = 0.5, flip = false, backView = false) {
 function drawDaisy(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
   return `
-    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
+    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group" data-char="daisy" style="pointer-events:auto;cursor:pointer;">
+      <rect x="-22" y="-62" width="44" height="68" fill="transparent" />
       ${softGroundShadow(id, 14)}
       <g class="anim-char-sway-alt">
         <!-- Muted Rose Pumps -->
@@ -232,7 +236,8 @@ function drawDaisy(id, x, y, scale = 0.5, flip = false, backView = false) {
 function drawGoofy(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
   return `
-    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
+    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group" data-char="goofy" style="pointer-events:auto;cursor:pointer;">
+      <rect x="-26" y="-88" width="52" height="94" fill="transparent" />
       ${softGroundShadow(id, 17)}
       <g class="anim-char-sway">
         <!-- Oversized Muted Brown Shoes -->
@@ -270,7 +275,8 @@ function drawGoofy(id, x, y, scale = 0.5, flip = false, backView = false) {
 function drawPluto(id, x, y, scale = 0.5, flip = false, backView = false) {
   const sx = flip ? -scale : scale;
   return `
-    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group">
+    <g transform="translate(${x}, ${y}) scale(${sx}, ${scale})" class="park-char-group" data-char="pluto" style="pointer-events:auto;cursor:pointer;">
+      <rect x="-26" y="-40" width="54" height="46" fill="transparent" />
       ${softGroundShadow(id, 17)}
       <g>
         <!-- Wagging Tail -->

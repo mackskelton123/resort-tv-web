@@ -2,11 +2,12 @@
  * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
  * Riverside Audio Level & 2-Screen Multiview
  */
-import { PARKS } from '../config/parks.js?v=20261228v28';
-import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v28';
-import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v28';
-import { appState, saveSettings } from '../state.js?v=20261228v28';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v28';
+import { PARKS, TERRACE_SHOWS } from '../config/parks.js?v=20261228v29';
+import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v29';
+import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v29';
+import { DISNEY_TRIVIA } from '../config/trivia.js?v=20261228v29';
+import { appState, saveSettings } from '../state.js?v=20261228v29';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v29';
 import {
   mainStreetEngine,
   getMasterVolume,
@@ -17,20 +18,21 @@ import {
   setMusicMood,
   setSleepTimer,
   updateSleepTimerUI
-} from '../audio/audio-manager.js?v=20261228v28';
+} from '../audio/audio-manager.js?v=20261228v29';
 import {
   playHarpGlissando,
   playSteamWhistle,
   playFerryHorn,
   playTrolleyBell
-} from '../audio/sfx-engine.js?v=20261228v28';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v28';
-import { restartResortCycleTimer } from './resort-view.js?v=20261228v28';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v28';
-import { normalizeSkyOverride, getSeasonLabel, resolveActiveSeason } from '../fx/sky-engine.js?v=20261228v28';
-import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v28';
-import { replayMonorailSplash } from '../ui/splash.js?v=20261228v28';
-import { showResortToast } from '../ui/alerts.js?v=20261228v28';
+} from '../audio/sfx-engine.js?v=20261228v29';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v29';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v29';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v29';
+import { normalizeSkyOverride, getSeasonLabel, resolveActiveSeason } from '../fx/sky-engine.js?v=20261228v29';
+import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v29';
+import { replayMonorailSplash } from '../ui/splash.js?v=20261228v29';
+import { showResortToast, showShowtimeAlert } from '../ui/alerts.js?v=20261228v29';
+import { updateWakeupHeaderUI } from '../ui/wakeup-call.js?v=20261228v29';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },
@@ -380,4 +382,113 @@ export function initVipView() {
     });
   });
   updateSleepTimerUI();
+  updateWakeupHeaderUI();
+
+  // Preview Live 5-Minute Fireworks Showtime Alert
+  getEl('vipTestShowAlertBtn')?.addEventListener('click', () => {
+    showShowtimeAlert(TERRACE_SHOWS[0], 5);
+  });
+
+  // 🧠 Classic Disney Resort TV Trivia Game (TV Remote D-Pad Friendly!)
+  let triviaCat = 'all';
+  let triviaIdx = 0;
+  let triviaStreak = 0;
+  let triviaAnswered = false;
+  let triviaPool = [...DISNEY_TRIVIA];
+
+  const shuffleTriviaPool = () => {
+    const base = triviaCat === 'all' ? DISNEY_TRIVIA : DISNEY_TRIVIA.filter((q) => q.cat === triviaCat);
+    triviaPool = [...base].sort(() => Math.random() - 0.5);
+    triviaIdx = 0;
+  };
+
+  const updateTriviaStats = () => {
+    setText('triviaScoreVal', String(appState.settings.triviaScore || 0));
+    setText('triviaStreakVal', String(triviaStreak));
+    setText('triviaBestVal', String(appState.settings.triviaBestStreak || 0));
+  };
+
+  const renderTriviaQuestion = () => {
+    if (!triviaPool.length) shuffleTriviaPool();
+    const item = triviaPool[triviaIdx % triviaPool.length];
+    triviaAnswered = false;
+    setText('triviaQuestionText', item.q);
+    const factEl = getEl('triviaFactBox');
+    if (factEl) {
+      factEl.classList.add('hidden');
+      factEl.textContent = '';
+    }
+    const grid = getEl('triviaChoicesGrid');
+    if (!grid) return;
+    grid.innerHTML = item.choices
+      .map(
+        (ch, i) => `
+        <button type="button" data-choice="${i}" class="trivia-choice-btn tv-focusable text-left px-3.5 py-2.5 rounded-xl bg-white/8 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer">
+          <span class="inline-block w-5 text-[#F5C542] font-black">${String.fromCharCode(65 + i)}.</span> ${escapeHtml(ch)}
+        </button>
+      `
+      )
+      .join('');
+
+    grid.querySelectorAll('.trivia-choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (triviaAnswered) return;
+        triviaAnswered = true;
+        const picked = Number(btn.dataset.choice);
+        const correct = picked === item.answer;
+
+        grid.querySelectorAll('.trivia-choice-btn').forEach((b) => {
+          const ci = Number(b.dataset.choice);
+          if (ci === item.answer) {
+            b.className = 'trivia-choice-btn tv-focusable text-left px-3.5 py-2.5 rounded-xl bg-emerald-500/25 border-2 border-emerald-400 text-xs sm:text-sm font-extrabold text-emerald-100 cursor-pointer';
+          } else if (ci === picked) {
+            b.className = 'trivia-choice-btn tv-focusable text-left px-3.5 py-2.5 rounded-xl bg-rose-500/25 border-2 border-rose-400 text-xs sm:text-sm font-bold text-rose-100 cursor-pointer';
+          } else {
+            b.className = 'trivia-choice-btn tv-focusable text-left px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-blue-200/50 cursor-pointer';
+          }
+        });
+
+        if (correct) {
+          triviaStreak++;
+          const nextScore = (appState.settings.triviaScore || 0) + 1;
+          const nextBest = Math.max(appState.settings.triviaBestStreak || 0, triviaStreak);
+          saveSettings({ triviaScore: nextScore, triviaBestStreak: nextBest });
+          playHarpGlissando();
+        } else {
+          triviaStreak = 0;
+        }
+        updateTriviaStats();
+
+        if (factEl) {
+          factEl.textContent = `${correct ? '✨ Correct! ' : '💡 Good guess! '}${item.fact}`;
+          factEl.className = correct
+            ? 'px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs sm:text-sm font-semibold text-emerald-100'
+            : 'px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs sm:text-sm font-semibold text-amber-100';
+        }
+      });
+    });
+  };
+
+  document.querySelectorAll('.trivia-cat-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      triviaCat = btn.dataset.triviaCat || 'all';
+      document.querySelectorAll('.trivia-cat-btn').forEach((b) => {
+        const active = b.dataset.triviaCat === triviaCat;
+        b.className = active
+          ? 'trivia-cat-btn tv-focusable px-3 py-1 rounded-lg bg-[#F5C542] text-[#050d24] font-extrabold text-xs cursor-pointer'
+          : 'trivia-cat-btn tv-focusable px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-bold text-xs cursor-pointer';
+      });
+      shuffleTriviaPool();
+      renderTriviaQuestion();
+    });
+  });
+
+  getEl('triviaNextBtn')?.addEventListener('click', () => {
+    triviaIdx++;
+    renderTriviaQuestion();
+  });
+
+  shuffleTriviaPool();
+  updateTriviaStats();
+  renderTriviaQuestion();
 }

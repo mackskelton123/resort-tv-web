@@ -2,19 +2,21 @@
  * RESORT Home Screen View — 6 Cross-Fading Scenic Park Layers, Dynamic Sky Sync,
  * Authentic Resort TV Ticker & Auto-Cycle
  */
-import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v28';
-import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v28';
-import { getHomeResort } from '../config/resorts.js?v=20261228v28';
-import { appState, isRidePinned, saveSettings } from '../state.js?v=20261228v28';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v28';
-import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v28';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v28';
-import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v28';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v28';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v28';
-import { checkWaitAlerts, showResortToast } from '../ui/alerts.js?v=20261228v28';
-import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v28';
-import { playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v28';
+import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v29';
+import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v29';
+import { getHomeResort } from '../config/resorts.js?v=20261228v29';
+import { appState, isRidePinned, saveSettings } from '../state.js?v=20261228v29';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v29';
+import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v29';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v29';
+import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v29';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v29';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v29';
+import { checkWaitAlerts, showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v29';
+import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v29';
+import { playHarpGlissando, playPixieSparkle, playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v29';
+import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v29';
+import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v29';
 
 let resortCycleTimer = null;
 let tickerTimer = null;
@@ -244,11 +246,41 @@ export function initResortView() {
     triggerFireworksFinale(15000);
     showResortToast('🎆 FIREWORKS FINALE', 'Enjoy a 15-second Disney Resort Fireworks Finale!', 5500);
   });
+  getEl('resortPageantBtn')?.addEventListener('click', () => {
+    if (appState.resortParkIdx !== 0) showResortPark(0, true);
+    triggerWaterPageant(42000);
+    playPageantFanfare();
+    showResortToast('🌊 ELECTRICAL WATER PAGEANT', 'Illuminated barges are gliding across Seven Seas Lagoon!', 6000);
+  });
   getEl('resortGuideBtn')?.addEventListener('click', () => {
     const next = !Boolean(appState.settings.hotelGuideMode);
     saveSettings({ hotelGuideMode: next });
     applyHotelGuideMode();
   });
+
+  // Interactive Tap-Anywhere Golden Pixie Dust & Sensational Six Speech Bubbles!
+  getEl('view-resort')?.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, input, select, label, #resortHoursBlock, #resortWeatherCard, #resortHotelGuide, #resortTickerBar')) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      spawnPixieBurst('resort', (e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
+    }
+    const hits = document.elementsFromPoint ? document.elementsFromPoint(e.clientX, e.clientY) : [];
+    let charEl = null;
+    for (const h of hits) {
+      const c = h.closest?.('[data-char]');
+      if (c && c.closest('.park-scene-layer.active')) {
+        charEl = c;
+        break;
+      }
+    }
+    if (charEl) {
+      showCharacterBubble(charEl.getAttribute('data-char'), e.clientX, e.clientY);
+    } else {
+      playPixieSparkle();
+    }
+  });
+
   applyHotelGuideMode();
   startResortTicker();
 }

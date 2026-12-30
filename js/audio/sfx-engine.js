@@ -2,7 +2,7 @@
  * Ultra-Lightweight Web Audio Disney Resort UI Chimes & Distant Park Sound Easter Eggs
  * Zero audio file downloads, respects global mute & document.hidden automatically!
  */
-import { appState } from '../state.js?v=20261228v28';
+import { appState } from '../state.js?v=20261228v29';
 
 let sfxCtx = null;
 let easterEggTimer = null;
@@ -155,6 +155,59 @@ export function playTrolleyBell() {
       osc.start(now + offset);
       osc.stop(now + offset + 0.58);
     });
+  });
+}
+
+/** Delicate sparkling 3-note fairy pixie-dust chime (Tap-anywhere sparkles & character wave!) */
+export function playPixieSparkle() {
+  if (!canPlaySfx()) return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  [1046.5, 1318.5, 1567.98].forEach((freq, i) => {
+    const t0 = now + i * 0.042;
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.linearRampToValueAtTime(0.055, t0 + 0.01);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.36);
+    osc.connect(env);
+    env.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.38);
+  });
+}
+
+/** Playful nostalgic 1971 Electrical Water Pageant synth arpeggio fanfare! */
+export function playPageantFanfare() {
+  if (!canPlaySfx()) return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const melody = [
+    [523.25, 0.00], [659.25, 0.13], [783.99, 0.26], [1046.5, 0.39],
+    [987.77, 0.54], [783.99, 0.67], [880.00, 0.80], [659.25, 0.93],
+    [783.99, 1.08], [659.25, 1.21], [587.33, 1.34], [523.25, 1.50]
+  ];
+  melody.forEach(([freq, off]) => {
+    const t0 = now + off;
+    const osc = ctx.createOscillator();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(freq, t0);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.value = 1800;
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.linearRampToValueAtTime(0.042, t0 + 0.012);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+    osc.connect(flt);
+    flt.connect(env);
+    env.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.24);
   });
 }
 

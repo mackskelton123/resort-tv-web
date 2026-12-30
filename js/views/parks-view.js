@@ -2,8 +2,8 @@
  * PARKS 2.0 View — Live Wait Times, Wait-Time Trends, Lightning Lane Badges,
  * Pinned Favorites (★), Low-Wait Alert Thresholds (🔔) & Live Showtimes
  */
-import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v28';
-import { PARK_DINING } from '../config/dining.js?v=20261228v28';
+import { PARKS, PARK_THEMES } from '../config/parks.js?v=20261228v29';
+import { PARK_DINING } from '../config/dining.js?v=20261228v29';
 import {
   appState,
   isRidePinned,
@@ -12,13 +12,13 @@ import {
   toggleSavedSnack,
   getRideAlertThreshold,
   cycleRideAlertThreshold
-} from '../state.js?v=20261228v28';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v28';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v28';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v28';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v28';
-import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v28';
-import { playPinChime } from '../audio/sfx-engine.js?v=20261228v28';
+} from '../state.js?v=20261228v29';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v29';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v29';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v29';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v29';
+import { checkWaitAlerts } from '../ui/alerts.js?v=20261228v29';
+import { playPinChime } from '../audio/sfx-engine.js?v=20261228v29';
 
 export function renderParksTabBar() {
   const bar = getEl('parksTabBar');

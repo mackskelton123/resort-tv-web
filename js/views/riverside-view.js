@@ -3,13 +3,16 @@
  * the User Selects (Art, Animated 3D Transport, Regional Weather, Highlights, Nav Label & Music!)
  * Port Orleans – Riverside remains 100% untouched as the classic default.
  */
-import { appState, saveSettings } from '../state.js?v=20261228v28';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v28';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v28';
-import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v28';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v28';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v28';
-import { showResortToast } from '../ui/alerts.js?v=20261228v28';
+import { appState, saveSettings } from '../state.js?v=20261228v29';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v29';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v29';
+import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v29';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v29';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v29';
+import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v29';
+import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v29';
+import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v29';
+import { playPixieSparkle, playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v29';
 import {
   handlePorMp3File,
   clearPorMp3,
@@ -17,7 +20,7 @@ import {
   setRiversideVolume,
   updateRiversidePlayerUI,
   syncActiveAudio
-} from '../audio/audio-manager.js?v=20261228v28';
+} from '../audio/audio-manager.js?v=20261228v29';
 
 let mountedResortId = null;
 
@@ -47,6 +50,12 @@ export function renderHomeResortView(forceScene = false) {
 
   const quickSel = getEl('homeResortQuickSelect');
   if (quickSel) quickSel.value = resort.id;
+
+  const pageantBtn = getEl('homeResortPageantBtn');
+  if (pageantBtn) {
+    const lagoonResort = ['poly', 'gf', 'contemp', 'wl'].includes(resort.id);
+    pageantBtn.classList.toggle('hidden', !lagoonResort);
+  }
 
   // 3. Render Resort-Specific Highlights & Hours
   const hl = getEl('homeResortHighlightsList');
@@ -115,4 +124,33 @@ export function initRiversideView() {
   }
 
   getEl('porClearMp3Btn')?.addEventListener('click', clearPorMp3);
+
+  getEl('homeResortPageantBtn')?.addEventListener('click', () => {
+    triggerWaterPageant(42000);
+    playPageantFanfare();
+    showResortToast('🌊 ELECTRICAL WATER PAGEANT', 'The glowing floating barges are gliding across the lagoon!', 6000);
+  });
+
+  // Tap-Anywhere Pixie Dust & Sensational Six Speech Bubbles on Home Resort!
+  getEl('view-riverside')?.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, input, select, label, #riversideDropZone, .resort-info-card')) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      spawnPixieBurst('riverside', (e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
+    }
+    const hits = document.elementsFromPoint ? document.elementsFromPoint(e.clientX, e.clientY) : [];
+    let charEl = null;
+    for (const h of hits) {
+      const c = h.closest?.('[data-char]');
+      if (c && c.closest('#riversideSceneStage')) {
+        charEl = c;
+        break;
+      }
+    }
+    if (charEl) {
+      showCharacterBubble(charEl.getAttribute('data-char'), e.clientX, e.clientY);
+    } else {
+      playPixieSparkle();
+    }
+  });
 }

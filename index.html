@@ -20,9 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v28" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v28" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v28" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v29" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v29" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v29" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -124,6 +124,14 @@
         <span id="hdrWeatherLoc" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/25 text-blue-200">ORL</span>
       </button>
       <button
+        id="hdrWakeupPill"
+        type="button"
+        class="hidden tv-focusable items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-300/50 text-amber-200 text-[10px] font-extrabold uppercase tracking-wider cursor-pointer"
+        title="Morning Resort Wake-Up Call Armed — Click to Adjust in VIP"
+      >
+        ⏰ 7:00 AM
+      </button>
+      <button
         id="hdrSleepPill"
         type="button"
         class="hidden tv-focusable items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-500/25 border border-indigo-300/50 text-indigo-100 text-[10px] font-extrabold uppercase tracking-wider cursor-pointer"
@@ -213,6 +221,32 @@
     </div>
   </div>
 
+  <!-- Interactive 5-Minute Live Orlando Fireworks Showtime Alert Banner -->
+  <div id="showtimeAlertBanner" class="hidden fixed top-16 sm:top-[76px] left-1/2 -translate-x-1/2 z-50 max-w-2xl w-[94%] sm:w-auto pointer-events-auto">
+    <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-4 py-2.5 rounded-2xl bg-[#07122e] border-2 border-[#F5C542] shadow-[0_12px_36px_rgba(0,0,0,0.85)]">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F5C542] text-[#040a1d]">🎆 SHOWTIME</span>
+        <span id="showtimeAlertText" class="text-xs sm:text-sm font-extrabold text-white leading-snug">Happily Ever After — STARTS IN 5 MIN IN ORLANDO!</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="showtimeWatchBtn" type="button" class="tv-focusable px-3 py-1 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#050d24] font-black text-xs cursor-pointer whitespace-nowrap">
+          🎆 Watch on Terrace
+        </button>
+        <button id="showtimeDismissBtn" type="button" class="tv-focusable w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-bold text-xs cursor-pointer" aria-label="Dismiss Alert">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Sensational Six Character Speech Bubble -->
+  <div id="charSpeechBubble" class="hidden fixed z-50 max-w-[270px] pointer-events-none">
+    <div class="px-3.5 py-2.5 rounded-2xl bg-[#071433]/95 border-2 border-[#F5C542] shadow-[0_10px_28px_rgba(0,0,0,0.75)]">
+      <div id="charSpeechName" class="text-[10px] font-black uppercase tracking-wider text-[#F5C542]">🐭 Mickey Mouse</div>
+      <div id="charSpeechText" class="text-xs font-bold text-white leading-snug mt-0.5">“Oh boy! Have a swell day!”</div>
+    </div>
+  </div>
+
   <!-- Subtle Autoplay Unlock Pill (Shown ONLY if AudioContext is suspended & unmuted) -->
   <div id="audioUnlockBanner" class="hidden fixed top-14 sm:top-[68px] left-1/2 -translate-x-1/2 z-50 pointer-events-auto">
     <button
@@ -265,6 +299,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="resortPageantBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-300/55 text-[11px] sm:text-xs font-extrabold tracking-wider text-cyan-200 flex items-center gap-1 cursor-pointer" title="Launch the Electrical Water Pageant on Seven Seas Lagoon">
+              <span>🌊</span>
+              <span>PAGEANT</span>
+            </button>
             <button id="resortGuideBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-full bg-black/40 hover:bg-black/60 border border-white/25 text-[11px] sm:text-xs font-semibold tracking-wider text-white flex items-center gap-1 cursor-pointer" title="Toggle Classic Disney Hotel TV Split-Guide">
               <span>🖥️</span>
               <span>GUIDE</span>
@@ -400,6 +438,9 @@
             </h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button id="homeResortPageantBtn" type="button" class="hidden tv-focusable px-3 py-1 rounded-full bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-300/55 text-cyan-100 text-[11px] font-extrabold tracking-wider cursor-pointer" title="Launch Electrical Water Pageant on the Lagoon">
+              🌊 Pageant
+            </button>
             <div id="homeResortBadge" class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-300/45 text-amber-100 text-[11px] font-bold tracking-wider">
               🎺 Riverside Mill &amp; Magnolia Bend
             </div>
@@ -420,7 +461,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-6xl">
           <!-- Card 1: Live Weather -->
-          <div class="bg-[#120e26]/75 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
+          <div class="resort-info-card bg-[#120e26]/75 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 pb-3 border-b border-amber-200/15">
               <div>
                 <div id="porWeatherLocLabel" class="text-[11px] uppercase tracking-[0.16em] text-amber-300 font-bold">Live Weather • Lake Buena Vista, FL</div>
@@ -439,7 +480,7 @@
           </div>
 
           <!-- Card 2: Resort Highlights -->
-          <div class="bg-[#120e26]/75 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl space-y-2">
+          <div class="resort-info-card bg-[#120e26]/75 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl space-y-2">
             <div class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold pb-2 border-b border-amber-200/15">
               Resort Highlights &amp; Hours
             </div>
@@ -499,6 +540,9 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="terracePageantBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-300/50 text-cyan-100 font-extrabold text-xs sm:text-sm cursor-pointer" title="Launch Electrical Water Pageant on Seven Seas Lagoon">
+            🌊 Pageant
+          </button>
           <button id="terraceWishesBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-purple-500/25 hover:bg-purple-500/40 border border-purple-300/50 text-purple-100 font-extrabold text-xs sm:text-sm cursor-pointer" title="Sync Castle Dreams Symphony + 30s Fireworks Finale">
             🌌 Wishes Showtime
           </button>
@@ -916,6 +960,58 @@
             <button id="vipTestSfxBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-blue-100 font-bold text-xs cursor-pointer">
               🚂 Test Park Sound
             </button>
+            <button id="vipTestShowAlertBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#F5C542]/15 hover:bg-[#F5C542]/30 border border-[#F5C542]/45 text-[#F5C542] font-bold text-xs cursor-pointer">
+              🎆 Preview Show Alert
+            </button>
+          </div>
+        </div>
+
+        <!-- 🌅 Tabletop Disney Resort Morning Wake-Up Call -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-white/10">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="vipWakeupToggleBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-blue-100 font-bold text-xs cursor-pointer">
+              🌅 Wake-Up Call: OFF
+            </button>
+            <input id="vipWakeupTime" type="time" value="07:00" aria-label="Morning Wake-Up Time" class="tv-focusable px-2.5 py-1 rounded-xl bg-[#050e24] border border-white/20 text-white text-xs font-bold [color-scheme:dark]" />
+          </div>
+          <button id="vipTestWakeupBtn" type="button" class="tv-focusable px-3.5 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/55 text-amber-200 font-extrabold text-xs cursor-pointer">
+            ☀️ Test Morning Wake-Up Call
+          </button>
+        </div>
+      </div>
+
+      <!-- 🧠 Classic Hotel-Channel Disney Resort Trivia Game -->
+      <div class="relative z-10 bg-[#081633]/90 border border-sky-300/40 rounded-2xl p-4 sm:p-5 shrink-0 space-y-3 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-300">Hotel Channel Game Show</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">🧠 Disney Resort TV Trivia</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-2 px-3 py-1 rounded-xl bg-[#050e24] border border-white/15 text-xs font-bold">
+              <span class="text-emerald-300">Score: <strong id="triviaScoreVal">0</strong></span>
+              <span class="text-white/25">|</span>
+              <span class="text-[#F5C542]">Streak: <strong id="triviaStreakVal">0</strong></span>
+              <span class="text-white/25">|</span>
+              <span class="text-sky-200">Best: <strong id="triviaBestVal">0</strong></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 bg-[#050e24] border border-white/15 rounded-xl p-1">
+              <button type="button" data-trivia-cat="all" class="trivia-cat-btn tv-focusable px-3 py-1 rounded-lg bg-[#F5C542] text-[#050d24] font-extrabold text-xs cursor-pointer">✨ All</button>
+              <button type="button" data-trivia-cat="parks" class="trivia-cat-btn tv-focusable px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-bold text-xs cursor-pointer">🏰 Parks</button>
+              <button type="button" data-trivia-cat="resorts" class="trivia-cat-btn tv-focusable px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-bold text-xs cursor-pointer">🏨 Resorts</button>
+              <button type="button" data-trivia-cat="imagineering" class="trivia-cat-btn tv-focusable px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-bold text-xs cursor-pointer">💡 Secrets</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#050e24]/90 border border-white/15 rounded-2xl p-4 space-y-3">
+          <div id="triviaQuestionText" class="text-sm sm:text-base font-extrabold text-white leading-snug">Loading Disney trivia...</div>
+          <div id="triviaChoicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div id="triviaFactBox" class="hidden"></div>
+          <div class="flex justify-end">
+            <button id="triviaNextBtn" type="button" class="tv-focusable px-4 py-2 rounded-xl bg-[#F5C542] hover:bg-amber-300 text-[#050d24] font-extrabold text-xs sm:text-sm cursor-pointer">
+              Next Question →
+            </button>
           </div>
         </div>
       </div>
@@ -1149,6 +1245,19 @@
             </select>
           </div>
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="setWakeupEnabled" class="block text-sm font-semibold text-blue-100 mb-1">🌅 Morning Wake-Up Call</label>
+            <select id="setWakeupEnabled" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+              <option value="off">Off</option>
+              <option value="on">On (Voice + Sunrise + Morning Music)</option>
+            </select>
+          </div>
+          <div>
+            <label for="setWakeupTime" class="block text-sm font-semibold text-blue-100 mb-1">⏰ Wake-Up Time</label>
+            <input id="setWakeupTime" type="time" value="07:00" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium [color-scheme:dark]" />
+          </div>
+        </div>
         <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <button id="replayMonorailSettingsBtn" type="button" class="tv-focusable px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-[#F5C542]/45 text-[#F5C542] font-bold text-xs sm:text-sm cursor-pointer">
@@ -1258,10 +1367,34 @@
     </div>
   </div>
 
+  <!-- ====================================================================== -->
+  <!-- 7. GOOD MORNING DISNEY RESORT WAKE-UP CALL OVERLAY                     -->
+  <!-- ====================================================================== -->
+  <div id="wakeupOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-label="Disney Resort Morning Wake-Up Call">
+    <div class="bg-gradient-to-br from-[#1d194d] via-[#3d255e] to-[#0b183d] border-2 border-[#F5C542] rounded-3xl w-full max-w-lg p-6 sm:p-7 shadow-[0_20px_60px_rgba(0,0,0,0.85)] text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#F5C542]/20 border border-[#F5C542]/60 text-[#F5C542] text-xs font-black uppercase tracking-[0.2em]">
+        🌅 Disney Resort Wake-Up Call
+      </div>
+      <div>
+        <h3 id="wakeupGreetingTitle" class="font-serif-display text-2xl sm:text-4xl font-black text-white">Good Morning, Kenzie &amp; Nik!</h3>
+        <div id="wakeupResortSub" class="text-xs sm:text-sm font-bold text-amber-200/90 mt-1">Port Orleans – Riverside • Morning Wake-Up Call</div>
+      </div>
+      <div class="bg-[#07122e]/85 border border-white/15 rounded-2xl p-4 space-y-2 text-left text-xs sm:text-sm">
+        <div id="wakeupWeatherSummary" class="font-extrabold text-white">☀️ 74°F • Clear &amp; Sunny</div>
+        <div id="wakeupPackingTip" class="text-amber-200 font-semibold">✨ Gorgeous park weather ahead!</div>
+        <div id="wakeupHoursSummary" class="text-blue-100 font-bold pt-1 border-t border-white/10">🏰 Magic Kingdom Today: 8:00 AM - 10:00 PM</div>
+        <div id="wakeupCountdownLine" class="text-[#F5C542] font-extrabold"></div>
+      </div>
+      <button id="wakeupDismissBtn" type="button" class="tv-focusable w-full py-3 rounded-2xl bg-[#F5C542] hover:bg-amber-300 text-[#050d24] font-black text-sm sm:text-base tracking-wide cursor-pointer shadow-[0_0_24px_rgba(245,197,66,0.45)]">
+        ☀️ Start My Magical Day!
+      </button>
+    </div>
+  </div>
+
   <!-- Hidden HTML5 Audio Elements: Riverside MP3 (untouched) & Resort Mood MP3 -->
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v28"></script>
+  <script type="module" src="./js/main.js?v=20261228v29"></script>
 </body>
 </html>

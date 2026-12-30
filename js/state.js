@@ -48,6 +48,10 @@ export const DEFAULT_SETTINGS = {
   seasonOverride: 'auto', // 'auto' | 'winter' | 'halloween' | 'spring' | 'festive' | 'none'
   soundEffects: true,
   hotelGuideMode: false,
+  wakeupEnabled: false,
+  wakeupTime: '07:00',
+  triviaScore: 0,
+  triviaBestStreak: 0,
   showCharacters: true,
   channelMode: false,
   isMuted: false,

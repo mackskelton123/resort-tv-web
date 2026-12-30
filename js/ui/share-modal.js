@@ -1,9 +1,9 @@
 /**
  * Share & Install App Modal (PWA Install Prompt, Native Share Sheet, Copy Link & Scannable TV QR Code)
  */
-import { appState } from '../state.js?v=20261228v28';
-import { getEl, setText } from '../utils/dom.js?v=20261228v28';
-import { showResortToast } from './alerts.js?v=20261228v28';
+import { appState } from '../state.js?v=20261228v29';
+import { getEl, setText } from '../utils/dom.js?v=20261228v29';
+import { showResortToast } from './alerts.js?v=20261228v29';
 
 const SHARE_URL = 'https://mackskelton123.github.io/resort-tv-web/';
 let deferredInstallPrompt = null;
