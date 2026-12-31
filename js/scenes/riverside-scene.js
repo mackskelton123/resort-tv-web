@@ -5,13 +5,13 @@
  * - Every other Home Resort renders its own Nano Banana 3 HD twilight artwork + custom animated
  *   Disney transportation & ambient glow (Boats, 3D Monorails, Character Skyliner, Savanna Birds, Tiki Glow).
  */
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v38';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v38';
-import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v38';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v39';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v39';
+import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v39';
 import {
   buildSkylinerUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v38';
+} from './transport.js?v=20261228v39';
 
 function buildSassagoulaBoat3D(uid = 'por3d') {
   return `
@@ -131,11 +131,13 @@ function buildResortForegroundSVG(sceneType) {
       `;
     case 'wl':
       return `
-        <g class="anim-ripple" opacity="0.55">
-          <ellipse cx="685" cy="835" rx="64" ry="8" fill="#e0f2fe" opacity="0.45" />
-          <ellipse cx="1220" cy="940" rx="88" ry="5" fill="#fde68a" opacity="0.30" />
+        <g class="anim-ripple" opacity="0.56">
+          <ellipse cx="725" cy="790" rx="52" ry="7" fill="#e0f2fe" opacity="0.48" />
+          <ellipse cx="990" cy="768" rx="48" ry="6" fill="#e0f2fe" opacity="0.44" />
+          <ellipse cx="640" cy="910" rx="92" ry="8" fill="#bae6fd" opacity="0.34" />
+          <ellipse cx="1645" cy="775" rx="42" ry="6" fill="#fef3c7" opacity="0.42" />
         </g>
-        ${buildFriendshipBoatUnit(false, 'hr-wl', 'anim-resort-wl')}
+        ${buildSavannaBirds('anim-birds-high', '#fde68a', 0.68)}
       `;
     case 'akl':
       return `
@@ -151,7 +153,7 @@ function buildResortForegroundSVG(sceneType) {
     case 'riv':
       return `
         ${buildWaterShimmerRipples(920)}
-        ${buildSavannaBirds('anim-birds-high', '#fde68a', 0.65)}
+        ${buildSkylinerUnit('hr-riv', 'resort-sky')}
       `;
     case 'dlh':
       return `
@@ -271,8 +273,8 @@ function buildResortForegroundSVG(sceneType) {
       return `
         <!-- Subtle Shimmering Splash Ripples Beneath Painted Riverside Mill Water Wheel -->
         <g class="anim-ripple" opacity="0.55">
-          <ellipse cx="705" cy="842" rx="44" ry="5" fill="#e0f2fe" opacity="0.45" />
-          <ellipse cx="708" cy="850" rx="60" ry="4" fill="#fde68a" opacity="0.28" />
+          <ellipse cx="605" cy="744" rx="44" ry="5" fill="#e0f2fe" opacity="0.48" />
+          <ellipse cx="608" cy="754" rx="62" ry="4" fill="#fde68a" opacity="0.30" />
         </g>
         <!-- Sensational Six Enjoying Riverside Mill Pier & Magnolia Bend Mansion Gardens -->
         ${buildParkCharactersSVG('riverside')}

@@ -392,16 +392,16 @@ export function buildParkCharactersSVG(sceneKey) {
   }
 
   if (sceneKey === 'riverside') {
-    // Port Orleans - Riverside: Goofy & Pluto squarely on wooden pier planks (y=896), Mickey & Minnie + Donald & Daisy squarely on Magnolia Bend paved brick garden path (y=853 / y=846)
+    // Port Orleans - Riverside: Goofy & Pluto squarely on wooden mill pier planks (y=754), Donald & Daisy + Mickey & Minnie squarely on Oak Manor brick garden walkway (y=734 / y=774)
     return `
       <g class="sensational-six-layer" opacity="0.90">
         ${buildCharacterDefs(id)}
-        ${drawGoofy(id, 518, 896, 0.48, false)}
-        ${drawPluto(id, 544, 897, 0.44, false)}
-        ${drawMickey(id, 1348, 853, 0.45, false)}
-        ${drawMinnie(id, 1368, 853, 0.44, false)}
-        ${drawDonald(id, 1226, 846, 0.43, false)}
-        ${drawDaisy(id, 1246, 846, 0.42, true)}
+        ${drawGoofy(id, 462, 754, 0.36, false)}
+        ${drawPluto(id, 488, 755, 0.34, false)}
+        ${drawDonald(id, 1256, 734, 0.33, false)}
+        ${drawDaisy(id, 1274, 734, 0.32, true)}
+        ${drawMickey(id, 1425, 774, 0.36, false)}
+        ${drawMinnie(id, 1445, 774, 0.35, false)}
       </g>
     `;
   }

@@ -6,14 +6,14 @@
  *   3. Starts Sunny Florida Morning Lyria soundtrack
  *   4. Displays cozy Good Morning Resort Card (Live Weather, Packing Tip, Park Hours & Countdown)
  */
-import { PARKS } from '../config/parks.js?v=20261228v38';
-import { getHomeResort } from '../config/resorts.js?v=20261228v38';
-import { appState, saveSettings, getDefaultDateStr } from '../state.js?v=20261228v38';
-import { getEl, setText } from '../utils/dom.js?v=20261228v38';
-import { weatherCache, getParkPackingTip } from '../services/weather.js?v=20261228v38';
-import { setMusicMood, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v38';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v38';
-import { playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v38';
+import { PARKS } from '../config/parks.js?v=20261228v39';
+import { getHomeResort } from '../config/resorts.js?v=20261228v39';
+import { appState, saveSettings, getDefaultDateStr } from '../state.js?v=20261228v39';
+import { getEl, setText } from '../utils/dom.js?v=20261228v39';
+import { weatherCache, getParkPackingTip } from '../services/weather.js?v=20261228v39';
+import { setMusicMood, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v39';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v39';
+import { playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v39';
 
 const WAKEUP_AUDIO_URL = './assets/audio/wakeup-call.mp3?v=20261228v29';
 

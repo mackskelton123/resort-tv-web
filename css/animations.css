@@ -118,28 +118,28 @@
 /* 7) HOME RESORT DEDICATED BOAT PATHS — Pixel-Calibrated Open-Water Routes & True Architectural Proportions */
 /* Every single resort has its own verified open-water lane clear of ALL docks, boardwalks, shorelines, rocks & trees! */
 
-/* POLYNESIAN — Leg 1: Steady true-proportion cruise across open lagoon, curves cleanly into channel BEFORE right palm/torches; Leg 2: Appears in open distant lagoon left of palms & sails bow-first toward Cinderella Castle! */
+/* POLYNESIAN — Leg 1: Steady true-proportion cruise across wide open Seven Seas Lagoon past Bora Bora Bungalows off right edge; Leg 2: Returns in distant open lagoon angled bow-first straight toward Cinderella Castle! */
 @keyframes resortPolyPath {
-  0%   { transform: translate3d(560px, 970px, 0) scale(0.94, 0.94); opacity: 0; }
-  10%  { transform: translate3d(720px, 962px, 0) scale(0.94, 0.94); opacity: 0.96; }
-  28%  { transform: translate3d(1080px, 934px, 0) scale(0.92, 0.92); opacity: 1; }
-  44%  { transform: translate3d(1410px, 862px, 0) scale(0.88, 0.88); opacity: 1; }
-  54%  { transform: translate3d(1590px, 782px, 0) scale(0.82, 0.82); opacity: 0.92; }
-  61%  { transform: translate3d(1665px, 756px, 0) scale(0.78, 0.78); opacity: 0; }
-  67%  { transform: translate3d(1705px, 558px, 0) rotate(8deg) scale(-0.34, 0.34); opacity: 0; }
-  72%  { transform: translate3d(1668px, 542px, 0) rotate(8deg) scale(-0.32, 0.32); opacity: 0.95; }
-  82%  { transform: translate3d(1595px, 512px, 0) rotate(7deg) scale(-0.26, 0.26); opacity: 0.94; }
-  92%  { transform: translate3d(1515px, 484px, 0) rotate(5deg) scale(-0.18, 0.18); opacity: 0.78; }
-  100% { transform: translate3d(1468px, 468px, 0) rotate(4deg) scale(-0.13, 0.13); opacity: 0; }
+  0%   { transform: translate3d(480px, 976px, 0) scale(0.90, 0.90); opacity: 0; }
+  10%  { transform: translate3d(680px, 970px, 0) scale(0.90, 0.90); opacity: 0.96; }
+  30%  { transform: translate3d(1140px, 956px, 0) scale(0.88, 0.88); opacity: 1; }
+  48%  { transform: translate3d(1640px, 916px, 0) scale(0.86, 0.86); opacity: 1; }
+  59%  { transform: translate3d(2020px, 882px, 0) scale(0.84, 0.84); opacity: 0.90; }
+  62%  { transform: translate3d(2120px, 874px, 0) scale(0.84, 0.84); opacity: 0; }
+  68%  { transform: translate3d(1940px, 550px, 0) rotate(7deg) scale(-0.36, 0.36); opacity: 0; }
+  73%  { transform: translate3d(1840px, 532px, 0) rotate(7deg) scale(-0.33, 0.33); opacity: 0.95; }
+  84%  { transform: translate3d(1660px, 498px, 0) rotate(6deg) scale(-0.24, 0.24); opacity: 0.94; }
+  94%  { transform: translate3d(1520px, 470px, 0) rotate(5deg) scale(-0.16, 0.16); opacity: 0.72; }
+  100% { transform: translate3d(1468px, 460px, 0) rotate(4deg) scale(-0.12, 0.12); opacity: 0; }
 }
 
-/* PORT ORLEANS FRENCH QUARTER — Centered in Sassagoula canal, matched to moored boats */
+/* PORT ORLEANS FRENCH QUARTER — Glides smoothly along open foreground Sassagoula Riverfront canal below railing & right of bridge */
 @keyframes resortPofqPath {
-  0%   { transform: translate3d(1230px, 845px, 0) scale(0.56); opacity: 0; }
-  14%  { transform: translate3d(1140px, 882px, 0) scale(0.66); opacity: 0.95; }
-  50%  { transform: translate3d(930px, 958px, 0) scale(0.80); opacity: 1; }
-  84%  { transform: translate3d(740px, 1025px, 0) scale(0.90); opacity: 0.92; }
-  100% { transform: translate3d(650px, 1055px, 0) scale(0.94); opacity: 0; }
+  0%   { transform: translate3d(1880px, 1020px, 0) scale(0.66); opacity: 0; }
+  14%  { transform: translate3d(1680px, 1018px, 0) scale(0.70); opacity: 0.96; }
+  52%  { transform: translate3d(1220px, 1010px, 0) scale(0.74); opacity: 1; }
+  86%  { transform: translate3d(780px, 1002px, 0) scale(0.70); opacity: 0.92; }
+  100% { transform: translate3d(580px, 996px, 0) scale(0.66); opacity: 0; }
 }
 
 /* GRAND FLORIDIAN — Starts strictly clear of left rocky shore (x>=540), true Seven Seas proportion */
@@ -214,12 +214,12 @@
   100% { transform: translate3d(2020px, 1006px, 0) scale(1.04); opacity: 0; }
 }
 
-/* FORT WILDERNESS — Starts strictly right of wooden boat dock (x>=1080), matched to canoes & Bay Lake */
+/* FORT WILDERNESS — Cruises cleanly across wide open Bay Lake past Clementine's Beach campfire, clear of covered dock */
 @keyframes resortFwPath {
-  0%   { transform: translate3d(1080px, 958px, 0) scale(0.78); opacity: 0; }
-  16%  { transform: translate3d(1200px, 966px, 0) scale(0.84); opacity: 0.96; }
-  55%  { transform: translate3d(1520px, 984px, 0) scale(0.92); opacity: 1; }
-  86%  { transform: translate3d(1820px, 998px, 0) scale(0.98); opacity: 0.94; }
+  0%   { transform: translate3d(900px, 948px, 0) scale(0.76); opacity: 0; }
+  15%  { transform: translate3d(1060px, 956px, 0) scale(0.82); opacity: 0.96; }
+  54%  { transform: translate3d(1460px, 978px, 0) scale(0.90); opacity: 1; }
+  86%  { transform: translate3d(1800px, 996px, 0) scale(0.98); opacity: 0.94; }
   100% { transform: translate3d(2020px, 1006px, 0) scale(1.02); opacity: 0; }
 }
 
@@ -250,15 +250,15 @@
   100% { transform: translate3d(1250px, 874px, 0) scale(0.82); opacity: 0; }
 }
 
-/* 8) PORT ORLEANS – RIVERSIDE — Winding Sassagoula River Cruise Approach (true scale vs riverbanks & pier!) */
+/* 8) PORT ORLEANS – RIVERSIDE — Winding Sassagoula River Cruise Approach (dead-center under footbridge down open river channel!) */
 @keyframes sassagoulaRiverApproach {
-  0%   { transform: translate3d(980px, 806px, 0) scale(0.26) rotate(0deg); opacity: 0; }
-  12%  { transform: translate3d(974px, 824px, 0) scale(0.38) rotate(-1.5deg); opacity: 0.90; }
-  32%  { transform: translate3d(966px, 854px, 0) scale(0.58) rotate(-1deg); opacity: 0.98; }
-  54%  { transform: translate3d(988px, 898px, 0) scale(0.86) rotate(2deg); opacity: 1; }
-  74%  { transform: translate3d(1048px, 954px, 0) scale(1.12) rotate(3deg); opacity: 1; }
-  90%  { transform: translate3d(1138px, 1012px, 0) scale(1.30) rotate(2.5deg); opacity: 0.95; }
-  100% { transform: translate3d(1228px, 1068px, 0) scale(1.42) rotate(2deg); opacity: 0; }
+  0%   { transform: translate3d(1015px, 720px, 0) scale(0.24) rotate(0deg); opacity: 0; }
+  14%  { transform: translate3d(998px, 760px, 0) scale(0.36) rotate(-1.5deg); opacity: 0.92; }
+  36%  { transform: translate3d(974px, 825px, 0) scale(0.56) rotate(-1.2deg); opacity: 0.98; }
+  58%  { transform: translate3d(946px, 900px, 0) scale(0.78) rotate(-0.8deg); opacity: 1; }
+  78%  { transform: translate3d(924px, 976px, 0) scale(0.96) rotate(-0.5deg); opacity: 1; }
+  92%  { transform: translate3d(910px, 1030px, 0) scale(1.06) rotate(0deg); opacity: 0.92; }
+  100% { transform: translate3d(902px, 1068px, 0) scale(1.12) rotate(0deg); opacity: 0; }
 }
 
 /* ANIMAL KINGDOM — 3D Swooping Savanna Bird Flocks (two altitudes/arcs) */

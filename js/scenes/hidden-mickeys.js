@@ -3,7 +3,7 @@
  * All 6 Theme Parks & All 10 Disney Home Resorts!
  * Zero CSS drop-shadow filters — pure lightweight SVG circles that softly glow gold once found!
  */
-import { isMickeyFound } from '../state.js?v=20261228v38';
+import { isMickeyFound } from '../state.js?v=20261228v39';
 
 export const HIDDEN_MICKEYS = [
   // 6 Theme Parks
