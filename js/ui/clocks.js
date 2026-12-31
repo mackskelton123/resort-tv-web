@@ -2,15 +2,15 @@
  * Live Clocks (Local + Orlando ET), Vacation Countdown, Disney Trip Milestones,
  * and Live Orlando Nighttime Spectacular Countdown
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v37';
-import { appState, getDefaultDateStr } from '../state.js?v=20261228v37';
-import { getEl, setText } from '../utils/dom.js?v=20261228v37';
-import { checkTopOfHourFinale, checkShowtimeAlerts, showResortToast } from './alerts.js?v=20261228v37';
-import { checkWakeupAlarm } from './wakeup-call.js?v=20261228v37';
-import { checkNightlyWaterPageant } from '../fx/water-pageant.js?v=20261228v37';
-import { playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v37';
-import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v37';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v37';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v38';
+import { appState, getDefaultDateStr } from '../state.js?v=20261228v38';
+import { getEl, setText } from '../utils/dom.js?v=20261228v38';
+import { checkTopOfHourFinale, checkShowtimeAlerts, showResortToast } from './alerts.js?v=20261228v38';
+import { checkWakeupAlarm } from './wakeup-call.js?v=20261228v38';
+import { checkNightlyWaterPageant } from '../fx/water-pageant.js?v=20261228v38';
+import { playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v38';
+import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v38';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v38';
 
 function formatShortDate(dateObj) {
   return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });

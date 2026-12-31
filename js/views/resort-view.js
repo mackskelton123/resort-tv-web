@@ -2,22 +2,22 @@
  * RESORT Home Screen View — 6 Cross-Fading Scenic Park Layers, Dynamic Sky Sync,
  * Authentic Resort TV Ticker & Auto-Cycle
  */
-import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v37';
-import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v37';
-import { getHomeResort } from '../config/resorts.js?v=20261228v37';
-import { appState, isRidePinned, saveSettings, markMickeyFound } from '../state.js?v=20261228v37';
-import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v37';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v37';
-import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v37';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v37';
-import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v37';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v37';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v37';
-import { checkWaitAlerts, showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v37';
-import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v37';
-import { playHarpGlissando, playPixieSparkle, playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v37';
-import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v37';
-import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v37';
+import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v38';
+import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v38';
+import { getHomeResort } from '../config/resorts.js?v=20261228v38';
+import { appState, isRidePinned, saveSettings, markMickeyFound } from '../state.js?v=20261228v38';
+import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v38';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v38';
+import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v38';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v38';
+import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v38';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v38';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v38';
+import { checkWaitAlerts, showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v38';
+import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v38';
+import { playHarpGlissando, playPixieSparkle, playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v38';
+import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v38';
+import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v38';
 
 let resortCycleTimer = null;
 let tickerTimer = null;

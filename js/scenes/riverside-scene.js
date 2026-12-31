@@ -5,13 +5,13 @@
  * - Every other Home Resort renders its own Nano Banana 3 HD twilight artwork + custom animated
  *   Disney transportation & ambient glow (Boats, 3D Monorails, Character Skyliner, Savanna Birds, Tiki Glow).
  */
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v37';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v37';
-import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v37';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v38';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v38';
+import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v38';
 import {
   buildSkylinerUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v37';
+} from './transport.js?v=20261228v38';
 
 function buildSassagoulaBoat3D(uid = 'por3d') {
   return `
@@ -150,8 +150,8 @@ function buildResortForegroundSVG(sceneType) {
       `;
     case 'riv':
       return `
-        ${buildWaterShimmerRipples(932)}
-        ${buildSkylinerUnit('hr-riv', 'resort-sky')}
+        ${buildWaterShimmerRipples(920)}
+        ${buildSavannaBirds('anim-birds-high', '#fde68a', 0.65)}
       `;
     case 'dlh':
       return `
@@ -174,8 +174,8 @@ function buildResortForegroundSVG(sceneType) {
       `;
     case 'cbr':
       return `
-        ${buildWaterShimmerRipples(925)}
-        ${buildSkylinerUnit('hr-cbr', 'resort-sky')}
+        ${buildWaterShimmerRipples(930)}
+        ${buildSavannaBirds('anim-birds-high', '#fde68a', 0.68)}
       `;
     case 'csr':
       return `
@@ -208,8 +208,12 @@ function buildResortForegroundSVG(sceneType) {
       `;
     case 'aoa':
       return `
-        ${buildWaterShimmerRipples(925)}
-        ${buildSkylinerUnit('hr-aoa', 'resort-sky')}
+        <g class="anim-ripple" opacity="0.54">
+          <ellipse cx="620" cy="895" rx="78" ry="8" fill="#bae6fd" opacity="0.42" />
+          <ellipse cx="960" cy="945" rx="108" ry="9" fill="#fde68a" opacity="0.32" />
+          <ellipse cx="1340" cy="905" rx="74" ry="8" fill="#bae6fd" opacity="0.40" />
+        </g>
+        ${buildSavannaBirds('anim-birds-high', '#fde68a', 0.65)}
       `;
     case 'fw':
       return `

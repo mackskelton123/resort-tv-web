@@ -2,17 +2,17 @@
  * TERRACE View — Virtual Terrace Ambient Fireworks, Data-Driven Nighttime Spectaculars,
  * Live Orlando Countdown & Cinema Fullscreen Mode
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v37';
-import { appState } from '../state.js?v=20261228v37';
-import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v37';
-import { pauseAllBackgroundAudio, syncActiveAudio, setMusicMood } from '../audio/audio-manager.js?v=20261228v37';
-import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v37';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v37';
-import { launchInteractiveFirework, startCustomTerraceShow } from '../fx/fireworks.js?v=20261228v37';
-import { buildParkCharactersSVG } from '../scenes/characters.js?v=20261228v37';
-import { showResortToast } from '../ui/alerts.js?v=20261228v37';
-import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v37';
-import { playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v37';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v38';
+import { appState } from '../state.js?v=20261228v38';
+import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v38';
+import { pauseAllBackgroundAudio, syncActiveAudio, setMusicMood } from '../audio/audio-manager.js?v=20261228v38';
+import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v38';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v38';
+import { launchInteractiveFirework, startCustomTerraceShow } from '../fx/fireworks.js?v=20261228v38';
+import { buildParkCharactersSVG } from '../scenes/characters.js?v=20261228v38';
+import { showResortToast } from '../ui/alerts.js?v=20261228v38';
+import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v38';
+import { playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v38';
 
 function renderTerraceShowList() {
   const list = getEl('terraceShowList');
