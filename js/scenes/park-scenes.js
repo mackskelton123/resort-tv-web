@@ -9,9 +9,9 @@ import {
   buildFerryUnit,
   buildMarkTwainUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v40';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v40';
-import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v40';
+} from './transport.js?v=20261228v41';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v41';
+import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v41';
 
 const SCENE_ASSETS = {
   mk: { img: './assets/scenes/mk.jpg', alt: 'Magic Kingdom Twilight Vista' },
@@ -193,7 +193,7 @@ function buildTransportOverlaySVG(key) {
     `;
   }
 
-  // DCA — Red Car Trolley on Pixar Pier boardwalk + Sensational Six + Paradise Bay launch
+  // DCA â€” Red Car Trolley on Pixar Pier boardwalk + Sensational Six + Paradise Bay launch
   return `
     <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" class="scene-transport-svg" opacity="0.96">
       ${buildHiddenMickeySVG('dca')}

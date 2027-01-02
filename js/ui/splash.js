@@ -1,12 +1,12 @@
 /**
  * Realistic Mark VI Monorail Startup Splash Reveal + Neural Male Voice Announcement
  * Plays "./assets/audio/monorail-welcome.wav" (3-tone WDW chime + male announcer:
- * "Please stand clear of the doors. Por favor, manténganse alejado de las puertas.")
+ * "Please stand clear of the doors. Por favor, mantÃ©nganse alejado de las puertas.")
  * Also supports optional "./monorail-welcome.mp3" override at repo root, and replay on demand!
  */
-import { appState } from '../state.js?v=20261228v40';
-import { getEl } from '../utils/dom.js?v=20261228v40';
-import { syncActiveAudio, playMonorailAnnouncement } from '../audio/audio-manager.js?v=20261228v40';
+import { appState } from '../state.js?v=20261228v41';
+import { getEl } from '../utils/dom.js?v=20261228v41';
+import { syncActiveAudio, playMonorailAnnouncement } from '../audio/audio-manager.js?v=20261228v41';
 
 function createSplashMarkup() {
   const div = document.createElement('div');
@@ -58,7 +58,7 @@ function createSplashMarkup() {
 
     <div class="monorail-floor-sill">
       <div class="monorail-caution-strip">
-        <span class="monorail-caution-label">Watch Your Step • Cuidado Al Bajar</span>
+        <span class="monorail-caution-label">Watch Your Step â€¢ Cuidado Al Bajar</span>
       </div>
     </div>
 
@@ -69,13 +69,13 @@ function createSplashMarkup() {
       <span class="monorail-rivet br"></span>
       <div class="flex items-center justify-center gap-2 mb-1.5">
         <span class="monorail-status-light"></span>
-        <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.24em] text-[#F5C542]">Monorail Resort Line • Mark VI</span>
+        <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.24em] text-[#F5C542]">Monorail Resort Line â€¢ Mark VI</span>
       </div>
       <div class="text-sm sm:text-lg font-extrabold text-white tracking-wide">
         Please stand clear of the doors.
       </div>
       <div class="text-[11px] sm:text-xs font-medium text-blue-200/85 italic mt-0.5">
-        Por favor, manténganse alejado de las puertas.
+        Por favor, mantÃ©nganse alejado de las puertas.
       </div>
     </div>
   `;

@@ -2,11 +2,11 @@
  * Pinned Ride "Low Wait Alert" Toast, Top-of-the-Hour Automatic Fireworks Finale,
  * Interactive 5-Minute Live Orlando Fireworks Showtime Alert & Character Speech Bubbles
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v40';
-import { appState, isRidePinned, getRideAlertThreshold } from '../state.js?v=20261228v40';
-import { getEl, setText } from '../utils/dom.js?v=20261228v40';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v40';
-import { playHarpGlissando, playPixieSparkle } from '../audio/sfx-engine.js?v=20261228v40';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v41';
+import { appState, isRidePinned, getRideAlertThreshold } from '../state.js?v=20261228v41';
+import { getEl, setText } from '../utils/dom.js?v=20261228v41';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v41';
+import { playHarpGlissando, playPixieSparkle } from '../audio/sfx-engine.js?v=20261228v41';
 
 const lastAlertSent = new Map();
 const showtimeAlertsSent = new Set();
@@ -21,54 +21,54 @@ let alertPlayTerraceFn = null;
 const CHARACTER_SPEECH = {
   mickey: {
     name: 'Mickey Mouse',
-    icon: '🐭',
+    icon: 'ðŸ­',
     lines: [
       'Oh boy! Have a swell, magical day at the parks!',
-      'Ha-ha! Welcome home, pals—see ya real soon!',
-      'Gosh, isn’t the view of the castle simply swell?'
+      'Ha-ha! Welcome home, palsâ€”see ya real soon!',
+      'Gosh, isnâ€™t the view of the castle simply swell?'
     ]
   },
   minnie: {
     name: 'Minnie Mouse',
-    icon: '🎀',
+    icon: 'ðŸŽ€',
     lines: [
       'Yoo-hoo! Everything looks simply enchanting tonight!',
-      'Oh my! Don’t forget to grab a sweet treat along Main Street!',
-      'How lovely to see you—have the most magical day!'
+      'Oh my! Donâ€™t forget to grab a sweet treat along Main Street!',
+      'How lovely to see youâ€”have the most magical day!'
     ]
   },
   donald: {
     name: 'Donald Duck',
-    icon: '🦆',
+    icon: 'ðŸ¦†',
     lines: [
       'Aw phooey! Who finished all the DOLE Whip?!',
-      'Oh boy, oh boy! I’m #1 around here—quack!',
+      'Oh boy, oh boy! Iâ€™m #1 around hereâ€”quack!',
       'Wake me up when the fireworks start!'
     ]
   },
   daisy: {
     name: 'Daisy Duck',
-    icon: '💜',
+    icon: 'ðŸ’œ',
     lines: [
-      'Fabulous view tonight, darling—simply divine!',
+      'Fabulous view tonight, darlingâ€”simply divine!',
       'Make sure you take a sunset cruise across the lagoon!',
       'Ooh, I just love watching the nighttime spectaculars!'
     ]
   },
   goofy: {
     name: 'Goofy',
-    icon: '🐾',
+    icon: 'ðŸ¾',
     lines: [
-      'Gawrsh! Let’s ride Space Mountain next—a-hyuck!',
+      'Gawrsh! Letâ€™s ride Space Mountain nextâ€”a-hyuck!',
       'Hyuck! Nothing beats a cozy evening at the resort!',
-      'Gawrsh, watch out for those Mickey beignets—they’re delicious!'
+      'Gawrsh, watch out for those Mickey beignetsâ€”theyâ€™re delicious!'
     ]
   },
   pluto: {
     name: 'Pluto',
-    icon: '🐶',
+    icon: 'ðŸ¶',
     lines: [
-      'Woof! Woof! 🐾 *happy tail wags*',
+      'Woof! Woof! ðŸ¾ *happy tail wags*',
       'Arf! *sniffing out a fresh Mickey pretzel*',
       'Woof! *excitedly spots the monorail gliding by*'
     ]
@@ -99,7 +99,7 @@ export function showCharacterBubble(charId, clientX, clientY) {
     return;
   }
   setText('charSpeechName', `${info.icon} ${info.name}`);
-  setText('charSpeechText', `“${line}”`);
+  setText('charSpeechText', `â€œ${line}â€`);
   el.classList.remove('hidden');
 
   const pad = 16;
@@ -121,7 +121,7 @@ export function showShowtimeAlert(show, minsAway = 5) {
   const banner = getEl('showtimeAlertBanner');
   if (!banner) return;
   const timing = minsAway <= 0 ? 'STARTING NOW IN ORLANDO!' : `STARTS IN ${minsAway} MIN IN ORLANDO!`;
-  setText('showtimeAlertText', `${show.title} — ${timing}`);
+  setText('showtimeAlertText', `${show.title} â€” ${timing}`);
   banner.classList.remove('hidden');
   playHarpGlissando();
 
@@ -205,8 +205,8 @@ export function checkWaitAlerts(park, rides) {
 
     lastAlertSent.set(key, now);
     showResortToast(
-      '🔔 LOW WAIT ALERT',
-      `${ride.name} (${park.short}) is down to ${ride.wait} min! (Goal ≤ ${threshold}m)`,
+      'ðŸ”” LOW WAIT ALERT',
+      `${ride.name} (${park.short}) is down to ${ride.wait} min! (Goal â‰¤ ${threshold}m)`,
       9500
     );
     break;
@@ -221,5 +221,5 @@ export function checkTopOfHourFinale() {
   lastFinaleHourKey = key;
 
   triggerFireworksFinale(15000);
-  showResortToast('🎆 TOP-OF-THE-HOUR FINALE', 'Celebrate with a 15-second Disney Resort Fireworks Finale!', 7000);
+  showResortToast('ðŸŽ† TOP-OF-THE-HOUR FINALE', 'Celebrate with a 15-second Disney Resort Fireworks Finale!', 7000);
 }

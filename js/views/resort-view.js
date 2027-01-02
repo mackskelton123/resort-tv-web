@@ -1,23 +1,23 @@
 /**
- * RESORT Home Screen View — 6 Cross-Fading Scenic Park Layers, Dynamic Sky Sync,
+ * RESORT Home Screen View â€” 6 Cross-Fading Scenic Park Layers, Dynamic Sky Sync,
  * Authentic Resort TV Ticker & Auto-Cycle
  */
-import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v40';
-import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v40';
-import { getHomeResort } from '../config/resorts.js?v=20261228v40';
-import { appState, isRidePinned, saveSettings, markMickeyFound } from '../state.js?v=20261228v40';
-import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v40';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v40';
-import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v40';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v40';
-import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v40';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v40';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v40';
-import { checkWaitAlerts, showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v40';
-import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v40';
-import { playHarpGlissando, playPixieSparkle, playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v40';
-import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v40';
-import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v40';
+import { PARKS, SAMPLE_RIDES } from '../config/parks.js?v=20261228v41';
+import { buildResortTickerItems } from '../config/resort-tips.js?v=20261228v41';
+import { getHomeResort } from '../config/resorts.js?v=20261228v41';
+import { appState, isRidePinned, saveSettings, markMickeyFound } from '../state.js?v=20261228v41';
+import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v41';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v41';
+import { buildParkSceneSVG } from '../scenes/park-scenes.js?v=20261228v41';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v41';
+import { updateWeatherDisplays, weatherCache } from '../services/weather.js?v=20261228v41';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v41';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v41';
+import { checkWaitAlerts, showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v41';
+import { syncAmbientAudio } from '../audio/audio-manager.js?v=20261228v41';
+import { playHarpGlissando, playPixieSparkle, playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v41';
+import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v41';
+import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v41';
 
 let resortCycleTimer = null;
 let tickerTimer = null;
@@ -101,8 +101,8 @@ function applyResortParkText(park, data) {
   const top = pinnedTop || [...openRides].sort((a, b) => b.wait - a.wait)[0];
 
   if (top) {
-    setText('resortThirdLabel', pinnedTop ? '★ Pinned Favorite Wait' : 'Featured Wait');
-    setText('resortThirdValue', `${top.name} • ${top.wait} min`);
+    setText('resortThirdLabel', pinnedTop ? 'â˜… Pinned Favorite Wait' : 'Featured Wait');
+    setText('resortThirdValue', `${top.name} â€¢ ${top.wait} min`);
   } else {
     setText('resortThirdLabel', 'Special Event');
     setText('resortThirdValue', park.specialEvent);
@@ -115,7 +115,7 @@ export function renderHotelGuidePanel() {
   const rides = data?.rides || SAMPLE_RIDES[park.id] || [];
   const w = weatherCache[park.region] || weatherCache.orl;
 
-  setText('guideWeatherMini', `${w.icon} ${w.temp}°F • ${w.cond} (${w.rain}% rain)`);
+  setText('guideWeatherMini', `${w.icon} ${w.temp}Â°F â€¢ ${w.cond} (${w.rain}% rain)`);
 
   const hrsEl = getEl('guideHoursList');
   if (hrsEl) {
@@ -149,7 +149,7 @@ export function renderHotelGuidePanel() {
       const badgeCls = r.wait <= 25 ? 'text-emerald-300' : r.wait <= 55 ? 'text-amber-300' : 'text-rose-300';
       return `
         <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-white/5 text-[11px]">
-          <span class="font-semibold text-white truncate">${pinned ? '★ ' : ''}${escapeHtml(r.name)}</span>
+          <span class="font-semibold text-white truncate">${pinned ? 'â˜… ' : ''}${escapeHtml(r.name)}</span>
           <span class="font-black ${badgeCls} shrink-0 tabular-nums">${r.wait}m</span>
         </div>
       `;
@@ -223,7 +223,7 @@ export function restartResortCycleTimer() {
   const dot = getEl('resortCycleDot');
   if (appState.isAutoCycleOn && appState.settings.cycleSpeed > 0) {
     if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-    setText('resortCycleLabel', `AUTO • ${appState.settings.cycleSpeed}s`);
+    setText('resortCycleLabel', `AUTO â€¢ ${appState.settings.cycleSpeed}s`);
     resortCycleTimer = setInterval(() => {
       if (appState.currentView === 'resort' && !appState.isModalOpen && appState.isAutoCycleOn) {
         showResortPark(appState.resortParkIdx + 1, true);
@@ -245,13 +245,13 @@ export function initResortView() {
   getEl('resortFinaleBtn')?.addEventListener('click', () => {
     playHarpGlissando();
     triggerFireworksFinale(15000);
-    showResortToast('🎆 FIREWORKS FINALE', 'Enjoy a 15-second Disney Resort Fireworks Finale!', 5500);
+    showResortToast('ðŸŽ† FIREWORKS FINALE', 'Enjoy a 15-second Disney Resort Fireworks Finale!', 5500);
   });
   getEl('resortPageantBtn')?.addEventListener('click', () => {
     if (appState.resortParkIdx !== 0) showResortPark(0, true);
     triggerWaterPageant(42000);
     playPageantFanfare();
-    showResortToast('🌊 ELECTRICAL WATER PAGEANT', 'Illuminated barges are gliding across Seven Seas Lagoon!', 6000);
+    showResortToast('ðŸŒŠ ELECTRICAL WATER PAGEANT', 'Illuminated barges are gliding across Seven Seas Lagoon!', 6000);
   });
   getEl('resortGuideBtn')?.addEventListener('click', () => {
     const next = !Boolean(appState.settings.hotelGuideMode);
@@ -292,10 +292,10 @@ export function initResortView() {
       playHarpGlissando();
       window.dispatchEvent(new CustomEvent('resort:mickeys-updated'));
       if (totalFound >= HIDDEN_MICKEYS.length) {
-        showResortToast('🏆 MASTER IMAGINEER!', `You found ALL ${HIDDEN_MICKEYS.length} Hidden Mickeys across every park & resort!`, 8000);
+        showResortToast('ðŸ† MASTER IMAGINEER!', `You found ALL ${HIDDEN_MICKEYS.length} Hidden Mickeys across every park & resort!`, 8000);
       } else {
         showResortToast(
-          isNew ? '🔎 HIDDEN MICKEY FOUND!' : '✨ HIDDEN MICKEY!',
+          isNew ? 'ðŸ”Ž HIDDEN MICKEY FOUND!' : 'âœ¨ HIDDEN MICKEY!',
           `${info?.label || 'Park'} Hidden Mickey discovered! (${totalFound} / ${HIDDEN_MICKEYS.length} found)`,
           5500
         );

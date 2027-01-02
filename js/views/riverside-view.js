@@ -1,19 +1,19 @@
 /**
- * Dynamic Home Resort View — Adapts the Dedicated Resort Tab to Whichever Disney Home Resort
+ * Dynamic Home Resort View â€” Adapts the Dedicated Resort Tab to Whichever Disney Home Resort
  * the User Selects (Art, Animated 3D Transport, Regional Weather, Highlights, Nav Label & Music!)
- * Port Orleans – Riverside remains 100% untouched as the classic default.
+ * Port Orleans â€“ Riverside remains 100% untouched as the classic default.
  */
-import { appState, saveSettings, markMickeyFound } from '../state.js?v=20261228v40';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v40';
-import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v40';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v40';
-import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v40';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v40';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v40';
-import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v40';
-import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v40';
-import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v40';
-import { playPixieSparkle, playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v40';
+import { appState, saveSettings, markMickeyFound } from '../state.js?v=20261228v41';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v41';
+import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v41';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v41';
+import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v41';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v41';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v41';
+import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v41';
+import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v41';
+import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v41';
+import { playPixieSparkle, playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v41';
 import {
   handlePorMp3File,
   clearPorMp3,
@@ -22,7 +22,7 @@ import {
   updateRiversidePlayerUI,
   syncActiveAudio,
   playWelcomeHomeGreeting
-} from '../audio/audio-manager.js?v=20261228v40';
+} from '../audio/audio-manager.js?v=20261228v41';
 
 let mountedResortId = null;
 
@@ -103,7 +103,7 @@ export function initRiversideView() {
     renderHomeResortView(false);
     syncActiveAudio();
     playWelcomeHomeGreeting(resort.id, true);
-    showResortToast('🏨 HOME RESORT UPDATED', `Welcome home to ${resort.name}!`, 4500);
+    showResortToast('ðŸ¨ HOME RESORT UPDATED', `Welcome home to ${resort.name}!`, 4500);
   });
 
   getEl('porMp3Input')?.addEventListener('change', (e) => {
@@ -131,7 +131,7 @@ export function initRiversideView() {
   getEl('homeResortPageantBtn')?.addEventListener('click', () => {
     triggerWaterPageant(42000);
     playPageantFanfare();
-    showResortToast('🌊 ELECTRICAL WATER PAGEANT', 'The glowing floating barges are gliding across the lagoon!', 6000);
+    showResortToast('ðŸŒŠ ELECTRICAL WATER PAGEANT', 'The glowing floating barges are gliding across the lagoon!', 6000);
   });
 
   // Tap-Anywhere Pixie Dust & Sensational Six Speech Bubbles on Home Resort!
@@ -167,10 +167,10 @@ export function initRiversideView() {
       playHarpGlissando();
       window.dispatchEvent(new CustomEvent('resort:mickeys-updated'));
       if (totalFound >= HIDDEN_MICKEYS.length) {
-        showResortToast('🏆 MASTER IMAGINEER!', `You found ALL ${HIDDEN_MICKEYS.length} Hidden Mickeys across every park & resort!`, 8000);
+        showResortToast('ðŸ† MASTER IMAGINEER!', `You found ALL ${HIDDEN_MICKEYS.length} Hidden Mickeys across every park & resort!`, 8000);
       } else {
         showResortToast(
-          isNew ? '🔎 HIDDEN MICKEY FOUND!' : '✨ HIDDEN MICKEY!',
+          isNew ? 'ðŸ”Ž HIDDEN MICKEY FOUND!' : 'âœ¨ HIDDEN MICKEY!',
           `${info?.label || 'Resort'} Hidden Mickey discovered! (${totalFound} / ${HIDDEN_MICKEYS.length} found)`,
           5500
         );

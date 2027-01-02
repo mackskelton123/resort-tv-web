@@ -6,14 +6,14 @@
  *   3. Starts Sunny Florida Morning Lyria soundtrack
  *   4. Displays cozy Good Morning Resort Card (Live Weather, Packing Tip, Park Hours & Countdown)
  */
-import { PARKS } from '../config/parks.js?v=20261228v40';
-import { getHomeResort } from '../config/resorts.js?v=20261228v40';
-import { appState, saveSettings, getDefaultDateStr } from '../state.js?v=20261228v40';
-import { getEl, setText } from '../utils/dom.js?v=20261228v40';
-import { weatherCache, getParkPackingTip } from '../services/weather.js?v=20261228v40';
-import { setMusicMood, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v40';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v40';
-import { playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v40';
+import { PARKS } from '../config/parks.js?v=20261228v41';
+import { getHomeResort } from '../config/resorts.js?v=20261228v41';
+import { appState, saveSettings, getDefaultDateStr } from '../state.js?v=20261228v41';
+import { getEl, setText } from '../utils/dom.js?v=20261228v41';
+import { weatherCache, getParkPackingTip } from '../services/weather.js?v=20261228v41';
+import { setMusicMood, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v41';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v41';
+import { playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v41';
 
 const WAKEUP_AUDIO_URL = './assets/audio/wakeup-call.mp3?v=20261228v29';
 
@@ -37,12 +37,12 @@ export function updateWakeupHeaderUI() {
   const timeStr = format12Hour(appState.settings.wakeupTime || '07:00');
   const pill = getEl('hdrWakeupPill');
   if (pill) {
-    pill.textContent = `⏰ ${timeStr}`;
+    pill.textContent = `â° ${timeStr}`;
     pill.classList.toggle('hidden', !on);
   }
   const toggleBtn = getEl('vipWakeupToggleBtn');
   if (toggleBtn) {
-    toggleBtn.textContent = on ? `🌅 Wake-Up Call: ON (${timeStr})` : '🌅 Wake-Up Call: OFF';
+    toggleBtn.textContent = on ? `ðŸŒ… Wake-Up Call: ON (${timeStr})` : 'ðŸŒ… Wake-Up Call: OFF';
     toggleBtn.className = on
       ? 'tv-focusable px-3 py-1.5 rounded-xl bg-amber-400/25 border border-amber-300/60 text-amber-100 font-extrabold text-xs cursor-pointer'
       : 'tv-focusable px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-blue-100 font-bold text-xs cursor-pointer';
@@ -97,13 +97,13 @@ export async function triggerWakeupCall(isTest = false) {
   const now = new Date();
   const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const days = Math.ceil((target.getTime() - todayMid.getTime()) / 86400000);
-  const countStr = isNaN(days) ? '' : days <= 0 ? '🎉 Vacation Time!' : `${days} day${days === 1 ? '' : 's'} until ${appState.settings.vacTitle}`;
+  const countStr = isNaN(days) ? '' : days <= 0 ? 'ðŸŽ‰ Vacation Time!' : `${days} day${days === 1 ? '' : 's'} until ${appState.settings.vacTitle}`;
 
   setText('wakeupGreetingTitle', `Good Morning, ${appState.settings.familyName}!`);
-  setText('wakeupResortSub', `${home.name} • ${isTest ? 'Preview Wake-Up Call' : 'Morning Wake-Up Call'}`);
-  setText('wakeupWeatherSummary', `${w.icon} ${w.temp}°F • ${w.cond} (High ${w.hi}° / Low ${w.lo}°)`);
+  setText('wakeupResortSub', `${home.name} â€¢ ${isTest ? 'Preview Wake-Up Call' : 'Morning Wake-Up Call'}`);
+  setText('wakeupWeatherSummary', `${w.icon} ${w.temp}Â°F â€¢ ${w.cond} (High ${w.hi}Â° / Low ${w.lo}Â°)`);
   setText('wakeupPackingTip', getParkPackingTip(w));
-  setText('wakeupHoursSummary', `🏰 Magic Kingdom Today: ${mkHours}`);
+  setText('wakeupHoursSummary', `ðŸ° Magic Kingdom Today: ${mkHours}`);
   setText('wakeupCountdownLine', countStr);
 
   const overlay = getEl('wakeupOverlay');

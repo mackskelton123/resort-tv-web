@@ -3,16 +3,16 @@
  * Zero pixelation: crisp native-res transparent canvas (capped at 1280x720),
  * pre-rendered glow sprites stamped via drawImage, bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v40';
-import { getEl } from '../utils/dom.js?v=20261228v40';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v40';
+import { appState } from '../state.js?v=20261228v41';
+import { getEl } from '../utils/dom.js?v=20261228v41';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v41';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
   drawAtmosphericSkyWeather,
   getSeasonalFireworkPalette
-} from './sky-engine.js?v=20261228v40';
-import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v40';
+} from './sky-engine.js?v=20261228v41';
+import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v41';
 
 const PALETTE = ['#F5C542', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 const CUSTOM_SHOW_PALETTES = {

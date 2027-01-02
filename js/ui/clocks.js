@@ -2,15 +2,15 @@
  * Live Clocks (Local + Orlando ET), Vacation Countdown, Disney Trip Milestones,
  * and Live Orlando Nighttime Spectacular Countdown
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v40';
-import { appState, getDefaultDateStr } from '../state.js?v=20261228v40';
-import { getEl, setText } from '../utils/dom.js?v=20261228v40';
-import { checkTopOfHourFinale, checkShowtimeAlerts, showResortToast } from './alerts.js?v=20261228v40';
-import { checkWakeupAlarm } from './wakeup-call.js?v=20261228v40';
-import { checkNightlyWaterPageant } from '../fx/water-pageant.js?v=20261228v40';
-import { playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v40';
-import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v40';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v40';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v41';
+import { appState, getDefaultDateStr } from '../state.js?v=20261228v41';
+import { getEl, setText } from '../utils/dom.js?v=20261228v41';
+import { checkTopOfHourFinale, checkShowtimeAlerts, showResortToast } from './alerts.js?v=20261228v41';
+import { checkWakeupAlarm } from './wakeup-call.js?v=20261228v41';
+import { checkNightlyWaterPageant } from '../fx/water-pageant.js?v=20261228v41';
+import { playPageantFanfare } from '../audio/sfx-engine.js?v=20261228v41';
+import { checkAutoMoodTransition, tickSleepTimer } from '../audio/audio-manager.js?v=20261228v41';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v41';
 
 function formatShortDate(dateObj) {
   return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -28,10 +28,10 @@ function updateTripMilestones(target, now) {
   const adrStatus = getEl('vacMilestoneAdrStatus');
   if (adrStatus) {
     if (daysAway <= 0) {
-      adrStatus.textContent = '✨ Trip Active!';
+      adrStatus.textContent = 'âœ¨ Trip Active!';
       adrStatus.className = 'text-xs font-extrabold text-[#F5C542] mt-0.5';
     } else if (daysToAdr <= 0) {
-      adrStatus.textContent = '✓ Booking Open Now';
+      adrStatus.textContent = 'âœ“ Booking Open Now';
       adrStatus.className = 'text-xs font-extrabold text-emerald-300 mt-0.5';
     } else {
       adrStatus.textContent = `Opens in ${daysToAdr} day${daysToAdr === 1 ? '' : 's'}`;
@@ -46,10 +46,10 @@ function updateTripMilestones(target, now) {
   const llStatus = getEl('vacMilestoneLlStatus');
   if (llStatus) {
     if (daysAway <= 0) {
-      llStatus.textContent = '✨ Trip Active!';
+      llStatus.textContent = 'âœ¨ Trip Active!';
       llStatus.className = 'text-xs font-extrabold text-[#F5C542] mt-0.5';
     } else if (daysToLl <= 0) {
-      llStatus.textContent = '✓ Booking Open Now';
+      llStatus.textContent = 'âœ“ Booking Open Now';
       llStatus.className = 'text-xs font-extrabold text-emerald-300 mt-0.5';
     } else {
       llStatus.textContent = `Opens in ${daysToLl} day${daysToLl === 1 ? '' : 's'}`;
@@ -62,10 +62,10 @@ function updateTripMilestones(target, now) {
   setText('vacMilestoneArrivalDate', arrStr);
   const arrStatus = getEl('vacMilestoneArrivalStatus');
   if (arrStatus) {
-    if (daysAway <= 0) arrStatus.textContent = '🎉 Have a Magical Trip!';
-    else if (daysAway <= 7) arrStatus.textContent = '🧳 Pack Your Ears!';
-    else if (daysAway <= 30) arrStatus.textContent = '✨ Under a Month Away!';
-    else arrStatus.textContent = `🏰 ${daysAway} Sleeps to Go`;
+    if (daysAway <= 0) arrStatus.textContent = 'ðŸŽ‰ Have a Magical Trip!';
+    else if (daysAway <= 7) arrStatus.textContent = 'ðŸ§³ Pack Your Ears!';
+    else if (daysAway <= 30) arrStatus.textContent = 'âœ¨ Under a Month Away!';
+    else arrStatus.textContent = `ðŸ° ${daysAway} Sleeps to Go`;
   }
 }
 
@@ -104,14 +104,14 @@ function updateTerraceNextShow(now) {
   });
 
   if (liveShow) {
-    const liveStr = `🎆 LIVE IN ORLANDO NOW: ${liveShow.title}`;
+    const liveStr = `ðŸŽ† LIVE IN ORLANDO NOW: ${liveShow.title}`;
     setText('terraceNextShowBadge', liveStr);
     setText('guideNextShowText', liveStr);
   } else if (best) {
     const hrs = Math.floor(bestDiff / 60);
     const mins = bestDiff % 60;
     const eta = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
-    const nextStr = `✨ Next in Orlando: ${best.title} in ${eta}`;
+    const nextStr = `âœ¨ Next in Orlando: ${best.title} in ${eta}`;
     setText('terraceNextShowBadge', nextStr);
     setText('guideNextShowText', nextStr);
   }
@@ -139,7 +139,7 @@ export function updateClocks() {
     checkShowtimeAlerts(now);
     if (checkNightlyWaterPageant(now)) {
       playPageantFanfare();
-      showResortToast('🌊 ELECTRICAL WATER PAGEANT', 'The nightly Electrical Water Pageant is gliding across Seven Seas Lagoon!', 7500);
+      showResortToast('ðŸŒŠ ELECTRICAL WATER PAGEANT', 'The nightly Electrical Water Pageant is gliding across Seven Seas Lagoon!', 7500);
     }
   }
 

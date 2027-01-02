@@ -413,46 +413,50 @@
 }
 
 @keyframes mapMonoLoop {
-  0%   { transform: translate3d(570px, 135px, 0); }
-  25%  { transform: translate3d(945px, 190px, 0); }
-  52%  { transform: translate3d(660px, 262px, 0); }
-  78%  { transform: translate3d(395px, 185px, 0); }
-  100% { transform: translate3d(570px, 135px, 0); }
+  0%   { transform: translate3d(680px, 220px, 0); }
+  22%  { transform: translate3d(912px, 220px, 0); }
+  42%  { transform: translate3d(816px, 308px, 0); }
+  62%  { transform: translate3d(592px, 320px, 0); }
+  80%  { transform: translate3d(464px, 256px, 0); }
+  100% { transform: translate3d(680px, 220px, 0); }
 }
 @keyframes mapMonoEpcot {
-  0%   { transform: translate3d(945px, 190px, 0); }
-  25%  { transform: translate3d(938px, 265px, 0); }
-  50%  { transform: translate3d(840px, 340px, 0); }
-  75%  { transform: translate3d(938px, 265px, 0); }
-  100% { transform: translate3d(945px, 190px, 0); }
+  0%   { transform: translate3d(752px, 320px, 0); }
+  25%  { transform: translate3d(795px, 385px, 0); }
+  50%  { transform: translate3d(896px, 446px, 0); }
+  75%  { transform: translate3d(795px, 385px, 0); }
+  100% { transform: translate3d(752px, 320px, 0); }
 }
 @keyframes mapSkylinerRun {
-  0%   { transform: translate3d(800px, 450px, 0); }
-  50%  { transform: translate3d(1120px, 605px, 0); }
-  100% { transform: translate3d(745px, 650px, 0); }
+  0%   { transform: translate3d(816px, 522px, 0); }
+  50%  { transform: translate3d(888px, 688px, 0); }
+  100% { transform: translate3d(704px, 675px, 0); }
 }
 @keyframes mapSassagoulaRun {
-  0%   { transform: translate3d(1320px, 440px, 0); }
-  24%  { transform: translate3d(1410px, 485px, 0); }
-  50%  { transform: translate3d(1335px, 555px, 0); }
-  76%  { transform: translate3d(1410px, 635px, 0); }
-  100% { transform: translate3d(1430px, 720px, 0); }
+  0%   { transform: translate3d(1136px, 450px, 0); }
+  24%  { transform: translate3d(1192px, 490px, 0); }
+  50%  { transform: translate3d(1152px, 558px, 0); }
+  76%  { transform: translate3d(1184px, 644px, 0); }
+  100% { transform: translate3d(1296px, 670px, 0); }
 }
 @keyframes mapLagoonFerry {
-  0%   { transform: translate3d(575px, 162px, 0); }
-  33%  { transform: translate3d(710px, 205px, 0); }
-  66%  { transform: translate3d(500px, 210px, 0); }
-  100% { transform: translate3d(575px, 162px, 0); }
+  0%   { transform: translate3d(656px, 256px, 0); }
+  33%  { transform: translate3d(632px, 302px, 0); }
+  66%  { transform: translate3d(568px, 274px, 0); }
+  100% { transform: translate3d(656px, 256px, 0); }
 }
 @keyframes mapBayLakeBoat {
-  0%   { transform: translate3d(1090px, 155px, 0); }
-  50%  { transform: translate3d(1340px, 215px, 0); }
-  100% { transform: translate3d(1090px, 155px, 0); }
+  0%   { transform: translate3d(688px, 256px, 0); }
+  22%  { transform: translate3d(784px, 292px, 0); }
+  45%  { transform: translate3d(880px, 310px, 0); }
+  72%  { transform: translate3d(1008px, 315px, 0); }
+  100% { transform: translate3d(1056px, 234px, 0); }
 }
 @keyframes mapCrescentBoat {
-  0%   { transform: translate3d(520px, 580px, 0); }
-  50%  { transform: translate3d(650px, 595px, 0); }
-  100% { transform: translate3d(545px, 665px, 0); }
+  0%   { transform: translate3d(608px, 486px, 0); }
+  35%  { transform: translate3d(704px, 464px, 0); }
+  65%  { transform: translate3d(712px, 504px, 0); }
+  100% { transform: translate3d(688px, 585px, 0); }
 }
 
 .anim-map-mono-loop { animation: mapMonoLoop 18s linear infinite; }
@@ -462,5 +466,5 @@
 .anim-map-skyliner-3 { animation: mapSkylinerRun 11s ease-in-out infinite alternate; animation-delay: -7.2s; }
 .anim-map-sassagoula { animation: mapSassagoulaRun 16s ease-in-out infinite alternate; }
 .anim-map-lagoon-ferry { animation: mapLagoonFerry 16s linear infinite; }
-.anim-map-bay-boat { animation: mapBayLakeBoat 12s ease-in-out infinite; }
-.anim-map-crescent-boat { animation: mapCrescentBoat 10s ease-in-out infinite; }
+.anim-map-bay-boat { animation: mapBayLakeBoat 15s ease-in-out infinite alternate; }
+.anim-map-crescent-boat { animation: mapCrescentBoat 11s ease-in-out infinite alternate; }

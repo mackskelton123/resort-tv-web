@@ -1,24 +1,24 @@
 /**
- * Unified Audio Manager — Smooth Fade Transitions, Main Street Synth,
+ * Unified Audio Manager â€” Smooth Fade Transitions, Main Street Synth,
  * Port Orleans MP3/IDB/Bayou Synth, Monorail Welcome Announcement,
  * Cozy Layered Ambient Soundscapes & Global Mute
  */
-import { appState, saveSettings } from '../state.js?v=20261228v40';
-import { getEl, setText } from '../utils/dom.js?v=20261228v40';
-import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v40';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v40';
-import { showResortToast } from '../ui/alerts.js?v=20261228v40';
-import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v40';
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v40';
-import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v40';
-import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v40';
-import { suspendSfxContext } from './sfx-engine.js?v=20261228v40';
+import { appState, saveSettings } from '../state.js?v=20261228v41';
+import { getEl, setText } from '../utils/dom.js?v=20261228v41';
+import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v41';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v41';
+import { showResortToast } from '../ui/alerts.js?v=20261228v41';
+import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v41';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v41';
+import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v41';
+import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v41';
+import { suspendSfxContext } from './sfx-engine.js?v=20261228v41';
 
 const POR_LOCAL_MP3_URL = './port-orleans.mp3';
 const MONORAIL_CUSTOM_MP3_URL = './monorail-welcome.mp3';
 const MONORAIL_DEFAULT_WAV_URL = './assets/audio/monorail-welcome.wav?v=20261228v9';
 const WELCOME_HOME_AUDIO_URL = './assets/audio/welcome-home.mp3?v=20261228v37';
-const WELCOME_RESORT_VERSION = '20261228v37';
+const WELCOME_RESORT_VERSION = '20261228v41';
 
 let porLocalMp3Available = false;
 let porMp3ObjectUrl = null;
@@ -113,7 +113,7 @@ export async function playMonorailAnnouncement() {
     monorailPendingOnUnlock = false;
     return true;
   } catch {
-    // Browser blocked autoplay before user interaction — queue once for first tap/OK press!
+    // Browser blocked autoplay before user interaction â€” queue once for first tap/OK press!
     monorailPendingOnUnlock = true;
     return false;
   }
@@ -258,8 +258,8 @@ export function updateMoodBadgeUI() {
   const setting = appState.settings.musicMood || 'auto';
   const resolved = resolveActiveMood(setting);
   const isAuto = setting === 'auto';
-  setText('headerMoodIcon', isAuto ? '✨' : resolved.icon);
-  setText('headerMoodLabel', isAuto ? `Auto • ${resolved.short}` : resolved.short);
+  setText('headerMoodIcon', isAuto ? 'âœ¨' : resolved.icon);
+  setText('headerMoodLabel', isAuto ? `Auto â€¢ ${resolved.short}` : resolved.short);
   window.dispatchEvent(new CustomEvent('resort:mood-updated', { detail: { setting, resolved } }));
 }
 
@@ -271,9 +271,9 @@ export function setMusicMood(moodId, announce = false) {
   if (announce) {
     const resolved = resolveActiveMood(chosen.id);
     const label = chosen.id === 'auto'
-      ? `Auto-Mood → ${resolved.icon} ${resolved.name} (${resolved.subtitle})`
-      : `${resolved.icon} ${resolved.name} — ${resolved.subtitle}`;
-    showResortToast('🎵 RESORT SOUNDTRACK', label, 5500);
+      ? `Auto-Mood â†’ ${resolved.icon} ${resolved.name} (${resolved.subtitle})`
+      : `${resolved.icon} ${resolved.name} â€” ${resolved.subtitle}`;
+    showResortToast('ðŸŽµ RESORT SOUNDTRACK', label, 5500);
   }
 }
 
@@ -305,7 +305,7 @@ export function updateSleepTimerUI() {
     const secs = remSec % 60;
     const label = mins >= 1 ? `${mins}m ${String(secs).padStart(2, '0')}s` : `${secs}s`;
     if (pill) {
-      pill.textContent = `⏱️ ${mins >= 1 ? `${mins + (secs > 0 ? 1 : 0)}m` : `${secs}s`}`;
+      pill.textContent = `â±ï¸ ${mins >= 1 ? `${mins + (secs > 0 ? 1 : 0)}m` : `${secs}s`}`;
       pill.classList.remove('hidden');
     }
     if (statusEl) statusEl.textContent = `Fading out in ${label}`;
@@ -325,13 +325,13 @@ export function setSleepTimer(minutes) {
     sleepEndsAtMs = 0;
     sleepDurationMins = 0;
     updateSleepTimerUI();
-    showResortToast('⏱️ SLEEP TIMER', 'Sleep timer turned off.', 3500);
+    showResortToast('â±ï¸ SLEEP TIMER', 'Sleep timer turned off.', 3500);
     return;
   }
   sleepDurationMins = mins;
   sleepEndsAtMs = Date.now() + mins * 60 * 1000;
   updateSleepTimerUI();
-  showResortToast('🌙 SLEEP TIMER SET', `Music & soundscapes will gently fade out in ${mins} minutes.`, 5000);
+  showResortToast('ðŸŒ™ SLEEP TIMER SET', `Music & soundscapes will gently fade out in ${mins} minutes.`, 5000);
 }
 
 export function tickSleepTimer() {
@@ -344,7 +344,7 @@ export function tickSleepTimer() {
     pauseAllBackgroundAudio(true);
     updateGlobalAudioUI();
     updateSleepTimerUI();
-    showResortToast('🌙 SWEET DISNEY DREAMS', 'Sleep timer finished — resort audio is now muted.', 6000);
+    showResortToast('ðŸŒ™ SWEET DISNEY DREAMS', 'Sleep timer finished â€” resort audio is now muted.', 6000);
     return;
   }
   // Gentle 10-second linear fade out right before timer ends
@@ -521,13 +521,13 @@ export function updateGlobalAudioUI(trackTitle) {
     if (btn) {
       btn.className = 'tv-focusable flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-rose-200 transition-all cursor-pointer';
     }
-    setText('globalMuteIcon', '🔇');
+    setText('globalMuteIcon', 'ðŸ”‡');
     setText('globalMuteStatus', 'MUTED');
   } else {
     if (btn) {
       btn.className = 'tv-focusable flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 transition-all cursor-pointer';
     }
-    setText('globalMuteIcon', '🔊');
+    setText('globalMuteIcon', 'ðŸ”Š');
     setText('globalMuteStatus', 'SOUND ON');
   }
 }
@@ -550,7 +550,7 @@ export function updateRiversidePlayerUI() {
     if (clearBtn) clearBtn.classList.add('hidden');
   } else {
     setText('porAudioModeBadge', 'Bayou Synth');
-    setText('porAudioTrackName', 'Bayou Synth — drop port-orleans.mp3 in folder to auto-play');
+    setText('porAudioTrackName', 'Bayou Synth â€” drop port-orleans.mp3 in folder to auto-play');
     if (clearBtn) clearBtn.classList.add('hidden');
   }
 }

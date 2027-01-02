@@ -1,15 +1,15 @@
 /**
- * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
+ * VIP View â€” Persisted Main Street Bandstand Mixer, One-Click Presets,
  * Riverside Audio Level & 2-Screen Multiview
  */
-import { PARKS, TERRACE_SHOWS } from '../config/parks.js?v=20261228v40';
-import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v40';
-import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v40';
-import { DISNEY_TRIVIA } from '../config/trivia.js?v=20261228v40';
-import { MUST_DO_DISNEY } from '../config/must-dos.js?v=20261228v40';
-import { HIDDEN_MICKEYS } from '../scenes/hidden-mickeys.js?v=20261228v40';
-import { appState, saveSettings, isMickeyFound } from '../state.js?v=20261228v40';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v40';
+import { PARKS, TERRACE_SHOWS } from '../config/parks.js?v=20261228v41';
+import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v41';
+import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v41';
+import { DISNEY_TRIVIA } from '../config/trivia.js?v=20261228v41';
+import { MUST_DO_DISNEY } from '../config/must-dos.js?v=20261228v41';
+import { HIDDEN_MICKEYS } from '../scenes/hidden-mickeys.js?v=20261228v41';
+import { appState, saveSettings, isMickeyFound } from '../state.js?v=20261228v41';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v41';
 import {
   mainStreetEngine,
   getMasterVolume,
@@ -20,21 +20,21 @@ import {
   setMusicMood,
   setSleepTimer,
   updateSleepTimerUI
-} from '../audio/audio-manager.js?v=20261228v40';
+} from '../audio/audio-manager.js?v=20261228v41';
 import {
   playHarpGlissando,
   playSteamWhistle,
   playFerryHorn,
   playTrolleyBell
-} from '../audio/sfx-engine.js?v=20261228v40';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v40';
-import { restartResortCycleTimer } from './resort-view.js?v=20261228v40';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v40';
-import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v40';
-import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v40';
-import { replayMonorailSplash } from '../ui/splash.js?v=20261228v40';
-import { showResortToast, showShowtimeAlert } from '../ui/alerts.js?v=20261228v40';
-import { updateWakeupHeaderUI } from '../ui/wakeup-call.js?v=20261228v40';
+} from '../audio/sfx-engine.js?v=20261228v41';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v41';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v41';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v41';
+import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v41';
+import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v41';
+import { replayMonorailSplash } from '../ui/splash.js?v=20261228v41';
+import { showResortToast, showShowtimeAlert } from '../ui/alerts.js?v=20261228v41';
+import { updateWakeupHeaderUI } from '../ui/wakeup-call.js?v=20261228v41';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },
@@ -221,7 +221,7 @@ export function initVipView(switchViewFn = null) {
     const btn = getEl('ambAutoRainBtn');
     if (!btn) return;
     const on = Boolean(appState.settings.ambient?.autoRain);
-    btn.textContent = on ? '🌧️ Auto-Rain w/ Weather: ON' : '🌧️ Auto-Rain w/ Weather: OFF';
+    btn.textContent = on ? 'ðŸŒ§ï¸ Auto-Rain w/ Weather: ON' : 'ðŸŒ§ï¸ Auto-Rain w/ Weather: OFF';
     btn.className = on
       ? 'tv-focusable px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/50 text-sky-200 font-bold text-xs cursor-pointer'
       : 'tv-focusable px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-blue-100 font-bold text-xs cursor-pointer';
@@ -281,10 +281,10 @@ export function initVipView(switchViewFn = null) {
   });
   getEl('vipTestSfxBtn')?.addEventListener('click', () => {
     const fns = [
-      { fn: playHarpGlissando, label: '✨ Golden Disney Harp Chime' },
-      { fn: playSteamWhistle, label: '🚂 WDW Railroad Steam Whistle' },
-      { fn: playFerryHorn, label: '🚢 Seven Seas & Sassagoula Ferry Horn' },
-      { fn: playTrolleyBell, label: '🚋 Red Car Trolley Brass Bell' }
+      { fn: playHarpGlissando, label: 'âœ¨ Golden Disney Harp Chime' },
+      { fn: playSteamWhistle, label: 'ðŸš‚ WDW Railroad Steam Whistle' },
+      { fn: playFerryHorn, label: 'ðŸš¢ Seven Seas & Sassagoula Ferry Horn' },
+      { fn: playTrolleyBell, label: 'ðŸš‹ Red Car Trolley Brass Bell' }
     ];
     const pick = fns[testSfxIdx % fns.length];
     testSfxIdx++;
@@ -293,10 +293,10 @@ export function initVipView(switchViewFn = null) {
       applySettingsUI();
     }
     pick.fn();
-    showResortToast('🔊 PARK SOUND EASTER EGG', pick.label, 3800);
+    showResortToast('ðŸ”Š PARK SOUND EASTER EGG', pick.label, 3800);
   });
 
-  // 🎲 Spin the Disney Magic Wheel Game
+  // ðŸŽ² Spin the Disney Magic Wheel Game
   let wheelCategory = 'all';
   let wheelSpinning = false;
   let lastWheelTitle = '';
@@ -337,7 +337,7 @@ export function initVipView(switchViewFn = null) {
 
     wheelSpinning = true;
     const btn = getEl('wheelSpinBtn');
-    if (btn) btn.textContent = '✨ Spinning Magic...';
+    if (btn) btn.textContent = 'âœ¨ Spinning Magic...';
 
     let step = 0;
     const totalSteps = 14;
@@ -354,9 +354,9 @@ export function initVipView(switchViewFn = null) {
       } else {
         wheelSpinning = false;
         lastWheelTitle = pick.title;
-        if (btn) btn.textContent = '🎲 Spin Again!';
+        if (btn) btn.textContent = 'ðŸŽ² Spin Again!';
         playHarpGlissando();
-        showResortToast('🎲 MAGIC WHEEL PICK', `${pick.icon} ${pick.title}`, 4800);
+        showResortToast('ðŸŽ² MAGIC WHEEL PICK', `${pick.icon} ${pick.title}`, 4800);
       }
     };
     tick();
@@ -376,7 +376,7 @@ export function initVipView(switchViewFn = null) {
     showShowtimeAlert(TERRACE_SHOWS[0], 5);
   });
 
-  // 🧠 Classic Disney Resort TV Trivia Game (TV Remote D-Pad Friendly!)
+  // ðŸ§  Classic Disney Resort TV Trivia Game (TV Remote D-Pad Friendly!)
   let triviaCat = 'all';
   let triviaIdx = 0;
   let triviaStreak = 0;
@@ -447,7 +447,7 @@ export function initVipView(switchViewFn = null) {
         updateTriviaStats();
 
         if (factEl) {
-          factEl.textContent = `${correct ? '✨ Correct! ' : '💡 Good guess! '}${item.fact}`;
+          factEl.textContent = `${correct ? 'âœ¨ Correct! ' : 'ðŸ’¡ Good guess! '}${item.fact}`;
           factEl.className = correct
             ? 'px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs sm:text-sm font-semibold text-emerald-100'
             : 'px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs sm:text-sm font-semibold text-amber-100';
@@ -479,14 +479,14 @@ export function initVipView(switchViewFn = null) {
   updateTriviaStats();
   renderTriviaQuestion();
 
-  // 📺 Classic "Must-Do Disney!" Top-7 Rotating Loop
+  // ðŸ“º Classic "Must-Do Disney!" Top-7 Rotating Loop
   let mustDoIdx = 0;
   const renderMustDo = () => {
     const item = MUST_DO_DISNEY[mustDoIdx % MUST_DO_DISNEY.length];
     if (!item) return;
     setText('mustDoRank', `#${item.rank} OF ${MUST_DO_DISNEY.length}`);
     setText('mustDoIcon', item.icon);
-    setText('mustDoBadge', `${item.badge} • ${item.parkName}`);
+    setText('mustDoBadge', `${item.badge} â€¢ ${item.parkName}`);
     setText('mustDoTitle', item.title);
     setText('mustDoTagline', item.tagline);
   };
@@ -514,7 +514,7 @@ export function initVipView(switchViewFn = null) {
     }
   }, 9000);
 
-  // 🔎 Hidden Mickey Scavenger Hunt Tracker (All 6 Parks + All 10 Home Resorts)
+  // ðŸ”Ž Hidden Mickey Scavenger Hunt Tracker (All 6 Parks + All 10 Home Resorts)
   const renderMickeyHunt = () => {
     const found = (appState.settings.foundMickeys || []).length;
     const total = HIDDEN_MICKEYS.length;
@@ -534,7 +534,7 @@ export function initVipView(switchViewFn = null) {
               : 'bg-white/5 border-white/10 text-blue-200/70'
           }">
             <span class="truncate">${escapeHtml(m.label)}</span>
-            <span class="shrink-0">${ok ? '✓' : '○'}</span>
+            <span class="shrink-0">${ok ? 'âœ“' : 'â—‹'}</span>
           </div>
         `;
       }).join('');
@@ -545,7 +545,7 @@ export function initVipView(switchViewFn = null) {
 
   getEl('mickeyClueBtn')?.addEventListener('click', () => {
     const nextUnfound = HIDDEN_MICKEYS.find((m) => !isMickeyFound(m.id)) || HIDDEN_MICKEYS[0];
-    setText('mickeyClueText', `💡 Clue (${nextUnfound.label}): ${nextUnfound.clue}`);
+    setText('mickeyClueText', `ðŸ’¡ Clue (${nextUnfound.label}): ${nextUnfound.clue}`);
     getEl('mickeyClueText')?.classList.remove('hidden');
   });
 }
