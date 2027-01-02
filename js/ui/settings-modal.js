@@ -1,18 +1,18 @@
 /**
  * Customize Resort TV Settings Modal
  */
-import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v39';
-import { getHomeResort } from '../config/resorts.js?v=20261228v39';
-import { getEl, setText } from '../utils/dom.js?v=20261228v39';
-import { updateClocks } from './clocks.js?v=20261228v39';
-import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v39';
-import { restartResortCycleTimer, renderResortTicker, renderHotelGuidePanel } from '../views/resort-view.js?v=20261228v39';
-import { renderHomeResortView } from '../views/riverside-view.js?v=20261228v39';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v39';
-import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v39';
-import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v39';
-import { replayMonorailSplash } from './splash.js?v=20261228v39';
-import { updateWakeupHeaderUI } from './wakeup-call.js?v=20261228v39';
+import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v40';
+import { getHomeResort } from '../config/resorts.js?v=20261228v40';
+import { getEl, setText } from '../utils/dom.js?v=20261228v40';
+import { updateClocks } from './clocks.js?v=20261228v40';
+import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v40';
+import { restartResortCycleTimer, renderResortTicker, renderHotelGuidePanel } from '../views/resort-view.js?v=20261228v40';
+import { renderHomeResortView } from '../views/riverside-view.js?v=20261228v40';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v40';
+import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v40';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v40';
+import { replayMonorailSplash } from './splash.js?v=20261228v40';
+import { updateWakeupHeaderUI } from './wakeup-call.js?v=20261228v40';
 
 export function applySettingsUI() {
   const activeTheme = appState.settings.theme || 'wdw-navy';
@@ -23,8 +23,6 @@ export function applySettingsUI() {
   if (vipTheme) vipTheme.value = activeTheme;
   const vipSky = getEl('vipSkyPreviewSelect');
   if (vipSky) vipSky.value = normalizeSkyOverride(appState.settings.skyOverride);
-  const vipSeason = getEl('vipSeasonSelect');
-  if (vipSeason) vipSeason.value = appState.settings.seasonOverride || 'auto';
 
   const sfxOn = appState.settings.soundEffects !== false;
   const sfxBtn = getEl('vipSfxToggleBtn');
@@ -64,7 +62,6 @@ export function openSettings() {
   const th = getEl('setTheme'); if (th) th.value = appState.settings.theme || 'wdw-navy';
   const mm = getEl('setMusicMood'); if (mm) mm.value = appState.settings.musicMood || 'auto';
   const hr = getEl('setHomeResort'); if (hr) hr.value = appState.settings.homeResort || 'por';
-  const se = getEl('setSeasonOverride'); if (se) se.value = appState.settings.seasonOverride || 'auto';
   const sx = getEl('setSoundEffects'); if (sx) sx.value = appState.settings.soundEffects === false ? 'off' : 'on';
   const sc = getEl('setShowCharacters'); if (sc) sc.value = appState.settings.showCharacters === false ? 'off' : 'on';
   const cm = getEl('setChannelMode'); if (cm) cm.value = appState.settings.channelMode ? 'on' : 'off';
@@ -114,7 +111,6 @@ export function initSettingsModal() {
       theme: getEl('setTheme')?.value || 'wdw-navy',
       musicMood: getEl('setMusicMood')?.value || 'auto',
       homeResort: getEl('setHomeResort')?.value || 'por',
-      seasonOverride: getEl('setSeasonOverride')?.value || 'auto',
       soundEffects: (getEl('setSoundEffects')?.value || 'on') !== 'off',
       showCharacters: (getEl('setShowCharacters')?.value || 'on') !== 'off',
       wakeupEnabled: (getEl('setWakeupEnabled')?.value || 'off') === 'on',

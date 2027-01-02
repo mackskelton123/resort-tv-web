@@ -20,9 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v39" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v39" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v39" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v40" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v40" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v40" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -1026,19 +1026,8 @@
           </div>
         </div>
 
-        <!-- Seasonal & Holiday Magic + Park Chimes & Sound Easter Eggs -->
+        <!-- Park Chimes, Show Alerts & WDW Transit Map -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-white/10">
-          <div class="flex flex-wrap items-center gap-2">
-            <label for="vipSeasonSelect" class="text-xs font-extrabold uppercase tracking-wider text-amber-200">🎄 Season Magic:</label>
-            <select id="vipSeasonSelect" class="tv-focusable px-3 py-1.5 rounded-xl bg-[#050e24] border border-white/20 text-white text-xs font-bold cursor-pointer">
-              <option value="auto">✨ Auto by Calendar</option>
-              <option value="winter">❄️ Winter Snoap Snowfall</option>
-              <option value="halloween">🍂 Halloween Autumn Leaves</option>
-              <option value="spring">🌸 Spring Flower &amp; Garden Petals</option>
-              <option value="festive">🎆 Celebration Fireworks &amp; Sparkle</option>
-              <option value="none">Standard (No Seasonal Overlay)</option>
-            </select>
-          </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="vipSfxToggleBtn" type="button" class="tv-focusable px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-bold text-xs cursor-pointer">
               🔔 Park Chimes &amp; Whistles: ON
@@ -1406,25 +1395,12 @@
             </select>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="setSeasonOverride" class="block text-sm font-semibold text-blue-100 mb-1">🎄 Seasonal &amp; Holiday Magic</label>
-            <select id="setSeasonOverride" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
-              <option value="auto">Auto by Calendar (Default)</option>
-              <option value="winter">❄️ Winter Snoap Snowfall</option>
-              <option value="halloween">🍂 Halloween Autumn Leaves</option>
-              <option value="spring">🌸 Spring Flower &amp; Garden Petals</option>
-              <option value="festive">🎆 Celebration Fireworks &amp; Sparkle</option>
-              <option value="none">Standard (Off)</option>
-            </select>
-          </div>
-          <div>
-            <label for="setSoundEffects" class="block text-sm font-semibold text-blue-100 mb-1">🔔 Park Chimes &amp; Whistles</label>
-            <select id="setSoundEffects" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
-              <option value="on">On (Chimes, Train &amp; Ferry Horns)</option>
-              <option value="off">Off (Music Only)</option>
-            </select>
-          </div>
+        <div>
+          <label for="setSoundEffects" class="block text-sm font-semibold text-blue-100 mb-1">🔔 Park Chimes &amp; Whistles</label>
+          <select id="setSoundEffects" class="tv-focusable w-full px-4 py-2.5 rounded-xl bg-[#050e24] border border-white/20 text-white font-medium">
+            <option value="on">On (Chimes, Train &amp; Ferry Horns)</option>
+            <option value="off">Off (Music Only)</option>
+          </select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -1588,86 +1564,94 @@
         </div>
       </div>
 
-      <!-- Hand-Painted 16:9 Twilight WDW Souvenir Map + Live Animated Transit Routes + Clickable Landmark Pins -->
+      <!-- Geographically Accurate 16:9 Illustrated WDW Aerial Guide Map + Live Animated Transit Routes + Clickable Pins -->
       <div class="relative mx-auto w-full max-w-[920px] aspect-[16/9] rounded-2xl overflow-hidden border-2 border-[#F5C542]/35 bg-[#071538] shadow-2xl">
-        <img src="./assets/scenes/wdw-transit-map.jpg?v=20261228v31" alt="Illustrated Walt Disney World Resort and Transit Map" class="absolute inset-0 w-full h-full object-cover select-none" decoding="async" />
+        <img src="./assets/scenes/wdw-transit-map.jpg?v=20261228v40" alt="Illustrated Walt Disney World Resort and Transit Map" class="absolute inset-0 w-full h-full object-cover select-none" decoding="async" />
 
         <!-- Calibrated 1600x900 Animated Live Transit Routes & Miniature Vehicles -->
         <svg viewBox="0 0 1600 900" class="absolute inset-0 w-full h-full pointer-events-none">
-          <!-- Soft Route Glow Underlays -->
-          <!-- 1. Monorail Resort Loop (Red) around Seven Seas Lagoon -->
-          <path d="M540,232 C680,210 810,206 846,235 C872,265 865,332 840,368 C800,415 730,425 680,412 C560,418 448,395 432,355 C415,310 455,248 540,232 Z" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="12 8" opacity="0.88" />
-          <!-- 2. Monorail EPCOT Express Beam (Sky Blue) -->
-          <path d="M840,368 Q892,330 906,434" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="12 8" opacity="0.90" />
-          <!-- 3. Disney Skyliner Cableway (Gold) EPCOT -> Riviera -> Hollywood Studios -->
-          <polyline points="958,616 1196,668 964,744" fill="none" stroke="#F5C542" stroke-width="5.5" stroke-dasharray="10 7" opacity="0.94" />
-          <!-- 4. Seven Seas Lagoon Ferry & Bay Lake Water Taxi Routes (Aqua) -->
-          <path d="M565,266 Q655,320 705,366 Q590,376 482,326 Q518,288 565,266 Z" fill="none" stroke="#67e8f9" stroke-width="3.5" stroke-dasharray="7 7" opacity="0.72" />
-          <path d="M936,262 Q1035,286 1118,294" fill="none" stroke="#67e8f9" stroke-width="3.5" stroke-dasharray="7 7" opacity="0.75" />
-          <path d="M722,594 Q762,618 800,624" fill="none" stroke="#67e8f9" stroke-width="3.5" stroke-dasharray="6 6" opacity="0.78" />
-          <!-- 5. Sassagoula River Cruise (Emerald) -->
-          <path d="M1358,344 Q1295,382 1284,416 Q1286,456 1366,486 Q1426,515 1418,560 Q1455,620 1482,682" fill="none" stroke="#34d399" stroke-width="5" stroke-dasharray="9 7" opacity="0.92" />
+          <!-- 1. Monorail Resort Loop (Red) circling Seven Seas Lagoon -->
+          <path d="M570,135 C720,120 910,130 945,190 C960,235 840,265 660,262 C475,260 390,230 395,185 C405,148 480,138 570,135 Z" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="10 7" opacity="0.88" />
+          <!-- 2. Monorail EPCOT Express Beam (Sky Blue) Contemporary/TTC -> EPCOT -->
+          <path d="M945,190 Q975,275 840,340" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="10 7" opacity="0.90" />
+          <!-- 3. Disney Skyliner Cableway (Gold) EPCOT -> Riviera/CBR Hub -> HS & Pop/AoA -->
+          <polyline points="800,450 1120,605 745,650" fill="none" stroke="#F5C542" stroke-width="4.5" stroke-dasharray="9 6" opacity="0.92" />
+          <line x1="1120" y1="605" x2="1015" y2="665" stroke="#F5C542" stroke-width="4" stroke-dasharray="8 6" opacity="0.86" />
+          <!-- 4. Seven Seas Ferry, Bay Lake Boat & Crescent Lake Friendship Boats (Aqua) -->
+          <path d="M575,162 Q675,175 710,205 Q605,232 500,210 Q515,175 575,162 Z" fill="none" stroke="#67e8f9" stroke-width="3" stroke-dasharray="6 6" opacity="0.72" />
+          <path d="M1090,155 Q1220,170 1340,215" fill="none" stroke="#67e8f9" stroke-width="3" stroke-dasharray="6 6" opacity="0.75" />
+          <path d="M520,580 Q610,565 650,595 Q605,655 545,665" fill="none" stroke="#67e8f9" stroke-width="3" stroke-dasharray="6 6" opacity="0.78" />
+          <!-- 5. Sassagoula River Cruise (Emerald) Port Orleans -> Old Key West -> Disney Springs -->
+          <path d="M1320,440 Q1405,465 1410,485 Q1345,515 1335,555 Q1385,595 1410,635 Q1435,680 1430,720" fill="none" stroke="#34d399" stroke-width="4" stroke-dasharray="8 6" opacity="0.90" />
 
           <!-- Animated Live Miniature Vehicles -->
-          <!-- Red Mark VI Monorail Train -->
           <g class="anim-map-mono-loop">
-            <rect x="-18" y="-6" width="36" height="12" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-            <rect x="-14" y="-2" width="28" height="4" rx="2" fill="#ef4444" />
+            <rect x="-15" y="-5" width="30" height="10" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+            <rect x="-11" y="-1.8" width="22" height="3.6" rx="1.8" fill="#ef4444" />
           </g>
-          <!-- Blue EPCOT Monorail Train -->
           <g class="anim-map-mono-epcot">
-            <rect x="-16" y="-5.5" width="32" height="11" rx="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-            <rect x="-12" y="-2" width="24" height="4" rx="2" fill="#0284c7" />
+            <rect x="-14" y="-4.5" width="28" height="9" rx="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+            <rect x="-10" y="-1.8" width="20" height="3.6" rx="1.8" fill="#0284c7" />
           </g>
-          <!-- 3 Character-Colored Disney Skyliner Gondolas -->
-          <g class="anim-map-skyliner-1"><rect x="-7" y="-7" width="14" height="14" rx="4" fill="#ef4444" stroke="#fffbeb" stroke-width="2" /></g>
-          <g class="anim-map-skyliner-2"><rect x="-7" y="-7" width="14" height="14" rx="4" fill="#38bdf8" stroke="#fffbeb" stroke-width="2" /></g>
-          <g class="anim-map-skyliner-3"><rect x="-7" y="-7" width="14" height="14" rx="4" fill="#F5C542" stroke="#050d24" stroke-width="2" /></g>
-          <!-- Seven Seas Ferry, Bay Lake Launch, Crescent Lake Boat & Sassagoula Cruise -->
-          <g class="anim-map-lagoon-ferry"><ellipse cx="0" cy="0" rx="10" ry="5.5" fill="#fffbeb" stroke="#0284c7" stroke-width="2.2" /></g>
-          <g class="anim-map-bay-boat"><ellipse cx="0" cy="0" rx="8.5" ry="4.5" fill="#fde68a" stroke="#0f172a" stroke-width="1.8" /></g>
-          <g class="anim-map-crescent-boat"><ellipse cx="0" cy="0" rx="8" ry="4.5" fill="#fffbeb" stroke="#0284c7" stroke-width="1.8" /></g>
-          <g class="anim-map-sassagoula"><ellipse cx="0" cy="0" rx="9" ry="5" fill="#34d399" stroke="#fffbeb" stroke-width="2" /></g>
+          <g class="anim-map-skyliner-1"><rect x="-6" y="-6" width="12" height="12" rx="3.5" fill="#ef4444" stroke="#fffbeb" stroke-width="1.8" /></g>
+          <g class="anim-map-skyliner-2"><rect x="-6" y="-6" width="12" height="12" rx="3.5" fill="#38bdf8" stroke="#fffbeb" stroke-width="1.8" /></g>
+          <g class="anim-map-skyliner-3"><rect x="-6" y="-6" width="12" height="12" rx="3.5" fill="#F5C542" stroke="#050d24" stroke-width="1.8" /></g>
+          <g class="anim-map-lagoon-ferry"><ellipse cx="0" cy="0" rx="8.5" ry="4.5" fill="#fffbeb" stroke="#0284c7" stroke-width="2" /></g>
+          <g class="anim-map-bay-boat"><ellipse cx="0" cy="0" rx="7.5" ry="4" fill="#fde68a" stroke="#0f172a" stroke-width="1.6" /></g>
+          <g class="anim-map-crescent-boat"><ellipse cx="0" cy="0" rx="7" ry="4" fill="#fffbeb" stroke="#0284c7" stroke-width="1.6" /></g>
+          <g class="anim-map-sassagoula"><ellipse cx="0" cy="0" rx="8" ry="4.5" fill="#34d399" stroke="#fffbeb" stroke-width="1.8" /></g>
         </svg>
 
-        <!-- Clickable Interactive Landmark Pins Directly Over Every Illustrated Park & Resort! -->
-        <!-- 4 WDW Theme Parks (Bold Gold Pins) -->
-        <button type="button" data-map-park="0" style="left:33.5%;top:11%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-[#06112b]/90 hover:bg-[#F5C542] text-[#F5C542] hover:text-[#050d24] border-2 border-[#F5C542] text-[10px] sm:text-xs font-black shadow-xl whitespace-nowrap cursor-pointer transition-all">🏰 Magic Kingdom</button>
-        <button type="button" data-map-park="1" style="left:65%;top:59%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-[#06112b]/90 hover:bg-[#38bdf8] text-sky-300 hover:text-[#050d24] border-2 border-sky-400 text-[10px] sm:text-xs font-black shadow-xl whitespace-nowrap cursor-pointer transition-all">🌐 EPCOT</button>
-        <button type="button" data-map-park="2" style="left:55%;top:86%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-[#06112b]/90 hover:bg-purple-400 text-purple-200 hover:text-[#050d24] border-2 border-purple-400 text-[10px] sm:text-xs font-black shadow-xl whitespace-nowrap cursor-pointer transition-all">🎬 Hollywood Studios</button>
-        <button type="button" data-map-park="3" style="left:23.5%;top:64%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-[#06112b]/90 hover:bg-emerald-400 text-emerald-300 hover:text-[#050d24] border-2 border-emerald-400 text-[10px] sm:text-xs font-black shadow-xl whitespace-nowrap cursor-pointer transition-all">🌳 Animal Kingdom</button>
+        <!-- Clickable Interactive Landmark Pins Placed Accurately Over Each Real Park & Resort! -->
+        <!-- 4 WDW Theme Parks -->
+        <button type="button" data-map-park="0" style="left:35.5%;top:9%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#06112b]/90 hover:bg-[#F5C542] text-[#F5C542] hover:text-[#050d24] border-2 border-[#F5C542] text-[9px] sm:text-[11px] font-black shadow-xl whitespace-nowrap cursor-pointer transition-all">🏰 Magic Kingdom</button>
+        <button type="button" data-map-park="1" style="left:52.5%;top:37%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#06112b]/90 hover:bg-[#38bdf8] text-sky-300 hover:text-[#050d24] border-2 border-sky-400 text-[9px] sm:text-[11px] font-black shadow-xl whitespace-nowrap cursor-pointer transition-all">🌐 EPCOT</button>
+        <button type="button" data-map-park="2" style="left:44%;top:75%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#06112b]/90 hover:bg-purple-400 text-purple-200 hover:text-[#050d24] border-2 border-purple-400 text-[9px] sm:text-[11px] font-black shadow-xl whitespace-nowrap cursor-pointer transition-all">🎬 Hollywood Studios</button>
+        <button type="button" data-map-park="3" style="left:25.5%;top:42%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#06112b]/90 hover:bg-emerald-400 text-emerald-300 hover:text-[#050d24] border-2 border-emerald-400 text-[9px] sm:text-[11px] font-black shadow-xl whitespace-nowrap cursor-pointer transition-all">🌳 Animal Kingdom</button>
 
-        <!-- 9 WDW Home Resort Pins (Warm Amber/Sapphire Pills Right on Each Hotel!) -->
-        <button type="button" data-map-resort="gf" style="left:21%;top:43%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[9px] sm:text-[11px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">👑 Grand Floridian</button>
-        <button type="button" data-map-resort="poly" style="left:43%;top:50%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[9px] sm:text-[11px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🌺 Polynesian</button>
-        <button type="button" data-map-resort="contemp" style="left:55%;top:18%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[9px] sm:text-[11px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🚝 Contemporary</button>
-        <button type="button" data-map-resort="wl" style="left:76%;top:22%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[9px] sm:text-[11px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🌲 Wilderness Lodge</button>
-        <button type="button" data-map-resort="bw" style="left:46%;top:69%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[9px] sm:text-[11px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🎡 BoardWalk Inn</button>
-        <button type="button" data-map-resort="riv" style="left:75.5%;top:74%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[9px] sm:text-[11px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🚡 Riviera Resort</button>
-        <button type="button" data-map-resort="por" style="left:82%;top:35%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[9px] sm:text-[11px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🎺 PO – Riverside</button>
-        <button type="button" data-map-resort="pofq" style="left:88%;top:49%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[9px] sm:text-[11px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🎷 French Quarter</button>
-        <button type="button" data-map-resort="akl" style="left:16%;top:86%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[9px] sm:text-[11px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🦒 AK Lodge</button>
+        <!-- WDW Resort Area Pins (Geographically Accurate!) -->
+        <button type="button" data-map-resort="gf" style="left:21%;top:22%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">👑 Grand Floridian</button>
+        <button type="button" data-map-resort="poly" style="left:41%;top:28.5%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🌺 Polynesian</button>
+        <button type="button" data-map-resort="contemp" style="left:59.5%;top:20%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🚝 Contemporary</button>
+        <button type="button" data-map-resort="wl" style="left:82%;top:31%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🌲 Wilderness Lodge</button>
+        <button type="button" data-map-resort="fw" style="left:91%;top:25%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🏕️ Ft. Wilderness</button>
+        <button type="button" data-map-resort="akl" style="left:9.5%;top:45%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🦒 AK Lodge</button>
+        <button type="button" data-map-resort="csr" style="left:9.5%;top:62%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🌅 Coronado</button>
+        <button type="button" data-map-resort="asm" style="left:11%;top:88%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🎬 All-Star Resorts</button>
+        <button type="button" data-map-resort="bw" style="left:39%;top:56%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🎡 BoardWalk</button>
+        <button type="button" data-map-resort="yc" style="left:26.5%;top:62%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">⚓ Yacht &amp; Beach</button>
+        <button type="button" data-map-resort="swan" style="left:29%;top:80%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🦢 Swan &amp; Dolphin</button>
+        <button type="button" data-map-resort="riv" style="left:69.5%;top:63%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🚡 Riviera</button>
+        <button type="button" data-map-resort="cbr" style="left:75.5%;top:70%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🏝️ Caribbean Beach</button>
+        <button type="button" data-map-resort="pop" style="left:63%;top:75%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🛼 Pop &amp; AoA</button>
+        <button type="button" data-map-resort="por" style="left:75.5%;top:43.5%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🎺 PO – Riverside</button>
+        <button type="button" data-map-resort="pofq" style="left:84%;top:48.5%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🎷 French Quarter</button>
+        <button type="button" data-map-resort="okw" style="left:74.5%;top:53.5%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🌴 Old Key West</button>
+        <button type="button" data-map-resort="ssr" style="left:93%;top:62%;" class="tv-focusable absolute -translate-x-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-full bg-[#081633]/90 hover:bg-amber-400 text-amber-100 hover:text-[#050d24] border border-amber-300/80 text-[8px] sm:text-[10px] font-extrabold shadow-lg whitespace-nowrap cursor-pointer transition-all">🐎 Saratoga</button>
 
         <!-- Scenic Non-Clickable Disney Springs Waterfront Label -->
-        <span style="left:88%;top:83%;" class="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-black/70 border border-white/20 text-[9px] sm:text-[10px] font-bold text-blue-100/90 whitespace-nowrap">✨ Disney Springs</span>
+        <span style="left:90%;top:84%;" class="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-black/75 border border-white/25 text-[8px] sm:text-[10px] font-bold text-amber-100 whitespace-nowrap">✨ Disney Springs</span>
       </div>
 
-      <!-- Compact Transit Legend + California / Disneyland Resort Quick-Jump Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2 rounded-2xl bg-[#040b1d]/90 border border-white/12 text-[11px] font-bold">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="text-rose-300">━━ Monorail Resort Loop</span>
+      <!-- Compact Transit Legend + West Coast & Beach Resorts Quick-Jump Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#040b1d]/90 border border-white/12 text-[10px] sm:text-[11px] font-bold">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-rose-300">━━ Monorail Loop</span>
           <span class="text-sky-300">━━ EPCOT Express</span>
-          <span class="text-[#F5C542]">━━ Skyliner Gondolas</span>
-          <span class="text-cyan-300">━━ Lagoon Boats</span>
-          <span class="text-emerald-300">━━ Sassagoula Cruise</span>
+          <span class="text-[#F5C542]">━━ Skyliner</span>
+          <span class="text-cyan-300">━━ Boats</span>
+          <span class="text-emerald-300">━━ Sassagoula</span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[10px] uppercase tracking-wider text-blue-200/70 mr-1">West Coast:</span>
-          <button type="button" data-map-park="4" class="tv-focusable px-2.5 py-1 rounded-lg bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-[11px] cursor-pointer">✨ Disneyland</button>
-          <button type="button" data-map-park="5" class="tv-focusable px-2.5 py-1 rounded-lg bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-[11px] cursor-pointer">🎡 CA Adventure</button>
-          <button type="button" data-map-resort="dlh" class="tv-focusable px-2.5 py-1 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[11px] cursor-pointer">🌴 DL Hotel</button>
-          <button type="button" data-map-resort="gch" class="tv-focusable px-2.5 py-1 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[11px] cursor-pointer">🌲 Grand Cal</button>
-          <button type="button" data-map-resort="pph" class="tv-focusable px-2.5 py-1 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[11px] cursor-pointer">⭐ Pixar Place</button>
+          <span class="text-[9px] uppercase tracking-wider text-blue-200/70">Beyond WDW:</span>
+          <button type="button" data-map-park="4" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-[10px] cursor-pointer">✨ DL</button>
+          <button type="button" data-map-park="5" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-[#F5C542] hover:text-[#050d24] text-white font-bold text-[10px] cursor-pointer">🎡 DCA</button>
+          <button type="button" data-map-resort="dlh" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[10px] cursor-pointer">🌴 DLH</button>
+          <button type="button" data-map-resort="gch" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[10px] cursor-pointer">🌲 Grand Cal</button>
+          <button type="button" data-map-resort="pph" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[10px] cursor-pointer">⭐ Pixar</button>
+          <button type="button" data-map-resort="aulani" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[10px] cursor-pointer">🌺 Aulani</button>
+          <button type="button" data-map-resort="hhi" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[10px] cursor-pointer">🦀 Hilton Head</button>
+          <button type="button" data-map-resort="vero" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[10px] cursor-pointer">🌊 Vero</button>
         </div>
       </div>
     </div>
@@ -1677,6 +1661,6 @@
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v39"></script>
+  <script type="module" src="./js/main.js?v=20261228v40"></script>
 </body>
 </html>

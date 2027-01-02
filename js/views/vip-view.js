@@ -2,14 +2,14 @@
  * VIP View — Persisted Main Street Bandstand Mixer, One-Click Presets,
  * Riverside Audio Level & 2-Screen Multiview
  */
-import { PARKS, TERRACE_SHOWS } from '../config/parks.js?v=20261228v39';
-import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v39';
-import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v39';
-import { DISNEY_TRIVIA } from '../config/trivia.js?v=20261228v39';
-import { MUST_DO_DISNEY } from '../config/must-dos.js?v=20261228v39';
-import { HIDDEN_MICKEYS } from '../scenes/hidden-mickeys.js?v=20261228v39';
-import { appState, saveSettings, isMickeyFound } from '../state.js?v=20261228v39';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v39';
+import { PARKS, TERRACE_SHOWS } from '../config/parks.js?v=20261228v40';
+import { RESORT_MOODS, resolveActiveMood } from '../config/moods.js?v=20261228v40';
+import { MAGIC_WHEEL_ITEMS } from '../config/magic-wheel.js?v=20261228v40';
+import { DISNEY_TRIVIA } from '../config/trivia.js?v=20261228v40';
+import { MUST_DO_DISNEY } from '../config/must-dos.js?v=20261228v40';
+import { HIDDEN_MICKEYS } from '../scenes/hidden-mickeys.js?v=20261228v40';
+import { appState, saveSettings, isMickeyFound } from '../state.js?v=20261228v40';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v40';
 import {
   mainStreetEngine,
   getMasterVolume,
@@ -20,21 +20,21 @@ import {
   setMusicMood,
   setSleepTimer,
   updateSleepTimerUI
-} from '../audio/audio-manager.js?v=20261228v39';
+} from '../audio/audio-manager.js?v=20261228v40';
 import {
   playHarpGlissando,
   playSteamWhistle,
   playFerryHorn,
   playTrolleyBell
-} from '../audio/sfx-engine.js?v=20261228v39';
-import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v39';
-import { restartResortCycleTimer } from './resort-view.js?v=20261228v39';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v39';
-import { normalizeSkyOverride, getSeasonLabel, resolveActiveSeason } from '../fx/sky-engine.js?v=20261228v39';
-import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v39';
-import { replayMonorailSplash } from '../ui/splash.js?v=20261228v39';
-import { showResortToast, showShowtimeAlert } from '../ui/alerts.js?v=20261228v39';
-import { updateWakeupHeaderUI } from '../ui/wakeup-call.js?v=20261228v39';
+} from '../audio/sfx-engine.js?v=20261228v40';
+import { getParkLiveInfo } from '../services/themeparks.js?v=20261228v40';
+import { restartResortCycleTimer } from './resort-view.js?v=20261228v40';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v40';
+import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v40';
+import { applySettingsUI } from '../ui/settings-modal.js?v=20261228v40';
+import { replayMonorailSplash } from '../ui/splash.js?v=20261228v40';
+import { showResortToast, showShowtimeAlert } from '../ui/alerts.js?v=20261228v40';
+import { updateWakeupHeaderUI } from '../ui/wakeup-call.js?v=20261228v40';
 
 const MIXER_PRESETS = {
   classic: { master: 0.75, piano: 0.85, bass: 0.85, calliope: 0.65, percussion: 0.55 },
@@ -115,8 +115,6 @@ export async function renderVipMultiview() {
   if (th) th.value = appState.settings.theme || 'wdw-navy';
   const sky = getEl('vipSkyPreviewSelect');
   if (sky) sky.value = normalizeSkyOverride(appState.settings.skyOverride);
-  const seas = getEl('vipSeasonSelect');
-  if (seas) seas.value = appState.settings.seasonOverride || 'auto';
 
   const hrs = getEl('vipHoursList');
   if (hrs) {
@@ -272,19 +270,6 @@ export function initVipView(switchViewFn = null) {
   getEl('vipReplayMonorailBtn')?.addEventListener('click', () => {
     replayMonorailSplash();
   });
-
-  // Seasonal & Holiday Magic selector
-  const seasonSel = getEl('vipSeasonSelect');
-  if (seasonSel) {
-    seasonSel.value = appState.settings.seasonOverride || 'auto';
-    seasonSel.addEventListener('change', (e) => {
-      saveSettings({ seasonOverride: e.target.value });
-      refreshResortSky(true);
-      const active = resolveActiveSeason();
-      const lbl = getSeasonLabel(active) || 'Standard Magic';
-      showResortToast('🎄 SEASONAL MAGIC', `Now showing: ${lbl}`, 4200);
-    });
-  }
 
   // Park Chimes & Sound Easter Eggs toggle + Test Sound button
   let testSfxIdx = 0;
