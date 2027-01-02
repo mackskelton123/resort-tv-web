@@ -1,18 +1,18 @@
 /**
  * Customize Resort TV Settings Modal
  */
-import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v42';
-import { getHomeResort } from '../config/resorts.js?v=20261228v42';
-import { getEl, setText } from '../utils/dom.js?v=20261228v42';
-import { updateClocks } from './clocks.js?v=20261228v42';
-import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v42';
-import { restartResortCycleTimer, renderResortTicker, renderHotelGuidePanel } from '../views/resort-view.js?v=20261228v42';
-import { renderHomeResortView } from '../views/riverside-view.js?v=20261228v42';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v42';
-import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v42';
-import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v42';
-import { replayMonorailSplash } from './splash.js?v=20261228v42';
-import { updateWakeupHeaderUI } from './wakeup-call.js?v=20261228v42';
+import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v43';
+import { getHomeResort } from '../config/resorts.js?v=20261228v43';
+import { getEl, setText } from '../utils/dom.js?v=20261228v43';
+import { updateClocks } from './clocks.js?v=20261228v43';
+import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v43';
+import { restartResortCycleTimer, renderResortTicker, renderHotelGuidePanel } from '../views/resort-view.js?v=20261228v43';
+import { renderHomeResortView } from '../views/riverside-view.js?v=20261228v43';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v43';
+import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v43';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v43';
+import { replayMonorailSplash } from './splash.js?v=20261228v43';
+import { updateWakeupHeaderUI } from './wakeup-call.js?v=20261228v43';
 
 export function applySettingsUI() {
   const activeTheme = appState.settings.theme || 'wdw-navy';

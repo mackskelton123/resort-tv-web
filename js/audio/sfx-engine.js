@@ -2,7 +2,7 @@
  * Ultra-Lightweight Web Audio Disney Resort UI Chimes & Distant Park Sound Easter Eggs
  * Zero audio file downloads, respects global mute & document.hidden automatically!
  */
-import { appState } from '../state.js?v=20261228v42';
+import { appState } from '../state.js?v=20261228v43';
 
 let sfxCtx = null;
 let easterEggTimer = null;
@@ -211,6 +211,47 @@ export function playPageantFanfare() {
   });
 }
 
+/** Iconic 7-Note Disney Cruise Line Brass Ship Horn ("When You Wish Upon a Star")! */
+export function playCruiseShipHorn() {
+  if (!canPlaySfx()) return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  // Classic 7 notes: G3 -> G4 -> F#4 -> E4 -> D4 -> B3 -> D4 (in deep ocean-liner brass register!)
+  const notes = [
+    [196.00, 0.00, 0.62],
+    [392.00, 0.64, 0.56],
+    [369.99, 1.22, 0.48],
+    [329.63, 1.72, 0.48],
+    [293.66, 2.22, 0.52],
+    [246.94, 2.76, 0.52],
+    [293.66, 3.30, 1.15]
+  ];
+  notes.forEach(([freq, off, dur]) => {
+    const t0 = now + off;
+    [1, 0.5].forEach((mult, idx) => {
+      const osc = ctx.createOscillator();
+      osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+      osc.frequency.setValueAtTime(freq * mult * 0.992, t0);
+      osc.frequency.linearRampToValueAtTime(freq * mult, t0 + 0.07);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(idx === 0 ? 740 : 420, t0);
+      const env = ctx.createGain();
+      const peak = idx === 0 ? 0.068 : 0.052;
+      env.gain.setValueAtTime(0.0001, t0);
+      env.gain.linearRampToValueAtTime(peak, t0 + 0.09);
+      env.gain.setValueAtTime(peak * 0.92, t0 + Math.max(0.12, dur - 0.18));
+      env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.12);
+      osc.connect(flt);
+      flt.connect(env);
+      env.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.16);
+    });
+  });
+}
+
 /** Gentle occasional ambient sound Easter eggs (~every 75 seconds while enjoying RESORT or RIVERSIDE) */
 export function startAmbientSoundEasterEggs() {
   if (easterEggTimer) return;
@@ -218,7 +259,11 @@ export function startAmbientSoundEasterEggs() {
     if (!canPlaySfx()) return;
     if (Math.random() > 0.45) return;
     if (appState.currentView === 'riverside') {
-      playFerryHorn();
+      if (String(appState.settings.homeResort || '').startsWith('dcl_')) {
+        playCruiseShipHorn();
+      } else {
+        playFerryHorn();
+      }
     } else if (appState.currentView === 'resort') {
       const idx = appState.resortParkIdx;
       if (idx === 0 || idx === 4) {

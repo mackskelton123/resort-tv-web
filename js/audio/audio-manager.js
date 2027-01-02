@@ -3,22 +3,22 @@
  * Port Orleans MP3/IDB/Bayou Synth, Monorail Welcome Announcement,
  * Cozy Layered Ambient Soundscapes & Global Mute
  */
-import { appState, saveSettings } from '../state.js?v=20261228v42';
-import { getEl, setText } from '../utils/dom.js?v=20261228v42';
-import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v42';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v42';
-import { showResortToast } from '../ui/alerts.js?v=20261228v42';
-import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v42';
-import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v42';
-import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v42';
-import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v42';
-import { suspendSfxContext } from './sfx-engine.js?v=20261228v42';
+import { appState, saveSettings } from '../state.js?v=20261228v43';
+import { getEl, setText } from '../utils/dom.js?v=20261228v43';
+import { RESORT_MOODS, getMoodById, resolveActiveMood } from '../config/moods.js?v=20261228v43';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v43';
+import { showResortToast } from '../ui/alerts.js?v=20261228v43';
+import { savePorMp3ToDB, loadPorMp3FromDB, clearPorMp3FromDB } from '../services/storage.js?v=20261228v43';
+import { MainStreetAudioEngine } from './mainstreet-synth.js?v=20261228v43';
+import { BayouJazzAudioEngine } from './bayou-synth.js?v=20261228v43';
+import { AmbientSoundscapeEngine } from './ambient-engine.js?v=20261228v43';
+import { suspendSfxContext } from './sfx-engine.js?v=20261228v43';
 
 const POR_LOCAL_MP3_URL = './port-orleans.mp3';
 const MONORAIL_CUSTOM_MP3_URL = './monorail-welcome.mp3';
 const MONORAIL_DEFAULT_WAV_URL = './assets/audio/monorail-welcome.wav?v=20261228v9';
 const WELCOME_HOME_AUDIO_URL = './assets/audio/welcome-home.mp3?v=20261228v37';
-const WELCOME_RESORT_VERSION = '20261228v42';
+const WELCOME_RESORT_VERSION = '20261228v43';
 
 let porLocalMp3Available = false;
 let porMp3ObjectUrl = null;

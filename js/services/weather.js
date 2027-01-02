@@ -3,10 +3,10 @@
  * Exposes structured `conditionKind` ('clear' | 'cloudy' | 'fog' | 'rain' | 'storm')
  * so the Resort Sky FX and Ambient Auto-Rain react live to real park weather!
  */
-import { PARKS } from '../config/parks.js?v=20261228v42';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v42';
-import { appState } from '../state.js?v=20261228v42';
-import { setText } from '../utils/dom.js?v=20261228v42';
+import { PARKS } from '../config/parks.js?v=20261228v43';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v43';
+import { appState } from '../state.js?v=20261228v43';
+import { setText } from '../utils/dom.js?v=20261228v43';
 
 function buildFallbackDaily(baseHi, baseLo, baseRain, baseCode) {
   const days = [];
@@ -60,6 +60,24 @@ export const weatherCache = {
     wmoCode: 1, conditionKind: 'clear',
     icon: '☀️', cond: 'Ocean Breeze', loc: 'Vero Beach, FL', shortLoc: 'VB', isLive: false,
     daily: []
+  },
+  cc: {
+    temp: 80, hi: 83, lo: 73, hum: 70, wind: 12, rain: 15,
+    wmoCode: 1, conditionKind: 'clear',
+    icon: '☀️', cond: 'Tropical Trade Winds', loc: 'Castaway Cay, Bahamas', shortLoc: 'CAY', isLive: false,
+    daily: []
+  },
+  ak: {
+    temp: 48, hi: 52, lo: 40, hum: 76, wind: 9, rain: 25,
+    wmoCode: 2, conditionKind: 'cloudy',
+    icon: '⛅', cond: 'Crisp Fjord Breeze', loc: 'Inside Passage, AK', shortLoc: 'AK', isLive: false,
+    daily: []
+  },
+  sg: {
+    temp: 84, hi: 88, lo: 78, hum: 78, wind: 8, rain: 30,
+    wmoCode: 2, conditionKind: 'cloudy',
+    icon: '⛅', cond: 'Warm Harbor Breeze', loc: 'Marina Bay, Singapore', shortLoc: 'SIN', isLive: false,
+    daily: []
   }
 };
 
@@ -68,6 +86,9 @@ weatherCache.ana.daily = buildFallbackDaily(72, 55, 5, 0);
 weatherCache.hi.daily = buildFallbackDaily(84, 72, 15, 1);
 weatherCache.sc.daily = buildFallbackDaily(71, 54, 10, 2);
 weatherCache.vb.daily = buildFallbackDaily(79, 65, 15, 1);
+weatherCache.cc.daily = buildFallbackDaily(83, 73, 15, 1);
+weatherCache.ak.daily = buildFallbackDaily(52, 40, 25, 2);
+weatherCache.sg.daily = buildFallbackDaily(88, 78, 30, 2);
 
 export function getParkPackingTip(w) {
   if (!w) return '✨ Enjoy a magical day in the parks!';
@@ -140,6 +161,24 @@ export async function fetchAllWeather() {
       loc: 'Vero Beach, FL',
       shortLoc: 'VB',
       url: 'https://api.open-meteo.com/v1/forecast?latitude=27.7689&longitude=-80.4024&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
+    },
+    {
+      key: 'cc',
+      loc: 'Castaway Cay, Bahamas',
+      shortLoc: 'CAY',
+      url: 'https://api.open-meteo.com/v1/forecast?latitude=26.0825&longitude=-77.5378&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
+    },
+    {
+      key: 'ak',
+      loc: 'Inside Passage, AK',
+      shortLoc: 'AK',
+      url: 'https://api.open-meteo.com/v1/forecast?latitude=58.3019&longitude=-134.4197&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
+    },
+    {
+      key: 'sg',
+      loc: 'Marina Bay, Singapore',
+      shortLoc: 'SIN',
+      url: 'https://api.open-meteo.com/v1/forecast?latitude=1.2834&longitude=103.8607&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
     }
   ];
 

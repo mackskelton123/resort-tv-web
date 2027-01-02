@@ -4,14 +4,14 @@
  * Barefoot Bay, Crescent Lake, Sassagoula River), animated Monorail/Skyliner/Boat dots,
  * and clickable park & resort pins that jump straight to any live park or Home Resort!
  */
-import { appState, saveSettings } from '../state.js?v=20261228v42';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v42';
-import { getEl, setText } from '../utils/dom.js?v=20261228v42';
-import { showResortPark } from '../views/resort-view.js?v=20261228v42';
-import { renderHomeResortView } from '../views/riverside-view.js?v=20261228v42';
-import { syncActiveAudio, playWelcomeHomeGreeting } from '../audio/audio-manager.js?v=20261228v42';
-import { showResortToast } from './alerts.js?v=20261228v42';
-import { playPinChime } from '../audio/sfx-engine.js?v=20261228v42';
+import { appState, saveSettings } from '../state.js?v=20261228v43';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v43';
+import { getEl, setText } from '../utils/dom.js?v=20261228v43';
+import { showResortPark } from '../views/resort-view.js?v=20261228v43';
+import { renderHomeResortView } from '../views/riverside-view.js?v=20261228v43';
+import { syncActiveAudio, playWelcomeHomeGreeting } from '../audio/audio-manager.js?v=20261228v43';
+import { showResortToast } from './alerts.js?v=20261228v43';
+import { playPinChime } from '../audio/sfx-engine.js?v=20261228v43';
 
 let switchViewFn = null;
 
@@ -67,7 +67,11 @@ export function initTransitMap(switchViewCallback) {
       if (switchViewFn) switchViewFn('riverside');
       syncActiveAudio();
       playWelcomeHomeGreeting(resort.id, true);
-      showResortToast('🗺️ ARRIVED AT RESORT', `Welcome home to ${resort.name}!`, 4500);
+      showResortToast(
+        resort.isCruiseShip ? '⚓ NOW SAILING ABOARD' : '🗺️ ARRIVED AT RESORT',
+        resort.isCruiseShip ? `Welcome aboard the ${resort.name}!` : `Welcome home to ${resort.name}!`,
+        4500
+      );
     });
   });
 }

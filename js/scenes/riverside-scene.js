@@ -5,13 +5,13 @@
  * - Every other Home Resort renders its own Nano Banana 3 HD twilight artwork + custom animated
  *   Disney transportation & ambient glow (Boats, 3D Monorails, Character Skyliner, Savanna Birds, Tiki Glow).
  */
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v42';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v42';
-import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v42';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v43';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v43';
+import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v43';
 import {
   buildSkylinerUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v42';
+} from './transport.js?v=20261228v43';
 
 function buildSassagoulaBoat3D(uid = 'por3d') {
   return `
@@ -267,6 +267,24 @@ function buildResortForegroundSVG(sceneType) {
       return `
         ${buildWaterShimmerRipples(935)}
         ${buildSavannaBirds('anim-birds-depth', '#fde68a', 0.74)}
+      `;
+    case 'dcl_magic':
+    case 'dcl_wonder':
+    case 'dcl_dream':
+    case 'dcl_fantasy':
+    case 'dcl_wish':
+    case 'dcl_treasure':
+    case 'dcl_destiny':
+    case 'dcl_adventure':
+      return `
+        <g class="anim-ripple" opacity="0.58">
+          <ellipse cx="380" cy="918" rx="92" ry="5" fill="#fde68a" opacity="0.34" />
+          <ellipse cx="960" cy="942" rx="135" ry="6" fill="#fef3c7" opacity="0.32" />
+          <ellipse cx="1510" cy="924" rx="98" ry="5" fill="#bae6fd" opacity="0.30" />
+          <ellipse cx="690" cy="978" rx="110" ry="5" fill="#fde68a" opacity="0.24" />
+          <ellipse cx="1260" cy="985" rx="104" ry="5" fill="#fef3c7" opacity="0.26" />
+        </g>
+        ${buildSavannaBirds('anim-birds-high', '#fef3c7', 0.72)}
       `;
     case 'por':
     default:

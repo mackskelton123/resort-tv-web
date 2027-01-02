@@ -3,7 +3,7 @@
  * All 6 Theme Parks & All 10 Disney Home Resorts!
  * Zero CSS drop-shadow filters — pure lightweight SVG circles that softly glow gold once found!
  */
-import { isMickeyFound } from '../state.js?v=20261228v42';
+import { isMickeyFound } from '../state.js?v=20261228v43';
 
 export const HIDDEN_MICKEYS = [
   // 6 Theme Parks
@@ -48,7 +48,16 @@ export const HIDDEN_MICKEYS = [
   { id: 'ftw', label: 'Treehouse Villas', type: 'resort', x: 938, y: 585, r: 9, rot: 10, col: '#fde68a', clue: 'Spot it tucked on the warm glowing lantern deck of the center treehouse!' },
   { id: 'aulani', label: 'Aulani, A Disney Resort', type: 'resort', x: 1018, y: 716, r: 9, rot: -8, col: '#bae6fd', clue: 'Look closely by the arched Waikolohe footbridge right above the waterfalls!' },
   { id: 'hhi', label: 'Hilton Head Island Resort', type: 'resort', x: 1682, y: 572, r: 9, rot: 12, col: '#fde68a', clue: 'Hidden beneath the glowing twilight marsh gazebo on Broad Creek!' },
-  { id: 'vero', label: 'Vero Beach Resort', type: 'resort', x: 1015, y: 546, r: 9, rot: -6, col: '#fef9c3', clue: 'Check the crisp white center gable of the historic oceanfront inn!' }
+  { id: 'vero', label: 'Vero Beach Resort', type: 'resort', x: 1015, y: 546, r: 9, rot: -6, col: '#fef9c3', clue: 'Check the crisp white center gable of the historic oceanfront inn!' },
+  // Disney Cruise Line Fleet (All 8 Ships!)
+  { id: 'dcl_magic', label: 'Disney Magic', type: 'resort', x: 1710, y: 550, r: 9, rot: -10, col: '#fde68a', clue: 'Look closely among the golden bow filigree above the anchor!' },
+  { id: 'dcl_wonder', label: 'Disney Wonder', type: 'resort', x: 1525, y: 635, r: 9, rot: 8, col: '#fde68a', clue: 'Hidden in the golden scrollwork on the bow sailing the Inside Passage!' },
+  { id: 'dcl_dream', label: 'Disney Dream', type: 'resort', x: 1620, y: 678, r: 9, rot: -12, col: '#fde68a', clue: 'Check along the sweeping Art Deco gold bow filigree!' },
+  { id: 'dcl_fantasy', label: 'Disney Fantasy', type: 'resort', x: 1675, y: 556, r: 9, rot: 10, col: '#fde68a', clue: 'Spot it nestled in the ornate golden bow filigree!' },
+  { id: 'dcl_wish', label: 'Disney Wish', type: 'resort', x: 342, y: 604, r: 9, rot: -8, col: '#fde68a', clue: 'Look near the fairy-tale golden filigree along the raked left bow!' },
+  { id: 'dcl_treasure', label: 'Disney Treasure', type: 'resort', x: 1650, y: 615, r: 9, rot: 12, col: '#fde68a', clue: 'Hidden among the adventurous golden scrollwork near the starboard bow!' },
+  { id: 'dcl_destiny', label: 'Disney Destiny', type: 'resort', x: 315, y: 625, r: 9, rot: -14, col: '#fde68a', clue: 'Check the gleaming heroic golden filigree along the left bow!' },
+  { id: 'dcl_adventure', label: 'Disney Adventure', type: 'resort', x: 242, y: 684, r: 9, rot: 8, col: '#fde68a', clue: 'Spot it tucked inside the golden stern filigree overlooking Marina Bay!' }
 ];
 
 export function getHiddenMickeyInfo(sceneId) {

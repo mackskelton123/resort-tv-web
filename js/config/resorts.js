@@ -660,6 +660,185 @@ export const HOME_RESORTS = [
       { icon: '🐢', label: 'Atlantic Beach & Sea Turtle Walks', hours: 'Sunrise – Moonlit Dusk' }
     ]
   },
+  // =========================================================================
+  // DISNEY CRUISE LINE FLEET (ALL 8 SHIPS)
+  // =========================================================================
+  {
+    id: 'dcl_magic',
+    isCruiseShip: true,
+    name: 'Disney Magic',
+    shortTab: 'DISNEY MAGIC',
+    eyebrow: 'Disney Cruise Line • Classic Class',
+    badge: '⚓ Helmsman Mickey Atrium & AquaDunk',
+    greeting: 'WELCOME ABOARD • DISNEY MAGIC',
+    tip: 'Disney Magic Insider: Step onto Deck 9 at twilight for the signature 7-note ship horn as you sail away from Castaway Cay!',
+    region: 'cc',
+    bgColor: '#0c1836',
+    image: './assets/scenes/resorts/dcl_magic.jpg?v=20261228v43',
+    audioUrl: './assets/audio/resorts/dcl_magic.mp3?v=20261228v43',
+    audioTitle: 'Disney Magic Grand Atrium Twilight',
+    sceneType: 'dcl_magic',
+    highlights: [
+      { icon: '🏮', label: "Rapunzel's Royal Table & Lumiere's", hours: '5:45 PM & 8:15 PM' },
+      { icon: '💦', label: 'AquaDunk Plunge & Quiet Cove Pool', hours: '9:00 AM – 10:00 PM' },
+      { icon: '🎭', label: 'Walt Disney Theatre (Tangled)', hours: '6:15 PM & 8:30 PM' },
+      { icon: '🍸', label: 'Soul Cat Lounge & Palo Dining', hours: '5:00 PM – 12:00 AM' }
+    ]
+  },
+  {
+    id: 'dcl_wonder',
+    isCruiseShip: true,
+    name: 'Disney Wonder',
+    shortTab: 'DISNEY WONDER',
+    eyebrow: 'Disney Cruise Line • Classic Class',
+    badge: '🎺 Tiana’s Place & Inside Passage',
+    greeting: 'WELCOME ABOARD • DISNEY WONDER',
+    tip: 'Disney Wonder Insider: Grab warm beignets and live New Orleans jazz at Tiana’s Place after an afternoon watching glaciers from Deck 10!',
+    region: 'ak',
+    bgColor: '#0d1a33',
+    image: './assets/scenes/resorts/dcl_wonder.jpg?v=20261228v43',
+    audioUrl: './assets/audio/resorts/dcl_wonder.mp3?v=20261228v43',
+    audioTitle: 'Disney Wonder Fjord & Jazz Lounge',
+    sceneType: 'dcl_wonder',
+    highlights: [
+      { icon: '🎷', label: "Tiana's Place (Live Jazz & Beignets)", hours: '5:45 PM & 8:15 PM' },
+      { icon: '❄️', label: 'Frozen, A Musical Spectacular', hours: '6:15 PM & 8:30 PM' },
+      { icon: '🏔️', label: 'Deck 10 Glacier Overlook & Cove Café', hours: '6:30 AM – 11:00 PM' },
+      { icon: '🍸', label: 'Cadillac Lounge & French Quarter', hours: '5:00 PM – 12:00 AM' }
+    ]
+  },
+  {
+    id: 'dcl_dream',
+    isCruiseShip: true,
+    name: 'Disney Dream',
+    shortTab: 'DISNEY DREAM',
+    eyebrow: 'Disney Cruise Line • Dream Class',
+    badge: '🌊 AquaDuck Coaster & Art Deco Atrium',
+    greeting: 'WELCOME ABOARD • DISNEY DREAM',
+    tip: 'Disney Dream Insider: Ride the illuminated clear-acrylic AquaDuck water coaster right at twilight for glowing views over the open ocean!',
+    region: 'cc',
+    bgColor: '#0e1838',
+    image: './assets/scenes/resorts/dcl_dream.jpg?v=20261228v43',
+    audioUrl: './assets/audio/resorts/dcl_dream.mp3?v=20261228v43',
+    audioTitle: 'Disney Dream Art Deco Grand Waltz',
+    sceneType: 'dcl_dream',
+    highlights: [
+      { icon: '🌊', label: 'AquaDuck Water Coaster (Deck 12)', hours: '9:00 AM – 10:00 PM' },
+      { icon: '🌹', label: 'Royal Palace & Enchanted Garden', hours: '5:45 PM & 8:15 PM' },
+      { icon: '🥂', label: 'Remy Fine Dining & Meridian Bar', hours: '5:30 PM – 11:30 PM' },
+      { icon: '🎭', label: 'Beauty and the Beast (Live Stage)', hours: '6:15 PM & 8:30 PM' }
+    ]
+  },
+  {
+    id: 'dcl_fantasy',
+    isCruiseShip: true,
+    name: 'Disney Fantasy',
+    shortTab: 'DISNEY FANTASY',
+    eyebrow: 'Disney Cruise Line • Dream Class',
+    badge: '✨ Castaway Cay, AquaDuck & Europa',
+    greeting: 'WELCOME ABOARD • DISNEY FANTASY',
+    tip: 'Disney Fantasy Insider: Unwind in the adults-only Satellite Falls wading pool on Deck 13 forward before Pirate Night fireworks at sea!',
+    region: 'cc',
+    bgColor: '#0d193a',
+    image: './assets/scenes/resorts/dcl_fantasy.jpg?v=20261228v43',
+    audioUrl: './assets/audio/resorts/dcl_fantasy.mp3?v=20261228v43',
+    audioTitle: 'Disney Fantasy Caribbean Sail-Away',
+    sceneType: 'dcl_fantasy',
+    highlights: [
+      { icon: '🌊', label: 'AquaDuck & Satellite Falls (Deck 13)', hours: '9:00 AM – 10:00 PM' },
+      { icon: '🎨', label: "Animator's Palate & Royal Court", hours: '5:45 PM & 8:15 PM' },
+      { icon: '🎆', label: 'Buccaneer Blast Fireworks at Sea', hours: 'Pirate Night • 10:15 PM' },
+      { icon: '🍸', label: 'Europa District (Skyline & Ooh La La)', hours: '5:00 PM – 12:30 AM' }
+    ]
+  },
+  {
+    id: 'dcl_wish',
+    isCruiseShip: true,
+    name: 'Disney Wish',
+    shortTab: 'DISNEY WISH',
+    eyebrow: 'Disney Cruise Line • Wish Class',
+    badge: '👑 Enchanted Grand Hall & AquaMouse',
+    greeting: 'WELCOME ABOARD • DISNEY WISH',
+    tip: 'Disney Wish Insider: Stay in the fairy-tale Grand Hall after dinner for the sparkling Kiss Goodnight chandelier light & music show!',
+    region: 'cc',
+    bgColor: '#13163b',
+    image: './assets/scenes/resorts/dcl_wish.jpg?v=20261228v43',
+    audioUrl: './assets/audio/resorts/dcl_wish.mp3?v=20261228v43',
+    audioTitle: 'Disney Wish Fairytale Grand Hall',
+    sceneType: 'dcl_wish',
+    highlights: [
+      { icon: '🌊', label: 'AquaMouse — First Attraction at Sea', hours: '9:00 AM – 9:30 PM' },
+      { icon: '❄️', label: 'Arendelle: A Frozen Dining Adventure', hours: '5:45 PM & 8:15 PM' },
+      { icon: '🚀', label: 'Star Wars: Hyperspace Lounge', hours: '12:00 PM – 12:00 AM' },
+      { icon: '🍽️', label: 'Worlds of Marvel & 1923 Dining', hours: '5:45 PM & 8:15 PM' }
+    ]
+  },
+  {
+    id: 'dcl_treasure',
+    isCruiseShip: true,
+    name: 'Disney Treasure',
+    shortTab: 'DISNEY TREASURE',
+    eyebrow: 'Disney Cruise Line • Wish Class',
+    badge: '🧭 Agrabah Grand Hall & Haunted Parlor',
+    greeting: 'WELCOME ABOARD • DISNEY TREASURE',
+    tip: 'Disney Treasure Insider: Sip a spectral cocktail inside the Haunted Mansion Parlor, then catch live Mariachi music at Plaza de Coco!',
+    region: 'cc',
+    bgColor: '#0e1938',
+    image: './assets/scenes/resorts/dcl_treasure.jpg?v=20261228v43',
+    audioUrl: './assets/audio/resorts/dcl_treasure.mp3?v=20261228v43',
+    audioTitle: 'Disney Treasure Voyage of Adventure',
+    sceneType: 'dcl_treasure',
+    highlights: [
+      { icon: '🎸', label: 'Plaza de Coco (Live Theatrical Dining)', hours: '5:45 PM & 8:15 PM' },
+      { icon: '👻', label: 'Haunted Mansion Parlor Lounge', hours: '3:00 PM – 12:00 AM' },
+      { icon: '🗺️', label: 'Skipper Society & Periscope Pub', hours: '12:00 PM – 12:00 AM' },
+      { icon: '🌊', label: 'AquaMouse: Curse of the Golden Egg', hours: '9:00 AM – 9:30 PM' }
+    ]
+  },
+  {
+    id: 'dcl_destiny',
+    isCruiseShip: true,
+    name: 'Disney Destiny',
+    shortTab: 'DISNEY DESTINY',
+    eyebrow: 'Disney Cruise Line • Wish Class',
+    badge: '⚡ Heroes & Villains • Wakanda Hall',
+    greeting: 'WELCOME ABOARD • DISNEY DESTINY',
+    tip: 'Disney Destiny Insider: Experience Pride Lands: Feast of The Lion King, then unwind with live piano melodies at De Vil’s Piano Lounge!',
+    region: 'cc',
+    bgColor: '#121330',
+    image: './assets/scenes/resorts/dcl_destiny.jpg?v=20261228v43',
+    audioUrl: './assets/audio/resorts/dcl_destiny.mp3?v=20261228v43',
+    audioTitle: 'Disney Destiny Heroes & Legends',
+    sceneType: 'dcl_destiny',
+    highlights: [
+      { icon: '🦁', label: 'Pride Lands: Feast of The Lion King', hours: '5:45 PM & 8:15 PM' },
+      { icon: '🎹', label: "De Vil's Piano Lounge & The Sanctum", hours: '4:00 PM – 12:00 AM' },
+      { icon: '🏴‍☠️', label: 'Cask & Cannon Pirate Tavern', hours: '12:00 PM – 12:00 AM' },
+      { icon: '🎭', label: 'Disney Hercules (Live Stage Show)', hours: '6:15 PM & 8:30 PM' }
+    ]
+  },
+  {
+    id: 'dcl_adventure',
+    isCruiseShip: true,
+    name: 'Disney Adventure',
+    shortTab: 'DISNEY ADVENTURE',
+    eyebrow: 'Disney Cruise Line • Singapore',
+    badge: '🌺 Imagination Garden & Ironcycle',
+    greeting: 'WELCOME ABOARD • DISNEY ADVENTURE',
+    tip: 'Disney Adventure Insider: Take a twilight spin on Ironcycle Test Run—the longest roller coaster at sea—high above Marvel Landing!',
+    region: 'sg',
+    bgColor: '#0e1736',
+    image: './assets/scenes/resorts/dcl_adventure.jpg?v=20261228v43',
+    audioUrl: './assets/audio/resorts/dcl_adventure.mp3?v=20261228v43',
+    audioTitle: 'Disney Adventure Marina Bay Symphony',
+    sceneType: 'dcl_adventure',
+    highlights: [
+      { icon: '🏰', label: 'Disney Imagination Garden & Stage', hours: 'Open 24 Hours • Live Shows' },
+      { icon: '🎢', label: 'Ironcycle Test Run (Marvel Landing)', hours: '9:00 AM – 9:30 PM' },
+      { icon: '🏮', label: 'San Fransokyo Street & Wayfinder Bay', hours: '10:00 AM – 11:00 PM' },
+      { icon: '🍽️', label: 'Navigator’s Club & Animator’s Table', hours: '5:45 PM & 8:15 PM' }
+    ]
+  },
   {
     id: 'none',
     name: 'Classic Welcome (No Resort)',

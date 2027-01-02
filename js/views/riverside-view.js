@@ -3,17 +3,17 @@
  * the User Selects (Art, Animated 3D Transport, Regional Weather, Highlights, Nav Label & Music!)
  * Port Orleans – Riverside remains 100% untouched as the classic default.
  */
-import { appState, saveSettings, markMickeyFound } from '../state.js?v=20261228v42';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v42';
-import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v42';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v42';
-import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v42';
-import { updateWeatherDisplays } from '../services/weather.js?v=20261228v42';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v42';
-import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v42';
-import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v42';
-import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v42';
-import { playPixieSparkle, playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v42';
+import { appState, saveSettings, markMickeyFound } from '../state.js?v=20261228v43';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v43';
+import { HIDDEN_MICKEYS, getHiddenMickeyInfo } from '../scenes/hidden-mickeys.js?v=20261228v43';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v43';
+import { buildRiversideSceneSVG } from '../scenes/riverside-scene.js?v=20261228v43';
+import { updateWeatherDisplays } from '../services/weather.js?v=20261228v43';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v43';
+import { showResortToast, showCharacterBubble } from '../ui/alerts.js?v=20261228v43';
+import { triggerWaterPageant, isPageantEligibleView } from '../fx/water-pageant.js?v=20261228v43';
+import { spawnPixieBurst } from '../fx/pixie-burst.js?v=20261228v43';
+import { playPixieSparkle, playPageantFanfare, playHarpGlissando, playCruiseShipHorn } from '../audio/sfx-engine.js?v=20261228v43';
 import {
   handlePorMp3File,
   clearPorMp3,
@@ -22,7 +22,7 @@ import {
   updateRiversidePlayerUI,
   syncActiveAudio,
   playWelcomeHomeGreeting
-} from '../audio/audio-manager.js?v=20261228v42';
+} from '../audio/audio-manager.js?v=20261228v43';
 
 let mountedResortId = null;
 
@@ -58,6 +58,13 @@ export function renderHomeResortView(forceScene = false) {
     const lagoonResort = ['poly', 'gf', 'contemp', 'wl', 'fw'].includes(resort.id);
     pageantBtn.classList.toggle('hidden', !lagoonResort);
   }
+
+  const shipHornBtn = getEl('homeResortShipHornBtn');
+  if (shipHornBtn) {
+    shipHornBtn.classList.toggle('hidden', !resort.isCruiseShip);
+  }
+
+  setText('homeResortHighlightsHeading', resort.isCruiseShip ? 'Ship Highlights & Deck Hours' : 'Resort Highlights & Hours');
 
   // 3. Render Resort-Specific Highlights & Hours
   const hl = getEl('homeResortHighlightsList');
@@ -103,7 +110,11 @@ export function initRiversideView() {
     renderHomeResortView(false);
     syncActiveAudio();
     playWelcomeHomeGreeting(resort.id, true);
-    showResortToast('🏨 HOME RESORT UPDATED', `Welcome home to ${resort.name}!`, 4500);
+    showResortToast(
+      resort.isCruiseShip ? '⚓ NOW SAILING ABOARD' : '🏨 HOME RESORT UPDATED',
+      resort.isCruiseShip ? `Welcome aboard the ${resort.name}!` : `Welcome home to ${resort.name}!`,
+      4500
+    );
   });
 
   getEl('porMp3Input')?.addEventListener('change', (e) => {
@@ -132,6 +143,13 @@ export function initRiversideView() {
     triggerWaterPageant(42000);
     playPageantFanfare();
     showResortToast('🌊 ELECTRICAL WATER PAGEANT', 'The glowing floating barges are gliding across the lagoon!', 6000);
+  });
+
+  getEl('homeResortShipHornBtn')?.addEventListener('click', () => {
+    const resort = getEffectiveHomeResort(appState.settings.homeResort);
+    playCruiseShipHorn();
+    spawnPixieBurst('riverside', 0.5, 0.34);
+    showResortToast('⚓ DISNEY CRUISE LINE HORN', `“When You Wish Upon a Star” echoes from the ${resort.name}!`, 5500);
   });
 
   // Tap-Anywhere Pixie Dust & Sensational Six Speech Bubbles on Home Resort!

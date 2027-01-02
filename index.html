@@ -20,9 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Modular Resort TV Stylesheets -->
-  <link rel="stylesheet" href="./css/base.css?v=20261228v42" />
-  <link rel="stylesheet" href="./css/animations.css?v=20261228v42" />
-  <link rel="stylesheet" href="./css/splash.css?v=20261228v42" />
+  <link rel="stylesheet" href="./css/base.css?v=20261228v43" />
+  <link rel="stylesheet" href="./css/animations.css?v=20261228v43" />
+  <link rel="stylesheet" href="./css/splash.css?v=20261228v43" />
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -445,6 +445,9 @@
             <button id="homeResortPageantBtn" type="button" class="hidden tv-focusable px-3 py-1 rounded-full bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-300/55 text-cyan-100 text-[11px] font-extrabold tracking-wider cursor-pointer" title="Launch Electrical Water Pageant on the Lagoon">
               🌊 Pageant
             </button>
+            <button id="homeResortShipHornBtn" type="button" class="hidden tv-focusable px-3 py-1 rounded-full bg-[#F5C542]/25 hover:bg-[#F5C542]/40 border border-[#F5C542]/65 text-[#F5C542] text-[11px] font-extrabold tracking-wider cursor-pointer" title="Sound the Iconic 7-Note Disney Cruise Line Ship Horn">
+              🚢 Ship Horn
+            </button>
             <div id="homeResortBadge" class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-300/45 text-amber-100 text-[11px] font-bold tracking-wider">
               🎺 Riverside Mill &amp; Magnolia Bend
             </div>
@@ -494,6 +497,16 @@
                 <option value="hhi">🦀 Hilton Head Island (SC)</option>
                 <option value="vero">🌊 Vero Beach Resort (FL)</option>
               </optgroup>
+              <optgroup label="Disney Cruise Line Fleet">
+                <option value="dcl_magic">⚓ Disney Magic</option>
+                <option value="dcl_wonder">🎺 Disney Wonder</option>
+                <option value="dcl_dream">🌊 Disney Dream</option>
+                <option value="dcl_fantasy">✨ Disney Fantasy</option>
+                <option value="dcl_wish">👑 Disney Wish</option>
+                <option value="dcl_treasure">🧭 Disney Treasure</option>
+                <option value="dcl_destiny">⚡ Disney Destiny</option>
+                <option value="dcl_adventure">🌺 Disney Adventure</option>
+              </optgroup>
             </select>
           </div>
         </div>
@@ -520,7 +533,7 @@
 
           <!-- Card 2: Resort Highlights -->
           <div class="resort-info-card bg-[#120e26]/75 border border-amber-300/30 rounded-2xl p-3.5 sm:p-4 shadow-xl space-y-2">
-            <div class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold pb-2 border-b border-amber-200/15">
+            <div id="homeResortHighlightsHeading" class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold pb-2 border-b border-amber-200/15">
               Resort Highlights &amp; Hours
             </div>
             <div id="homeResortHighlightsList" class="text-xs sm:text-sm space-y-2 text-amber-50/95">
@@ -1299,6 +1312,16 @@
                 <option value="hhi">Disney's Hilton Head Island Resort (SC)</option>
                 <option value="vero">Disney's Vero Beach Resort (FL)</option>
               </optgroup>
+              <optgroup label="Disney Cruise Line Fleet">
+                <option value="dcl_magic">Disney Magic (Classic Class)</option>
+                <option value="dcl_wonder">Disney Wonder (Classic Class)</option>
+                <option value="dcl_dream">Disney Dream (Dream Class)</option>
+                <option value="dcl_fantasy">Disney Fantasy (Dream Class)</option>
+                <option value="dcl_wish">Disney Wish (Wish Class)</option>
+                <option value="dcl_treasure">Disney Treasure (Wish Class)</option>
+                <option value="dcl_destiny">Disney Destiny (Wish Class)</option>
+                <option value="dcl_adventure">Disney Adventure (Singapore)</option>
+              </optgroup>
               <optgroup label="Classic">
                 <option value="none">Classic Welcome (No Resort)</option>
               </optgroup>
@@ -1566,7 +1589,7 @@
 
       <!-- Geographically Accurate 16:9 Illustrated WDW Aerial Guide Map + Live Animated Transit Routes + Clickable Pins -->
       <div class="relative mx-auto w-full max-w-[920px] aspect-[16/9] rounded-2xl overflow-hidden border-2 border-[#F5C542]/35 bg-[#071538] shadow-2xl">
-        <img src="./assets/scenes/wdw-transit-map.jpg?v=20261228v42" alt="Illustrated Walt Disney World Resort and Transit Map" class="absolute inset-0 w-full h-full object-cover select-none" decoding="async" />
+        <img src="./assets/scenes/wdw-transit-map.jpg?v=20261228v43" alt="Illustrated Walt Disney World Resort and Transit Map" class="absolute inset-0 w-full h-full object-cover select-none" decoding="async" />
 
         <!-- Calibrated 1600x900 Animated Live Transit Routes & Miniature Vehicles -->
         <svg viewBox="0 0 1600 900" class="absolute inset-0 w-full h-full pointer-events-none">
@@ -1653,6 +1676,17 @@
           <button type="button" data-map-resort="hhi" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[10px] cursor-pointer">🦀 Hilton Head</button>
           <button type="button" data-map-resort="vero" class="tv-focusable px-2 py-0.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-[#050d24] text-amber-100 font-bold text-[10px] cursor-pointer">🌊 Vero</button>
         </div>
+        <div class="w-full flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-white/10">
+          <span class="text-[9px] uppercase tracking-wider text-sky-300/90">⚓ Disney Cruise Line:</span>
+          <button type="button" data-map-resort="dcl_magic" class="tv-focusable px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-[#F5C542] hover:text-[#050d24] text-sky-100 border border-sky-400/25 font-bold text-[10px] cursor-pointer">⚓ Magic</button>
+          <button type="button" data-map-resort="dcl_wonder" class="tv-focusable px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-[#F5C542] hover:text-[#050d24] text-sky-100 border border-sky-400/25 font-bold text-[10px] cursor-pointer">🎺 Wonder</button>
+          <button type="button" data-map-resort="dcl_dream" class="tv-focusable px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-[#F5C542] hover:text-[#050d24] text-sky-100 border border-sky-400/25 font-bold text-[10px] cursor-pointer">🌊 Dream</button>
+          <button type="button" data-map-resort="dcl_fantasy" class="tv-focusable px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-[#F5C542] hover:text-[#050d24] text-sky-100 border border-sky-400/25 font-bold text-[10px] cursor-pointer">✨ Fantasy</button>
+          <button type="button" data-map-resort="dcl_wish" class="tv-focusable px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-[#F5C542] hover:text-[#050d24] text-sky-100 border border-sky-400/25 font-bold text-[10px] cursor-pointer">👑 Wish</button>
+          <button type="button" data-map-resort="dcl_treasure" class="tv-focusable px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-[#F5C542] hover:text-[#050d24] text-sky-100 border border-sky-400/25 font-bold text-[10px] cursor-pointer">🧭 Treasure</button>
+          <button type="button" data-map-resort="dcl_destiny" class="tv-focusable px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-[#F5C542] hover:text-[#050d24] text-sky-100 border border-sky-400/25 font-bold text-[10px] cursor-pointer">⚡ Destiny</button>
+          <button type="button" data-map-resort="dcl_adventure" class="tv-focusable px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-[#F5C542] hover:text-[#050d24] text-sky-100 border border-sky-400/25 font-bold text-[10px] cursor-pointer">🌺 Adventure</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1661,6 +1695,6 @@
   <audio id="riversideAudioEl" loop preload="auto"></audio>
   <audio id="resortMoodAudioEl" loop preload="none"></audio>
 
-  <script type="module" src="./js/main.js?v=20261228v42"></script>
+  <script type="module" src="./js/main.js?v=20261228v43"></script>
 </body>
 </html>

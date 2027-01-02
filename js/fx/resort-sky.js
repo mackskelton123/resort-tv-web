@@ -4,18 +4,18 @@
  * Guardrails: Transparent canvas capped at 1280x720, pre-rendered sprites (ZERO per-frame
  * createRadialGradient), bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v42';
-import { getEl } from '../utils/dom.js?v=20261228v42';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v42';
-import { spawnMickeySparks } from './fireworks.js?v=20261228v42';
+import { appState } from '../state.js?v=20261228v43';
+import { getEl } from '../utils/dom.js?v=20261228v43';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v43';
+import { spawnMickeySparks } from './fireworks.js?v=20261228v43';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
   drawAtmosphericSkyWeather,
   getSeasonalFireworkPalette
-} from './sky-engine.js?v=20261228v42';
-import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v42';
-import { drawPixieBursts } from './pixie-burst.js?v=20261228v42';
+} from './sky-engine.js?v=20261228v43';
+import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v43';
+import { drawPixieBursts } from './pixie-burst.js?v=20261228v43';
 
 const FIREWORK_PALETTE = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 
