@@ -1,21 +1,21 @@
 /**
- * VACATION View â€” Persistent IndexedDB Photo Slideshow (Dual-Layer Cross-Fade)
+ * VACATION View — Persistent IndexedDB Photo Slideshow (Dual-Layer Cross-Fade)
  */
-import { appState, toggleChecklistItem, addChecklistItem, removeChecklistItem } from '../state.js?v=20261228v41';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v41';
-import { showResortToast } from '../ui/alerts.js?v=20261228v41';
+import { appState, toggleChecklistItem, addChecklistItem, removeChecklistItem } from '../state.js?v=20261228v42';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v42';
+import { showResortToast } from '../ui/alerts.js?v=20261228v42';
 import {
   saveVacationPhotosToDB,
   loadVacationPhotosFromDB,
   clearVacationPhotosFromDB
-} from '../services/storage.js?v=20261228v41';
+} from '../services/storage.js?v=20261228v42';
 
 const WALT_QUOTES = [
-  'â€œAll our dreams can come true, if we have the courage to pursue them.â€ â€” Walt Disney',
-  'â€œTo all who come to this happy place: Welcome.â€ â€” Walt Disney',
-  'â€œLaughter is timeless, imagination has no age, and dreams are forever.â€ â€” Walt Disney',
-  'â€œDisneyland will never be completed. It will continue to grow as long as there is imagination left in the world.â€ â€” Walt Disney',
-  'â€œItâ€™s kind of fun to do the impossible.â€ â€” Walt Disney'
+  '“All our dreams can come true, if we have the courage to pursue them.” — Walt Disney',
+  '“To all who come to this happy place: Welcome.” — Walt Disney',
+  '“Laughter is timeless, imagination has no age, and dreams are forever.” — Walt Disney',
+  '“Disneyland will never be completed. It will continue to grow as long as there is imagination left in the world.” — Walt Disney',
+  '“It’s kind of fun to do the impossible.” — Walt Disney'
 ];
 
 function renderTripChecklist() {
@@ -32,10 +32,10 @@ function renderTripChecklist() {
       <button type="button" data-toggle-check="${escapeHtml(item.id)}" class="tv-focusable flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer">
         <span class="shrink-0 w-5 h-5 rounded-md flex items-center justify-center text-xs font-black ${
           item.done ? 'bg-emerald-400 text-[#050d24]' : 'border border-white/35 text-transparent'
-        }">âœ“</span>
+        }">✓</span>
         <span class="text-xs sm:text-sm font-semibold truncate ${item.done ? 'line-through text-blue-200/55' : 'text-white'}">${escapeHtml(item.text)}</span>
       </button>
-      <button type="button" data-del-check="${escapeHtml(item.id)}" class="tv-focusable shrink-0 text-[11px] px-1.5 py-0.5 rounded text-blue-200/50 hover:text-rose-300 hover:bg-rose-500/15 cursor-pointer" title="Remove item" aria-label="Remove item">âœ•</button>
+      <button type="button" data-del-check="${escapeHtml(item.id)}" class="tv-focusable shrink-0 text-[11px] px-1.5 py-0.5 rounded text-blue-200/50 hover:text-rose-300 hover:bg-rose-500/15 cursor-pointer" title="Remove item" aria-label="Remove item">✕</button>
     </div>
   `).join('');
 
@@ -45,7 +45,7 @@ function renderTripChecklist() {
       renderTripChecklist();
       const allDone = updated.length > 0 && updated.every((i) => i.done);
       if (allDone) {
-        showResortToast('ðŸ§³ TRIP CHECKLIST COMPLETE!', 'Every Disney essential is checked off â€” have a magical trip!', 6000);
+        showResortToast('🧳 TRIP CHECKLIST COMPLETE!', 'Every Disney essential is checked off — have a magical trip!', 6000);
       }
     });
   });
@@ -102,7 +102,7 @@ function updateVacSlideshow() {
   }
 
   if (clearBtn) clearBtn.classList.remove('hidden');
-  setText('vacationPhotoCount', `${vacPhotos.length} saved photo${vacPhotos.length > 1 ? 's' : ''} â€¢ persisted`);
+  setText('vacationPhotoCount', `${vacPhotos.length} saved photo${vacPhotos.length > 1 ? 's' : ''} • persisted`);
   showPhotoInCrossfade(vacPhotos[vacPhotoIdx]);
 
   if (vacPhotoTimer) clearInterval(vacPhotoTimer);

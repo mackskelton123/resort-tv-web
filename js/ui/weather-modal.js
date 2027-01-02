@@ -1,10 +1,10 @@
 /**
  * 5-Day Park Weather Forecast & Smart Packing Tips Modal (Orlando & Anaheim)
  */
-import { PARKS } from '../config/parks.js?v=20261228v41';
-import { appState } from '../state.js?v=20261228v41';
-import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v41';
-import { weatherCache, getParkPackingTip } from '../services/weather.js?v=20261228v41';
+import { PARKS } from '../config/parks.js?v=20261228v42';
+import { appState } from '../state.js?v=20261228v42';
+import { getEl, setText, escapeHtml } from '../utils/dom.js?v=20261228v42';
+import { weatherCache, getParkPackingTip } from '../services/weather.js?v=20261228v42';
 
 let activeRegion = 'orl';
 
@@ -12,8 +12,8 @@ function renderWeatherModal() {
   const w = weatherCache[activeRegion] || weatherCache.orl;
   setText('wmLocation', w.loc);
   setText('wmCurrentIcon', w.icon);
-  setText('wmCurrentTemp', `${w.temp}Â°F`);
-  setText('wmCurrentCond', `${w.cond} â€¢ Humidity ${w.hum}% â€¢ Wind ${w.wind} mph`);
+  setText('wmCurrentTemp', `${w.temp}°F`);
+  setText('wmCurrentCond', `${w.cond} • Humidity ${w.hum}% • Wind ${w.wind} mph`);
   setText('wmPackingTip', getParkPackingTip(w));
   setText('wmLiveBadge', w.isLive ? 'LIVE OPEN-METEO' : 'SAMPLE DATA');
 
@@ -43,8 +43,8 @@ function renderWeatherModal() {
       </div>
       <div class="text-3xl leading-none my-1">${d.icon}</div>
       <div class="text-[11px] text-blue-100/90 font-semibold leading-tight">${escapeHtml(d.cond)}</div>
-      <div class="text-sm font-black text-white tabular-nums">${d.hi}Â° <span class="text-blue-200/60 font-semibold">/ ${d.lo}Â°</span></div>
-      <div class="text-[10px] font-bold text-sky-300">ðŸ’§ ${d.rain}%</div>
+      <div class="text-sm font-black text-white tabular-nums">${d.hi}° <span class="text-blue-200/60 font-semibold">/ ${d.lo}°</span></div>
+      <div class="text-[10px] font-bold text-sky-300">💧 ${d.rain}%</div>
     </div>
   `).join('');
 }

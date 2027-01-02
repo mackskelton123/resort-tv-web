@@ -1,9 +1,9 @@
 /**
- * ThemeParks.wiki API v1 Service â€” Attractions, Lightning Lane, Single Rider,
+ * ThemeParks.wiki API v1 Service — Attractions, Lightning Lane, Single Rider,
  * Live Showtimes & Wait-Time Trend Tracking (with Automatic Fallback)
  */
-import { SAMPLE_RIDES, SAMPLE_SHOWS } from '../config/parks.js?v=20261228v41';
-import { appState } from '../state.js?v=20261228v41';
+import { SAMPLE_RIDES, SAMPLE_SHOWS } from '../config/parks.js?v=20261228v42';
+import { appState } from '../state.js?v=20261228v42';
 
 const WAIT_HISTORY_KEY = 'resort_tv_wait_history_v1';
 

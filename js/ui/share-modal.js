@@ -1,9 +1,9 @@
 /**
  * Share & Install App Modal (PWA Install Prompt, Native Share Sheet, Copy Link & Scannable TV QR Code)
  */
-import { appState } from '../state.js?v=20261228v41';
-import { getEl, setText } from '../utils/dom.js?v=20261228v41';
-import { showResortToast } from './alerts.js?v=20261228v41';
+import { appState } from '../state.js?v=20261228v42';
+import { getEl, setText } from '../utils/dom.js?v=20261228v42';
+import { showResortToast } from './alerts.js?v=20261228v42';
 
 const SHARE_URL = 'https://mackskelton123.github.io/resort-tv-web/';
 let deferredInstallPrompt = null;
@@ -21,7 +21,7 @@ function updateInstallButtonUI() {
   if (!btn) return;
   if (isStandaloneMode()) {
     btn.classList.add('hidden');
-    if (note) note.textContent = 'âœ“ Already installed in full-screen App Mode on this device!';
+    if (note) note.textContent = '✓ Already installed in full-screen App Mode on this device!';
   } else if (deferredInstallPrompt) {
     btn.classList.remove('hidden');
     if (note) note.textContent = 'Ready for 1-tap full-screen install on this device!';
@@ -64,7 +64,7 @@ export function initShareModal() {
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
     updateInstallButtonUI();
-    showResortToast('âœ¨ APP INSTALLED!', 'Resort TV is now on your Home Screen!', 5500);
+    showResortToast('✨ APP INSTALLED!', 'Resort TV is now on your Home Screen!', 5500);
   });
 
   getEl('headerShareBtn')?.addEventListener('click', openShareModal);
@@ -94,16 +94,16 @@ export function initShareModal() {
   getEl('shareCopyBtn')?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(SHARE_URL);
-      setText('shareCopyBtn', 'âœ“ Link Copied!');
-      showResortToast('ðŸ“² LINK COPIED', 'Paste it in any text or group chat to share Resort TV!', 4500);
-      setTimeout(() => setText('shareCopyBtn', 'ðŸ“‹ Copy Share Link'), 2500);
+      setText('shareCopyBtn', '✓ Link Copied!');
+      showResortToast('📲 LINK COPIED', 'Paste it in any text or group chat to share Resort TV!', 4500);
+      setTimeout(() => setText('shareCopyBtn', '📋 Copy Share Link'), 2500);
     } catch {
       const inp = getEl('shareUrlDisplay');
       if (inp) {
         inp.select();
         document.execCommand?.('copy');
-        setText('shareCopyBtn', 'âœ“ Copied!');
-        setTimeout(() => setText('shareCopyBtn', 'ðŸ“‹ Copy Share Link'), 2500);
+        setText('shareCopyBtn', '✓ Copied!');
+        setTimeout(() => setText('shareCopyBtn', '📋 Copy Share Link'), 2500);
       }
     }
   });

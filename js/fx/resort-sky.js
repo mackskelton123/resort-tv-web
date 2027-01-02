@@ -1,21 +1,21 @@
 /**
- * Resort Home HD Sprite FX â€” Unified 5-Phase Sky & Live Weather + Shooting Stars,
+ * Resort Home HD Sprite FX — Unified 5-Phase Sky & Live Weather + Shooting Stars,
  * Hidden Mickey Constellation, Tinkerbell Pixie Dust & Fireworks Finale!
  * Guardrails: Transparent canvas capped at 1280x720, pre-rendered sprites (ZERO per-frame
  * createRadialGradient), bounded arrays, ZERO layout reads in render().
  */
-import { appState } from '../state.js?v=20261228v41';
-import { getEl } from '../utils/dom.js?v=20261228v41';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v41';
-import { spawnMickeySparks } from './fireworks.js?v=20261228v41';
+import { appState } from '../state.js?v=20261228v42';
+import { getEl } from '../utils/dom.js?v=20261228v42';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v42';
+import { spawnMickeySparks } from './fireworks.js?v=20261228v42';
 import {
   applyGlobalSkyAtmosphere,
   createSkyWeatherState,
   drawAtmosphericSkyWeather,
   getSeasonalFireworkPalette
-} from './sky-engine.js?v=20261228v41';
-import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v41';
-import { drawPixieBursts } from './pixie-burst.js?v=20261228v41';
+} from './sky-engine.js?v=20261228v42';
+import { drawElectricalWaterPageant } from './water-pageant.js?v=20261228v42';
+import { drawPixieBursts } from './pixie-burst.js?v=20261228v42';
 
 const FIREWORK_PALETTE = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
 

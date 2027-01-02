@@ -3,10 +3,10 @@
  * Exposes structured `conditionKind` ('clear' | 'cloudy' | 'fog' | 'rain' | 'storm')
  * so the Resort Sky FX and Ambient Auto-Rain react live to real park weather!
  */
-import { PARKS } from '../config/parks.js?v=20261228v41';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v41';
-import { appState } from '../state.js?v=20261228v41';
-import { setText } from '../utils/dom.js?v=20261228v41';
+import { PARKS } from '../config/parks.js?v=20261228v42';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v42';
+import { appState } from '../state.js?v=20261228v42';
+import { setText } from '../utils/dom.js?v=20261228v42';
 
 function buildFallbackDaily(baseHi, baseLo, baseRain, baseCode) {
   const days = [];
@@ -34,31 +34,31 @@ export const weatherCache = {
   orl: {
     temp: 74, hi: 79, lo: 61, hum: 62, wind: 8, rain: 15,
     wmoCode: 2, conditionKind: 'cloudy',
-    icon: 'â›…', cond: 'Partly Cloudy', loc: 'Lake Buena Vista, FL', shortLoc: 'ORL', isLive: false,
+    icon: '⛅', cond: 'Partly Cloudy', loc: 'Lake Buena Vista, FL', shortLoc: 'ORL', isLive: false,
     daily: []
   },
   ana: {
     temp: 68, hi: 72, lo: 55, hum: 48, wind: 6, rain: 5,
     wmoCode: 0, conditionKind: 'clear',
-    icon: 'â˜€ï¸', cond: 'Sunny', loc: 'Anaheim, CA', shortLoc: 'ANA', isLive: false,
+    icon: '☀️', cond: 'Sunny', loc: 'Anaheim, CA', shortLoc: 'ANA', isLive: false,
     daily: []
   },
   hi: {
     temp: 81, hi: 84, lo: 72, hum: 66, wind: 11, rain: 15,
     wmoCode: 1, conditionKind: 'clear',
-    icon: 'â˜€ï¸', cond: 'Tropical Sun', loc: 'Ko Olina, OÊ»ahu, HI', shortLoc: 'HI', isLive: false,
+    icon: '☀️', cond: 'Tropical Sun', loc: 'Ko Olina, Oʻahu, HI', shortLoc: 'HI', isLive: false,
     daily: []
   },
   sc: {
     temp: 67, hi: 71, lo: 54, hum: 64, wind: 9, rain: 10,
     wmoCode: 2, conditionKind: 'cloudy',
-    icon: 'â›…', cond: 'Coastal Breeze', loc: 'Hilton Head Island, SC', shortLoc: 'HHI', isLive: false,
+    icon: '⛅', cond: 'Coastal Breeze', loc: 'Hilton Head Island, SC', shortLoc: 'HHI', isLive: false,
     daily: []
   },
   vb: {
     temp: 75, hi: 79, lo: 65, hum: 68, wind: 10, rain: 15,
     wmoCode: 1, conditionKind: 'clear',
-    icon: 'â˜€ï¸', cond: 'Ocean Breeze', loc: 'Vero Beach, FL', shortLoc: 'VB', isLive: false,
+    icon: '☀️', cond: 'Ocean Breeze', loc: 'Vero Beach, FL', shortLoc: 'VB', isLive: false,
     daily: []
   }
 };
@@ -70,32 +70,32 @@ weatherCache.sc.daily = buildFallbackDaily(71, 54, 10, 2);
 weatherCache.vb.daily = buildFallbackDaily(79, 65, 15, 1);
 
 export function getParkPackingTip(w) {
-  if (!w) return 'âœ¨ Enjoy a magical day in the parks!';
+  if (!w) return '✨ Enjoy a magical day in the parks!';
   if (w.conditionKind === 'storm' || w.rain >= 55) {
-    return 'â›ˆï¸ High rain/storm chance â€” pack rain ponchos, quick-dry shoes & a ziplock for phones!';
+    return '⛈️ High rain/storm chance — pack rain ponchos, quick-dry shoes & a ziplock for phones!';
   }
   if (w.conditionKind === 'rain' || w.rain >= 35) {
-    return 'ðŸŒ‚ Passing Florida shower possible â€” toss a compact umbrella or poncho in your park bag.';
+    return '🌂 Passing Florida shower possible — toss a compact umbrella or poncho in your park bag.';
   }
   if (w.hi >= 87) {
-    return 'â˜€ï¸ Warm sunny park day â€” bring sunscreen, sunglasses, refillable water bottle & cooling towel!';
+    return '☀️ Warm sunny park day — bring sunscreen, sunglasses, refillable water bottle & cooling towel!';
   }
   if (w.lo <= 55) {
-    return 'ðŸ§¥ Crisp morning & fireworks evening â€” bring a cozy sweatshirt or light jacket for tonight!';
+    return '🧥 Crisp morning & fireworks evening — bring a cozy sweatshirt or light jacket for tonight!';
   }
-  return 'âœ¨ Gorgeous park weather ahead â€” comfortable skies for rope drop through fireworks!';
+  return '✨ Gorgeous park weather ahead — comfortable skies for rope drop through fireworks!';
 }
 
 export function mapWmoCode(code, isDay = 1) {
-  if (code === 0) return { icon: isDay ? 'â˜€ï¸' : 'ðŸŒ™', cond: isDay ? 'Clear & Sunny' : 'Clear Sky', kind: 'clear' };
-  if (code <= 2) return { icon: isDay ? 'â›…' : 'â˜ï¸', cond: 'Partly Cloudy', kind: 'cloudy' };
-  if (code === 3) return { icon: 'â˜ï¸', cond: 'Overcast', kind: 'cloudy' };
-  if (code <= 48) return { icon: 'ðŸŒ«ï¸', cond: 'Misty / Fog', kind: 'fog' };
-  if (code <= 57) return { icon: 'ðŸŒ¦ï¸', cond: 'Light Drizzle', kind: 'rain' };
-  if (code <= 67) return { icon: 'ðŸŒ§ï¸', cond: 'Rain Showers', kind: 'rain' };
-  if (code <= 82) return { icon: 'ðŸŒ¦ï¸', cond: 'Scattered Showers', kind: 'rain' };
-  if (code >= 95) return { icon: 'â›ˆï¸', cond: 'Thunderstorms', kind: 'storm' };
-  return { icon: 'â›…', cond: 'Fair Skies', kind: 'cloudy' };
+  if (code === 0) return { icon: isDay ? '☀️' : '🌙', cond: isDay ? 'Clear & Sunny' : 'Clear Sky', kind: 'clear' };
+  if (code <= 2) return { icon: isDay ? '⛅' : '☁️', cond: 'Partly Cloudy', kind: 'cloudy' };
+  if (code === 3) return { icon: '☁️', cond: 'Overcast', kind: 'cloudy' };
+  if (code <= 48) return { icon: '🌫️', cond: 'Misty / Fog', kind: 'fog' };
+  if (code <= 57) return { icon: '🌦️', cond: 'Light Drizzle', kind: 'rain' };
+  if (code <= 67) return { icon: '🌧️', cond: 'Rain Showers', kind: 'rain' };
+  if (code <= 82) return { icon: '🌦️', cond: 'Scattered Showers', kind: 'rain' };
+  if (code >= 95) return { icon: '⛈️', cond: 'Thunderstorms', kind: 'storm' };
+  return { icon: '⛅', cond: 'Fair Skies', kind: 'cloudy' };
 }
 
 export function getActiveWeatherKind() {
@@ -125,7 +125,7 @@ export async function fetchAllWeather() {
     },
     {
       key: 'hi',
-      loc: 'Ko Olina, OÊ»ahu, HI',
+      loc: 'Ko Olina, Oʻahu, HI',
       shortLoc: 'HI',
       url: 'https://api.open-meteo.com/v1/forecast?latitude=21.3396&longitude=-158.1257&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto'
     },
@@ -204,7 +204,7 @@ export function updateWeatherDisplays() {
 
   const hw = weatherCache[reg] || weatherCache.orl;
   setText('hdrWeatherIcon', hw.icon);
-  setText('hdrWeatherTemp', `${hw.temp}Â°F`);
+  setText('hdrWeatherTemp', `${hw.temp}°F`);
   setText('hdrWeatherCond', hw.cond);
   setText('hdrWeatherLoc', hw.shortLoc);
 
@@ -213,25 +213,25 @@ export function updateWeatherDisplays() {
   setText('rwSourceBadge', rw.isLive ? 'Live' : 'Sample');
   setText('rwCondition', rw.cond);
   setText('rwIcon', rw.icon);
-  setText('rwTemp', `${rw.temp}Â°`);
-  setText('rwHiLo', `${rw.hi}Â° / ${rw.lo}Â°`);
+  setText('rwTemp', `${rw.temp}°`);
+  setText('rwHiLo', `${rw.hi}° / ${rw.lo}°`);
   setText('rwHumidity', `${rw.hum}%`);
   setText('rwRain', `${rw.rain}%`);
 
   const pw = weatherCache[PARKS[appState.parksTabIdx].region] || weatherCache.orl;
   setText('pwIcon', pw.icon);
-  setText('pwTemp', `${pw.temp}Â°F`);
+  setText('pwTemp', `${pw.temp}°F`);
   setText('pwCond', pw.cond);
-  setText('pwHiLo', `${pw.hi}Â°/${pw.lo}Â°`);
+  setText('pwHiLo', `${pw.hi}°/${pw.lo}°`);
   setText('pwHum', `${pw.hum}%`);
   setText('pwRain', `${pw.rain}%`);
 
   const por = weatherCache[homeResort.region || 'orl'] || weatherCache.orl;
-  setText('porWeatherLocLabel', `Live Weather â€¢ ${por.loc}`);
+  setText('porWeatherLocLabel', `Live Weather • ${por.loc}`);
   setText('porWeatherIcon', por.icon);
-  setText('porWeatherTemp', `${por.temp}Â°F`);
+  setText('porWeatherTemp', `${por.temp}°F`);
   setText('porWeatherCond', por.cond);
-  setText('porWeatherHiLo', `${por.hi}Â° / ${por.lo}Â°`);
+  setText('porWeatherHiLo', `${por.hi}° / ${por.lo}°`);
   setText('porWeatherHum', `${por.hum}%`);
-  setText('porWeatherWindRain', `${por.rain}% â€¢ ${por.wind} mph`);
+  setText('porWeatherWindRain', `${por.rain}% • ${por.wind} mph`);
 }

@@ -1,15 +1,15 @@
 /**
  * Unified 5-Phase Time-of-Day (Dawn, Morning, Afternoon, Dusk, Night Time)
- * & Live Weather Atmospheric Sky Engine â€” Powers ALL 6 Resort TV Pages!
+ * & Live Weather Atmospheric Sky Engine — Powers ALL 6 Resort TV Pages!
  * Guardrails: Zero per-frame createRadialGradient, zero layout reads in draw(),
  * upper-sky tints fade to 0 above scenic park landmarks so icons stay 100% untinted.
  */
-import { PARKS } from '../config/parks.js?v=20261228v41';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v41';
-import { appState } from '../state.js?v=20261228v41';
-import { getEl, setText } from '../utils/dom.js?v=20261228v41';
-import { weatherCache } from '../services/weather.js?v=20261228v41';
-import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v41';
+import { PARKS } from '../config/parks.js?v=20261228v42';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v42';
+import { appState } from '../state.js?v=20261228v42';
+import { getEl, setText } from '../utils/dom.js?v=20261228v42';
+import { weatherCache } from '../services/weather.js?v=20261228v42';
+import { getFxAtlas, computeSharpCanvasSize } from './sprites.js?v=20261228v42';
 
 export function resolveActiveSeason() {
   return 'none';
@@ -26,7 +26,7 @@ export function getSeasonalFireworkPalette(defaultPalette) {
 export const SKY_PHASES = {
   dawn: {
     id: 'dawn',
-    label: 'ðŸŒ… Dawn',
+    label: '🌅 Dawn',
     skyCss: 'linear-gradient(180deg, #241d58 0%, #7d447b 44%, #e58a6d 80%, #fcd396 100%)',
     pageSkyCss: 'linear-gradient(180deg, #1b1647 0%, #4b2b5e 42%, #8e4c56 78%, #151430 100%)',
     tintCss: 'linear-gradient(180deg, rgba(214,112,118,0.22) 0%, rgba(252,188,120,0.10) 15%, rgba(252,188,120,0) 27%, rgba(10,12,28,0) 82%, rgba(8,10,26,0.28) 100%)',
@@ -39,7 +39,7 @@ export const SKY_PHASES = {
   },
   morning: {
     id: 'morning',
-    label: 'â˜€ï¸ Morning',
+    label: '☀️ Morning',
     skyCss: 'linear-gradient(180deg, #1672e6 0%, #4da8ff 48%, #9bd6ff 86%, #2a6cc2 100%)',
     pageSkyCss: 'linear-gradient(180deg, #0d4596 0%, #1c6bc4 44%, #3182cf 78%, #0c2452 100%)',
     tintCss: 'linear-gradient(180deg, rgba(46,144,248,0.19) 0%, rgba(112,188,255,0.08) 13%, rgba(142,208,255,0) 23%, rgba(6,14,34,0) 82%, rgba(4,10,26,0.28) 100%)',
@@ -52,7 +52,7 @@ export const SKY_PHASES = {
   },
   afternoon: {
     id: 'afternoon',
-    label: 'ðŸŒ¤ï¸ Afternoon',
+    label: '🌤️ Afternoon',
     skyCss: 'linear-gradient(180deg, #1248a8 0%, #2d79d4 44%, #7fb8e8 74%, #e8be7d 100%)',
     pageSkyCss: 'linear-gradient(180deg, #103b8c 0%, #2466b8 42%, #5e7aa8 74%, #1d2948 100%)',
     tintCss: 'linear-gradient(180deg, rgba(36,112,216,0.16) 0%, rgba(242,196,118,0.13) 16%, rgba(246,204,138,0) 27%, rgba(6,14,34,0) 82%, rgba(4,10,26,0.28) 100%)',
@@ -65,7 +65,7 @@ export const SKY_PHASES = {
   },
   dusk: {
     id: 'dusk',
-    label: 'ðŸŒ‡ Dusk',
+    label: '🌇 Dusk',
     skyCss: 'linear-gradient(180deg, #151854 0%, #682e6e 44%, #d66250 78%, #f4ab56 100%)',
     pageSkyCss: 'linear-gradient(180deg, #131342 0%, #44215c 44%, #8c3d4c 78%, #16102e 100%)',
     tintCss: 'linear-gradient(180deg, rgba(164,66,94,0.23) 0%, rgba(244,148,74,0.11) 15%, rgba(244,148,74,0) 27%, rgba(8,10,28,0) 82%, rgba(6,10,26,0.32) 100%)',
@@ -78,7 +78,7 @@ export const SKY_PHASES = {
   },
   night: {
     id: 'night',
-    label: 'ðŸŒ™ Night Time',
+    label: '🌙 Night Time',
     skyCss: 'linear-gradient(180deg, #03091f 0%, #081845 48%, #0f2c6e 84%, #040d26 100%)',
     pageSkyCss: '', // Uses themed var(--night-sky) seamlessly
     tintCss: 'linear-gradient(180deg, rgba(3,9,32,0.50) 0%, rgba(8,22,64,0.20) 22%, rgba(4,12,36,0) 36%, rgba(2,6,20,0) 80%, rgba(2,6,20,0.40) 100%)',
@@ -91,7 +91,7 @@ export const SKY_PHASES = {
   },
   classic: {
     id: 'classic',
-    label: 'âœ¨ WDW Midnight Blue',
+    label: '✨ WDW Midnight Blue',
     skyCss: 'linear-gradient(180deg, #040c24 0%, #091d52 46%, #113582 82%, #061233 100%)',
     pageSkyCss: '',
     tintCss: 'linear-gradient(180deg, rgba(4,12,38,0.44) 0%, rgba(10,28,78,0.18) 22%, rgba(6,16,46,0) 36%, rgba(3,8,24,0) 80%, rgba(3,8,24,0.34) 100%)',
@@ -104,7 +104,7 @@ export const SKY_PHASES = {
   },
   rain: {
     id: 'rain',
-    label: 'ðŸŒ§ï¸ Rain Showers',
+    label: '🌧️ Rain Showers',
     skyCss: 'linear-gradient(180deg, #0d1930 0%, #1e3354 48%, #30496b 84%, #0d1729 100%)',
     pageSkyCss: 'linear-gradient(180deg, #0b162b 0%, #192c4a 48%, #243c5e 80%, #0a1224 100%)',
     tintCss: 'linear-gradient(180deg, rgba(12,24,48,0.46) 0%, rgba(28,46,74,0.22) 20%, rgba(24,40,66,0) 34%, rgba(6,12,26,0) 80%, rgba(6,12,26,0.38) 100%)',
@@ -117,7 +117,7 @@ export const SKY_PHASES = {
   },
   storm: {
     id: 'storm',
-    label: 'â›ˆï¸ Thunderstorm',
+    label: '⛈️ Thunderstorm',
     skyCss: 'linear-gradient(180deg, #080d1e 0%, #162038 48%, #25324e 84%, #080e1f 100%)',
     pageSkyCss: 'linear-gradient(180deg, #060b1a 0%, #141e36 48%, #1e2a45 80%, #060a17 100%)',
     tintCss: 'linear-gradient(180deg, rgba(8,14,32,0.58) 0%, rgba(20,30,54,0.28) 22%, rgba(16,24,46,0) 36%, rgba(6,10,24,0) 78%, rgba(6,10,24,0.42) 100%)',
@@ -215,19 +215,19 @@ let lastAppliedCssKey = '';
 export function applyGlobalSkyAtmosphere(force = false) {
   const { phase, weatherKind, region, timeInfo, isPreview } = resolveSkyAndWeather();
   const weatherTag =
-    weatherKind === 'storm' && phase.id !== 'storm' ? ' â€¢ â›ˆï¸'
-    : weatherKind === 'rain' && phase.id !== 'rain' ? ' â€¢ ðŸŒ§ï¸'
-    : weatherKind === 'cloudy' ? ' â€¢ â›…'
-    : weatherKind === 'fog' ? ' â€¢ ðŸŒ«ï¸'
+    weatherKind === 'storm' && phase.id !== 'storm' ? ' • ⛈️'
+    : weatherKind === 'rain' && phase.id !== 'rain' ? ' • 🌧️'
+    : weatherKind === 'cloudy' ? ' • ⛅'
+    : weatherKind === 'fog' ? ' • 🌫️'
     : '';
   const ovTag = isPreview ? ' (Preview)' : '';
   const activeSeason = resolveActiveSeason();
-  const seasonTag = activeSeason === 'winter' ? ' â€¢ â„ï¸'
-    : activeSeason === 'halloween' ? ' â€¢ ðŸ‚'
-    : activeSeason === 'spring' ? ' â€¢ ðŸŒ¸'
-    : activeSeason === 'festive' ? ' â€¢ ðŸŽ†'
+  const seasonTag = activeSeason === 'winter' ? ' • ❄️'
+    : activeSeason === 'halloween' ? ' • 🍂'
+    : activeSeason === 'spring' ? ' • 🌸'
+    : activeSeason === 'festive' ? ' • 🎆'
     : '';
-  const badgeText = `${phase.label}${weatherTag}${seasonTag} â€¢ ${timeInfo.timeStr} ${timeInfo.tzShort}${ovTag}`;
+  const badgeText = `${phase.label}${weatherTag}${seasonTag} • ${timeInfo.timeStr} ${timeInfo.tzShort}${ovTag}`;
   setText('resortSkyPhaseBadge', badgeText);
 
   const key = `${phase.id}:${weatherKind}:${region}`;

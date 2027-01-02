@@ -1,18 +1,18 @@
 /**
- * TERRACE View â€” Virtual Terrace Ambient Fireworks, Data-Driven Nighttime Spectaculars,
+ * TERRACE View — Virtual Terrace Ambient Fireworks, Data-Driven Nighttime Spectaculars,
  * Live Orlando Countdown & Cinema Fullscreen Mode
  */
-import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v41';
-import { appState } from '../state.js?v=20261228v41';
-import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v41';
-import { pauseAllBackgroundAudio, syncActiveAudio, setMusicMood } from '../audio/audio-manager.js?v=20261228v41';
-import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v41';
-import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v41';
-import { launchInteractiveFirework, startCustomTerraceShow } from '../fx/fireworks.js?v=20261228v41';
-import { buildParkCharactersSVG } from '../scenes/characters.js?v=20261228v41';
-import { showResortToast } from '../ui/alerts.js?v=20261228v41';
-import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v41';
-import { playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v41';
+import { TERRACE_SHOWS } from '../config/parks.js?v=20261228v42';
+import { appState } from '../state.js?v=20261228v42';
+import { getEl, escapeHtml } from '../utils/dom.js?v=20261228v42';
+import { pauseAllBackgroundAudio, syncActiveAudio, setMusicMood } from '../audio/audio-manager.js?v=20261228v42';
+import { resizeAllCanvases } from '../fx/fx-director.js?v=20261228v42';
+import { triggerFireworksFinale } from '../fx/resort-sky.js?v=20261228v42';
+import { launchInteractiveFirework, startCustomTerraceShow } from '../fx/fireworks.js?v=20261228v42';
+import { buildParkCharactersSVG } from '../scenes/characters.js?v=20261228v42';
+import { showResortToast } from '../ui/alerts.js?v=20261228v42';
+import { triggerWaterPageant } from '../fx/water-pageant.js?v=20261228v42';
+import { playPageantFanfare, playHarpGlissando } from '../audio/sfx-engine.js?v=20261228v42';
 
 function renderTerraceShowList() {
   const list = getEl('terraceShowList');
@@ -25,7 +25,7 @@ function renderTerraceShowList() {
           <div class="text-sm font-bold text-white truncate">${escapeHtml(s.title)}</div>
           <div class="text-[11px] text-blue-200/70">${escapeHtml(s.subtitle)}</div>
         </div>
-        <span class="show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-blue-100">â–¶</span>
+        <span class="show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-blue-100">▶</span>
       </button>
     `
   ).join('');
@@ -44,7 +44,7 @@ function updateTerraceShowButtons(activeVideoId) {
     btn.classList.toggle('bg-white/5', !isActive);
     const badge = btn.querySelector('.show-badge');
     if (badge) {
-      badge.textContent = isActive ? 'LIVE' : 'â–¶';
+      badge.textContent = isActive ? 'LIVE' : '▶';
       badge.className = isActive
         ? 'show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#F5C542] text-[#081633]'
         : 'show-badge shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-blue-100';
@@ -124,24 +124,24 @@ export function initTerraceView() {
   getEl('terraceFinaleBtn')?.addEventListener('click', () => {
     if (appState.terraceVideoActive) stopTerraceVideo(true);
     triggerFireworksFinale(15000);
-    showResortToast('ðŸŽ† TERRACE FINALE', 'Seven Seas Lagoon 15-second Fireworks Finale!', 5500);
+    showResortToast('🎆 TERRACE FINALE', 'Seven Seas Lagoon 15-second Fireworks Finale!', 5500);
   });
 
   getEl('terraceWishesBtn')?.addEventListener('click', () => {
     if (appState.terraceVideoActive) stopTerraceVideo(true);
     setMusicMood('castle-dreams', false);
     triggerFireworksFinale(30000);
-    showResortToast('ðŸŒŒ WISHES SHOWTIME', 'Synced Castle Dreams Symphony + 30s Lagoon Fireworks Finale!', 6500);
+    showResortToast('🌌 WISHES SHOWTIME', 'Synced Castle Dreams Symphony + 30s Lagoon Fireworks Finale!', 6500);
   });
 
   getEl('terracePageantBtn')?.addEventListener('click', () => {
     if (appState.terraceVideoActive) stopTerraceVideo(true);
     triggerWaterPageant(42000);
     playPageantFanfare();
-    showResortToast('ðŸŒŠ ELECTRICAL WATER PAGEANT', 'Watch the illuminated barges glide across Seven Seas Lagoon!', 6000);
+    showResortToast('🌊 ELECTRICAL WATER PAGEANT', 'Watch the illuminated barges glide across Seven Seas Lagoon!', 6000);
   });
 
-  // ðŸŽ† Choreograph Your Own Fireworks Show Designer
+  // 🎆 Choreograph Your Own Fireworks Show Designer
   getEl('terraceDesignToggleBtn')?.addEventListener('click', () => {
     getEl('terraceDesignPanel')?.classList.toggle('hidden');
     requestAnimationFrame(resizeAllCanvases);
@@ -157,7 +157,7 @@ export function initTerraceView() {
     playHarpGlissando();
     getEl('terraceDesignPanel')?.classList.add('hidden');
     requestAnimationFrame(resizeAllCanvases);
-    showResortToast('ðŸŽ† CUSTOM FIREWORKS SHOW', 'Your choreographed 25-second lagoon spectacular is launching now!', 6000);
+    showResortToast('🎆 CUSTOM FIREWORKS SHOW', 'Your choreographed 25-second lagoon spectacular is launching now!', 6000);
   });
 
   // Interactive Tap-to-Launch Fireworks anywhere in the Terrace Sky!

@@ -1,18 +1,18 @@
 /**
  * Customize Resort TV Settings Modal
  */
-import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v41';
-import { getHomeResort } from '../config/resorts.js?v=20261228v41';
-import { getEl, setText } from '../utils/dom.js?v=20261228v41';
-import { updateClocks } from './clocks.js?v=20261228v41';
-import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v41';
-import { restartResortCycleTimer, renderResortTicker, renderHotelGuidePanel } from '../views/resort-view.js?v=20261228v41';
-import { renderHomeResortView } from '../views/riverside-view.js?v=20261228v41';
-import { refreshResortSky } from '../fx/fx-director.js?v=20261228v41';
-import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v41';
-import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v41';
-import { replayMonorailSplash } from './splash.js?v=20261228v41';
-import { updateWakeupHeaderUI } from './wakeup-call.js?v=20261228v41';
+import { appState, DEFAULT_SETTINGS, saveSettings } from '../state.js?v=20261228v42';
+import { getHomeResort } from '../config/resorts.js?v=20261228v42';
+import { getEl, setText } from '../utils/dom.js?v=20261228v42';
+import { updateClocks } from './clocks.js?v=20261228v42';
+import { updateGlobalAudioUI, syncAmbientAudio, syncActiveAudio } from '../audio/audio-manager.js?v=20261228v42';
+import { restartResortCycleTimer, renderResortTicker, renderHotelGuidePanel } from '../views/resort-view.js?v=20261228v42';
+import { renderHomeResortView } from '../views/riverside-view.js?v=20261228v42';
+import { refreshResortSky } from '../fx/fx-director.js?v=20261228v42';
+import { normalizeSkyOverride } from '../fx/sky-engine.js?v=20261228v42';
+import { setChannelMode, updateChannelModeUI } from './channel-mode.js?v=20261228v42';
+import { replayMonorailSplash } from './splash.js?v=20261228v42';
+import { updateWakeupHeaderUI } from './wakeup-call.js?v=20261228v42';
 
 export function applySettingsUI() {
   const activeTheme = appState.settings.theme || 'wdw-navy';
@@ -27,7 +27,7 @@ export function applySettingsUI() {
   const sfxOn = appState.settings.soundEffects !== false;
   const sfxBtn = getEl('vipSfxToggleBtn');
   if (sfxBtn) {
-    sfxBtn.textContent = sfxOn ? 'ðŸ”” Park Chimes & Whistles: ON' : 'ðŸ”• Park Chimes & Whistles: OFF';
+    sfxBtn.textContent = sfxOn ? '🔔 Park Chimes & Whistles: ON' : '🔕 Park Chimes & Whistles: OFF';
     sfxBtn.className = sfxOn
       ? 'tv-focusable px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-bold text-xs cursor-pointer'
       : 'tv-focusable px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-blue-100 font-bold text-xs cursor-pointer';

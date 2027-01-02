@@ -4,10 +4,10 @@
  *   - Magic Kingdom (RESORT view)
  *   - Polynesian, Grand Floridian, Contemporary, Wilderness Lodge (Home Resort tab)
  *   - Virtual Terrace
- * Zero per-frame createRadialGradient, zero extra rAF loops â€” draws right inside existing FX renderers!
+ * Zero per-frame createRadialGradient, zero extra rAF loops — draws right inside existing FX renderers!
  */
-import { appState } from '../state.js?v=20261228v41';
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v41';
+import { appState } from '../state.js?v=20261228v42';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v42';
 
 const LAGOON_RESORTS = new Set(['poly', 'gf', 'contemp', 'wl', 'fw']);
 

@@ -1,17 +1,17 @@
 /**
  * Dynamic Home Resort HD Twilight Vista & Resort-Specific Animated 3D Foreground Graphics
- * - Port Orleans â€“ Riverside ('por') keeps its original untouched artwork, waterwheel ripples,
+ * - Port Orleans – Riverside ('por') keeps its original untouched artwork, waterwheel ripples,
  *   Sensational Six cameos, and 3D Front-3/4 Sassagoula River Cruise water taxi!
  * - Every other Home Resort renders its own Nano Banana 3 HD twilight artwork + custom animated
  *   Disney transportation & ambient glow (Boats, 3D Monorails, Character Skyliner, Savanna Birds, Tiki Glow).
  */
-import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v41';
-import { buildParkCharactersSVG } from './characters.js?v=20261228v41';
-import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v41';
+import { getEffectiveHomeResort } from '../config/resorts.js?v=20261228v42';
+import { buildParkCharactersSVG } from './characters.js?v=20261228v42';
+import { buildHiddenMickeySVG } from './hidden-mickeys.js?v=20261228v42';
 import {
   buildSkylinerUnit,
   buildFriendshipBoatUnit
-} from './transport.js?v=20261228v41';
+} from './transport.js?v=20261228v42';
 
 function buildSassagoulaBoat3D(uid = 'por3d') {
   return `
